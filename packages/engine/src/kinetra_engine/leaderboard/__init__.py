@@ -1,4 +1,4 @@
-"""Server-resimulated asynchronous leaderboard (N-01, #262) and ghost racing (N-02, #263).
+"""Server-resimulated asynchronous leaderboard (N-01, #262), ghost racing (N-02, #263), and combat tournament (CB-11, #340).
 
 Public API:
 - Models: `ChallengeSpec`, `ClientClaim`, `Submission`, `SampleOutcome`, `SampleTrajectoryRecord`, `ServerVerdict`,
@@ -13,6 +13,10 @@ Public API:
   `GhostRaceSession`, `GhostError`, `select_ghost_sample_index`, `extract_ghost_replay`, `interpolate_ghost_at`,
   `interpolate_pose`, `slerp_quaternion`, `extract_split_gates_from_goal`, `measure_split_crossings`,
   `compare_splits`, `race_against_ghost`.
+- Combat Tournament (CB-11, #340): `MatchDef`, `TournamentEntrant`, `SeededEntrant`, `SeedingPolicy`,
+  `BracketSection`, `MatchSlotRef`, `MatchStatus`, `MatchDecidedBy`, `TournamentMatch`, `MatchVerificationResult`,
+  `TournamentVerificationReport`, `EntrantStanding`, `TournamentLeaderboard`, `TournamentSnapshot`,
+  `TournamentBracket`, `TournamentError`, `seed_entrants`, `verify_verdict_pair`.
 """
 
 from .ghost import (
@@ -93,15 +97,45 @@ from .resim import (
     verify_local_claim,
 )
 from .store import JsonLeaderboardStore
+from .tournament import (
+    DEFAULT_TOURNAMENT_RUNS_PER_MATCH,
+    MIN_TOURNAMENT_ENTRANTS,
+    TOURNAMENT_RESIM_LABEL,
+    TOURNAMENT_SCHEMA_FORMAT,
+    TOURNAMENT_SCHEMA_VERSION,
+    TOURNAMENT_TIEBREAK_LABEL,
+    TOURNAMENT_VERDICT_LABEL,
+    BracketSection,
+    EntrantStanding,
+    MatchDecidedBy,
+    MatchDef,
+    MatchSlotRef,
+    MatchStatus,
+    MatchVerificationResult,
+    SeededEntrant,
+    SeedingPolicy,
+    TournamentBracket,
+    TournamentEntrant,
+    TournamentError,
+    TournamentLeaderboard,
+    TournamentMatch,
+    TournamentSnapshot,
+    TournamentVerificationReport,
+    seed_entrants,
+    verify_verdict_pair,
+)
 
 __all__ = [
     "AsyncLeaderboardService",
+    "BracketSection",
     "CI_LABEL",
     "CROSS_PLATFORM_COMPARISON_LABEL",
     "ChallengeSpec",
     "ClientClaim",
     "DEFAULT_LEADERBOARD_SAMPLES",
+    "DEFAULT_TOURNAMENT_RUNS_PER_MATCH",
     "ENGINE_APPLIED",
+    "EntrantStanding",
     "GHOST_NON_INTERFERENCE_LABEL",
     "GHOST_REPLAY_FORMAT",
     "GHOST_REPLAY_VERSION",
@@ -121,6 +155,12 @@ __all__ = [
     "LeaderboardSnapshot",
     "LocalVerification",
     "MIN_LEADERBOARD_SAMPLES",
+    "MIN_TOURNAMENT_ENTRANTS",
+    "MatchDecidedBy",
+    "MatchDef",
+    "MatchSlotRef",
+    "MatchStatus",
+    "MatchVerificationResult",
     "PLATFORM_COMPONENTS",
     "PLATFORM_TAG_LABEL",
     "RankedEntry",
@@ -133,6 +173,8 @@ __all__ = [
     "SERVER_VERDICT_LABEL",
     "SampleOutcome",
     "SampleTrajectoryRecord",
+    "SeededEntrant",
+    "SeedingPolicy",
     "ServerVerdict",
     "SplitBox",
     "SplitCrossing",
@@ -144,6 +186,18 @@ __all__ = [
     "SubmissionError",
     "SubmissionJob",
     "SubmissionJobStatus",
+    "TOURNAMENT_RESIM_LABEL",
+    "TOURNAMENT_SCHEMA_FORMAT",
+    "TOURNAMENT_SCHEMA_VERSION",
+    "TOURNAMENT_TIEBREAK_LABEL",
+    "TOURNAMENT_VERDICT_LABEL",
+    "TournamentBracket",
+    "TournamentEntrant",
+    "TournamentError",
+    "TournamentLeaderboard",
+    "TournamentMatch",
+    "TournamentSnapshot",
+    "TournamentVerificationReport",
     "VerificationStatus",
     "Z_95",
     "assumptions_table_hash",
@@ -164,8 +218,10 @@ __all__ = [
     "race_against_ghost",
     "rank_entries",
     "resimulate_submission",
+    "seed_entrants",
     "select_ghost_sample_index",
     "slerp_quaternion",
     "verify_local_claim",
+    "verify_verdict_pair",
     "wilson_ci",
 ]
