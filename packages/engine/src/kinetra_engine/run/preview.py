@@ -298,6 +298,7 @@ class PreviewRun:
             }
         )
         self._iterated = False
+        self._load_recorder = None  # optional JointLoadRecorder (HW-03a), attached before iteration
         self._events: list[dict] = []  # events since the last frame made; the next frame carries them
         self._requested: list[str] = []  # manual separations asked since the last step (`separate`)
         self._separated: set[str] = set()  # separators let go of (or asked to) during the run: never again
@@ -428,6 +429,7 @@ class PreviewRun:
         schedule = SeparationSchedule(tree.design)
         contacts = ContactWatch(model)
         observations = FailureObservationWatch()
+        load_recorder = self._load_recorder
         design, dt = tree.design, run.timestep_s
 
         def released(joints: list[str]) -> None:
@@ -445,6 +447,8 @@ class PreviewRun:
             drag = DragRuntime(model, self.compiled.drag)  # holds nothing between steps: the same bodies, found by name
             watch.bind(tree, model)
             contacts.bind(model)
+            if load_recorder is not None:
+                load_recorder.bind(tree, model)
             self._follow(model)
 
         active_controls: dict[str, float] = {}
@@ -510,17 +514,33 @@ class PreviewRun:
                 if motor_overrides:
                     step_commands = {**step_commands, **motor_overrides}
                 drives.apply(data, step_commands, self._timestep_s)
+                prop_before = {i: s.remaining for i, s in thrust.supplies.items()} if load_recorder is not None else None
                 thrust_step = (
                     thrust.begin_step(step_time, overrides=thruster_overrides)
                     if thruster_overrides
                     else thrust.begin_step(step_time)
                 )
                 mujoco.mj_step1(model, data)
+                if load_recorder is not None:
+                    load_recorder.before_step2(model, data)
                 drag.apply(data)
                 mujoco.mj_step2(model, data)
                 if substep == self._substeps - 1:
                     contact_forces = sample_contact_forces(model, data)
                 over = watch.over(model, data)  # actual force of this internal step, with its applied forces and masses
+                if load_recorder is not None:
+                    assert prop_before is not None
+                    step_prop = {
+                        i: 0.5 * (prop_before[i] + thrust_step.remaining[i]) for i in prop_before
+                    }
+                    load_recorder.record(
+                        model,
+                        data,
+                        tick=tick,
+                        time_s=step_time + self._timestep_s,
+                        thrust_step=thrust_step,
+                        propellant=step_prop,
+                    )
                 if sensitivity is not None and watch.joints:
                     sensitivity.observe(model, data)
                 drag.restore(data)
@@ -539,6 +559,8 @@ class PreviewRun:
                             getattr(model, name)[:] = values
                         watch.bind(tree, model)
                         contacts.bind(model)
+                        if load_recorder is not None:
+                            load_recorder.bind(tree, model)
                         self._follow(model)
                         if sensitivity is not None:
                             sensitivity._found = sensitivity_found
