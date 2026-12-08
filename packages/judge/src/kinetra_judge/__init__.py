@@ -1,5 +1,13 @@
 """Judgment: necessary-condition screen, search, Monte-Carlo verdicts."""
 
+from .failure_cause import (
+    CAUSE_RULE,
+    CRITERIA,
+    FailureCause,
+    FailureCauseReport,
+    SimValue,
+    classify_failure_causes,
+)
 from .goal import (
     Box,
     Condition,
@@ -40,10 +48,14 @@ from .sensitivity import SensitivityReport, SensitivityRow, SensitivityScenario,
 
 __all__ = [
     "Box",
+    "CAUSE_RULE",
+    "CRITERIA",
     "CheckStatus",
     "Condition",
     "ConditionResult",
     "ENGINE_APPLIED",
+    "FailureCause",
+    "FailureCauseReport",
     "Goal",
     "GoalResult",
     "LandingCondition",
@@ -56,12 +68,14 @@ __all__ = [
     "SensitivityReport",
     "SensitivityRow",
     "SensitivityScenario",
+    "SimValue",
     "Status",
     "TimeLimitCondition",
     "Verdict",
     "VerdictComparison",
     "VerdictComparisonResult",
     "assumptions_hash",
+    "classify_failure_causes",
     "compare_verdicts",
     "evaluate_goal",
     "goal_hash",

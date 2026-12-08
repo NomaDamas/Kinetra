@@ -82,6 +82,11 @@ is bound to the model compiled again and goes on by name. Met conditions are not
 While a joint can still break, a `TimestepSensitivity` checks the run against the measured speed, mass-ratio and
 spring limits and checks each break for time-step-dependent threshold overshoot; out of those bounds, `run_ended.labels`
 carries "시간 간격 민감: 파단 결과가 약한 증거" with the reasons (`docs/research/engine/break-timestep.md`).
+
+**Failure observations (J-06).** `FailureObservationWatch` reads tick 0 and each completed public tick's final model/data
+without changing stepping or release. It records grounded and airborne COM/support-margin crossings, contact tangential
+force versus Coulomb limit, motor demand versus available torque, and empty tanks (distinguishing unmet demand from an
+exact scheduled burn end). These observations are not causes or a verdict; `kinetra_judge.failure_cause` applies J-02a.
 """
 
 from __future__ import annotations
@@ -138,6 +143,7 @@ from ..compiler import (
 )
 from ..parts import PartCache
 from .contacts import ContactWatch
+from .failure_observations import FailureObservationWatch, sample_contact_forces
 from .platform_tag import platform_tag
 
 FRAME_RATE_CEILING_HZ = 60.0
@@ -350,6 +356,7 @@ class PreviewRun:
         sensitivity = TimestepSensitivity(model, public_timestep_s=run.timestep_s) if watch.joints else None  # conservative pre-substep spring bound
         schedule = SeparationSchedule(tree.design)
         contacts = ContactWatch(model)
+        observations = FailureObservationWatch()
         design, dt = tree.design, run.timestep_s
 
         def released(joints: list[str]) -> None:
@@ -372,6 +379,7 @@ class PreviewRun:
         trajectory = hashlib.sha256(data.qpos.tobytes())
         last_good = data.qpos.copy()
         self._events.extend(contacts.events(model, data, 0))
+        self._events.extend(observations.events(model, data, 0))
         frame = self._frame(data, 0)
         check_frame(run, frame, final=self.end_tick == 0)
         yield frame
@@ -414,13 +422,17 @@ class PreviewRun:
                     model, tree, drive_spec, saved_data, dict(drives.supplies), dict(drives.energy), dict(thrust.supplies),
                     mass_state, dict(sensitivity._found) if sensitivity is not None else {}, len(self._events)
                 )
+            contact_forces = None
+            thrust_step = None
             for substep in range(self._substeps):
                 step_time = ((tick - 1) * self._substeps + substep) * self._timestep_s
                 drives.apply(data, commands_at(design, step_time), self._timestep_s)
-                thrust.begin_step(step_time)
+                thrust_step = thrust.begin_step(step_time)
                 mujoco.mj_step1(model, data)
                 drag.apply(data)
                 mujoco.mj_step2(model, data)
+                if substep == self._substeps - 1:
+                    contact_forces = sample_contact_forces(model, data)
                 over = watch.over(model, data)  # actual force of this internal step, with its applied forces and masses
                 if sensitivity is not None and watch.joints:
                     sensitivity.observe(model, data)
@@ -469,6 +481,16 @@ class PreviewRun:
                         for o in over
                     )
             self._events.extend(contacts.events(model, data, tick))
+            self._events.extend(
+                observations.events(
+                    model,
+                    data,
+                    tick,
+                    contact_forces=contact_forces,
+                    motor_steps=drives.last_steps,
+                    thrust_step=thrust_step,
+                )
+            )
             trajectory.update(data.qpos.tobytes())
             final = tick == self.end_tick
             if final or tick % every == 0:
