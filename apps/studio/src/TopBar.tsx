@@ -27,6 +27,7 @@ interface TopBarProps {
   readonly state: ShellState;
   readonly dispatch: Dispatch<ShellAction>;
   readonly onPrimaryAction?: () => void;
+  readonly onSelectPlanet?: (planet: PlanetId) => void;
 }
 
 function evidenceTone(ev: ShellEvidenceState): "l0" | "l1" | "l2" | "none" {
@@ -71,7 +72,7 @@ function evidenceAriaLabel(ev: ShellEvidenceState, expanded: boolean): string {
   }
 }
 
-function evidenceAnnouncement(ev: ShellEvidenceState): string {
+function evidenceAnnouncement(ev: ShellEvidenceState, state: ShellState): string {
   switch (ev.kind) {
     case "L0":
       return "L0 조립. 질량, 무게중심, 정역학 경고";
@@ -80,13 +81,22 @@ function evidenceAnnouncement(ev: ShellEvidenceState): string {
     case "L2":
       return `L2 판정. ${ev.verdict}${ev.stale ? ". 오래됨" : ""}`;
     case "none":
-      if (ev.reason === "invalid") return "무효: 다시 판정해야 합니다";
+      if (ev.reason === "invalid") {
+        return state.verdictInvalidationReason === "planet_changed"
+          ? "무효: 행성 변경. 다시 판정해야 합니다"
+          : "무효: 다시 판정해야 합니다";
+      }
       if (ev.reason === "no-verdict-single-run") return "판정 없음: 1회 실행";
       return "판정 없음";
   }
 }
 
-export function TopBar({ state, dispatch, onPrimaryAction }: TopBarProps): ReactElement {
+export function TopBar({
+  state,
+  dispatch,
+  onPrimaryAction,
+  onSelectPlanet,
+}: TopBarProps): ReactElement {
   const [draftName, setDraftName] = useState(state.projectName);
   const nameInputRef = useRef<HTMLInputElement>(null);
 
@@ -104,6 +114,15 @@ export function TopBar({ state, dispatch, onPrimaryAction }: TopBarProps): React
   const primary = primaryActionForMode(state.mode);
   const primaryDisabled = !state.engineOnline;
 
+  const selectPlanet = (planet: PlanetId): void => {
+    if (planet === state.planet) return;
+    if (onSelectPlanet) {
+      onSelectPlanet(planet);
+    } else {
+      dispatch({ type: "set_planet", planet });
+    }
+  };
+
   const handlePlanetKeyDown = (e: KeyboardEvent<HTMLDivElement>): void => {
     const idx = PLANETS.indexOf(state.planet);
     let next: PlanetId | undefined;
@@ -114,7 +133,7 @@ export function TopBar({ state, dispatch, onPrimaryAction }: TopBarProps): React
     }
     if (next) {
       e.preventDefault();
-      dispatch({ type: "set_planet", planet: next });
+      selectPlanet(next);
     }
   };
 
@@ -200,7 +219,7 @@ export function TopBar({ state, dispatch, onPrimaryAction }: TopBarProps): React
                 aria-label={compiling ? `${label}. ${label}의 물리로 다시 컴파일하는 중입니다` : undefined}
                 tabIndex={checked ? 0 : -1}
                 className="studio-planet-btn"
-                onClick={() => dispatch({ type: "set_planet", planet: p })}
+                onClick={() => selectPlanet(p)}
               >
                 {compiling && <SpinnerIcon />}
                 {label}
@@ -276,7 +295,7 @@ export function TopBar({ state, dispatch, onPrimaryAction }: TopBarProps): React
         </button>
 
         <span className="studio-sr-only" role="status" aria-live="polite">
-          {evidenceAnnouncement(evidence)}
+          {evidenceAnnouncement(evidence, state)}
         </span>
 
         {!state.engineOnline && (
@@ -342,11 +361,15 @@ export function TopBar({ state, dispatch, onPrimaryAction }: TopBarProps): React
         </button>
       </header>
 
-      {state.planetChangedBanner && (
+      {(state.planetChangedBanner || state.planetCompileError) && (
         <div role="status" className="studio-banner">
-          <InfoIcon />
+          {state.planetCompileError ? <WarningIcon /> : <InfoIcon />}
           <span className="studio-banner__text">
-            {PLANET_LABELS[state.planetChangedBanner]}로 바꿨습니다. 이전 판정은 무효입니다. 다시 판정해야 합니다
+            {state.planetCompileError
+              ? `행성 전환 재컴파일에 실패했습니다: ${state.planetCompileError}`
+              : state.planetChangedBanner
+                ? `${PLANET_LABELS[state.planetChangedBanner]}로 바꿨습니다. 이전 판정은 무효입니다. 다시 판정해야 합니다`
+                : null}
           </span>
           <button
             type="button"

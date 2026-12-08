@@ -1,23 +1,98 @@
+import type { DesignSpec } from "@kinetra/schemas";
 import type { ReactElement } from "react";
-import { useEffect, useReducer, useRef } from "react";
+import { useCallback, useEffect, useReducer, useRef } from "react";
 import { BottomBar } from "./BottomBar.tsx";
 import { StrengthBarsSvg } from "./icons.tsx";
 import { LeftPanel } from "./LeftPanel.tsx";
+import { buildPlanetSwitchRequest, type PlanetSwitchHandler } from "./planetSwitch.ts";
 import { Popovers } from "./Popovers.tsx";
 import { RightPanel } from "./RightPanel.tsx";
-import { createInitialShellState, shellReducer, type ShellState } from "./state.ts";
+import {
+  createInitialShellState,
+  shellReducer,
+  type PlanetId,
+  type ShellState,
+} from "./state.ts";
 import { TopBar } from "./TopBar.tsx";
 
 export interface StudioShellProps {
   readonly initialState?: ShellState;
+  readonly design?: DesignSpec | null;
+  readonly onPlanetSwitch?: PlanetSwitchHandler;
 }
 
-export function StudioShell({ initialState }: StudioShellProps): ReactElement {
+export function StudioShell({
+  initialState,
+  design = null,
+  onPlanetSwitch,
+}: StudioShellProps): ReactElement {
   const [state, dispatch] = useReducer(
     shellReducer,
     initialState ?? createInitialShellState(),
   );
   const shellRef = useRef<HTMLDivElement>(null);
+  const mountedRef = useRef(true);
+
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+    };
+  }, []);
+
+  const handleSelectPlanet = useCallback(
+    (nextPlanet: PlanetId): void => {
+      if (nextPlanet === state.planet) return;
+      const fromPlanet = state.planet;
+      const requestId = state.planetSwitchRequestId + 1;
+      const commandId = `planet-switch-${requestId}-${nextPlanet}`;
+
+      dispatch({ type: "set_planet", planet: nextPlanet, compiling: Boolean(onPlanetSwitch) });
+
+      if (!onPlanetSwitch) return;
+
+      const request = buildPlanetSwitchRequest({
+        commandId,
+        fromPlanet,
+        toPlanet: nextPlanet,
+        baseRevision: state.revision,
+        design,
+      });
+
+      Promise.resolve(onPlanetSwitch(request))
+        .then((outcome) => {
+          if (!mountedRef.current) return;
+          if (outcome.ok) {
+            dispatch({
+              type: "planet_recompile_succeeded",
+              requestId,
+              planet: outcome.result.planet,
+              revision: outcome.result.revision,
+              verdictState: outcome.result.verdict,
+            });
+          } else {
+            const firstReason = outcome.reasons[0]?.message ?? "재컴파일 요청이 거부되었습니다";
+            dispatch({
+              type: "planet_recompile_failed",
+              requestId,
+              restorePlanet: fromPlanet,
+              message: firstReason,
+            });
+          }
+        })
+        .catch((err: unknown) => {
+          if (!mountedRef.current) return;
+          const message = err instanceof Error ? err.message : "엔진 응답이 없습니다";
+          dispatch({
+            type: "planet_recompile_failed",
+            requestId,
+            restorePlanet: fromPlanet,
+            message,
+          });
+        });
+    },
+    [design, onPlanetSwitch, state.planet, state.planetSwitchRequestId, state.revision],
+  );
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent): void => {
@@ -72,7 +147,7 @@ export function StudioShell({ initialState }: StudioShellProps): ReactElement {
 
   return (
     <div ref={shellRef} data-screen="1" className="studio-shell">
-      <TopBar state={state} dispatch={dispatch} />
+      <TopBar state={state} dispatch={dispatch} onSelectPlanet={handleSelectPlanet} />
 
       <div className="studio-body">
         <LeftPanel state={state} dispatch={dispatch} />

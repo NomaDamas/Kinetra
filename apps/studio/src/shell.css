@@ -1121,3 +1121,64 @@ input::placeholder {
   white-space: nowrap;
   border: 0;
 }
+
+/* ---- Invalidated verdict card (W-04a) ---- */
+.studio-verdict-invalid-wrap {
+  padding: var(--kin-space-400);
+}
+
+.studio-verdict-invalid-card {
+  background: var(--kin-color-bg-card);
+  border: 1px dashed var(--kin-color-border-strong);
+  border-radius: var(--kin-radius-md);
+  padding: var(--kin-space-400);
+  display: flex;
+  flex-direction: column;
+  gap: var(--kin-space-300);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.studio-verdict-invalid-pill {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: 6px;
+  height: var(--kin-size-badge);
+  box-sizing: border-box;
+  padding: 0 var(--kin-space-200);
+  border-radius: var(--kin-radius-pill);
+  background: var(--kin-color-evidence-none-bg);
+  border: 1px solid var(--kin-color-evidence-none);
+  color: var(--kin-color-evidence-none);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.studio-verdict-invalid-title {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+  color: var(--kin-color-text-primary);
+}
+
+.studio-verdict-prev {
+  border-top: 1px solid var(--kin-color-border-subtle);
+  padding-top: var(--kin-space-200);
+  display: flex;
+  flex-direction: column;
+  gap: var(--kin-space-100);
+  color: var(--kin-color-evidence-none);
+}
+
+.studio-verdict-prev__meta {
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 500;
+}
+
+.studio-verdict-prev__code {
+  font-size: 12px;
+  font-weight: 500;
+  text-decoration: line-through;
+}

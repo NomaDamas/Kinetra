@@ -1,3 +1,4 @@
+import type { VerdictState } from "@kinetra/schemas";
 import type { L2Verdict } from "@kinetra/ui";
 
 export const PLANETS = ["earth", "mars", "moon"] as const;
@@ -23,6 +24,14 @@ export const LIBRARY_TABS = ["catalog", "mine"] as const;
 export type LibraryTab = (typeof LIBRARY_TABS)[number];
 
 export type TransientSurface = "none" | "evidence" | "share" | "more";
+
+export type VerdictInvalidationReason = "planet_changed" | "design_changed";
+
+export interface PreviousVerdictRecord {
+  readonly code: L2Verdict;
+  readonly planet: PlanetId;
+  readonly reason: VerdictInvalidationReason;
+}
 
 export interface CatalogPart {
   readonly id: string;
@@ -58,10 +67,17 @@ export type ShellEvidenceState =
 export interface ShellState {
   readonly projectName: string;
   readonly editingProjectName: boolean;
+  readonly revision: number;
   readonly planet: PlanetId;
+  readonly previousPlanet: PlanetId | null;
   readonly planetChangedBanner: PlanetId | null;
   readonly planetCompiling: boolean;
+  readonly planetCompileError: string | null;
+  readonly planetSwitchRequestId: number;
+  readonly verdictState: VerdictState;
   readonly verdictInvalidated: boolean;
+  readonly verdictInvalidationReason: VerdictInvalidationReason | null;
+  readonly previousVerdict: PreviousVerdictRecord | null;
   readonly mode: StudioMode;
   readonly engineOnline: boolean;
   readonly leftPanelOpen: boolean;
@@ -81,13 +97,26 @@ export interface ShellState {
 }
 
 export function createInitialShellState(overrides: Partial<ShellState> = {}): ShellState {
+  const verdictInvalidated = overrides.verdictInvalidated ?? false;
+  const verdictCode = overrides.verdictCode ?? null;
+  const derivedVerdictState: VerdictState =
+    overrides.verdictState ??
+    (verdictInvalidated ? "invalid" : verdictCode !== null ? "valid" : "none");
+
   return {
     projectName: "점프대 시험 1",
     editingProjectName: false,
+    revision: 0,
     planet: "earth",
+    previousPlanet: null,
     planetChangedBanner: null,
     planetCompiling: false,
-    verdictInvalidated: false,
+    planetCompileError: null,
+    planetSwitchRequestId: 0,
+    verdictState: derivedVerdictState,
+    verdictInvalidated,
+    verdictInvalidationReason: overrides.verdictInvalidationReason ?? null,
+    previousVerdict: overrides.previousVerdict ?? null,
     mode: "build",
     engineOnline: true,
     leftPanelOpen: true,
@@ -103,14 +132,27 @@ export function createInitialShellState(overrides: Partial<ShellState> = {}): Sh
     proposalPlaceholderOpen: false,
     agentInput: "",
     hasRunSample: false,
-    verdictCode: null,
+    verdictCode,
     ...overrides,
   };
 }
 
 export type ShellAction =
   | { readonly type: "set_mode"; readonly mode: StudioMode }
-  | { readonly type: "set_planet"; readonly planet: PlanetId }
+  | { readonly type: "set_planet"; readonly planet: PlanetId; readonly compiling?: boolean }
+  | {
+      readonly type: "planet_recompile_succeeded";
+      readonly requestId: number;
+      readonly planet: PlanetId;
+      readonly revision: number;
+      readonly verdictState?: VerdictState;
+    }
+  | {
+      readonly type: "planet_recompile_failed";
+      readonly requestId: number;
+      readonly restorePlanet: PlanetId;
+      readonly message: string;
+    }
   | { readonly type: "dismiss_planet_banner" }
   | { readonly type: "toggle_left_panel" }
   | { readonly type: "toggle_right_panel" }
@@ -164,18 +206,62 @@ export function shellReducer(state: ShellState, action: ShellAction): ShellState
 
     case "set_planet": {
       if (action.planet === state.planet) return state;
+      const previousVerdict: PreviousVerdictRecord | null =
+        state.verdictCode !== null
+          ? {
+              code: state.verdictCode,
+              planet: state.planet,
+              reason: "planet_changed",
+            }
+          : state.previousVerdict;
+
       return {
         ...state,
         planet: action.planet,
+        previousPlanet: state.planet,
         planetChangedBanner: action.planet,
+        planetCompiling: action.compiling ?? true,
+        planetCompileError: null,
+        planetSwitchRequestId: state.planetSwitchRequestId + 1,
+        verdictState: "invalid",
         verdictInvalidated: true,
+        verdictInvalidationReason: "planet_changed",
+        previousVerdict,
         verdictCode: null,
         activePopover: "none",
       };
     }
 
+    case "planet_recompile_succeeded": {
+      if (action.requestId !== state.planetSwitchRequestId) return state;
+      const nextVerdictState = action.verdictState ?? state.verdictState;
+      const invalidated = nextVerdictState === "invalid" || state.verdictInvalidated;
+      return {
+        ...state,
+        planet: action.planet,
+        revision: action.revision,
+        planetCompiling: false,
+        planetCompileError: null,
+        verdictState: invalidated ? "invalid" : nextVerdictState,
+        verdictInvalidated: invalidated,
+        verdictInvalidationReason: invalidated
+          ? (state.verdictInvalidationReason ?? "planet_changed")
+          : null,
+      };
+    }
+
+    case "planet_recompile_failed": {
+      if (action.requestId !== state.planetSwitchRequestId) return state;
+      return {
+        ...state,
+        planet: action.restorePlanet,
+        planetCompiling: false,
+        planetCompileError: action.message,
+      };
+    }
+
     case "dismiss_planet_banner":
-      return { ...state, planetChangedBanner: null };
+      return { ...state, planetChangedBanner: null, planetCompileError: null };
 
     case "toggle_left_panel":
       return { ...state, leftPanelOpen: !state.leftPanelOpen };

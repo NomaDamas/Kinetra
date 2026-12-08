@@ -1,7 +1,13 @@
 import type { Dispatch, ReactElement } from "react";
 import { ValueBadge } from "@kinetra/ui";
-import { SHELL_CATALOG_PARTS, type ShellAction, type ShellState } from "./state.ts";
-import { ChevronRightIcon, InspectorRailIcon } from "./icons.tsx";
+import { PLANET_SWITCH_INVALIDATION_LABEL } from "./planetSwitch.ts";
+import {
+  PLANET_LABELS,
+  SHELL_CATALOG_PARTS,
+  type ShellAction,
+  type ShellState,
+} from "./state.ts";
+import { ChevronRightIcon, InspectorRailIcon, StrengthBarsSvg } from "./icons.tsx";
 
 interface RightPanelProps {
   readonly state: ShellState;
@@ -34,6 +40,9 @@ export function RightPanel({ state, dispatch }: RightPanelProps): ReactElement {
   }
 
   if (isVerdictView) {
+    const invalidatedByPlanet =
+      state.verdictInvalidated && state.verdictInvalidationReason === "planet_changed";
+
     return (
       <aside aria-label="판정" className="studio-right-panel">
         <div className="studio-panel-header">
@@ -50,18 +59,48 @@ export function RightPanel({ state, dispatch }: RightPanelProps): ReactElement {
           </button>
         </div>
 
-        <div className="studio-verdict-empty">
-          <div className="studio-verdict-empty__title">판정 없음</div>
-          <div className="studio-verdict-empty__desc">
-            상단바의 <span className="studio-verdict-empty__em">판정 실행</span>을 누르면 이 자리에
-            판정 카드가 나타납니다.
+        {invalidatedByPlanet ? (
+          <div className="studio-verdict-invalid-wrap">
+            <article className="studio-verdict-invalid-card" aria-label={PLANET_SWITCH_INVALIDATION_LABEL}>
+              <div className="studio-verdict-invalid-pill">
+                <StrengthBarsSvg filledCount={0} />
+                <span>{PLANET_SWITCH_INVALIDATION_LABEL}</span>
+              </div>
+              <div className="studio-verdict-invalid-title">현재 설계에는 판정이 없습니다</div>
+              <div className="studio-verdict-empty__desc">
+                {state.previousPlanet
+                  ? `행성을 ${PLANET_LABELS[state.previousPlanet]}에서 ${PLANET_LABELS[state.planet]}(으)로 바꿨습니다. 설계는 그대로 두고 다시 컴파일합니다.`
+                  : `행성이 ${PLANET_LABELS[state.planet]}(으)로 바뀌었습니다. 설계는 그대로 두고 다시 컴파일합니다.`}
+              </div>
+              {state.previousVerdict && (
+                <div className="studio-verdict-prev">
+                  <div className="studio-verdict-prev__meta">
+                    이전 판정 · {PLANET_LABELS[state.previousVerdict.planet]} · 무효: 행성 변경
+                  </div>
+                  <div className="studio-verdict-prev__code studio-mono">
+                    {state.previousVerdict.code}
+                  </div>
+                </div>
+              )}
+              <div className="studio-verdict-empty__desc">
+                상단바의 <span className="studio-verdict-empty__em">판정 실행</span>을 눌러 다시 계산하세요.
+              </div>
+            </article>
           </div>
-          {!state.engineOnline && (
+        ) : (
+          <div className="studio-verdict-empty">
+            <div className="studio-verdict-empty__title">판정 없음</div>
             <div className="studio-verdict-empty__desc">
-              엔진에 다시 연결할 때까지 새로 판정할 수 없습니다.
+              상단바의 <span className="studio-verdict-empty__em">판정 실행</span>을 누르면 이 자리에
+              판정 카드가 나타납니다.
             </div>
-          )}
-        </div>
+            {!state.engineOnline && (
+              <div className="studio-verdict-empty__desc">
+                엔진에 다시 연결할 때까지 새로 판정할 수 없습니다.
+              </div>
+            )}
+          </div>
+        )}
       </aside>
     );
   }
