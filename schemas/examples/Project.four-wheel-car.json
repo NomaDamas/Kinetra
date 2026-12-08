@@ -257,7 +257,7 @@
         "shape": {
           "badge": "declared",
           "source": {
-            "ref": "Kinetra schema example: illustrative 0.12 m wide, 0.02 m thick box chassis; its length remains the existing length parameter, not a measured part",
+            "ref": "Kinetra schema example: illustrative 0.056 m wide, 0.02 m thick box chassis; its length remains the existing length parameter, not a measured part",
             "locator": null,
             "url": null,
             "license": null,
@@ -279,7 +279,7 @@
                   ]
                 },
                 "size_y": {
-                  "offset": 0.12,
+                  "offset": 0.056,
                   "terms": []
                 },
                 "size_z": {
@@ -421,7 +421,7 @@
                 "terms": []
               },
               "y": {
-                "offset": 0.03,
+                "offset": 0.06,
                 "terms": []
               },
               "z": {
@@ -538,9 +538,9 @@
           }
         ],
         "shape": {
-          "badge": "estimate",
+          "badge": "cite",
           "source": {
-            "ref": "Kinetra schema example: illustrative 8 mm shaft extension to the existing 30 mm snap; Pololu 37D Metal Gearmotor item #4753 (50:1, 12 V, 64 CPR encoder, helical pinion), Pololu dimension drawing dated 10 January 2020. Simplified: the D-flat on the shaft, six M3 holes, motor terminals, the encoder end cap shape and the leads are not modelled",
+            "ref": "Pololu 37D Metal Gearmotor item #4753 (50:1, 12 V, 64 CPR encoder, helical pinion), Pololu dimension drawing dated 10 January 2020. Simplified: the D-flat on the shaft, six M3 holes, motor terminals, the encoder end cap shape and the leads are not modelled",
             "locator": "Dimension diagram: shaft 6 mm dia x 16 mm (22.0 mm from face plate, 6.0 mm boss 12.0 mm dia), gearbox 36.8 mm dia x 24.0 mm, motor 34.8 mm dia x 30.7 mm, encoder 34.0 mm dia x 15.4 mm",
             "url": "https://www.pololu.com/file/0J1735/37d-metal-gearmotors-dimension-diagram.pdf",
             "license": null,
@@ -713,41 +713,6 @@
                 },
                 "z": {
                   "offset": -0.0,
-                  "terms": []
-                }
-              },
-              "orientation": {
-                "x": -0.7071067811865476,
-                "y": 0.0,
-                "z": 0.0,
-                "w": 0.7071067811865476
-              }
-            },
-            {
-              "id": "shaft_extension",
-              "primitive": {
-                "kind": "cylinder",
-                "radius": {
-                  "offset": 0.003,
-                  "terms": []
-                },
-                "length": {
-                  "offset": 0.008,
-                  "terms": []
-                }
-              },
-              "operation": "add",
-              "position": {
-                "x": {
-                  "offset": 0.0,
-                  "terms": []
-                },
-                "y": {
-                  "offset": 0.026,
-                  "terms": []
-                },
-                "z": {
-                  "offset": 0.0,
                   "terms": []
                 }
               },
@@ -1431,7 +1396,7 @@
           },
           "position": {
             "x": -0.1,
-            "y": 0.13,
+            "y": 0.16,
             "z": 0.05
           },
           "orientation": {
@@ -1459,7 +1424,7 @@
           },
           "position": {
             "x": -0.1,
-            "y": -0.13,
+            "y": -0.16,
             "z": 0.05
           },
           "orientation": {

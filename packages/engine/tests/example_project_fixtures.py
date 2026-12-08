@@ -3,8 +3,9 @@
     uv run python packages/engine/tests/example_project_fixtures.py
 
 The C-01 documents remain the source of the user-declared chassis, wheel diameter, poses, joints, schedules and 5 N
-thruster rating. The wheel and motor use the shipped B-03 library definitions; the motor's shape is turned into the
-example's local +Y shaft frame and gets an explicitly illustrative extension to its existing shaft snap. The rocket is
+thruster rating. The wheel and motor use the shipped B-03 library definitions; the motor's cited shape is turned into the
+example's local +Y shaft frame, the four-wheel car's chassis width clears the inboard motor encoders, and the rear
+wheels sit on a 0.06 m shaft offset so the wheel hubs clear the motor shafts without interpenetration. The rocket is
 a small generic thrust source, not a propellant-system design. This script also refreshes the tracked ProjectFile
 writer exemplar. It never touches the frozen v1 compatibility fixture.
 """
@@ -30,6 +31,10 @@ MOTOR_SHAPE_Q = {"x": -S, "y": 0.0, "z": 0.0, "w": S}
 # A generic thruster exhausts towards local -X, so its force on the rocket car is +X.
 NOZZLE_Q = {"x": 0.0, "y": -S, "z": 0.0, "w": S}
 IDENTITY = {"x": 0.0, "y": 0.0, "z": 0.0, "w": 1.0}
+# Rear-wheel shaft offset on the four-wheel car: the 37D shaft ends at +0.022 m and the 0.04 m wide library wheel's
+# inner hub boss reaches -0.0344 m from the wheel centre, so 0.06 m gives 3.6 mm clearance.
+CAR_SHAFT_OFFSET = 0.06
+CAR_REAR_WHEEL_Y = 0.16
 
 
 def _source(detail: str) -> dict:
@@ -56,17 +61,17 @@ def _library(part_id: str) -> dict:
     return json.loads((LIBRARY / f"{part_id}.json").read_text(encoding="utf-8"))
 
 
-def _chassis_shape() -> dict:
+def _chassis_shape(width_y: float = 0.12) -> dict:
     return {
         "badge": "declared",
-        "source": _source("0.12 m wide, 0.02 m thick box chassis; its length remains the existing length parameter"),
+        "source": _source(f"{width_y:g} m wide, 0.02 m thick box chassis; its length remains the existing length parameter"),
         "components": [
             {
                 "id": "deck",
                 "primitive": {
                     "kind": "box",
                     "size_x": {"offset": 0.0, "terms": [{"param": "length", "factor": 1.0}]},
-                    "size_y": _expr(0.12),
+                    "size_y": _expr(width_y),
                     "size_z": _expr(0.02),
                 },
                 "operation": "add",
@@ -95,36 +100,23 @@ def _negate(expr: dict) -> dict:
 
 
 def _motor(old: dict) -> dict:
-    """The cited 37D motor, turned to the C-01 shaft frame and extended to the existing 30 mm shaft snap.
+    """The cited 37D motor, turned to the C-01 local +Y shaft frame.
 
-    The extension is a fixture choice, so the combined shape is an estimate rather than a claim that the datasheet
-    dimensioned that extension. The motor's mass, electrical specs and torque-speed curve remain the cited library data.
+    The motor's cited geometry, mass, electrical specs and torque-speed curve remain the library data; the shaft snap
+    sits at `CAR_SHAFT_OFFSET` so the 0.04 m wide library wheel's inner hub boss clears the 22 mm output shaft.
     """
     motor = _library("motor-37d-12v-50-1")
     motor["id"] = old["id"]
     motor["name"] = old["name"]
     motor["snap_points"] = copy.deepcopy(old["snap_points"])
+    for snap in motor["snap_points"]:
+        if snap["id"] == "shaft":
+            snap["position"] = _position(0.0, CAR_SHAFT_OFFSET, 0.0)
     shape = motor["shape"]
-    original_source = shape["source"]
     for component in shape["components"]:
         p = component["position"]
         component["position"] = {"x": p["x"], "y": p["z"], "z": _negate(p["y"])}
         component["orientation"] = copy.deepcopy(MOTOR_SHAPE_Q)
-    shape["components"].append(
-        {
-            "id": "shaft_extension",
-            "primitive": {"kind": "cylinder", "radius": _expr(0.003), "length": _expr(0.008)},
-            "operation": "add",
-            "position": _position(0.0, 0.026, 0.0),
-            "orientation": copy.deepcopy(MOTOR_SHAPE_Q),
-        }
-    )
-    shape["badge"] = "estimate"
-    shape["source"] = {
-        **original_source,
-        "ref": "Kinetra schema example: illustrative 8 mm shaft extension to the existing 30 mm snap; "
-        + original_source["ref"],
-    }
     return motor
 
 
@@ -179,7 +171,9 @@ def _generic_thruster(old: dict) -> dict:
 def _complete(name: str) -> Project:
     data = json.loads((EXAMPLES / name).read_text(encoding="utf-8"))
     parts = {p["id"]: p for p in data["design"]["parts"]}
-    parts["chassis"]["shape"] = _chassis_shape()
+    # Four-wheel car's 37D motors mount at y = +/-0.10 m and extend 0.0701 m inboard (to +/-0.0299 m),
+    # so a 0.056 m wide chassis spine leaves 1.9 mm clearance to each encoder.
+    parts["chassis"]["shape"] = _chassis_shape(0.056 if name == CAR else 0.12)
     parts["wheel"] = _wheel(parts["wheel"])
     if name == CAR:
         parts["motor"] = _motor(parts["motor"])
@@ -189,6 +183,10 @@ def _complete(name: str) -> Project:
     for instance in data["design"]["instances"]:
         if instance["part"] in {"wheel", "rocket"}:
             instance["material"] = "example-material"
+        if name == CAR and instance["id"] == "wheel-rl":
+            instance["pose"]["position"]["y"] = CAR_REAR_WHEEL_Y
+        elif name == CAR and instance["id"] == "wheel-rr":
+            instance["pose"]["position"]["y"] = -CAR_REAR_WHEEL_Y
     return Project.model_validate(data)
 
 

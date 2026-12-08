@@ -260,7 +260,7 @@
           "shape": {
             "badge": "declared",
             "source": {
-              "ref": "Kinetra schema example: illustrative 0.12 m wide, 0.02 m thick box chassis; its length remains the existing length parameter, not a measured part",
+              "ref": "Kinetra schema example: illustrative 0.056 m wide, 0.02 m thick box chassis; its length remains the existing length parameter, not a measured part",
               "locator": null,
               "url": null,
               "license": null,
@@ -282,7 +282,7 @@
                     ]
                   },
                   "size_y": {
-                    "offset": 0.12,
+                    "offset": 0.056,
                     "terms": []
                   },
                   "size_z": {
@@ -424,7 +424,7 @@
                   "terms": []
                 },
                 "y": {
-                  "offset": 0.03,
+                  "offset": 0.06,
                   "terms": []
                 },
                 "z": {
@@ -541,9 +541,9 @@
             }
           ],
           "shape": {
-            "badge": "estimate",
+            "badge": "cite",
             "source": {
-              "ref": "Kinetra schema example: illustrative 8 mm shaft extension to the existing 30 mm snap; Pololu 37D Metal Gearmotor item #4753 (50:1, 12 V, 64 CPR encoder, helical pinion), Pololu dimension drawing dated 10 January 2020. Simplified: the D-flat on the shaft, six M3 holes, motor terminals, the encoder end cap shape and the leads are not modelled",
+              "ref": "Pololu 37D Metal Gearmotor item #4753 (50:1, 12 V, 64 CPR encoder, helical pinion), Pololu dimension drawing dated 10 January 2020. Simplified: the D-flat on the shaft, six M3 holes, motor terminals, the encoder end cap shape and the leads are not modelled",
               "locator": "Dimension diagram: shaft 6 mm dia x 16 mm (22.0 mm from face plate, 6.0 mm boss 12.0 mm dia), gearbox 36.8 mm dia x 24.0 mm, motor 34.8 mm dia x 30.7 mm, encoder 34.0 mm dia x 15.4 mm",
               "url": "https://www.pololu.com/file/0J1735/37d-metal-gearmotors-dimension-diagram.pdf",
               "license": null,
@@ -716,41 +716,6 @@
                   },
                   "z": {
                     "offset": -0.0,
-                    "terms": []
-                  }
-                },
-                "orientation": {
-                  "x": -0.7071067811865476,
-                  "y": 0.0,
-                  "z": 0.0,
-                  "w": 0.7071067811865476
-                }
-              },
-              {
-                "id": "shaft_extension",
-                "primitive": {
-                  "kind": "cylinder",
-                  "radius": {
-                    "offset": 0.003,
-                    "terms": []
-                  },
-                  "length": {
-                    "offset": 0.008,
-                    "terms": []
-                  }
-                },
-                "operation": "add",
-                "position": {
-                  "x": {
-                    "offset": 0.0,
-                    "terms": []
-                  },
-                  "y": {
-                    "offset": 0.026,
-                    "terms": []
-                  },
-                  "z": {
-                    "offset": 0.0,
                     "terms": []
                   }
                 },
@@ -1434,7 +1399,7 @@
             },
             "position": {
               "x": -0.1,
-              "y": 0.13,
+              "y": 0.16,
               "z": 0.05
             },
             "orientation": {
@@ -1462,7 +1427,7 @@
             },
             "position": {
               "x": -0.1,
-              "y": -0.13,
+              "y": -0.16,
               "z": 0.05
             },
             "orientation": {
@@ -1820,7 +1785,7 @@
       ]
     }
   },
-  "project_hash": "sha256:52a65aaa5603e958b3dada6fa0d83e302d3e853b640d519e26e76fb54c66aa40",
+  "project_hash": "sha256:15c77f64eec832551786f3b904c1e7dd836815ad23b504e880073b04b4355a95",
   "definitions": [
     {
       "kind": "material",
@@ -1830,12 +1795,12 @@
     {
       "kind": "part",
       "id": "chassis",
-      "hash": "sha256:a4189972aafb614a5fb8750f38441bf705a01abeed0bd82dcf1fefc3f6786bf8"
+      "hash": "sha256:b86146bbe4df1f62321e975bf9dca320400b5d305f74a14c36353f0f864a31be"
     },
     {
       "kind": "part",
       "id": "motor",
-      "hash": "sha256:b1cd7732fd50dd3b61380f693ce91bd0450d2ec80bef81a84d74a1c7ac999342"
+      "hash": "sha256:c55f7c0409a2d6e4dbe97e8848493d24f56b3afd9965348b70f68c7da2e1dd7d"
     },
     {
       "kind": "part",

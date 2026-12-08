@@ -113,7 +113,7 @@ def test_hash_of_the_empty_project_is_pinned():
 
 def test_hash_of_the_example_projects_is_pinned():
     # #122 added the real geometry/drive definitions to the schema-only projects; the canonical rules did not change.
-    assert project_hash(project_of(load(CAR))) == "sha256:52a65aaa5603e958b3dada6fa0d83e302d3e853b640d519e26e76fb54c66aa40"
+    assert project_hash(project_of(load(CAR))) == "sha256:15c77f64eec832551786f3b904c1e7dd836815ad23b504e880073b04b4355a95"
     assert project_hash(project_of(load(ROCKET))) == "sha256:73071e74ad7c407be8abfbd1c8f58781ed91aeae3e11a823dba912f6e0bcebb9"
 
 

@@ -230,8 +230,26 @@ def test_missing_definition_relink_to_a_part_that_is_not_carried_is_not_a_relink
     assert Ref(kind=RefKind.PART, id="ghost") in reasons[0].ids
 
 
-def test_missing_definition_deleting_the_placeholders_is_a_command_and_completes_the_project(broken):
-    project = broken
+def test_missing_definition_deleting_the_placeholders_is_a_command_and_completes_the_project():
+    # Support the chassis on a stand (step prop) at z = 0.04 m so removing all four placeholder wheels does not leave
+    # the real-geometry chassis and motors floating above z = 0.
+    data = without_part(car_data(), "wheel")
+    src = data["design"]["instances"][0]["pose"]["source"]
+    dim = lambda v: {"value": v, "unit": "m", "badge": "declared", "source": src}  # noqa: E731
+    data["world"]["terrain_props"].append(
+        {
+            "id": "chassis-stand",
+            "kind": "step",
+            "placement": {"x": 0.0, "y": 0.0, "yaw": 0.0, "badge": "declared", "source": src},
+            "width": dim(0.04),
+            "length": dim(0.1),
+            "height": dim(0.04),
+            "material": "example-material",
+        }
+    )
+    supported_broken = Project.model_validate(data)
+    assert check_placement(supported_broken) == ()
+    project = supported_broken
     history = History()
     for wid in WHEELS:
         edit = history.execute(project, cmd(type="remove_instance", id=wid), Origin.MOUSE)
@@ -241,7 +259,7 @@ def test_missing_definition_deleting_the_placeholders_is_a_command_and_completes
     for _ in WHEELS:
         edit = history.undo(project)
         project, history = edit.project, edit.history
-    assert project == broken  # the placeholders are back, with their joints
+    assert project == supported_broken  # the placeholders are back, with their joints
     assert [m.id for m in missing_definitions(project)] == ["wheel"]
 
 
@@ -292,7 +310,9 @@ def catalog_project(density_scale=1.0):
     entry["density"]["value"] *= density_scale
     data = car_data()
     data["design"]["materials"] = [entry]
-    data["design"]["instances"][0]["material"] = entry["id"]
+    for inst in data["design"]["instances"]:
+        if inst.get("material") is not None:
+            inst["material"] = entry["id"]
     data["world"]["terrain_props"] = []
     return Project.model_validate(data), entry["id"]
 
