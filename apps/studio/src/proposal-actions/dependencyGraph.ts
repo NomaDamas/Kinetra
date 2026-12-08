@@ -44,6 +44,7 @@ export type ProposalEntityKind =
   | "schedule_entry"
   | "assumption"
   | "prop"
+  | "water_body"
   | "planet";
 
 /** Stable key identifying a project entity (`"<kind>:<id>"`). */
@@ -199,6 +200,10 @@ function summarizeEditCommand(cmd: EditCommand): string {
       return `지형 소품 수정: ${cmd.prop.id}`;
     case "remove_terrain_prop":
       return `지형 소품 삭제: ${cmd.id}`;
+    case "set_water_body":
+      return `수역 설정: ${cmd.water_body.id}`;
+    case "remove_water_body":
+      return `수역 삭제: ${cmd.id}`;
   }
 }
 
@@ -238,6 +243,8 @@ function classifyCommandCategory(cmd: EditCommand): ProposalChangeCategory {
     case "add_terrain_prop":
     case "replace_terrain_prop":
     case "remove_terrain_prop":
+    case "set_water_body":
+    case "remove_water_body":
       return "world";
   }
 }
@@ -504,6 +511,25 @@ function recordEditFootprint(
       fp.references.add(entityKey("prop", cmd.id));
       fp.removedPropIds.add(cmd.id);
       break;
+    case "set_water_body": {
+      const key = entityKey("water_body", cmd.water_body.id);
+      const existsInBase = (baseProject.world.water_bodies ?? []).some(
+        (wb) => wb.id === cmd.water_body.id,
+      );
+      if (existsInBase || fp.creates.has(key)) {
+        fp.modifies.add(key);
+        fp.references.add(key);
+      } else {
+        fp.creates.add(key);
+      }
+      break;
+    }
+    case "remove_water_body": {
+      const key = entityKey("water_body", cmd.id);
+      fp.removes.add(key);
+      fp.references.add(key);
+      break;
+    }
   }
 
   // Ensure references never include self-created entities within the same item
