@@ -13,6 +13,7 @@ from enum import IntEnum, StrEnum
 from typing import Literal
 
 import numpy as np
+from kinetra_core.bodies import load_body
 from kinetra_judge.mc import derive_seed
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
@@ -274,7 +275,7 @@ def generate_targets(scenario: ScenarioSpec, seed: int, trial_index: int = 0) ->
         homing_gain = 0.0
 
         if kind is TargetKind.BALLISTIC_ARC:
-            gravity = 9.81
+            gravity = float(load_body("earth").gravity.value)
             # Solve simple ballistic initial velocity to reach `aim` in `t_flight`
             t_flight = max(1.8, dnorm / max(speed, 1.0))
             vx = delta[0] / t_flight
@@ -286,7 +287,7 @@ def generate_targets(scenario: ScenarioSpec, seed: int, trial_index: int = 0) ->
             if kind is TargetKind.MANEUVERING_DRONE:
                 maneuver_accel = float(rng.uniform(*scenario.maneuver_accel_range_mps2))
                 maneuver_freq = float(rng.uniform(*scenario.maneuver_freq_range_hz))
-                homing_gain = 1.6
+                homing_gain = 1.5
             else:
                 homing_gain = 0.8
 
@@ -715,7 +716,7 @@ def tier4_hil_stress() -> ScenarioSpec:
         spawn_altitude_range_m=(14.0, 28.0),
         maneuver_accel_range_mps2=(5.0, 9.0),
         maneuver_freq_range_hz=(0.4, 0.8),
-        spawn_stagger_s=1.6,
+        spawn_stagger_s=1.5,
         target_kinds=(TargetKind.MANEUVERING_DRONE, TargetKind.DRONE),
     )
 
