@@ -1,0 +1,210 @@
+/* Headset Connection & Diagnostics Panel styles (`XR-01c`, Issue #206).
+   Uses only `@kinetra/ui/tokens.css` design tokens; no raw hex literals. */
+
+.kin-xr-headset {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kin-space-300);
+  padding: var(--kin-space-400);
+  background: var(--kin-color-bg-panel);
+  border: 1px solid var(--kin-color-border-subtle);
+  border-radius: var(--kin-radius-lg);
+  color: var(--kin-color-text-primary);
+  font: var(--kin-type-body);
+}
+
+.kin-xr-headset__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--kin-space-200);
+}
+
+.kin-xr-headset__title {
+  margin: 0;
+  font: var(--kin-type-title);
+  color: var(--kin-color-text-primary);
+}
+
+.kin-xr-headset__status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--kin-space-100);
+  height: var(--kin-size-badge);
+  padding: 0 var(--kin-space-200);
+  border-radius: var(--kin-radius-pill);
+  border: 1px solid var(--kin-color-border-default);
+  background: var(--kin-color-bg-card);
+  color: var(--kin-color-text-secondary);
+  font: var(--kin-type-caption);
+}
+
+.kin-xr-headset__status-badge--connected {
+  border-color: var(--kin-color-accent-primary);
+  background: var(--kin-color-bg-selected);
+  color: var(--kin-color-text-primary);
+}
+
+.kin-xr-headset__status-badge--degraded {
+  border-color: var(--kin-color-status-warning);
+  color: var(--kin-color-status-warning);
+}
+
+.kin-xr-headset__status-badge--blocked,
+.kin-xr-headset__status-badge--error {
+  border-color: var(--kin-color-status-danger);
+  color: var(--kin-color-status-danger);
+}
+
+.kin-xr-headset__honesty {
+  margin: 0;
+  padding: var(--kin-space-200) var(--kin-space-300);
+  border-radius: var(--kin-radius-md);
+  border: 1px solid var(--kin-color-status-warning);
+  background: var(--kin-color-bg-card);
+  color: var(--kin-color-text-secondary);
+  font: var(--kin-type-caption);
+}
+
+.kin-xr-headset__modes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--kin-space-100);
+}
+
+.kin-xr-headset__mode-btn {
+  height: var(--kin-size-control-md);
+  padding: 0 var(--kin-space-300);
+  border-radius: var(--kin-radius-sm);
+  border: 1px solid var(--kin-color-border-default);
+  background: var(--kin-color-bg-card);
+  color: var(--kin-color-text-secondary);
+  font: var(--kin-type-label);
+  cursor: pointer;
+}
+
+.kin-xr-headset__mode-btn[aria-pressed="true"] {
+  border-color: var(--kin-color-accent-primary);
+  background: var(--kin-color-bg-selected);
+  color: var(--kin-color-text-primary);
+}
+
+.kin-xr-headset__fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--kin-space-200);
+}
+
+.kin-xr-headset__field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kin-space-100);
+}
+
+.kin-xr-headset__label {
+  font: var(--kin-type-label);
+  color: var(--kin-color-text-secondary);
+}
+
+.kin-xr-headset__input {
+  height: var(--kin-size-control-md);
+  padding: 0 var(--kin-space-200);
+  border-radius: var(--kin-radius-sm);
+  border: 1px solid var(--kin-color-border-default);
+  background: var(--kin-color-bg-field);
+  color: var(--kin-color-text-primary);
+  font: var(--kin-type-mono);
+}
+
+.kin-xr-headset__pairing-box {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kin-space-200);
+  padding: var(--kin-space-300);
+  border-radius: var(--kin-radius-md);
+  border: 1px solid var(--kin-color-border-subtle);
+  background: var(--kin-color-bg-card);
+}
+
+.kin-xr-headset__code {
+  margin: 0;
+  padding: var(--kin-space-200);
+  border-radius: var(--kin-radius-sm);
+  background: var(--kin-color-bg-field);
+  border: 1px solid var(--kin-color-border-subtle);
+  color: var(--kin-color-text-primary);
+  font: var(--kin-type-mono);
+  word-break: break-all;
+}
+
+.kin-xr-headset__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--kin-space-200);
+}
+
+.kin-xr-headset__btn {
+  height: var(--kin-size-control-md);
+  padding: 0 var(--kin-space-300);
+  border-radius: var(--kin-radius-sm);
+  border: 1px solid var(--kin-color-border-default);
+  background: var(--kin-color-bg-raised);
+  color: var(--kin-color-text-primary);
+  font: var(--kin-type-label);
+  cursor: pointer;
+}
+
+.kin-xr-headset__btn--primary {
+  border-color: var(--kin-color-accent-primary);
+  background: var(--kin-color-accent-primary);
+  color: var(--kin-color-accent-on);
+}
+
+.kin-xr-headset__btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.kin-xr-headset__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--kin-space-100);
+}
+
+.kin-xr-headset__diag-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kin-space-050);
+  padding: var(--kin-space-200);
+  border-radius: var(--kin-radius-sm);
+  border: 1px solid var(--kin-color-border-subtle);
+  background: var(--kin-color-bg-card);
+}
+
+.kin-xr-headset__diag-item--fail {
+  border-color: var(--kin-color-status-danger);
+}
+
+.kin-xr-headset__diag-item--warn {
+  border-color: var(--kin-color-status-warning);
+}
+
+.kin-xr-headset__diag-title {
+  font: var(--kin-type-label);
+  color: var(--kin-color-text-primary);
+}
+
+.kin-xr-headset__diag-detail {
+  font: var(--kin-type-caption);
+  color: var(--kin-color-text-secondary);
+}
+
+.kin-xr-headset__diag-fix {
+  font: var(--kin-type-caption);
+  color: var(--kin-color-status-info);
+}

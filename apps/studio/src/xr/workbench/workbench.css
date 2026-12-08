@@ -1,0 +1,85 @@
+/* XR Workbench Scale & Relocation Controls (`XR-01d`, Issue #207).
+   All tokens come strictly from `@kinetra/ui/tokens.css` — no raw hex literals. */
+
+.kin-xr-workbench {
+  display: inline-flex;
+  flex-direction: column;
+  gap: var(--kin-space-200);
+  padding: var(--kin-space-200) var(--kin-space-300);
+  background: var(--kin-color-bg-panel);
+  border: 1px solid var(--kin-color-border-subtle);
+  border-radius: var(--kin-radius-lg);
+  color: var(--kin-color-text-primary);
+  font: var(--kin-type-body);
+}
+
+.kin-xr-workbench-row {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--kin-space-200);
+}
+
+.kin-xr-workbench-modes {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--kin-space-050);
+  padding: var(--kin-space-050);
+  background: var(--kin-color-bg-field);
+  border: 1px solid var(--kin-color-border-subtle);
+  border-radius: var(--kin-radius-md);
+}
+
+.kin-xr-workbench-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--kin-space-100);
+  height: var(--kin-size-control-sm);
+  padding: 0 var(--kin-space-200);
+  border: 1px solid var(--kin-color-border-default);
+  border-radius: var(--kin-radius-sm);
+  background: var(--kin-color-bg-card);
+  color: var(--kin-color-text-primary);
+  font: var(--kin-type-label);
+  cursor: pointer;
+}
+
+.kin-xr-workbench-btn:hover:not(:disabled) {
+  background: var(--kin-color-bg-hover);
+}
+
+.kin-xr-workbench-btn[aria-pressed="true"] {
+  background: var(--kin-color-bg-selected);
+  border-color: var(--kin-color-accent-primary);
+  color: var(--kin-color-text-primary);
+}
+
+.kin-xr-workbench-btn:focus-visible {
+  outline: 2px solid var(--kin-color-focus-ring);
+  outline-offset: 1px;
+}
+
+.kin-xr-workbench-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.kin-xr-workbench-scale-badge {
+  display: inline-flex;
+  align-items: center;
+  height: var(--kin-size-badge);
+  padding: 0 var(--kin-space-200);
+  border-radius: var(--kin-radius-pill);
+  border: 1px solid var(--kin-color-border-default);
+  background: var(--kin-color-bg-raised);
+  color: var(--kin-color-text-primary);
+  font: var(--kin-type-mono);
+  white-space: nowrap;
+}
+
+.kin-xr-workbench-notice {
+  margin: 0;
+  color: var(--kin-color-text-secondary);
+  font: var(--kin-type-caption);
+}

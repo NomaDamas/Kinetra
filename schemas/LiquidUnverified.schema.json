@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "A liquid property that is not a cited number, and why.",
+  "properties": {
+    "item": {
+      "enum": [
+        "density",
+        "dynamic_viscosity",
+        "reference_temperature",
+        "reference_pressure"
+      ],
+      "title": "Item",
+      "type": "string"
+    },
+    "reason": {
+      "maxLength": 1000,
+      "minLength": 1,
+      "title": "Reason",
+      "type": "string"
+    }
+  },
+  "required": [
+    "item",
+    "reason"
+  ],
+  "title": "LiquidUnverified",
+  "type": "object"
+}

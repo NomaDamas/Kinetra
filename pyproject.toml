@@ -3,21 +3,22 @@ name = "kinetra"
 version = "0.0.0"
 description = "Kinetra Studio workspace root (see docs/plan/studio-plan.md)"
 requires-python = ">=3.11"
-dependencies = ["kinetra-core", "kinetra-engine", "kinetra-judge"]
+dependencies = ["kinetra-bench", "kinetra-core", "kinetra-engine", "kinetra-judge"]
 
 [tool.uv]
 package = false
 
 [tool.uv.workspace]
-members = ["packages/core", "packages/engine", "packages/judge"]
+members = ["packages/bench", "packages/core", "packages/engine", "packages/judge"]
 
 [tool.uv.sources]
+kinetra-bench = { workspace = true }
 kinetra-core = { workspace = true }
 kinetra-engine = { workspace = true }
 kinetra-judge = { workspace = true }
 
 [dependency-groups]
-dev = ["pytest>=8", "pyyaml>=6"]
+dev = ["jsonschema>=4.26", "pytest>=8", "pyyaml>=6"]
 
 [tool.pytest.ini_options]
 testpaths = ["packages"]

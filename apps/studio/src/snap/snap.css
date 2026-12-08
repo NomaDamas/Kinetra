@@ -1,0 +1,41 @@
+/* Workbench snap-point overlay styles (B-04b).
+   Every colour and typography token comes exclusively from @kinetra/ui/tokens.css. */
+
+.kin-snap__axis {
+  stroke-width: 2;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
+
+.kin-snap__axis--valid {
+  stroke: var(--kin-color-accent-primary);
+}
+
+.kin-snap__marker {
+  stroke-width: 2;
+  pointer-events: none;
+}
+
+.kin-snap__marker--valid {
+  fill: var(--kin-color-bg-selected);
+  stroke: var(--kin-color-accent-primary);
+}
+
+.kin-snap__marker--rejected {
+  fill: var(--kin-color-bg-panel);
+  stroke: var(--kin-color-status-danger);
+}
+
+.kin-snap__label {
+  font: var(--kin-type-caption);
+  pointer-events: none;
+}
+
+.kin-snap__label--valid {
+  fill: var(--kin-color-text-primary);
+}
+
+.kin-snap__label--rejected {
+  fill: var(--kin-color-status-danger);
+}

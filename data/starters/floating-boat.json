@@ -1,0 +1,427 @@
+{
+  "badge": "declared",
+  "source": {
+    "ref": "Kinetra L-03 starter project (floating-boat starter project bundle); illustrative declared starter geometry and schedule, not a measured physical vehicle",
+    "locator": null,
+    "url": null,
+    "license": null,
+    "declared_by": "kinetra-l03-starters",
+    "declared_at": "2026-12-09T00:00:00Z"
+  },
+  "schema_version": "kinetra-starter/1",
+  "starter_id": "floating-boat",
+  "name": "부유 보트 (Floating Boat)",
+  "summary": "Buoyant marine composite boat hull (45% seawater draft, positive GM) with stern thruster for fluid and planetary previews.",
+  "default_planet": "earth",
+  "supported_planets": [
+    "earth",
+    "mars",
+    "moon"
+  ],
+  "is_verdict": false,
+  "project": {
+    "design": {
+      "materials": [
+        {
+          "id": "marine-composite-hull",
+          "name": "Marine Composite Hull",
+          "density": {
+            "badge": "declared",
+            "source": {
+              "ref": "Kinetra L-03 starter project (floating-boat buoyant composite hull density (0.45 x seawater reference density for stable 45% draft)); illustrative declared starter geometry and schedule, not a measured physical vehicle",
+              "locator": null,
+              "url": null,
+              "license": null,
+              "declared_by": "kinetra-l03-starters",
+              "declared_at": "2026-12-09T00:00:00Z"
+            },
+            "value": 461.70945,
+            "unit": "kg/m^3"
+          },
+          "yield_strength": {
+            "badge": "declared",
+            "source": {
+              "ref": "Kinetra L-03 starter project (floating-boat composite hull nominal yield strength); illustrative declared starter geometry and schedule, not a measured physical vehicle",
+              "locator": null,
+              "url": null,
+              "license": null,
+              "declared_by": "kinetra-l03-starters",
+              "declared_at": "2026-12-09T00:00:00Z"
+            },
+            "value": 35000000.0,
+            "unit": "Pa"
+          },
+          "elastic_modulus": {
+            "badge": "declared",
+            "source": {
+              "ref": "Kinetra L-03 starter project (floating-boat composite hull nominal elastic modulus); illustrative declared starter geometry and schedule, not a measured physical vehicle",
+              "locator": null,
+              "url": null,
+              "license": null,
+              "declared_by": "kinetra-l03-starters",
+              "declared_at": "2026-12-09T00:00:00Z"
+            },
+            "value": 2500000000.0,
+            "unit": "Pa"
+          },
+          "friction": {
+            "badge": "declared",
+            "source": {
+              "ref": "Kinetra L-03 starter project (floating-boat hull dry contact friction coefficient); illustrative declared starter geometry and schedule, not a measured physical vehicle",
+              "locator": null,
+              "url": null,
+              "license": null,
+              "declared_by": "kinetra-l03-starters",
+              "declared_at": "2026-12-09T00:00:00Z"
+            },
+            "value": 0.4,
+            "unit": "1"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "id": "boat-hull",
+          "name": "Buoyant Boat Hull",
+          "parameters": [
+            {
+              "name": "hull_length",
+              "unit": "m",
+              "default": {
+                "badge": "declared",
+                "source": {
+                  "ref": "Kinetra L-03 starter project (floating-boat nominal hull length); illustrative declared starter geometry and schedule, not a measured physical vehicle",
+                  "locator": null,
+                  "url": null,
+                  "license": null,
+                  "declared_by": "kinetra-l03-starters",
+                  "declared_at": "2026-12-09T00:00:00Z"
+                },
+                "value": 1.5,
+                "unit": "m"
+              },
+              "min": {
+                "badge": "declared",
+                "source": {
+                  "ref": "Kinetra L-03 starter project (floating-boat minimum hull length); illustrative declared starter geometry and schedule, not a measured physical vehicle",
+                  "locator": null,
+                  "url": null,
+                  "license": null,
+                  "declared_by": "kinetra-l03-starters",
+                  "declared_at": "2026-12-09T00:00:00Z"
+                },
+                "value": 1.0,
+                "unit": "m"
+              },
+              "max": {
+                "badge": "declared",
+                "source": {
+                  "ref": "Kinetra L-03 starter project (floating-boat maximum hull length); illustrative declared starter geometry and schedule, not a measured physical vehicle",
+                  "locator": null,
+                  "url": null,
+                  "license": null,
+                  "declared_by": "kinetra-l03-starters",
+                  "declared_at": "2026-12-09T00:00:00Z"
+                },
+                "value": 2.5,
+                "unit": "m"
+              }
+            }
+          ],
+          "snap_points": [
+            {
+              "badge": "declared",
+              "source": {
+                "ref": "Kinetra L-03 starter project (floating-boat stern thruster nozzle exhausting along local -X (+X thrust)); illustrative declared starter geometry and schedule, not a measured physical vehicle",
+                "locator": null,
+                "url": null,
+                "license": null,
+                "declared_by": "kinetra-l03-starters",
+                "declared_at": "2026-12-09T00:00:00Z"
+              },
+              "id": "nozzle",
+              "kind": "nozzle",
+              "accepts": [],
+              "position": {
+                "x": {
+                  "offset": 0.0,
+                  "terms": [
+                    {
+                      "param": "hull_length",
+                      "factor": -0.5
+                    }
+                  ]
+                },
+                "y": {
+                  "offset": 0.0,
+                  "terms": []
+                },
+                "z": {
+                  "offset": 0.0,
+                  "terms": []
+                }
+              },
+              "orientation": {
+                "x": 0.0,
+                "y": -0.7071067811865476,
+                "z": 0.0,
+                "w": 0.7071067811865476
+              }
+            }
+          ],
+          "specs": [
+            {
+              "badge": "declared",
+              "source": {
+                "ref": "Kinetra L-03 starter project (floating-boat stern thruster nominal mass flow); illustrative declared starter geometry and schedule, not a measured physical vehicle",
+                "locator": null,
+                "url": null,
+                "license": null,
+                "declared_by": "kinetra-l03-starters",
+                "declared_at": "2026-12-09T00:00:00Z"
+              },
+              "value": 0.01,
+              "unit": "kg/s",
+              "name": "propellant_flow"
+            },
+            {
+              "badge": "declared",
+              "source": {
+                "ref": "Kinetra L-03 starter project (floating-boat stern thruster rated thrust); illustrative declared starter geometry and schedule, not a measured physical vehicle",
+                "locator": null,
+                "url": null,
+                "license": null,
+                "declared_by": "kinetra-l03-starters",
+                "declared_at": "2026-12-09T00:00:00Z"
+              },
+              "value": 240.0,
+              "unit": "N",
+              "name": "rated_thrust"
+            }
+          ],
+          "shape": {
+            "badge": "declared",
+            "source": {
+              "ref": "Kinetra L-03 starter project (floating-boat 1.5 m x 0.9 m x 0.4 m rectangular buoyant hull box); illustrative declared starter geometry and schedule, not a measured physical vehicle",
+              "locator": null,
+              "url": null,
+              "license": null,
+              "declared_by": "kinetra-l03-starters",
+              "declared_at": "2026-12-09T00:00:00Z"
+            },
+            "components": [
+              {
+                "id": "hull",
+                "primitive": {
+                  "kind": "box",
+                  "size_x": {
+                    "offset": 0.0,
+                    "terms": [
+                      {
+                        "param": "hull_length",
+                        "factor": 1.0
+                      }
+                    ]
+                  },
+                  "size_y": {
+                    "offset": 0.9,
+                    "terms": []
+                  },
+                  "size_z": {
+                    "offset": 0.4,
+                    "terms": []
+                  }
+                },
+                "operation": "add",
+                "position": {
+                  "x": {
+                    "offset": 0.0,
+                    "terms": []
+                  },
+                  "y": {
+                    "offset": 0.0,
+                    "terms": []
+                  },
+                  "z": {
+                    "offset": 0.0,
+                    "terms": []
+                  }
+                },
+                "orientation": {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "z": 0.0,
+                  "w": 1.0
+                }
+              }
+            ]
+          },
+          "mass_parameter": null,
+          "role": "thruster",
+          "curves": [
+            {
+              "name": "thrust",
+              "curve": {
+                "badge": "declared",
+                "source": {
+                  "ref": "Kinetra L-03 starter project (floating-boat stern thruster 0.05 s ramp to 240 N steady thrust); illustrative declared starter geometry and schedule, not a measured physical vehicle",
+                  "locator": null,
+                  "url": null,
+                  "license": null,
+                  "declared_by": "kinetra-l03-starters",
+                  "declared_at": "2026-12-09T00:00:00Z"
+                },
+                "x_unit": "s",
+                "y_unit": "N",
+                "points": [
+                  {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  {
+                    "x": 0.05,
+                    "y": 240.0
+                  },
+                  {
+                    "x": 10.0,
+                    "y": 240.0
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "instances": [
+        {
+          "id": "boat-1",
+          "part": "boat-hull",
+          "parameters": [],
+          "material": "marine-composite-hull",
+          "pose": {
+            "badge": "declared",
+            "source": {
+              "ref": "Kinetra L-03 starter project (floating-boat initial upright pose resting on z = 0 (center z = 0.2 m)); illustrative declared starter geometry and schedule, not a measured physical vehicle",
+              "locator": null,
+              "url": null,
+              "license": null,
+              "declared_by": "kinetra-l03-starters",
+              "declared_at": "2026-12-09T00:00:00Z"
+            },
+            "position": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.2
+            },
+            "orientation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 1.0
+            }
+          }
+        }
+      ],
+      "joints": [],
+      "actuators": [
+        {
+          "id": "stern-thruster",
+          "kind": "thruster",
+          "instance": "boat-1",
+          "joint": null,
+          "supply": null
+        }
+      ],
+      "schedule": {
+        "entries": [
+          {
+            "badge": "declared",
+            "source": {
+              "ref": "Kinetra L-03 starter project (floating-boat 5 s forward cruise command); illustrative declared starter geometry and schedule, not a measured physical vehicle",
+              "locator": null,
+              "url": null,
+              "license": null,
+              "declared_by": "kinetra-l03-starters",
+              "declared_at": "2026-12-09T00:00:00Z"
+            },
+            "type": "actuate",
+            "id": "cruise-burn",
+            "actuator": "stern-thruster",
+            "start": 0.0,
+            "end": 5.0,
+            "command": 1.0
+          }
+        ]
+      }
+    },
+    "world": {
+      "planet": "earth",
+      "terrain_props": []
+    },
+    "assumptions": {
+      "assumptions": [
+        {
+          "key": "hull_density",
+          "label": "Marine composite hull density",
+          "value": {
+            "badge": "declared",
+            "source": {
+              "ref": "Kinetra L-03 starter project (floating-boat nominal composite hull density); illustrative declared starter geometry and schedule, not a measured physical vehicle",
+              "locator": null,
+              "url": null,
+              "license": null,
+              "declared_by": "kinetra-l03-starters",
+              "declared_at": "2026-12-09T00:00:00Z"
+            },
+            "value": 461.70945,
+            "unit": "kg/m^3"
+          },
+          "distribution": {
+            "badge": "estimate",
+            "source": {
+              "ref": "Kinetra L-03 starter estimate: +/-5% layup density tolerance around nominal marine composite hull density",
+              "locator": null,
+              "url": null,
+              "license": null,
+              "declared_by": null,
+              "declared_at": null
+            },
+            "kind": "uniform",
+            "low": 438.62398,
+            "high": 484.79492
+          },
+          "confidence": "med",
+          "editable": true,
+          "binding": {
+            "kind": "material_property",
+            "material": "marine-composite-hull",
+            "property": "density"
+          }
+        }
+      ]
+    }
+  },
+  "replay": {
+    "project_hash": "sha256:cc7d2771dcf250a32ad17e5e48aa9773cb21315cf246d66386edeef64d34a1c7",
+    "definitions": [
+      {
+        "kind": "material",
+        "id": "marine-composite-hull",
+        "hash": "sha256:94261b471540485e89d8655b1bc1eb79d5491d9375a62f06afd5ee178d91aede"
+      },
+      {
+        "kind": "part",
+        "id": "boat-hull",
+        "hash": "sha256:8aa575527a1e8285be654ac50f0db63520db03d11f99e365126f046431167296"
+      }
+    ],
+    "planet_project_hashes": {
+      "earth": "sha256:cc7d2771dcf250a32ad17e5e48aa9773cb21315cf246d66386edeef64d34a1c7",
+      "mars": "sha256:16f744f8eaa72fc8875b279379be5285129049741b1bacad875a21f90a5a1765",
+      "moon": "sha256:8c216ca005359a1febc6d959d72335c550cbf9b45f888ba7e97032ac8684b46d"
+    },
+    "default_seed": 0,
+    "default_duration_s": 1.0,
+    "default_timestep_s": 0.002
+  }
+}

@@ -1,0 +1,464 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kinetra.dev/schemas/xr/hardware-verification-evidence.v1.schema.json",
+  "title": "XRHardwareVerificationEvidence",
+  "description": "Physical XR headset verification evidence capture schema for Kinetra XR-07 / XR-07a / XR-07b (Issue #222). Enforces honest [확인 필요] tagging for unverified hardware items and forbids emulator runs from claiming physical hardware verification.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "issueId",
+    "issueNumber",
+    "captureId",
+    "capturedAtIso",
+    "operator",
+    "hardwareMode",
+    "overallHardwareStatus",
+    "honestyBannerKo",
+    "headset",
+    "host",
+    "checks",
+    "metrics",
+    "artifacts",
+    "observedIssues",
+    "goDecisionNoteKo"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "issueId": {
+      "type": "string",
+      "enum": ["XR-07", "XR-07a", "XR-07b"]
+    },
+    "issueNumber": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "captureId": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._-]{3,80}$"
+    },
+    "capturedAtIso": {
+      "type": ["string", "null"],
+      "format": "date-time"
+    },
+    "operator": {
+      "type": ["string", "null"],
+      "minLength": 1
+    },
+    "hardwareMode": {
+      "type": "string",
+      "enum": ["physical-headset", "emulator-baseline"]
+    },
+    "overallHardwareStatus": {
+      "type": "string",
+      "enum": ["verified", "failed", "blocked", "unverified"]
+    },
+    "honestyBannerKo": {
+      "type": "string",
+      "minLength": 1
+    },
+    "headset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "modelId",
+        "modelDisplayName",
+        "osVersion",
+        "browserName",
+        "browserVersion",
+        "userAgent",
+        "webXrSupported",
+        "handTrackingSupported",
+        "nominalRefreshRateHz"
+      ],
+      "properties": {
+        "modelId": {
+          "type": "string",
+          "enum": [
+            "meta-quest-3",
+            "meta-quest-pro",
+            "meta-quest-3s",
+            "apple-vision-pro",
+            "android-xr",
+            "other"
+          ]
+        },
+        "modelDisplayName": {
+          "type": "string",
+          "minLength": 1
+        },
+        "osVersion": {
+          "type": ["string", "null"]
+        },
+        "browserName": {
+          "type": ["string", "null"]
+        },
+        "browserVersion": {
+          "type": ["string", "null"]
+        },
+        "userAgent": {
+          "type": ["string", "null"]
+        },
+        "webXrSupported": {
+          "type": ["boolean", "null"]
+        },
+        "handTrackingSupported": {
+          "type": ["boolean", "null"]
+        },
+        "nominalRefreshRateHz": {
+          "type": ["number", "null"],
+          "exclusiveMinimum": 0
+        }
+      }
+    },
+    "host": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "hostOs",
+        "gitCommitSha",
+        "studioOrigin",
+        "coreHubUrl",
+        "transport",
+        "tlsMode",
+        "sttBackend"
+      ],
+      "properties": {
+        "hostOs": {
+          "type": ["string", "null"]
+        },
+        "gitCommitSha": {
+          "type": ["string", "null"],
+          "pattern": "^[0-9a-f]{7,40}$"
+        },
+        "studioOrigin": {
+          "type": ["string", "null"]
+        },
+        "coreHubUrl": {
+          "type": ["string", "null"]
+        },
+        "transport": {
+          "type": "string",
+          "enum": ["lan-https", "adb-reverse", "tunnel-https"]
+        },
+        "tlsMode": {
+          "type": "string",
+          "enum": [
+            "mkcert-lan-ca",
+            "trusted-tunnel-tls",
+            "adb-loopback-http",
+            "self-signed-exception"
+          ]
+        },
+        "sttBackend": {
+          "type": ["string", "null"]
+        }
+      }
+    },
+    "checks": {
+      "type": "array",
+      "minItems": 12,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "category",
+          "titleKo",
+          "status",
+          "statusTag",
+          "transportUsed",
+          "inputModeUsed",
+          "verifiedOnHardware",
+          "observedLatencyMs",
+          "observedFps",
+          "notes",
+          "blockerIssueNumber",
+          "artifactRefs"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "enum": [
+              "conn_lan_https_secure_context",
+              "conn_adb_reverse_loopback",
+              "conn_core_hub_hello_sync",
+              "session_enter_exit_recovery",
+              "interaction_grab_direct_and_ray",
+              "interaction_move_workbench_scale",
+              "interaction_rotate_wrist_and_two_hand",
+              "interaction_snap_ghost_and_haptics",
+              "interaction_delete_confirm_and_undo",
+              "interaction_voice_ptt_confirm_and_delete",
+              "e2e_four_wheel_car_assembly_and_voice_edit",
+              "perf_frame_rate_and_comfort"
+            ]
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "connection",
+              "session",
+              "grab",
+              "move",
+              "rotate",
+              "snap",
+              "delete",
+              "voice",
+              "assembly-e2e",
+              "performance"
+            ]
+          },
+          "titleKo": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "type": "string",
+            "enum": ["pass", "fail", "blocked", "unverified"]
+          },
+          "statusTag": {
+            "type": "string",
+            "minLength": 1
+          },
+          "transportUsed": {
+            "type": ["string", "null"],
+            "enum": ["lan-https", "adb-reverse", "tunnel-https", null]
+          },
+          "inputModeUsed": {
+            "type": ["string", "null"],
+            "enum": ["hand-tracking", "tracked-controllers", "mixed", null]
+          },
+          "verifiedOnHardware": {
+            "type": "boolean"
+          },
+          "observedLatencyMs": {
+            "type": ["number", "null"],
+            "minimum": 0
+          },
+          "observedFps": {
+            "type": ["number", "null"],
+            "exclusiveMinimum": 0
+          },
+          "notes": {
+            "type": "string"
+          },
+          "blockerIssueNumber": {
+            "type": ["integer", "null"],
+            "minimum": 1
+          },
+          "artifactRefs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    },
+    "metrics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "assemblyDurationS",
+        "voiceEditCount",
+        "meanFps",
+        "p50FrameTimeMs",
+        "p99FrameTimeMs",
+        "droppedFrameCount",
+        "handTrackingDropCount",
+        "coreHubRoundTripMs",
+        "sttEndToEndMs",
+        "badge",
+        "honestyNoteKo"
+      ],
+      "properties": {
+        "assemblyDurationS": {
+          "type": ["number", "null"],
+          "exclusiveMinimum": 0
+        },
+        "voiceEditCount": {
+          "type": ["integer", "null"],
+          "minimum": 0
+        },
+        "meanFps": {
+          "type": ["number", "null"],
+          "exclusiveMinimum": 0
+        },
+        "p50FrameTimeMs": {
+          "type": ["number", "null"],
+          "exclusiveMinimum": 0
+        },
+        "p99FrameTimeMs": {
+          "type": ["number", "null"],
+          "exclusiveMinimum": 0
+        },
+        "droppedFrameCount": {
+          "type": ["integer", "null"],
+          "minimum": 0
+        },
+        "handTrackingDropCount": {
+          "type": ["integer", "null"],
+          "minimum": 0
+        },
+        "coreHubRoundTripMs": {
+          "type": ["number", "null"],
+          "minimum": 0
+        },
+        "sttEndToEndMs": {
+          "type": ["number", "null"],
+          "minimum": 0
+        },
+        "badge": {
+          "type": "string",
+          "enum": ["measured-hardware", "unverified", "estimate"]
+        },
+        "honestyNoteKo": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "kind",
+          "pathOrUrl",
+          "sha256",
+          "capturedAtIso",
+          "descriptionKo"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "type": "string",
+            "enum": ["video", "screenshot", "diagnostics-json", "console-log", "adb-logcat"]
+          },
+          "pathOrUrl": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sha256": {
+            "type": ["string", "null"],
+            "pattern": "^(sha256:)?[0-9a-f]{64}$"
+          },
+          "capturedAtIso": {
+            "type": ["string", "null"],
+            "format": "date-time"
+          },
+          "descriptionKo": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "observedIssues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "severity",
+          "checkId",
+          "summaryKo",
+          "reproStepsKo",
+          "blocksAssembly",
+          "linkedIssueNumber",
+          "linkedPrNumber"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "severity": {
+            "type": "string",
+            "enum": ["P0", "P1", "P2"]
+          },
+          "checkId": {
+            "type": "string",
+            "enum": [
+              "conn_lan_https_secure_context",
+              "conn_adb_reverse_loopback",
+              "conn_core_hub_hello_sync",
+              "session_enter_exit_recovery",
+              "interaction_grab_direct_and_ray",
+              "interaction_move_workbench_scale",
+              "interaction_rotate_wrist_and_two_hand",
+              "interaction_snap_ghost_and_haptics",
+              "interaction_delete_confirm_and_undo",
+              "interaction_voice_ptt_confirm_and_delete",
+              "e2e_four_wheel_car_assembly_and_voice_edit",
+              "perf_frame_rate_and_comfort"
+            ]
+          },
+          "summaryKo": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reproStepsKo": {
+            "type": "string",
+            "minLength": 1
+          },
+          "blocksAssembly": {
+            "type": "boolean"
+          },
+          "linkedIssueNumber": {
+            "type": ["integer", "null"],
+            "minimum": 1
+          },
+          "linkedPrNumber": {
+            "type": ["integer", "null"],
+            "minimum": 1
+          }
+        }
+      }
+    },
+    "goDecisionNoteKo": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "hardwareMode": { "const": "emulator-baseline" }
+        }
+      },
+      "then": {
+        "properties": {
+          "overallHardwareStatus": {
+            "enum": ["unverified", "blocked", "failed"]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "overallHardwareStatus": { "const": "verified" }
+        }
+      },
+      "then": {
+        "properties": {
+          "hardwareMode": { "const": "physical-headset" },
+          "artifacts": { "minItems": 1 }
+        }
+      }
+    }
+  ]
+}
