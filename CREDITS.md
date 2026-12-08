@@ -292,6 +292,19 @@
 - 원본 해시: `sha256:0782e1cd4af4a6a030843235a48e55dc690c36f9428b0b672dc53350806dcf21`
 - 확인자: omp
 
+### dep-@vitejs/plugin-react-6.3.1
+
+- 표기: @vitejs/plugin-react, Copyright (c) 2022-present VoidZero Inc. & Vite Contributors. MIT License.
+- 저작자: Vite contributors
+- 라이선스: MIT
+- 원본: https://www.npmjs.com/package/@vitejs/plugin-react/v/6.3.1 https://github.com/vitejs/vite-plugin-react https://github.com/vitejs/vite-plugin-react/blob/main/LICENSE
+- 경로: `apps/studio/package.json`
+- 용도: 개발·빌드 도구: Vite React 플러그인(apps/studio, C-04)
+- 변경 내역: 없음(수정 없이 사용). npm 배포 tarball 의 sha256. apps/studio/package.json 의 devDependencies 와 pnpm-lock.yaml 에서 6.3.1 로 고정. 하위 의존성의 라이선스는 pnpm licenses list 로 확인(Apache-2.0, BSD-2-Clause, BSD-3-Clause, ISC, MIT, MPL-2.0)
+- 받은 날짜: 2026-12-08
+- 원본 해시: `sha256:669096b9f64ed779b108c98f20ef99646e24024fbff5b961638d6d9cd33f3e79`
+- 확인자: omp
+
 ### dep-annotated-types-0.8.0
 
 - 표기: annotated-types, Copyright (c) 2022 the contributors. MIT License.
@@ -485,6 +498,19 @@
 - 변경 내역: 없음(수정 없이 사용). 추이 의존성: httpcore2 이(가) 요구하며 uv.lock 에서 0.16.0 로 고정(루트는 faster-whisper). 해시는 sdist
 - 받은 날짜: 2026-11-11
 - 원본 해시: `sha256:4e35b956cf45792e4caa5885e69fba00bdbc6ffafbfa020300e549b208ee5ff1`
+- 확인자: omp
+
+### dep-happy-dom-21.0.4
+
+- 표기: Happy DOM, Copyright (c) 2019 David Ortner. MIT License.
+- 저작자: David Ortner (capricorn86)
+- 라이선스: MIT
+- 원본: https://www.npmjs.com/package/happy-dom/v/21.0.4 https://github.com/capricorn86/happy-dom https://github.com/capricorn86/happy-dom/blob/master/LICENSE
+- 경로: `apps/studio/package.json`
+- 용도: 개발 도구: Vitest DOM 테스트 환경(apps/studio, C-04)
+- 변경 내역: 없음(수정 없이 사용). npm 배포 tarball 의 sha256. apps/studio/package.json 의 devDependencies 와 pnpm-lock.yaml 에서 21.0.4 로 고정. 하위 의존성의 라이선스는 pnpm licenses list 로 확인(Apache-2.0, BSD-2-Clause, BSD-3-Clause, ISC, MIT, MPL-2.0)
+- 받은 날짜: 2026-12-08
+- 원본 해시: `sha256:dab48a6ff5c17c6be99be1ef30ea82caa5f58172d12116413e20878246087109`
 - 확인자: omp
 
 ### dep-hf-xet-1.8.0
@@ -966,6 +992,19 @@
 - 변경 내역: 없음(수정 없이 사용). packages/core/pyproject.toml 의 pydantic>=2.14,<3 과 uv.lock 에서 고정. 해시는 PyPI sdist 의 sha256
 - 받은 날짜: 2026-11-11
 - 원본 해시: `sha256:7f16c411e7930dc79596d42ab44672a3fe5f60eb34b781a1647e7872363120c7`
+- 확인자: omp
+
+### dep-vite-8.3.8
+
+- 표기: Vite, Copyright (c) 2019-present VoidZero Inc. & Vite Contributors. MIT License.
+- 저작자: Evan You and Vite contributors
+- 라이선스: MIT
+- 원본: https://www.npmjs.com/package/vite/v/8.3.8 https://github.com/vitejs/vite https://github.com/vitejs/vite/blob/main/LICENSE
+- 경로: `apps/studio/package.json`
+- 용도: 개발·빌드 도구: apps/studio 번들링과 개발 서버, SC-01 정적 미리보기 생성(C-04)
+- 변경 내역: 없음(수정 없이 사용). npm 배포 tarball 의 sha256. apps/studio/package.json 의 devDependencies 와 pnpm-lock.yaml 에서 8.3.8 로 고정. 하위 의존성의 라이선스는 pnpm licenses list 로 확인(Apache-2.0, BSD-2-Clause, BSD-3-Clause, ISC, MIT, MPL-2.0)
+- 받은 날짜: 2026-12-08
+- 원본 해시: `sha256:96b14ea41f889b70b1ccf74dd5861e365816fce8632c5073ce8d70c90509738b`
 - 확인자: omp
 
 ### dep-vitest-5.1.0
