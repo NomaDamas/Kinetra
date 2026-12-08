@@ -49,9 +49,10 @@ export async function runXRVoiceAgentEmulatorDemo(
   options: RunXRVoiceAgentDemoOptions,
 ): Promise<XRVoiceAgentDemoEvidence> {
   const scenarioId = options.scenarioId ?? "xr04-ptt-stt-ghost-apply";
+  const DEFAULT_VIEWER_EYE_HEIGHT_M = 1.5;
   const t0 = options.startTimeMs ?? 1_700_000_000_000;
   const viewerPoseYUp: XRPoseTransform = options.viewerPoseYUp ?? {
-    position: { x: 0, y: 1.6, z: 0 },
+    position: { x: 0, y: DEFAULT_VIEWER_EYE_HEIGHT_M, z: 0 },
     orientation: IDENTITY_QUAT,
   };
   const durationS = options.audioDurationS ?? 1.4;
