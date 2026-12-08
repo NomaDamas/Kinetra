@@ -510,7 +510,11 @@ class PreviewRun:
                 if motor_overrides:
                     step_commands = {**step_commands, **motor_overrides}
                 drives.apply(data, step_commands, self._timestep_s)
-                thrust_step = thrust.begin_step(step_time, thruster_overrides or None)
+                thrust_step = (
+                    thrust.begin_step(step_time, overrides=thruster_overrides)
+                    if thruster_overrides
+                    else thrust.begin_step(step_time)
+                )
                 mujoco.mj_step1(model, data)
                 drag.apply(data)
                 mujoco.mj_step2(model, data)
