@@ -45,12 +45,13 @@ from __future__ import annotations
 import math
 from dataclasses import dataclass
 from enum import StrEnum
+from fractions import Fraction
 
 from kinetra_core import PLACEMENT_TOLERANCE, Joint, JointKind
 
-from ..compiler.bodytree import BodyTree, CompiledInstance, Vec, mv, qmul, quat_of, rot, vadd, vsub
+from ..compiler.bodytree import BodyGeom, BodyTree, CompiledInstance, Quat, Vec, mv, qmul, quat_of, rot, vadd, vsub
 from ..compiler.contact import contact_friction
-from .tipover import SupportPoint, Tipover, tipover
+from .tipover import RIM_SEGMENTS, SupportPoint, Tipover, tipover
 
 ASSUMPTIONS = (
     "가정: 모든 결합은 저장된 자세(좌표 0)에 고정되고 설계는 정지해 있다",
@@ -143,7 +144,7 @@ def static_loads(tree: BodyTree, *, tolerance: float = PLACEMENT_TOLERANCE) -> S
     friction = contact_friction(tree)
     contact_mus = {g.geom: min(g.mu, friction.ground) for g in friction.geoms}
     loads = tuple(
-        _joint_load(tree, j, instances, order, adjacency, grounded, g, t.contacts, contact_mus, t.mass)
+        _joint_load(tree, j, instances, order, adjacency, grounded, g, t.contacts, contact_mus, t.mass, tolerance)
         for j in tree.joints
     )
     caveats = ()
@@ -165,6 +166,7 @@ def _joint_load(
     contacts: tuple[SupportPoint, ...],
     contact_mus: dict[str, float],
     total_mass: float,
+    tolerance: float,
 ) -> JointLoad:
     point, snap_quat = _snap_world(tree, instances[j.a.instance], j.a.snap_point)
     axis = None if j.kind is JointKind.FIXED else mv(rot(snap_quat), j.unit_axis)
@@ -179,7 +181,7 @@ def _joint_load(
             else "설계가 지면(z = 0)에 닿지 않아 정지 하중이 없다(떠 있거나 지형 소품에만 얹힘)"
         )
         intervals = (
-            _indeterminate_intervals(j, instances, order, side_b, point, axis, g, contacts, contact_mus, total_mass)
+            _indeterminate_intervals(tree, j, instances, order, side_b, axis, g, contacts, contact_mus, total_mass, tolerance)
             if a_on
             else (None, None, None, None)
         )
@@ -223,16 +225,17 @@ def _joint_load(
 
 
 def _indeterminate_intervals(
+    tree: BodyTree,
     j: Joint,
     instances: dict[str, CompiledInstance],
     order: list[str],
     side_b: set[str],
-    point: Vec,
     axis: Vec | None,
     g: float,
     contacts: tuple[SupportPoint, ...],
     contact_mus: dict[str, float],
     total_mass: float,
+    tolerance: float,
 ) -> tuple[
     tuple[LoadInterval, LoadInterval, LoadInterval],
     tuple[LoadInterval, LoadInterval, LoadInterval],
@@ -246,59 +249,185 @@ def _indeterminate_intervals(
     Coulomb cone, and all ground normals on the complete design sum to total_mass*g. We relax the friction
     cones to their component bounds and each coordinate moment to its extreme contact lever arm. Thus the
     resulting box contains every admissible distribution, including every contact-compliance choice.
-    """
-    free = [i for i in order if i in side_b]
-    weighted = [(instances[i].properties.mass.value, _com_world(instances[i])) for i in free]
-    m = math.fsum(w for w, _ in weighted)
-    c: Vec = tuple(math.fsum(w * x[k] for w, x in weighted) / m for k in range(3))  # type: ignore[assignment]
-    side_contacts = [contact for contact in contacts if contact.instance in side_b]
-    weight = total_mass * g
-    mu = max(contact_mus[contact.geom] for contact in side_contacts)
-    tangential = mu * weight
-    dx = [contact.point[0] - point[0] for contact in side_contacts]
-    dy = [contact.point[1] - point[1] for contact in side_contacts]
-    dz = [contact.point[2] - point[2] for contact in side_contacts]
 
-    force = (
-        _interval(-tangential, tangential),
-        _interval(-tangential, tangential),
-        _interval(-m * g, weight - m * g),
+    Contact points and CoMs are translated into the joint frame early (before adding large world offsets),
+    and exact rational arithmetic with outward float rounding guarantees conservative inclusion even under
+    large world translations or intermediate cancellation.
+    """
+    g_q = Fraction(g)
+    free = [i for i in order if i in side_b]
+    side_contacts = [contact for contact in contacts if contact.instance in side_b]
+
+    # Exact total mass of all instances (also conservatively covers tipover's float total_mass).
+    total_mass_q = sum((Fraction(instances[i].properties.mass.value) for i in order), Fraction(0))
+    total_mass_q = max(total_mass_q, Fraction(total_mass))
+    weight_q = total_mass_q * g_q
+
+    mu_q = max(Fraction(contact_mus[contact.geom]) for contact in side_contacts)
+    tangential_q = mu_q * weight_q
+
+    # Joint point in exact rational coordinates from the anchor instance pose and rotated snap offset.
+    point_q = _snap_world_exact(tree, instances[j.a.instance], j.a.snap_point)
+
+    # Translate instance CoMs into the joint frame early: sum_i w_i * (c_i - p), avoiding large-offset
+    # cancellation from subtracting large world-frame products.
+    m_b_q = Fraction(0)
+    mx_rel_q = Fraction(0)
+    my_rel_q = Fraction(0)
+    for i in free:
+        inst = instances[i]
+        w_q = Fraction(inst.properties.mass.value)
+        m_b_q += w_q
+        com_q = _com_world_exact(inst)
+        mx_rel_q += w_q * (com_q[0] - point_q[0])
+        my_rel_q += w_q * (com_q[1] - point_q[1])
+
+    # Translate contact points directly into the joint frame from body-local geom offsets + (body_pos - point),
+    # eliminating world-offset float rounding loss when the design sits far from the origin.
+    rel_contacts = _side_contact_offsets_exact(tree, instances, side_b, point_q, tolerance)
+    dx_q = [pt[0] for pt in rel_contacts]
+    dy_q = [pt[1] for pt in rel_contacts]
+    dz_q = [pt[2] for pt in rel_contacts]
+
+    # Force bounds in exact rationals.
+    f_exact = (
+        (-tangential_q, tangential_q),
+        (-tangential_q, tangential_q),
+        (-m_b_q * g_q, weight_q - m_b_q * g_q),
     )
-    vx_lo, vx_hi = _coordinate_reaction_bounds(dx, weight)
-    vy_lo, vy_hi = _coordinate_reaction_bounds(dy, weight)
-    horizontal_xy = tangential * max(abs(z) for z in dz)
-    moment = (
-        _interval(vy_lo - c[1] * m * g + point[1] * m * g - horizontal_xy,
-                  vy_hi - c[1] * m * g + point[1] * m * g + horizontal_xy),
-        _interval(-vx_hi + (c[0] - point[0]) * m * g - horizontal_xy,
-                  -vx_lo + (c[0] - point[0]) * m * g + horizontal_xy),
-        _symmetric_interval(tangential * max(abs(x) + abs(y) for x, y in zip(dx, dy))),
+    force = tuple(_exact_interval(lo, hi) for lo, hi in f_exact)  # type: ignore[assignment]
+
+    # Moment bounds in exact rationals:
+    # M_x = sum(dy_i R_{z,i} - dz_i R_{y,i}) - sum(w_i (c_{y,i} - p_y)) * g
+    # M_y = sum(dz_i R_{x,i} - dx_i R_{z,i}) + sum(w_i (c_{x,i} - p_x)) * g
+    # M_z = sum(dx_i R_{y,i} - dy_i R_{x,i})
+    vx_lo, vx_hi = _coordinate_reaction_bounds_exact(dx_q, weight_q)
+    vy_lo, vy_hi = _coordinate_reaction_bounds_exact(dy_q, weight_q)
+    horizontal_xy = tangential_q * max(abs(z) for z in dz_q)
+    max_abs_xy = max(abs(x) + abs(y) for x, y in zip(dx_q, dy_q))
+    grav_mx = -my_rel_q * g_q
+    grav_my = mx_rel_q * g_q
+    m_exact = (
+        (vy_lo + grav_mx - horizontal_xy, vy_hi + grav_mx + horizontal_xy),
+        (-vx_hi + grav_my - horizontal_xy, -vx_lo + grav_my + horizontal_xy),
+        (-tangential_q * max_abs_xy, tangential_q * max_abs_xy),
     )
+    moment = tuple(_exact_interval(lo, hi) for lo, hi in m_exact)  # type: ignore[assignment]
+
     # Both horizontal intervals and F_z contain zero, so the component box contains the zero vector.
-    upper = math.sqrt(math.fsum(max(abs(component.lower), abs(component.upper)) ** 2 for component in force))
-    load = LoadInterval(0.0, math.nextafter(upper, math.inf))
+    max_sq = sum(max(abs(lo), abs(hi)) ** 2 for lo, hi in f_exact)
+    load = LoadInterval(0.0, _round_up_sqrt(max_sq))
+
     axis_load = None
     if axis is not None:
-        components = moment if j.kind is JointKind.HINGE else force
-        axis_load = _interval(
-            math.fsum(min(a * component.lower, a * component.upper) for a, component in zip(axis, components)),
-            math.fsum(max(a * component.lower, a * component.upper) for a, component in zip(axis, components)),
-        )
+        components = m_exact if j.kind is JointKind.HINGE else f_exact
+        axis_lo = Fraction(0)
+        axis_hi = Fraction(0)
+        for a, (c_lo, c_hi) in zip(axis, components):
+            a_q = Fraction(a)
+            p1, p2 = a_q * c_lo, a_q * c_hi
+            axis_lo += min(p1, p2)
+            axis_hi += max(p1, p2)
+        axis_load = _exact_interval(axis_lo, axis_hi)
     return force, moment, load, axis_load
 
 
-def _coordinate_reaction_bounds(coordinates: list[float], normal_sum: float) -> tuple[float, float]:
-    """Bounds of sum(coordinate_i * normal_i), with normal_i >= 0 and their sum at most normal_sum."""
-    return min(0.0, min(coordinates)) * normal_sum, max(0.0, max(coordinates)) * normal_sum
+def _side_contact_offsets_exact(
+    tree: BodyTree,
+    instances: dict[str, CompiledInstance],
+    side_b: set[str],
+    point_q: tuple[Fraction, Fraction, Fraction],
+    tol: float,
+) -> list[tuple[Fraction, Fraction, Fraction]]:
+    """Ground contact points on `side_b` expressed relative to `point_q` without round-tripping through large world floats."""
+    offsets: list[tuple[Fraction, Fraction, Fraction]] = []
+    for body in tree.bodies:
+        tb, qb = instances[body.id].position, instances[body.id].orientation
+        rb = rot(qb)
+        # Translate body origin into the joint frame in exact rationals first.
+        tb_rel = (Fraction(tb[0]) - point_q[0], Fraction(tb[1]) - point_q[1], Fraction(tb[2]) - point_q[2])
+        tb_z = Fraction(tb[2])
+        for g in body.geoms:
+            if g.instance not in side_b:
+                continue
+            g_offset = mv(rb, g.pos)
+            center_rel = (
+                tb_rel[0] + Fraction(g_offset[0]),
+                tb_rel[1] + Fraction(g_offset[1]),
+                tb_rel[2] + Fraction(g_offset[2]),
+            )
+            center_z = tb_z + Fraction(g_offset[2])
+            for local_pt in _geom_local_ground_offsets(g, qmul(qb, g.quat)):
+                world_z = center_z + Fraction(local_pt[2])
+                if float(world_z) <= tol:
+                    offsets.append(
+                        (
+                            center_rel[0] + Fraction(local_pt[0]),
+                            center_rel[1] + Fraction(local_pt[1]),
+                            center_rel[2] + Fraction(local_pt[2]),
+                        )
+                    )
+    return offsets
 
 
-def _symmetric_interval(bound: float) -> LoadInterval:
-    return _interval(-bound, bound)
+def _geom_local_ground_offsets(g: BodyGeom, quat: Quat) -> list[Vec]:
+    """Candidate support points of `g` relative to its own center, in world orientation (matches `tipover._ground_points`)."""
+    r = rot(quat)
+    if g.type == "sphere":
+        return [(0.0, 0.0, -g.size[0])]
+    if g.type == "box":
+        hx, hy, hz = g.size
+        return [mv(r, (sx * hx, sy * hy, sz * hz)) for sx in (-1, 1) for sy in (-1, 1) for sz in (-1, 1)]
+    radius, half = g.size
+    axis = (r[0][2], r[1][2], r[2][2])
+    e1 = (r[0][0], r[1][0], r[2][0])
+    e2 = (r[0][1], r[1][1], r[2][1])
+    down = (axis[2] * axis[0], axis[2] * axis[1], -(1.0 - axis[2] * axis[2]))
+    n = math.sqrt(down[0] ** 2 + down[1] ** 2 + down[2] ** 2)
+    candidates: list[Vec] = []
+    for s in (-1.0, 1.0):
+        c = (s * half * axis[0], s * half * axis[1], s * half * axis[2])
+        if n > 0.0:
+            candidates.append((c[0] + radius * down[0] / n, c[1] + radius * down[1] / n, c[2] + radius * down[2] / n))
+        for k in range(RIM_SEGMENTS):
+            phi = 2.0 * math.pi * k / RIM_SEGMENTS
+            cs, sn = math.cos(phi), math.sin(phi)
+            candidates.append(tuple(c[i] + radius * (cs * e1[i] + sn * e2[i]) for i in range(3)))  # type: ignore[arg-type]
+    return candidates
 
 
-def _interval(lower: float, upper: float) -> LoadInterval:
-    """Outward rounding keeps floating-point evaluation on the conservative side."""
-    return LoadInterval(math.nextafter(lower, -math.inf), math.nextafter(upper, math.inf))
+def _coordinate_reaction_bounds_exact(coordinates: list[Fraction], normal_sum: Fraction) -> tuple[Fraction, Fraction]:
+    """Exact bounds of sum(coordinate_i * normal_i), with normal_i >= 0 and sum(normal_i) <= normal_sum."""
+    return min(Fraction(0), min(coordinates)) * normal_sum, max(Fraction(0), max(coordinates)) * normal_sum
+
+
+def _round_down(value: Fraction) -> float:
+    f = float(value)
+    while Fraction(f) > value:
+        f = math.nextafter(f, -math.inf)
+    return f
+
+
+def _round_up(value: Fraction) -> float:
+    f = float(value)
+    while Fraction(f) < value:
+        f = math.nextafter(f, math.inf)
+    return f
+
+
+def _exact_interval(lower: Fraction, upper: Fraction) -> LoadInterval:
+    """Outward rounding from exact rationals guarantees [lower, upper] is contained in the returned float interval."""
+    return LoadInterval(_round_down(lower), _round_up(upper))
+
+
+def _round_up_sqrt(value: Fraction) -> float:
+    """Smallest float `f >= sqrt(value)` for nonnegative exact rational `value`."""
+    if value <= 0:
+        return 0.0
+    f = math.sqrt(float(value))
+    while Fraction(f) * Fraction(f) < value:
+        f = math.nextafter(f, math.inf)
+    return f
 
 
 def _side(start: str, cut: str, adjacency: dict[str, list[tuple[str, str]]]) -> set[str]:
@@ -317,6 +446,16 @@ def _com_world(i: CompiledInstance) -> Vec:
     return vadd(mv(rot(i.orientation), (c.x, c.y, c.z)), i.position)
 
 
+def _com_world_exact(i: CompiledInstance) -> tuple[Fraction, Fraction, Fraction]:
+    c = i.properties.center_of_mass
+    offset = mv(rot(i.orientation), (c.x, c.y, c.z))
+    return (
+        Fraction(i.position[0]) + Fraction(offset[0]),
+        Fraction(i.position[1]) + Fraction(offset[1]),
+        Fraction(i.position[2]) + Fraction(offset[2]),
+    )
+
+
 def _snap_world(tree: BodyTree, inst: CompiledInstance, snap_id: str) -> tuple[Vec, tuple[float, float, float, float]]:
     """World position and orientation `(w, x, y, z)` of a snap point (as the compiler places joints, `bodytree.py`)."""
     design_inst = next(i for i in tree.design.instances if i.id == inst.instance)
@@ -324,6 +463,20 @@ def _snap_world(tree: BodyTree, inst: CompiledInstance, snap_id: str) -> tuple[V
     snap = next(s for s in part.snap_points if s.id == snap_id)
     values = {p.name: p.default.value for p in part.parameters} | {p.name: p.value for p in design_inst.parameters}
     return vadd(mv(rot(inst.orientation), snap.position.evaluate(values)), inst.position), qmul(inst.orientation, quat_of(snap.orientation))
+
+
+def _snap_world_exact(tree: BodyTree, inst: CompiledInstance, snap_id: str) -> tuple[Fraction, Fraction, Fraction]:
+    """World snap position with exact rational addition of instance pose and rotated local snap offset."""
+    design_inst = next(i for i in tree.design.instances if i.id == inst.instance)
+    part = next(p for p in tree.design.parts if p.id == inst.part)
+    snap = next(s for s in part.snap_points if s.id == snap_id)
+    values = {p.name: p.default.value for p in part.parameters} | {p.name: p.value for p in design_inst.parameters}
+    offset = mv(rot(inst.orientation), snap.position.evaluate(values))
+    return (
+        Fraction(inst.position[0]) + Fraction(offset[0]),
+        Fraction(inst.position[1]) + Fraction(offset[1]),
+        Fraction(inst.position[2]) + Fraction(offset[2]),
+    )
 
 
 def _cross(a: Vec, b: Vec) -> Vec:

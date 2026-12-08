@@ -8,10 +8,11 @@ densities, poses and declared thresholds are fixtures chosen by the test (`ì‚¬ìš
 
 from __future__ import annotations
 
+from fractions import Fraction
 import math
 
 import pytest
-from test_body_tree import SRC, box, instance, joint, part, project, q, snap
+from test_body_tree import MATERIAL, SRC, box, instance, joint, part, project, q, snap
 from test_break_threshold import length, material
 
 from kinetra_core import JointKind, Project
@@ -51,10 +52,12 @@ def newton(value):
     return q(value, "N")
 
 
-def grounded_pair(kind="fixed"):
-    """Two 8 kg, 0.2 m cubes side by side, joined at (0.1, 0, 0.1), each with a 0.2 m square ground patch."""
-    parts = [part("cube", [box("c", 0.2, 0.2, 0.2)], [snap("px", (0.1, 0, 0)), snap("nx", (-0.1, 0, 0))])]
-    instances = [instance("l", "cube", (0, 0, 0.1)), instance("r", "cube", (0.2, 0, 0.1))]
+def grounded_pair(kind="fixed", offset=(0.0, 0.0), size=0.2):
+    """Two equal cubes side by side resting on z = 0, joined at their shared x face."""
+    half = size / 2.0
+    ox, oy = offset
+    parts = [part("cube", [box("c", size, size, size)], [snap("px", (half, 0, 0)), snap("nx", (-half, 0, 0))])]
+    instances = [instance("l", "cube", (ox, oy, half)), instance("r", "cube", (ox + size, oy, half))]
     axis = (0, 1, 0) if kind == "hinge" else None
     return project(parts, instances, [joint("weld", kind, ("l", "px"), ("r", "nx"), axis=axis)])
 
@@ -168,8 +171,9 @@ def test_static_load_indeterminate_intervals_match_hand_reaction_bounds():
     # Hand calculation for grounded_pair: m_a = m_b = 8 kg, W = 16g, p = (0.1, 0, 0.1), and the b-side
     # contact coordinates relative to p are dx = {0, 0.2}, dy = {-0.1, 0.1}, dz = -0.1. The global normal
     # sum on b lies in [0, W], so F_z = R_b,z - 8g lies in [-8g, 8g]. Each tangent component is bounded by
-    # mu W, where mu is the smaller of default geom friction 1 and Earth ground friction.
-    mu = load_body("earth").ground_friction.value.value
+    # mu W, where mu = min(Material.friction = 0.5, Earth ground friction) = 0.5.
+    mu = min(MATERIAL["friction"]["value"], load_body("earth").ground_friction.value.value)
+    assert mu == 0.5
     s = static_loads(build_body_tree(grounded_pair()))
     weld = s.joint("weld")
     assert s.tolerance == 1e-6  # numerical placement/contact tolerance [m], not a force tolerance
@@ -197,6 +201,64 @@ def test_static_load_indeterminate_intervals_match_hand_reaction_bounds():
     assert hinge.axis_load is None
     assert hinge.axis_load_interval.lower == pytest.approx(my.lower, rel=1e-12)
     assert hinge.axis_load_interval.upper == pytest.approx(my.upper, rel=1e-12)
+
+
+def test_static_load_indeterminate_intervals_stay_conservative_under_large_world_translation():
+    # Exact rational hand bounds for two 0.25 m cubes (m_a = m_b = 15.625 kg, W = 31.25 g, mu = 0.5):
+    # dx = {0, 0.25}, dy = {-0.125, 0.125}, dz = -0.125, (c_b - p) = (0.125, 0, 0).
+    # Translating the entire design by large world offsets must stay translation-invariant and never lose
+    # conservative inclusion via world-coordinate cancellation or intermediate float rounding.
+    g_q = Fraction(G_EARTH)
+    mu_q = Fraction(1, 2)
+    m_b_q = Fraction(125, 8)
+    w_q = 2 * m_b_q * g_q
+    t_q = mu_q * w_q
+    expected_force = (
+        (-t_q, t_q),
+        (-t_q, t_q),
+        (-m_b_q * g_q, w_q - m_b_q * g_q),
+    )
+    expected_moment = (
+        (-Fraction(1, 8) * w_q - Fraction(1, 8) * t_q, Fraction(1, 8) * w_q + Fraction(1, 8) * t_q),
+        (-Fraction(1, 4) * w_q + Fraction(1, 8) * m_b_q * g_q - Fraction(1, 8) * t_q,
+         Fraction(1, 8) * m_b_q * g_q + Fraction(1, 8) * t_q),
+        (-Fraction(3, 8) * t_q, Fraction(3, 8) * t_q),
+    )
+    expected_load_sq = 2 * t_q * t_q + (m_b_q * g_q) ** 2
+
+    baseline = static_loads(build_body_tree(grounded_pair("hinge", offset=(0.0, 0.0), size=0.25))).joint("weld")
+    for offset in ((0.0, 0.0), (0.0, 1.0e6), (1.0e6, 1.0e6), (float(2**30), float(2**30))):
+        shifted = static_loads(build_body_tree(grounded_pair("hinge", offset=offset, size=0.25))).joint("weld")
+        assert shifted.force_interval == baseline.force_interval
+        assert shifted.moment_interval == baseline.moment_interval
+        assert shifted.load_interval == baseline.load_interval
+        assert shifted.axis_load_interval == baseline.axis_load_interval
+        for iv, (lo_q, hi_q) in zip(shifted.force_interval, expected_force):
+            assert Fraction(iv.lower) <= lo_q and Fraction(iv.upper) >= hi_q
+        for iv, (lo_q, hi_q) in zip(shifted.moment_interval, expected_moment):
+            assert Fraction(iv.lower) <= lo_q and Fraction(iv.upper) >= hi_q
+        assert shifted.load_interval.lower == 0.0
+        assert Fraction(shifted.load_interval.upper) ** 2 >= expected_load_sq
+        assert Fraction(shifted.axis_load_interval.lower) <= expected_moment[1][0]
+        assert Fraction(shifted.axis_load_interval.upper) >= expected_moment[1][1]
+
+    # Also verify non-dyadic 0.2 m cubes translated in y (exact spacing in x preserved, large y cancellation).
+    # Exact hand bounds for float-represented 0.2 m cubes: m_b = 0.2^3 * 1000, dx = {0, 0.2}, dy = {-0.1, 0.1}, dz = -0.1.
+    m02_q = Fraction(0.2**3 * RHO)
+    w02_q = 2 * m02_q * g_q
+    t02_q = mu_q * w02_q
+    h02_q = Fraction(0.1)
+    s02_q = Fraction(0.2)
+    expected_m_02 = (
+        (-h02_q * w02_q - h02_q * t02_q, h02_q * w02_q + h02_q * t02_q),
+        (-s02_q * w02_q + h02_q * m02_q * g_q - h02_q * t02_q, h02_q * m02_q * g_q + h02_q * t02_q),
+        (-(s02_q + h02_q) * t02_q, (s02_q + h02_q) * t02_q),
+    )
+    shifted_y = static_loads(build_body_tree(grounded_pair("fixed", offset=(0.0, 1.0e9), size=0.2))).joint("weld")
+    base_02 = static_loads(build_body_tree(grounded_pair("fixed", offset=(0.0, 0.0), size=0.2))).joint("weld")
+    assert shifted_y.moment_interval == base_02.moment_interval
+    for iv, (lo_q, hi_q) in zip(shifted_y.moment_interval, expected_m_02):
+        assert Fraction(iv.lower) <= lo_q and Fraction(iv.upper) >= hi_q
 
 
 def test_static_load_says_when_the_design_is_not_at_rest():
