@@ -38,6 +38,8 @@ import {
 } from "./contract.ts";
 
 /** Explicit visual-only label required on wave renderer outputs (`FL-04a`). */
+export const DEFAULT_WAVE_PHASE_SPEED_RAD_PER_SEC = 3.6;
+
 export const WATER_WAVE_VISUAL_ONLY_LABEL = VISUAL_WAVES_MODEL_LABEL;
 
 /** Exact non-dismissible FL-04a viewport notice when waves are enabled. */
@@ -226,7 +228,7 @@ export const DEFAULT_WAVE_COMPONENTS: readonly WaveComponentSpec[] = Object.free
     wavelengthM: 1.25,
     amplitudeM: 0.012,
     steepness: 0.2,
-    phaseSpeedRadPerSec: 3.7,
+    phaseSpeedRadPerSec: DEFAULT_WAVE_PHASE_SPEED_RAD_PER_SEC,
     phaseOffsetRad: 2.4,
   }),
 ]);
