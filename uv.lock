@@ -9,6 +9,7 @@ resolution-markers = [
 [manifest]
 members = [
     "kinetra",
+    "kinetra-bench",
     "kinetra-core",
     "kinetra-engine",
     "kinetra-judge",
@@ -802,6 +803,7 @@ name = "kinetra"
 version = "0.0.0"
 source = { virtual = "." }
 dependencies = [
+    { name = "kinetra-bench" },
     { name = "kinetra-core" },
     { name = "kinetra-engine" },
     { name = "kinetra-judge" },
@@ -816,6 +818,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
+    { name = "kinetra-bench", editable = "packages/bench" },
     { name = "kinetra-core", editable = "packages/core" },
     { name = "kinetra-engine", editable = "packages/engine" },
     { name = "kinetra-judge", editable = "packages/judge" },
@@ -826,6 +829,26 @@ dev = [
     { name = "jsonschema", specifier = ">=4.26" },
     { name = "pytest", specifier = ">=8" },
     { name = "pyyaml", specifier = ">=6" },
+]
+
+[[package]]
+name = "kinetra-bench"
+version = "0.0.0"
+source = { editable = "packages/bench" }
+dependencies = [
+    { name = "kinetra-core" },
+    { name = "kinetra-judge" },
+    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
+    { name = "numpy", version = "2.5.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
+    { name = "pydantic" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "kinetra-core", editable = "packages/core" },
+    { name = "kinetra-judge", editable = "packages/judge" },
+    { name = "numpy", specifier = ">=2.4" },
+    { name = "pydantic", specifier = ">=2.14,<3" },
 ]
 
 [[package]]
