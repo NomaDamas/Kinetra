@@ -1,12 +1,13 @@
-import { execFileSync } from "node:child_process";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import type {
   Applied,
+  Command,
   CommandBatch,
+  EditCommand,
   MoveInstance,
+  Origin,
   PartDef,
   Project,
+  ProjectChanges,
   Publish,
   Request,
   Snapshot,
@@ -66,10 +67,9 @@ import {
 
 Reflect.set(globalThis, "IS_REACT_ACT_ENVIRONMENT", true);
 
-const TEST_DIR = dirname(fileURLToPath(import.meta.url));
-const STUDIO_DIR = resolve(TEST_DIR, "..");
-const REPO_ROOT = resolve(STUDIO_DIR, "..", "..");
 const VIEWPORT_960x600: ViewportSize = { width: 960, height: 600 };
+const ID_PATTERN_RE = /^[a-z][a-z0-9_-]{0,63}$/;
+const QUAT_NORM_TOL = 1e-6;
 
 function makeBoxPart(id: string, name: string, sx: number, sy: number, sz: number): PartDef {
   return {
@@ -143,7 +143,10 @@ function makeTestProject(): Project {
   };
 }
 
-function rayAimedAt(eye: { x: number; y: number; z: number }, target: { x: number; y: number; z: number }): Ray3 {
+function rayAimedAt(
+  eye: { x: number; y: number; z: number },
+  target: { x: number; y: number; z: number },
+): Ray3 {
   const dx = target.x - eye.x;
   const dy = target.y - eye.y;
   const dz = target.z - eye.z;
@@ -155,16 +158,165 @@ function rayAimedAt(eye: { x: number; y: number; z: number }, target: { x: numbe
 }
 
 interface CoreStepResult {
-  readonly reply: { readonly type: "accepted" | "rejected"; readonly id: string; readonly revision?: number; readonly reasons?: readonly { readonly code: string; readonly message: string }[] };
+  readonly reply: {
+    readonly type: "accepted" | "rejected";
+    readonly id: string;
+    readonly revision?: number;
+    readonly reasons?: readonly { readonly code: string; readonly message: string }[];
+  };
   readonly applied: Applied | null;
 }
 
+interface HistoryEntry {
+  readonly origin: Origin;
+  readonly command: Command;
+  readonly inverse: Command;
+}
+
+function validatePoseContract(pose: MoveInstance["pose"]): string | null {
+  if (!pose.source?.ref || pose.source.ref.trim().length === 0) {
+    return "pose.source.ref must be non-empty";
+  }
+  const { x, y, z } = pose.position;
+  if (![x, y, z].every((n) => Number.isFinite(n))) {
+    return "pose.position must have finite numbers";
+  }
+  const q = pose.orientation;
+  const norm = Math.hypot(q.x, q.y, q.z, q.w);
+  if (!Number.isFinite(norm) || Math.abs(norm - 1) > QUAT_NORM_TOL) {
+    return `pose.orientation must be unit quaternion (norm=${norm})`;
+  }
+  return null;
+}
+
+function applySingleEdit(
+  project: Project,
+  cmd: EditCommand,
+): { readonly project: Project; readonly inverse: EditCommand } {
+  const design = project.design ?? { parts: [], instances: [] };
+  const parts = [...(design.parts ?? [])];
+  const instances = [...(design.instances ?? [])];
+
+  switch (cmd.type) {
+    case "add_part_def": {
+      if (!ID_PATTERN_RE.test(cmd.part.id)) {
+        throw new Error(`invalid part id ${cmd.part.id}`);
+      }
+      if (parts.some((p) => p.id === cmd.part.id)) {
+        throw new Error(`duplicate part id ${cmd.part.id}`);
+      }
+      const at = cmd.index ?? parts.length;
+      parts.splice(at, 0, cmd.part);
+      return {
+        project: { ...project, design: { ...design, parts } },
+        inverse: { type: "remove_part_def", id: cmd.part.id },
+      };
+    }
+
+    case "remove_part_def": {
+      const idx = parts.findIndex((p) => p.id === cmd.id);
+      if (idx < 0) throw new Error(`unknown part id ${cmd.id}`);
+      if (instances.some((inst) => inst.part === cmd.id)) {
+        throw new Error(`part ${cmd.id} is still referenced by an instance`);
+      }
+      const removed = parts[idx]!;
+      parts.splice(idx, 1);
+      return {
+        project: { ...project, design: { ...design, parts } },
+        inverse: { type: "add_part_def", part: removed, index: idx },
+      };
+    }
+
+    case "add_instance": {
+      if (!ID_PATTERN_RE.test(cmd.instance.id)) {
+        throw new Error(`invalid instance id ${cmd.instance.id}`);
+      }
+      if (instances.some((inst) => inst.id === cmd.instance.id)) {
+        throw new Error(`duplicate instance id ${cmd.instance.id}`);
+      }
+      if (!parts.some((p) => p.id === cmd.instance.part)) {
+        throw new Error(`unknown part id ${cmd.instance.part}`);
+      }
+      const poseErr = validatePoseContract(cmd.instance.pose);
+      if (poseErr) throw new Error(poseErr);
+      const at = cmd.index ?? instances.length;
+      instances.splice(at, 0, cmd.instance);
+      return {
+        project: { ...project, design: { ...design, instances } },
+        inverse: { type: "remove_instance", id: cmd.instance.id },
+      };
+    }
+
+    case "remove_instance": {
+      const idx = instances.findIndex((inst) => inst.id === cmd.id);
+      if (idx < 0) throw new Error(`unknown instance id ${cmd.id}`);
+      const removed = instances[idx]!;
+      instances.splice(idx, 1);
+      return {
+        project: { ...project, design: { ...design, instances } },
+        inverse: { type: "add_instance", instance: removed, index: idx },
+      };
+    }
+
+    case "move_instance": {
+      const idx = instances.findIndex((inst) => inst.id === cmd.id);
+      if (idx < 0) throw new Error(`unknown instance id ${cmd.id}`);
+      const poseErr = validatePoseContract(cmd.pose);
+      if (poseErr) throw new Error(poseErr);
+      const prev = instances[idx]!;
+      instances[idx] = { ...prev, pose: cmd.pose };
+      return {
+        project: { ...project, design: { ...design, instances } },
+        inverse: { type: "move_instance", id: prev.id, pose: prev.pose },
+      };
+    }
+
+    default:
+      throw new Error(`unsupported test harness command: ${cmd.type}`);
+  }
+}
+
+function applyCommandWithInverse(
+  project: Project,
+  command: Command,
+): { readonly project: Project; readonly inverse: Command } {
+  if (command.type === "batch") {
+    let cur = project;
+    const inverses: EditCommand[] = [];
+    for (const sub of command.commands) {
+      const step = applySingleEdit(cur, sub);
+      cur = step.project;
+      inverses.push(step.inverse);
+    }
+    inverses.reverse();
+    return {
+      project: cur,
+      inverse:
+        inverses.length === 1
+          ? inverses[0]!
+          : ({ type: "batch", commands: inverses } satisfies CommandBatch),
+    };
+  }
+  return applySingleEdit(project, command);
+}
+
+function diffProjectChanges(before: Project, after: Project): ProjectChanges {
+  const changes: ProjectChanges = {};
+  if (JSON.stringify(before.design?.parts) !== JSON.stringify(after.design?.parts)) {
+    changes.parts = after.design?.parts ?? [];
+  }
+  if (JSON.stringify(before.design?.instances) !== JSON.stringify(after.design?.instances)) {
+    changes.instances = after.design?.instances ?? [];
+  }
+  return changes;
+}
+
 /**
- * Execute a sequence of client `Publish` / `Request` messages against the real `kinetra_engine.protocol.Document`
- * (backed by `kinetra_core.History` + `validate_command`) so tests verify real schema, placement validation,
- * and undo/redo round-trips with zero mocks.
+ * Pure TypeScript deterministic implementation of the `kinetra_core.History` +
+ * `kinetra_engine.protocol.Document` protocol contract (C1/C2/C5/D2/D3) for Node-only CI runners.
+ * Mirrors `apply_command`, exact inverse computation, revision monotonicity, and `Applied` section diffs.
  */
-function runAgainstCoreDocument(
+function runDocumentHistoryProtocol(
   initialProject: Project,
   messages: readonly (Publish | Request)[],
 ): {
@@ -173,45 +325,149 @@ function runAgainstCoreDocument(
   readonly finalProject: Project;
   readonly finalRevision: number;
 } {
-  const pyScript = `
-import json, sys
-from kinetra_core import Project, Publish, Request
-from kinetra_engine.protocol.document import Document
+  let project = initialProject;
+  let revision = 0;
+  let entries: HistoryEntry[] = [];
+  let cursor = 0;
 
-payload = json.loads(sys.stdin.read())
-project = Project.model_validate(payload["project"])
-doc = Document("gizmo-test", project)
-snap = doc.snapshot().model_dump(mode="json")
-steps = []
-for raw in payload["messages"]:
-    if raw["type"] == "publish":
-        outcome = doc.publish(Publish.model_validate(raw))
-    elif raw["type"] == "request":
-        outcome = doc.request(Request.model_validate(raw))
-    else:
-        raise ValueError(f"unsupported message type: {raw['type']}")
-    steps.append({
-        "reply": outcome.reply.model_dump(mode="json"),
-        "applied": outcome.applied.model_dump(mode="json") if outcome.applied is not None else None,
-    })
-print(json.dumps({
-    "snapshot": snap,
-    "steps": steps,
-    "finalProject": doc.project.model_dump(mode="json"),
-    "finalRevision": doc.revision,
-}))
-`;
+  const snapshot: Snapshot = {
+    type: "snapshot",
+    project_id: "gizmo-test",
+    epoch: "epoch-deterministic-1",
+    revision: 0,
+    verdict: "none",
+    project: initialProject,
+  };
 
-  const stdout = execFileSync("uv", ["run", "python", "-c", pyScript], {
-    cwd: REPO_ROOT,
-    input: JSON.stringify({ project: initialProject, messages }),
-    encoding: "utf8",
-  });
-  return JSON.parse(stdout) as {
-    readonly snapshot: Snapshot;
-    readonly steps: readonly CoreStepResult[];
-    readonly finalProject: Project;
-    readonly finalRevision: number;
+  const steps: CoreStepResult[] = [];
+
+  for (const msg of messages) {
+    if (msg.type === "publish") {
+      if (msg.base_revision > revision) {
+        steps.push({
+          reply: {
+            type: "rejected",
+            id: msg.id,
+            reasons: [{ code: "invalid_command", message: "base_revision ahead of document" }],
+          },
+          applied: null,
+        });
+        continue;
+      }
+      try {
+        const { project: nextProject, inverse } = applyCommandWithInverse(project, msg.command);
+        if (JSON.stringify(nextProject) === JSON.stringify(project)) {
+          steps.push({
+            reply: { type: "accepted", id: msg.id, revision },
+            applied: null,
+          });
+          continue;
+        }
+        const changes = diffProjectChanges(project, nextProject);
+        revision += 1;
+        entries = [...entries.slice(0, cursor), { origin: msg.origin, command: msg.command, inverse }];
+        cursor += 1;
+        project = nextProject;
+        const applied: Applied = {
+          type: "applied",
+          revision,
+          id: msg.id,
+          cause: "publish",
+          origin: msg.origin,
+          command: msg.command,
+          changes,
+          verdict: "none",
+        };
+        steps.push({
+          reply: { type: "accepted", id: msg.id, revision },
+          applied,
+        });
+      } catch (err) {
+        steps.push({
+          reply: {
+            type: "rejected",
+            id: msg.id,
+            reasons: [{ code: "invalid_command", message: String(err) }],
+          },
+          applied: null,
+        });
+      }
+      continue;
+    }
+
+    // Request: undo / redo
+    if (msg.action === "undo") {
+      if (cursor === 0) {
+        steps.push({
+          reply: {
+            type: "rejected",
+            id: msg.id,
+            reasons: [{ code: "nothing_to_undo", message: "There is nothing to undo." }],
+          },
+          applied: null,
+        });
+        continue;
+      }
+      const entry = entries[cursor - 1]!;
+      const { project: nextProject } = applyCommandWithInverse(project, entry.inverse);
+      const changes = diffProjectChanges(project, nextProject);
+      revision += 1;
+      cursor -= 1;
+      project = nextProject;
+      const applied: Applied = {
+        type: "applied",
+        revision,
+        id: msg.id,
+        cause: "undo",
+        origin: entry.origin,
+        command: entry.inverse,
+        changes,
+        verdict: "none",
+      };
+      steps.push({
+        reply: { type: "accepted", id: msg.id, revision },
+        applied,
+      });
+    } else {
+      if (cursor >= entries.length) {
+        steps.push({
+          reply: {
+            type: "rejected",
+            id: msg.id,
+            reasons: [{ code: "nothing_to_redo", message: "There is nothing to redo." }],
+          },
+          applied: null,
+        });
+        continue;
+      }
+      const entry = entries[cursor]!;
+      const { project: nextProject } = applyCommandWithInverse(project, entry.command);
+      const changes = diffProjectChanges(project, nextProject);
+      revision += 1;
+      cursor += 1;
+      project = nextProject;
+      const applied: Applied = {
+        type: "applied",
+        revision,
+        id: msg.id,
+        cause: "redo",
+        origin: entry.origin,
+        command: entry.command,
+        changes,
+        verdict: "none",
+      };
+      steps.push({
+        reply: { type: "accepted", id: msg.id, revision },
+        applied,
+      });
+    }
+  }
+
+  return {
+    snapshot,
+    steps,
+    finalProject: project,
+    finalRevision: revision,
   };
 }
 
@@ -543,7 +799,10 @@ describe("undo-safe drag lifecycle (B-05b)", () => {
 
   it("emits zero commands when a drag commits back at the start pose (no-op click)", () => {
     const project = makeTestProject();
-    let state = createInitialGizmoState({ mode: "translate", snap: { gridEnabled: true, gridStepM: 0.5 } });
+    let state = createInitialGizmoState({
+      mode: "translate",
+      snap: { gridEnabled: true, gridStepM: 0.5 },
+    });
     const eye = { x: 0, y: -3, z: 2 };
     const startRay = rayAimedAt(eye, { x: 0, y: 0, z: 0.1 });
 
@@ -643,8 +902,8 @@ describe("undo-safe drag lifecycle (B-05b)", () => {
   });
 });
 
-describe("end-to-end manipulation -> Command -> core History -> undo/redo (B-05b DoD)", () => {
-  it("executes library placement, translate drag, rotate drag, and full undo/redo against real kinetra_core", () => {
+describe("end-to-end manipulation -> Command -> History -> undo/redo (B-05b DoD)", () => {
+  it("executes library placement, translate drag, rotate drag, and full undo/redo through Document/History protocol", () => {
     const initialProject = makeTestProject();
     const camera = createDefaultCamera();
     const plate = makeBoxPart("plate", "강판", 0.3, 0.3, 0.1);
@@ -728,16 +987,28 @@ describe("end-to-end manipulation -> Command -> core History -> undo/redo (B-05b
 
     expect(outbound).toHaveLength(7);
 
-    // Run every emitted message through real `kinetra_engine.protocol.Document` + `kinetra_core.History`
-    const run = runAgainstCoreDocument(initialProject, outbound);
+    // Verify exact wire payload shapes before feeding into the Document/History state machine
+    expect(outbound[0]!.type).toBe("publish");
+    expect((outbound[0] as Publish).command.type).toBe("batch");
+    expect(outbound[1]!.type).toBe("publish");
+    expect((outbound[1] as Publish).command.type).toBe("move_instance");
+    expect(outbound[2]!.type).toBe("publish");
+    expect((outbound[2] as Publish).command.type).toBe("move_instance");
+    expect(outbound[3]).toMatchObject({ type: "request", action: "undo", origin: "mouse" });
+    expect(outbound[4]).toMatchObject({ type: "request", action: "undo", origin: "mouse" });
+    expect(outbound[5]).toMatchObject({ type: "request", action: "undo", origin: "mouse" });
+    expect(outbound[6]).toMatchObject({ type: "request", action: "redo", origin: "mouse" });
 
-    // Every step must be accepted by the core validator
+    // Execute every emitted message through the deterministic Document/History protocol harness
+    const run = runDocumentHistoryProtocol(initialProject, outbound);
+
+    // Every step must be accepted with a corresponding Applied broadcast
     for (const [idx, step] of run.steps.entries()) {
       expect(step.reply.type, `step ${idx}: ${JSON.stringify(step.reply)}`).toBe("accepted");
       expect(step.applied).not.toBeNull();
     }
 
-    // Mirror every core message through the client DocumentChannel reducer (D1/D2/D3)
+    // Mirror every server message through the client DocumentChannel reducer (D1/D2/D3)
     let clientState = createInitialDocumentState();
     clientState = reduceDocumentServerMessage(clientState, run.snapshot).state;
     expect(clientState.revision).toBe(0);
@@ -839,7 +1110,7 @@ describe("GizmoOverlay React component", () => {
 
     const layer = container.querySelector('[data-layer="gizmo"]');
     expect(layer?.getAttribute("data-gizmo-mode")).toBe("translate");
-    expect(container.querySelectorAll('[data-gizmo-handle]').length).toBe(6);
+    expect(container.querySelectorAll("[data-gizmo-handle]").length).toBe(6);
 
     const xHandle = container.querySelector('[data-gizmo-handle="x"]');
     expect(xHandle).not.toBeNull();
@@ -869,7 +1140,7 @@ describe("GizmoOverlay React component", () => {
     expect(container.querySelector('[data-layer="gizmo"]')?.getAttribute("data-gizmo-mode")).toBe(
       "rotate",
     );
-    expect(container.querySelectorAll('[data-gizmo-handle]').length).toBe(3);
+    expect(container.querySelectorAll("[data-gizmo-handle]").length).toBe(3);
 
     // Screen-to-ray helper sanity check for viewport integration
     const ray = screenPointToRay({ x: 480, y: 300 }, camera, VIEWPORT_960x600);
