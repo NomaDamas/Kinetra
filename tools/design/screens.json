@@ -1,0 +1,70 @@
+{
+  "_trial": {
+    "pairs": [
+      {
+        "name": "b-value-badges",
+        "approved": { "url": "design/exports/design-system/index.html", "selector": "#valuebadges" },
+        "implemented": { "url": "design/exports/design-system/index.html", "selector": "#valuebadges" }
+      },
+      {
+        "name": "c-evidence",
+        "approved": { "url": "design/exports/design-system/index.html", "selector": "#evidence" },
+        "implemented": { "url": "design/exports/design-system/index.html", "selector": "#evidence" }
+      }
+    ]
+  },
+  "_trial-shifted": {
+    "pairs": [
+      {
+        "name": "b-value-badges",
+        "approved": { "url": "design/exports/design-system/index.html", "selector": "#valuebadges" },
+        "implemented": {
+          "url": "design/exports/design-system/index.html",
+          "selector": "#valuebadges",
+          "css": "#valuebadges > :first-child { position: relative; left: 6px; top: 4px; }"
+        }
+      }
+    ]
+  },
+  "sc-01": {
+    "viewport": { "width": 1440, "height": 900 },
+    "pairs": [
+      {
+        "name": "s1-default",
+        "approved": {
+          "url": "design/exports/sc-01/index.html",
+          "selector": "#main [data-screen]",
+          "css": ".kin-board-scroll{overflow:visible}"
+        },
+        "implemented": {
+          "url": "apps/studio/dist/preview.html",
+          "selector": "#s1 [data-screen]"
+        }
+      },
+      {
+        "name": "s4-judge-empty",
+        "approved": {
+          "url": "design/exports/sc-01/index.html",
+          "selector": "#s4 [data-screen]",
+          "css": ".kin-board-scroll{overflow:visible}"
+        },
+        "implemented": {
+          "url": "apps/studio/dist/preview.html",
+          "selector": "#s4 [data-screen]"
+        }
+      },
+      {
+        "name": "s8-planet-switch",
+        "approved": {
+          "url": "design/exports/sc-01/index.html",
+          "selector": "#s8 [data-screen]",
+          "css": ".kin-board-scroll{overflow:visible}"
+        },
+        "implemented": {
+          "url": "apps/studio/dist/preview.html",
+          "selector": "#s8 [data-screen]"
+        }
+      }
+    ]
+  }
+}

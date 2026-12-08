@@ -1,0 +1,45 @@
+export {
+  ADDED_MASS_APPROX_LABEL,
+  BUOYANCY_APPROX_LABEL,
+  buildFluidLabelsSummary,
+  buildPhysicalWaterPayload,
+  formatWaterDensity,
+  formatWaterMeters,
+  normalizeWaterBody,
+  resolveLiquidInfo,
+  validateWaterVerdictCardText,
+  VISUAL_WAVES_HONESTY_NOTICE,
+  VISUAL_WAVES_MODEL_LABEL,
+  WATER_DRAG_APPROX_LABEL,
+  WATER_OUT_OF_MODEL_HEADING,
+  WATER_OUT_OF_MODEL_ITEMS,
+  waterHorizontalCornersWorld,
+  waterLocalToWorld,
+  type FluidLabelOptions,
+  type FluidLabelsSummary,
+  type FluidModelLabelEntry,
+  type FluidModelLabelKind,
+  type FluidVerdictCardValidation,
+  type NormalizedWaterBody,
+  type ResolvedLiquidInfo,
+  type VisualWaveOptions,
+  type WaterBodySpec,
+  type WaterOutOfModelItem,
+} from "./contract.ts";
+
+export {
+  projectWaterSurface,
+  WaterSurfaceOverlay,
+  type ProjectedWaterPillar,
+  type ProjectedWaterSurface,
+  type ProjectedWaveLine,
+  type WaterSurfaceOverlayProps,
+} from "./WaterSurfaceOverlay.tsx";
+
+export {
+  FluidLabelsPanel,
+  FluidVerdictOutOfModelSection,
+  type DensityBadgeInspection,
+  type FluidLabelsPanelProps,
+  type FluidVerdictOutOfModelSectionProps,
+} from "./FluidLabelsPanel.tsx";

@@ -1,0 +1,46 @@
+{
+  "id": "seawater",
+  "name": "Seawater",
+  "density": {
+    "value": 1026.021,
+    "unit": "kg/m^3",
+    "badge": "cite",
+    "source": {
+      "ref": "ITTC Recommended Procedures and Guidelines 7.5-02-01-03 (Rev. 03, 2024), Fresh Water and Seawater Properties, accessed 2026-12-08. Standard seawater at full-scale sea reference t = 15 C (288.15 K, ITS-90), p = 0.101325 MPa, S_A = 35.16504 +/- 0.007 g/kg (S_P = 35), computed from TEOS-10 (IOC et al. 2010). Printed 1026.0210 kg/m^3 (d rho/dt = -0.2195 kg/(m^3*C); equation U95 = 8 ppm; at 20 C: 1024.8103 kg/m^3). Uniform constant; spatial T/S variation not modelled.",
+      "locator": "Section 3.1, Table 3 (p. 10), row t = 15 C, Density",
+      "url": "https://www.ittc.info/media/11764/75-02-01-03.pdf"
+    }
+  },
+  "dynamic_viscosity": {
+    "value": 0.00122,
+    "unit": "Pa*s",
+    "badge": "cite",
+    "source": {
+      "ref": "ITTC Recommended Procedures and Guidelines 7.5-02-01-03 (Rev. 03, 2024), Fresh Water and Seawater Properties, accessed 2026-12-08. Standard seawater at full-scale sea reference t = 15 C (288.15 K, ITS-90), p = 0.101325 MPa, S_A = 35.16504 +/- 0.007 g/kg (S_P = 35), from Sharqawy et al. (2010) eq. (5). Printed 0.001220 Pa*s (d mu/dt = -3.170e-5 Pa*s/C; equation U95 = 1.5%; at 20 C: 0.001077 Pa*s). Uniform constant; spatial T/S variation not modelled.",
+      "locator": "Section 3.1, Table 3 (p. 10), row t = 15 C, Viscos",
+      "url": "https://www.ittc.info/media/11764/75-02-01-03.pdf"
+    }
+  },
+  "reference_temperature": {
+    "value": 288.15,
+    "unit": "K",
+    "badge": "cite",
+    "source": {
+      "ref": "ITTC Recommended Procedures and Guidelines 7.5-02-01-03 (Rev. 03, 2024), Fresh Water and Seawater Properties, accessed 2026-12-08. Standard full-scale at-sea reference temperature for seawater properties: t = 15 C (ITS-90) = 288.15 K (exact ITS-90 conversion T = t + 273.15 K).",
+      "locator": "Section 3.3.1 (p. 14) and Section 4 Summary (p. 14)",
+      "url": "https://www.ittc.info/media/11764/75-02-01-03.pdf"
+    }
+  },
+  "reference_pressure": {
+    "value": 101325.0,
+    "unit": "Pa",
+    "badge": "cite",
+    "source": {
+      "ref": "ITTC Recommended Procedures and Guidelines 7.5-02-01-03 (Rev. 03, 2024), Fresh Water and Seawater Properties, accessed 2026-12-08. Standard atmospheric reference pressure 0.101325 MPa = 101325 Pa.",
+      "locator": "Section 1 Introduction (p. 3) and Section 3.1 (p. 8)",
+      "url": "https://www.ittc.info/media/11764/75-02-01-03.pdf"
+    }
+  },
+  "salinity_g_per_kg": 35.16504,
+  "unverified": []
+}

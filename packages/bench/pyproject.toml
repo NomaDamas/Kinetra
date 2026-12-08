@@ -1,0 +1,18 @@
+[project]
+name = "kinetra-bench"
+version = "0.0.0"
+description = "Abstract simulation defense Physical AI & Hardware-in-the-Loop (HIL) benchmark and leaderboard"
+requires-python = ">=3.11"
+dependencies = [
+    "kinetra-core",
+    "kinetra-judge",
+    "numpy>=2.4",
+    "pydantic>=2.14,<3",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/kinetra_bench"]

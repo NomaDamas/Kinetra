@@ -1,0 +1,502 @@
+{
+  "schema_version": "fl05b-fluid-fixture/1",
+  "fixture_id": "small-boat-earth-sea",
+  "kind": "small_boat",
+  "description": "FL-05b Earth seawater basin propelled small boat regression fixture",
+  "badge": "declared",
+  "source": {
+    "ref": "FL-05b deterministic fluid regression fixture (floating box & propelled small boat on Earth sea basin); geometry and hull density ratio declared for analytic/MuJoCo regression pinning; accessed 2026-12-09",
+    "locator": "packages/engine/src/kinetra_engine/fluid/fixtures.py"
+  },
+  "parameters": {
+    "planet": "earth",
+    "liquid_id": "seawater",
+    "length_m": 1.5,
+    "beam_m": 0.9,
+    "height_m": 0.4,
+    "hull_density_ratio": 0.45,
+    "thrust_n": 240.0,
+    "max_rpm": 3000.0,
+    "propeller_diameter_m": 0.12,
+    "target_x_m": 1.5,
+    "surface_elevation_m": 1.0,
+    "basin_depth_m": 1.0,
+    "timestep_s": 0.002,
+    "duration_s": 6.0
+  },
+  "water_basin": {
+    "id": "small-boat-earth-sea-basin",
+    "liquid_id": "seawater",
+    "x": 15.0,
+    "y": 0.0,
+    "yaw": 0.0,
+    "length": 50.0,
+    "width": 20.0,
+    "surface_elevation": 1.0,
+    "depth": 1.0
+  },
+  "project": {
+    "design": {
+      "materials": [
+        {
+          "id": "small-boat-hull-mat",
+          "name": "FL-05b Marine Composite Hull",
+          "density": {
+            "badge": "declared",
+            "source": {
+              "ref": "FL-05b deterministic fluid regression fixture (floating box & propelled small boat on Earth sea basin); geometry and hull density ratio declared for analytic/MuJoCo regression pinning; accessed 2026-12-09",
+              "locator": "packages/engine/src/kinetra_engine/fluid/fixtures.py",
+              "url": null,
+              "license": null,
+              "declared_by": null,
+              "declared_at": null
+            },
+            "value": 461.70945,
+            "unit": "kg/m^3"
+          },
+          "yield_strength": {
+            "badge": "declared",
+            "source": {
+              "ref": "FL-05b deterministic fluid regression fixture (floating box & propelled small boat on Earth sea basin); geometry and hull density ratio declared for analytic/MuJoCo regression pinning; accessed 2026-12-09",
+              "locator": "packages/engine/src/kinetra_engine/fluid/fixtures.py",
+              "url": null,
+              "license": null,
+              "declared_by": null,
+              "declared_at": null
+            },
+            "value": 35000000.0,
+            "unit": "Pa"
+          },
+          "elastic_modulus": {
+            "badge": "declared",
+            "source": {
+              "ref": "FL-05b deterministic fluid regression fixture (floating box & propelled small boat on Earth sea basin); geometry and hull density ratio declared for analytic/MuJoCo regression pinning; accessed 2026-12-09",
+              "locator": "packages/engine/src/kinetra_engine/fluid/fixtures.py",
+              "url": null,
+              "license": null,
+              "declared_by": null,
+              "declared_at": null
+            },
+            "value": 2500000000.0,
+            "unit": "Pa"
+          },
+          "friction": {
+            "badge": "declared",
+            "source": {
+              "ref": "FL-05b deterministic fluid regression fixture (floating box & propelled small boat on Earth sea basin); geometry and hull density ratio declared for analytic/MuJoCo regression pinning; accessed 2026-12-09",
+              "locator": "packages/engine/src/kinetra_engine/fluid/fixtures.py",
+              "url": null,
+              "license": null,
+              "declared_by": null,
+              "declared_at": null
+            },
+            "value": 0.4,
+            "unit": "1"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "id": "small-boat-hull",
+          "name": "FL-05b Small Propelled Boat",
+          "parameters": [],
+          "snap_points": [
+            {
+              "badge": "declared",
+              "source": {
+                "ref": "FL-05b deterministic fluid regression fixture (floating box & propelled small boat on Earth sea basin); geometry and hull density ratio declared for analytic/MuJoCo regression pinning; accessed 2026-12-09",
+                "locator": "packages/engine/src/kinetra_engine/fluid/fixtures.py",
+                "url": null,
+                "license": null,
+                "declared_by": null,
+                "declared_at": null
+              },
+              "id": "nozzle",
+              "kind": "exhaust",
+              "accepts": [],
+              "position": {
+                "x": {
+                  "offset": -0.75,
+                  "terms": []
+                },
+                "y": {
+                  "offset": 0.0,
+                  "terms": []
+                },
+                "z": {
+                  "offset": 0.0,
+                  "terms": []
+                }
+              },
+              "orientation": {
+                "x": 0.0,
+                "y": -0.7071067811865475,
+                "z": 0.0,
+                "w": 0.7071067811865476
+              }
+            }
+          ],
+          "specs": [
+            {
+              "badge": "declared",
+              "source": {
+                "ref": "FL-05b deterministic fluid regression fixture (floating box & propelled small boat on Earth sea basin); geometry and hull density ratio declared for analytic/MuJoCo regression pinning; accessed 2026-12-09",
+                "locator": "packages/engine/src/kinetra_engine/fluid/fixtures.py",
+                "url": null,
+                "license": null,
+                "declared_by": null,
+                "declared_at": null
+              },
+              "value": 240.0,
+              "unit": "N",
+              "name": "rated_thrust"
+            },
+            {
+              "badge": "declared",
+              "source": {
+                "ref": "FL-05b deterministic fluid regression fixture (floating box & propelled small boat on Earth sea basin); geometry and hull density ratio declared for analytic/MuJoCo regression pinning; accessed 2026-12-09",
+                "locator": "packages/engine/src/kinetra_engine/fluid/fixtures.py",
+                "url": null,
+                "license": null,
+                "declared_by": null,
+                "declared_at": null
+              },
+              "value": 0.01,
+              "unit": "kg/s",
+              "name": "propellant_flow"
+            }
+          ],
+          "shape": {
+            "badge": "declared",
+            "source": {
+              "ref": "FL-05b deterministic fluid regression fixture (floating box & propelled small boat on Earth sea basin); geometry and hull density ratio declared for analytic/MuJoCo regression pinning; accessed 2026-12-09",
+              "locator": "packages/engine/src/kinetra_engine/fluid/fixtures.py",
+              "url": null,
+              "license": null,
+              "declared_by": null,
+              "declared_at": null
+            },
+            "components": [
+              {
+                "id": "hull",
+                "primitive": {
+                  "kind": "box",
+                  "size_x": {
+                    "offset": 1.5,
+                    "terms": []
+                  },
+                  "size_y": {
+                    "offset": 0.9,
+                    "terms": []
+                  },
+                  "size_z": {
+                    "offset": 0.4,
+                    "terms": []
+                  }
+                },
+                "operation": "add",
+                "position": {
+                  "x": {
+                    "offset": 0.0,
+                    "terms": []
+                  },
+                  "y": {
+                    "offset": 0.0,
+                    "terms": []
+                  },
+                  "z": {
+                    "offset": 0.0,
+                    "terms": []
+                  }
+                },
+                "orientation": {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "z": 0.0,
+                  "w": 1.0
+                }
+              }
+            ]
+          },
+          "mass_parameter": null,
+          "role": "thruster",
+          "curves": [
+            {
+              "name": "thrust",
+              "curve": {
+                "badge": "declared",
+                "source": {
+                  "ref": "FL-05b deterministic fluid regression fixture (floating box & propelled small boat on Earth sea basin); geometry and hull density ratio declared for analytic/MuJoCo regression pinning; accessed 2026-12-09",
+                  "locator": "packages/engine/src/kinetra_engine/fluid/fixtures.py",
+                  "url": null,
+                  "license": null,
+                  "declared_by": null,
+                  "declared_at": null
+                },
+                "x_unit": "s",
+                "y_unit": "N",
+                "points": [
+                  {
+                    "x": 0.0,
+                    "y": 240.0
+                  },
+                  {
+                    "x": 15.0,
+                    "y": 240.0
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "instances": [
+        {
+          "id": "boat1",
+          "part": "small-boat-hull",
+          "parameters": [],
+          "material": "small-boat-hull-mat",
+          "pose": {
+            "badge": "declared",
+            "source": {
+              "ref": "FL-05b deterministic fluid regression fixture (floating box & propelled small boat on Earth sea basin); geometry and hull density ratio declared for analytic/MuJoCo regression pinning; accessed 2026-12-09",
+              "locator": "packages/engine/src/kinetra_engine/fluid/fixtures.py",
+              "url": null,
+              "license": null,
+              "declared_by": null,
+              "declared_at": null
+            },
+            "position": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.2
+            },
+            "orientation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 1.0
+            }
+          }
+        }
+      ],
+      "joints": [],
+      "actuators": [
+        {
+          "id": "stern-thruster",
+          "kind": "thruster",
+          "instance": "boat1",
+          "joint": null,
+          "supply": null
+        }
+      ],
+      "schedule": {
+        "entries": [
+          {
+            "badge": "declared",
+            "source": {
+              "ref": "FL-05b deterministic fluid regression fixture (floating box & propelled small boat on Earth sea basin); geometry and hull density ratio declared for analytic/MuJoCo regression pinning; accessed 2026-12-09",
+              "locator": "packages/engine/src/kinetra_engine/fluid/fixtures.py",
+              "url": null,
+              "license": null,
+              "declared_by": null,
+              "declared_at": null
+            },
+            "type": "actuate",
+            "id": "forward-cruise",
+            "actuator": "stern-thruster",
+            "start": 0.0,
+            "end": 15.0,
+            "command": 1.0
+          }
+        ]
+      }
+    },
+    "world": {
+      "planet": "earth",
+      "terrain_props": []
+    },
+    "assumptions": {
+      "assumptions": []
+    }
+  },
+  "goal": {
+    "conditions": [
+      {
+        "kind": "reach",
+        "id": "reach-sea-waypoint",
+        "instance": "boat1",
+        "region": {
+          "min": {
+            "x": 1.5,
+            "y": -5.0,
+            "z": 0.6
+          },
+          "max": {
+            "x": 38.0,
+            "y": 5.0,
+            "z": 1.8
+          }
+        }
+      },
+      {
+        "kind": "no_break",
+        "id": "hull-intact"
+      }
+    ]
+  },
+  "analytic_reference": {
+    "fixture_id": "small-boat-earth-sea",
+    "planet": "earth",
+    "liquid_id": "seawater",
+    "gravity_m_s2": 9.80665,
+    "liquid_density_kg_m3": 1026.021,
+    "hull_density_kg_m3": 461.70945,
+    "hull_density_ratio": 0.45,
+    "mass_kg": 249.32310300000003,
+    "total_volume_m3": 0.54,
+    "waterplane_area_m2": 1.35,
+    "terminal_state": "float",
+    "equilibrium_draft_m": 0.18000000000000002,
+    "freeboard_m": 0.22,
+    "equilibrium_center_z_m": 1.02,
+    "kg_m": 0.2,
+    "kb_m": 0.09000000000000001,
+    "bm_roll_m": 0.37499999999999994,
+    "bm_pitch_m": 1.0416666666666665,
+    "gm_roll_m": 0.26499999999999996,
+    "gm_pitch_m": 0.9316666666666666,
+    "gm_min_m": 0.26499999999999996,
+    "initially_stable": true,
+    "heave_stiffness_n_m": 13583.4689335275,
+    "added_mass_full_kg": 500.03323826647033,
+    "added_mass_eq_kg": 225.0149572199117,
+    "heave_period_no_added_mass_s": 0.8512473699752485,
+    "heave_period_full_added_mass_s": 1.47577012653758,
+    "heave_period_partial_added_mass_s": 1.1741362810852551,
+    "terminal_sink_speed_m_s": null,
+    "propeller_thrust_n": 240.0,
+    "steady_surge_speed_m_s": 1.1331349886863331,
+    "grade": "L0",
+    "model_label": "근사: 부유 정역학(L0 해석 계산, 판정 아님)",
+    "is_verdict": false
+  },
+  "regression_baseline": {
+    "seed": 42,
+    "verdict_samples": 3,
+    "timestep_s": 0.002,
+    "duration_s": 6.0,
+    "definition_hash": "sha256:61ff99cc6b7e47e4639f07ead38a0b520387a91f56b24390396e77030af8ae93",
+    "engine_trajectory_hash": "sha256:ea3aac51bdba2cd7923ad522ee8283951e28bcace98c3c4faaef3aeefdcf652b",
+    "engine_platform": {
+      "os": {
+        "kind": "linux",
+        "kernel_release": "7.0.0-31-generic"
+      },
+      "cpu": {
+        "architecture": "x86_64",
+        "model": "Intel(R) Core(TM) i7-7700 CPU @ 3.60GHz"
+      },
+      "image_digest": null,
+      "engine": {
+        "name": "mujoco",
+        "version": "4.0.0",
+        "distribution": "wheel",
+        "artifact_hash": "sha256:1cea4f32972ade944fef7a9b586272a83352bf0c6404455d7ea56d7f9edaa136"
+      },
+      "runtime": {
+        "python": "3.12.3",
+        "numpy": "2.5.4"
+      },
+      "core_build": {
+        "commit": "c1bc64f4f5480b42bba574f6ed14650338caa7f4"
+      },
+      "compute": {
+        "integrator": "euler",
+        "timestep_s": 0.002,
+        "substeps_per_tick": 1,
+        "solver": {
+          "solver": "newton",
+          "cone": "elliptic",
+          "jacobian": "auto",
+          "iterations": 100.0,
+          "tolerance": 1e-08,
+          "ls_iterations": 50.0,
+          "ls_tolerance": 0.01,
+          "noslip_iterations": 0.0,
+          "noslip_tolerance": 1e-06,
+          "ccd_iterations": 35.0,
+          "ccd_tolerance": 1e-06,
+          "impratio": 1.0,
+          "disableflags": 0.0,
+          "enableflags": 0.0
+        }
+      },
+      "threads": {
+        "physics": 1,
+        "solver": 1
+      }
+    },
+    "water_run_trajectory_hash": "sha256:1b60efba452e1c591d352d32f97e00e345ac9f9ad350b31663719b8b437fd72a",
+    "water_run_platform": {
+      "os": {
+        "kind": "linux",
+        "kernel_release": "7.0.0-31-generic"
+      },
+      "cpu": {
+        "architecture": "x86_64",
+        "model": "Intel(R) Core(TM) i7-7700 CPU @ 3.60GHz"
+      },
+      "image_digest": null,
+      "engine": {
+        "name": "mujoco",
+        "version": "4.0.0",
+        "distribution": "wheel",
+        "artifact_hash": "sha256:1cea4f32972ade944fef7a9b586272a83352bf0c6404455d7ea56d7f9edaa136"
+      },
+      "runtime": {
+        "python": "3.12.3",
+        "numpy": "2.5.4"
+      },
+      "core_build": {
+        "commit": "c1bc64f4f5480b42bba574f6ed14650338caa7f4"
+      },
+      "compute": {
+        "integrator": "euler",
+        "timestep_s": 0.002,
+        "substeps_per_tick": 1,
+        "solver": {
+          "solver": "newton",
+          "cone": "elliptic",
+          "jacobian": "auto",
+          "iterations": 100.0,
+          "tolerance": 1e-08,
+          "ls_iterations": 50.0,
+          "ls_tolerance": 0.01,
+          "noslip_iterations": 0.0,
+          "noslip_tolerance": 1e-06,
+          "ccd_iterations": 35.0,
+          "ccd_tolerance": 1e-06,
+          "impratio": 1.0,
+          "disableflags": 0.0,
+          "enableflags": 0.0
+        }
+      },
+      "threads": {
+        "physics": 1,
+        "solver": 1
+      }
+    },
+    "verdict_p_success": 1.0,
+    "verdict_n_met": 3,
+    "verdict_n_samples": 3,
+    "verdict_assumptions_hash": "sha256:c072f1b84a93e55acd0cdd67b06d51f45bda1a60dce2dce3a605167cab0835fa",
+    "final_position_m": [
+      2.2787906622814336,
+      0.011907374674942533,
+      1.2022422814669411
+    ],
+    "mean_tail_draft_m": 0.19385740570465804,
+    "forward_displacement_m": 2.2787906622814336
+  }
+}
