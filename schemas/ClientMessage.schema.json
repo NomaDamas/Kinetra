@@ -2,6 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "discriminator": {
     "mapping": {
+      "control": "#/$defs/ControlMessage",
       "hello": "#/$defs/Hello",
       "publish": "#/$defs/Publish",
       "request": "#/$defs/Request",
@@ -25,6 +26,9 @@
     },
     {
       "$ref": "#/$defs/RunRequest"
+    },
+    {
+      "$ref": "#/$defs/ControlMessage"
     }
   ],
   "$defs": {
@@ -794,6 +798,54 @@
       ],
       "title": "Confidence",
       "type": "string"
+    },
+    "ControlMessage": {
+      "description": "Live manual control input during an active run (X-02c; `client-adapter.md` 3.3, 3.5 I5).\n\n`run_id` names the active run on this connection, `channel` is an actuator id in the project, `value` is the\ncommand (`[-1, 1]` for a motor, `[0, 1]` for a thruster), and optional `seq` lets the client correlate the frame\nwhere the core applied the input (`ControlAppliedEvent`). Does not change the project or enter history (I5).",
+      "properties": {
+        "type": {
+          "const": "control",
+          "title": "Type",
+          "type": "string"
+        },
+        "run_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Run Id",
+          "type": "string"
+        },
+        "channel": {
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "title": "Channel",
+          "type": "string"
+        },
+        "value": {
+          "maximum": 1.0,
+          "minimum": -1.0,
+          "title": "Value",
+          "type": "number"
+        },
+        "seq": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Seq"
+        }
+      },
+      "required": [
+        "type",
+        "run_id",
+        "channel",
+        "value"
+      ],
+      "title": "ControlMessage",
+      "type": "object"
     },
     "Curve": {
       "additionalProperties": false,
@@ -2007,6 +2059,48 @@
       "title": "RampProp",
       "type": "object"
     },
+    "RecordedControl": {
+      "description": "One recorded manual control input to replay at `tick` on actuator `channel` (`client-adapter.md` F5, X-02c).",
+      "properties": {
+        "tick": {
+          "maximum": 4294967295,
+          "minimum": 0,
+          "title": "Tick",
+          "type": "integer"
+        },
+        "channel": {
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "title": "Channel",
+          "type": "string"
+        },
+        "value": {
+          "maximum": 1.0,
+          "minimum": -1.0,
+          "title": "Value",
+          "type": "number"
+        },
+        "seq": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Seq"
+        }
+      },
+      "required": [
+        "tick",
+        "channel",
+        "value"
+      ],
+      "title": "RecordedControl",
+      "type": "object"
+    },
     "RelinkInstance": {
       "additionalProperties": false,
       "description": "Point an instance at another part definition of the project: the way back for an instance whose definition is\nmissing (C-06, `docs/architecture/missing-definitions.md`; the other ways are `add_part_def` with the missing id\nand `remove_instance`). The part must be one the project carries and must suit the instance (its parameters and\nits joints' snap points): else the command is rejected with the validator's sentence and the offending ref.",
@@ -2390,7 +2484,7 @@
       "type": "string"
     },
     "RunRequest": {
-      "description": "Compile the subscribed document as it is now and run it once (X-02a; a preview, never a verdict: F6, C7).\n\n`id` names the request and becomes the stream's `run_id`. `duration_s` [s] is the simulated time to run; the run\nends at the first tick at or after it. `seed` is recorded in `run_started` (the preview run draws nothing from it\nyet). `speed` paces the core against the wall clock: the core sends the frame of simulated time `t` no earlier than\n`t / speed` seconds after the run started (`1` real time, `0` as fast as the core and the connection allow). The\npace never changes the trajectory (`client-adapter.md` 4.1).",
+      "description": "Compile the subscribed document as it is now and run it once (X-02a; a preview, never a verdict: F6, C7).\n\n`id` names the request and becomes the stream's `run_id`. `duration_s` [s] is the simulated time to run; the run\nends at the first tick at or after it. `seed` is recorded in `run_started` (the preview run draws nothing from it\nyet). `speed` paces the core against the wall clock: the core sends the frame of simulated time `t` no earlier than\n`t / speed` seconds after the run started (`1` real time, `0` as fast as the core and the connection allow). The\npace never changes the trajectory (`client-adapter.md` 4.1). `controls` (optional, X-02c) replays previously\nrecorded manual inputs at their exact recorded ticks.",
       "properties": {
         "type": {
           "const": "run",
@@ -2420,6 +2514,14 @@
           "minimum": 0,
           "title": "Speed",
           "type": "number"
+        },
+        "controls": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/RecordedControl"
+          },
+          "title": "Controls",
+          "type": "array"
         }
       },
       "required": [

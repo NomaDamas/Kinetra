@@ -278,6 +278,7 @@ class ThrustRun:
         self._k = {t.actuator: t.thruster.propellant_flow / t.thruster.rated_thrust for t in model.thrusters}
         self._loaded = sorted({s.body for s in model.stores})
         self._pending: tuple[dict[int, np.ndarray], dict[str, float], list[str]] | None = None
+        self._manual_on: dict[str, float | None] = {}
         self.rebind(mj_model, mj_data)
 
     def rebind(self, mj_model: mujoco.MjModel, mj_data: mujoco.MjData) -> None:
@@ -325,15 +326,37 @@ class ThrustRun:
         self.end_step()
         return record
 
-    def begin_step(self, time_s: float | None = None) -> ThrustStep:
+    def begin_step(
+        self,
+        time_s: float | None = None,
+        overrides: dict[str, float] | None = None,
+    ) -> ThrustStep:
         """Everything of one step before `mj_step` (see the class docstring). Returns the step's record; call `end_step`
         after the `mj_step`, once per `begin_step`. `time_s` is the caller's absolute step-start clock; standalone callers
-        default to MuJoCo's accumulated `data.time`."""
+        default to MuJoCo's accumulated `data.time`. `overrides` (X-02c) maps thruster actuator id -> manual command in
+        `[0, 1]`, overriding its schedule for this step while keeping the valve-opening ramp state."""
         if self._pending is not None:
             raise RuntimeError("begin_step called twice without end_step")
         m, d = self._m, self._d
         t, dt = (float(d.time) if time_s is None else time_s), float(m.opt.timestep)
-        asked = {th.actuator: th.impulse(t, t + dt) for th in self.model.thrusters}
+        asked: dict[str, float] = {}
+        for th in self.model.thrusters:
+            if overrides is not None and th.actuator in overrides:
+                cmd = overrides[th.actuator]
+                if cmd <= 0.0:
+                    self._manual_on[th.actuator] = None
+                    asked[th.actuator] = 0.0
+                else:
+                    on = self._manual_on.get(th.actuator)
+                    if on is None:
+                        on = t
+                        self._manual_on[th.actuator] = on
+                    asked[th.actuator] = cmd * (
+                        _curve_impulse(th.thruster, (t + dt) - on) - _curve_impulse(th.thruster, t - on)
+                    )
+            else:
+                self._manual_on.pop(th.actuator, None)
+                asked[th.actuator] = th.impulse(t, t + dt)
 
         satisfied: dict[str, float] = {}
         before = {i: s.remaining for i, s in self.supplies.items()}

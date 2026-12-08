@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "One recorded manual control input to replay at `tick` on actuator `channel` (`client-adapter.md` F5, X-02c).",
+  "properties": {
+    "tick": {
+      "maximum": 4294967295,
+      "minimum": 0,
+      "title": "Tick",
+      "type": "integer"
+    },
+    "channel": {
+      "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+      "title": "Channel",
+      "type": "string"
+    },
+    "value": {
+      "maximum": 1.0,
+      "minimum": -1.0,
+      "title": "Value",
+      "type": "number"
+    },
+    "seq": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Seq"
+    }
+  },
+  "required": [
+    "tick",
+    "channel",
+    "value"
+  ],
+  "title": "RecordedControl",
+  "type": "object"
+}

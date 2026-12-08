@@ -48,6 +48,7 @@ from kinetra_core import (
     MAX_COMMAND_ID_LENGTH,
     PROTOCOL_VERSION,
     ClientMessage,
+    ControlMessage,
     Frame,
     Hello,
     Project,
@@ -114,6 +115,8 @@ class _Connection:
         self.idle = asyncio.Event()  # set while nothing waits to be sent (a run waits for it before its next frame)
         self.idle.set()
         self.run: asyncio.Task | None = None  # the run streaming on this connection (one at a time: a binary frame has no run id)
+        self.active_run: PreviewRun | None = None
+        self.active_run_id: str | None = None
 
     def full(self, size: int) -> bool:
         """Would a message of `size` bytes (UTF-8) not fit?"""
@@ -282,6 +285,8 @@ class Hub:
             self._edit(conn, message)
         elif isinstance(message, RunRequest):
             self._start_run(conn, message)
+        elif isinstance(message, ControlMessage):
+            self._control(conn, message)
         return True
 
     def _receive_hello(self, conn: _Connection, raw: str | bytes) -> bool:
@@ -391,6 +396,16 @@ class Hub:
             return
         conn.run = asyncio.create_task(self._stream_run(conn, document.project_id, document.project, document.revision, message))
 
+    def _control(self, conn: _Connection, message: ControlMessage) -> None:
+        """Route a live manual control input to the active run on this connection (X-02c, I5)."""
+        if conn.active_run is None or conn.active_run_id != message.run_id:
+            self._fail(conn, f"no active run {message.run_id!r} on this connection for control", fatal=False)
+            return
+        try:
+            conn.active_run.set_control(message.channel, message.value, seq=message.seq)
+        except ValueError as e:
+            self._fail(conn, str(e), fatal=False)
+
     async def _stream_run(self, conn: _Connection, project_id: str, project: Project, revision: int, message: RunRequest) -> None:
         """`run_started`, the frames as binary messages, `run_ended`. The engine steps in a worker thread, one frame's
         ticks at a time, so the event loop keeps serving every connection. Two things may hold a frame back, and
@@ -415,6 +430,7 @@ class Hub:
                     revision=revision,
                     duration_s=message.duration_s,
                     seed=message.seed,
+                    controls=message.controls,
                 )
             except ProjectIncomplete as e:
                 self._send(conn, Rejected(type="rejected", id=message.id, reasons=e.reasons))
@@ -425,6 +441,8 @@ class Hub:
             except ValueError as e:  # a duration longer than a run can count
                 self._send(conn, _refuse(message.id, ReasonCode.INVALID_COMMAND, str(e)))
                 return
+            conn.active_run = run
+            conn.active_run_id = message.id
             bodies = [b.id for b in run.started.bodies]
             loop = asyncio.get_running_loop()
             start = loop.time()
@@ -455,6 +473,10 @@ class Hub:
                     RunEnded(type="run_ended", run_id=message.id, last_tick=last_sent.tick, end=RunFailed(reason="failed")),
                 )
             self._send(conn, ProtocolError(type="error", message=f"internal error: the core could not run {message.id!r}", fatal=False))
+        finally:
+            if conn.active_run_id == message.id:
+                conn.active_run = None
+                conn.active_run_id = None
 
 
 def _is_loopback(host: str) -> bool:

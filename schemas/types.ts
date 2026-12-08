@@ -348,6 +348,36 @@ export interface ContactEvent {
 }
 
 /**
+ * A manual control input applied to actuator `channel` starting at `tick` (X-02c, F5).
+ *
+ * `value` is the clamped actuator command (`[-1, 1]` for a motor, `[0, 1]` for a thruster) held from `tick` until a
+ * later `control` changes it. Recorded in the run stream so replaying the recorded inputs against the same project
+ * and seed reproduces the trajectory.
+ */
+export interface ControlAppliedEvent {
+  kind: "control";
+  tick: number;
+  channel: string;
+  value: number;
+  seq?: number | null;
+}
+
+/**
+ * Live manual control input during an active run (X-02c; `client-adapter.md` 3.3, 3.5 I5).
+ *
+ * `run_id` names the active run on this connection, `channel` is an actuator id in the project, `value` is the
+ * command (`[-1, 1]` for a motor, `[0, 1]` for a thruster), and optional `seq` lets the client correlate the frame
+ * where the core applied the input (`ControlAppliedEvent`). Does not change the project or enter history (I5).
+ */
+export interface ControlMessage {
+  type: "control";
+  run_id: string;
+  channel: string;
+  value: number;
+  seq?: number | null;
+}
+
+/**
  * The time-axis control program. Entries are kept in the order given; time order is not required. Entry ids
  * are unique inside the schedule.
  */
@@ -539,7 +569,7 @@ export interface Frame {
   tick: number;
   sim_time_s: number;
   poses: BodyPose[];
-  events?: (ContactEvent | BreakEvent | SeparationEvent | ConditionMetEvent | OverturnEvent | SlipEvent | TorqueShortageEvent | PropellantDepletedEvent)[];
+  events?: (ContactEvent | BreakEvent | SeparationEvent | ConditionMetEvent | ControlAppliedEvent | OverturnEvent | SlipEvent | TorqueShortageEvent | PropellantDepletedEvent)[];
 }
 
 /** Dimensionless Coulomb coefficient. */
@@ -1077,6 +1107,14 @@ export interface Reason {
 
 export type ReasonCode = "unknown_id" | "duplicate_id" | "in_use" | "index_out_of_range" | "invalid_command" | "invalid_project" | "not_editable" | "forbidden" | "missing_definition" | "invalid_snap" | "overlap" | "floating" | "nothing_to_undo" | "nothing_to_redo";
 
+/** One recorded manual control input to replay at `tick` on actuator `channel` (`client-adapter.md` F5, X-02c). */
+export interface RecordedControl {
+  tick: number;
+  channel: string;
+  value: number;
+  seq?: number | null;
+}
+
 /**
  * `id` of a `kind`. A snap point is `<instance>/<snap point>`, a parameter `<instance>/<parameter>`:
  * those two ids are only unique inside their owner.
@@ -1280,7 +1318,8 @@ export type RunKind = "preview" | "verdict_sample";
  * ends at the first tick at or after it. `seed` is recorded in `run_started` (the preview run draws nothing from it
  * yet). `speed` paces the core against the wall clock: the core sends the frame of simulated time `t` no earlier than
  * `t / speed` seconds after the run started (`1` real time, `0` as fast as the core and the connection allow). The
- * pace never changes the trajectory (`client-adapter.md` 4.1).
+ * pace never changes the trajectory (`client-adapter.md` 4.1). `controls` (optional, X-02c) replays previously
+ * recorded manual inputs at their exact recorded ticks.
  */
 export interface RunRequest {
   type: "run";
@@ -1288,6 +1327,7 @@ export interface RunRequest {
   duration_s: number;
   seed?: number;
   speed?: number;
+  controls?: RecordedControl[];
 }
 
 /**
@@ -1622,7 +1662,7 @@ export interface YieldStrength {
 
 export type AssumptionBinding = InstanceParameterBinding | MaterialPropertyBinding | PartSpecBinding;
 
-export type ClientMessage = Hello | Subscribe | Publish | Request | RunRequest;
+export type ClientMessage = Hello | Subscribe | Publish | Request | RunRequest | ControlMessage;
 
 export type Command = AddPartDef | ReplacePartDef | RemovePartDef | AddMaterialDef | ReplaceMaterialDef | RemoveMaterialDef | AddInstance | RemoveInstance | MoveInstance | SetParameter | ClearParameter | SetInstanceMaterial | RelinkInstance | AddJoint | ReplaceJoint | RemoveJoint | AddActuator | RemoveActuator | AddControlEntry | RemoveControlEntry | ReplaceControlEntry | AddAssumption | SetAssumption | RemoveAssumption | SelectPlanet | AddTerrainProp | ReplaceTerrainProp | RemoveTerrainProp | CommandBatch;
 
@@ -1634,7 +1674,7 @@ export type EditCommand = AddPartDef | ReplacePartDef | RemovePartDef | AddMater
 
 export type EngineTag = WheelEngine | WasmEngine | CustomBuildEngine;
 
-export type FrameEvent = ContactEvent | BreakEvent | SeparationEvent | ConditionMetEvent | OverturnEvent | SlipEvent | TorqueShortageEvent | PropellantDepletedEvent;
+export type FrameEvent = ContactEvent | BreakEvent | SeparationEvent | ConditionMetEvent | ControlAppliedEvent | OverturnEvent | SlipEvent | TorqueShortageEvent | PropellantDepletedEvent;
 
 export type RunEnd = RunCompleted | RunStopped | RunFailed;
 

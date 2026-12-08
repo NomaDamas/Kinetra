@@ -93,14 +93,17 @@ from __future__ import annotations
 
 import hashlib
 import math
-from collections.abc import Iterator, Mapping
+import threading
+from collections.abc import Iterator, Mapping, Sequence
 from dataclasses import dataclass
 
 import mujoco
 import numpy as np
 
 from kinetra_core import (
+    ActuatorKind,
     BlockedOperation,
+    RecordedControl,
     DesignSpec,
     Frame,
     Project,
@@ -248,6 +251,7 @@ class PreviewRun:
         ground_friction: float | None = None,
         assumption_values: Mapping[str, float] | None = None,
         timestep_s: float | None = None,
+        controls: Sequence[RecordedControl] = (),
     ):
         require_complete(project, BlockedOperation.RUN)
         timestep_s = MAX_TIMESTEP_S if timestep_s is None else timestep_s
@@ -297,6 +301,20 @@ class PreviewRun:
         self._events: list[dict] = []  # events since the last frame made; the next frame carries them
         self._requested: list[str] = []  # manual separations asked since the last step (`separate`)
         self._separated: set[str] = set()  # separators let go of (or asked to) during the run: never again
+        self._actuators: dict[str, ActuatorKind] = {a.id: a.kind for a in compiled.tree.design.actuators}
+        self._control_lock = threading.Lock()
+        self._pending_controls: list[tuple[str, float, int | None]] = []
+        self._recorded_controls: list[RecordedControl] = []
+        self._replay_by_tick: dict[int, list[RecordedControl]] = {}
+        for ctrl in controls:
+            if ctrl.channel not in self._actuators:
+                raise ValueError(
+                    f"control channel {ctrl.channel!r} is not an actuator of this project; "
+                    f"available channels are {sorted(self._actuators)}"
+                )
+            clamped = self._clamp_channel(ctrl.channel, ctrl.value)
+            entry = RecordedControl(tick=ctrl.tick, channel=ctrl.channel, value=clamped, seq=ctrl.seq)
+            self._replay_by_tick.setdefault(ctrl.tick, []).append(entry)
 
     @property
     def separators(self) -> tuple[str, ...]:
@@ -313,6 +331,59 @@ class PreviewRun:
         if separator in self._separated or separator in self._requested:
             raise ValueError(f"separator {separator!r} is separated already: a separation cannot be undone")
         self._requested.append(separator)
+
+    @property
+    def channels(self) -> tuple[str, ...]:
+        """The actuator channel ids this run accepts manual control for, in id order."""
+        return tuple(sorted(self._actuators))
+
+    @property
+    def recorded_controls(self) -> tuple[RecordedControl, ...]:
+        """Manual control inputs applied during this run, with their applied tick (F5). Pass to `PreviewRun(..., controls=...)` to replay."""
+        return tuple(self._recorded_controls)
+
+    def _clamp_channel(self, channel: str, value: float) -> float:
+        if not math.isfinite(value):
+            raise ValueError(f"control channel {channel!r}: value must be finite, got {value}")
+        kind = self._actuators[channel]
+        lo = 0.0 if kind is ActuatorKind.THRUSTER else -1.0
+        return max(lo, min(1.0, float(value)))
+
+    def set_control(self, channel: str, value: float, *, seq: int | None = None) -> float:
+        """Manual control (`client-adapter.md` I5, X-02c): queue `value` on actuator `channel` to take effect on the
+        next simulation tick (thread-safe while the run is stepping). Returns the clamped value. Raises `ValueError` for
+        an unknown channel or a non-finite value."""
+        if channel not in self._actuators:
+            raise ValueError(
+                f"control channel {channel!r} is not an actuator of this project; "
+                f"available channels are {sorted(self._actuators)}"
+            )
+        clamped = self._clamp_channel(channel, value)
+        with self._control_lock:
+            self._pending_controls.append((channel, clamped, seq))
+        return clamped
+
+    def _drain_controls(self, tick: int, active: dict[str, float]) -> None:
+        """Apply scheduled replay controls for `tick` and any live manual inputs queued since the previous tick."""
+        replay = self._replay_by_tick.pop(tick, ())
+        with self._control_lock:
+            live = self._pending_controls
+            self._pending_controls = []
+        for entry in replay:
+            active[entry.channel] = entry.value
+            self._recorded_controls.append(entry)
+            ev: dict[str, object] = {"kind": "control", "tick": tick, "channel": entry.channel, "value": entry.value}
+            if entry.seq is not None:
+                ev["seq"] = entry.seq
+            self._events.append(ev)
+        for channel, value, seq in live:
+            active[channel] = value
+            rec = RecordedControl(tick=tick, channel=channel, value=value, seq=seq)
+            self._recorded_controls.append(rec)
+            ev = {"kind": "control", "tick": tick, "channel": channel, "value": value}
+            if seq is not None:
+                ev["seq"] = seq
+            self._events.append(ev)
 
     def _follow(self, model: mujoco.MjModel) -> None:
         """Read the frames' poses from `model` (the compiled one, or the one compiled again after a break)."""
@@ -376,6 +447,8 @@ class PreviewRun:
             contacts.bind(model)
             self._follow(model)
 
+        active_controls: dict[str, float] = {}
+        self._drain_controls(0, active_controls)
         trajectory = hashlib.sha256(data.qpos.tobytes())
         last_good = data.qpos.copy()
         self._events.extend(contacts.events(model, data, 0))
@@ -385,6 +458,7 @@ class PreviewRun:
         yield frame
         sent = 0
         for tick in range(1, self.end_tick + 1):
+            self._drain_controls(tick, active_controls)
             asked = [(e.separator, e.id) for e in schedule.due((tick - 1) * dt)] + [(s, None) for s in self._requested]
             self._requested.clear()
             held = {b.joint.id for b in tree.bodies if b.joint is not None}
@@ -420,14 +494,27 @@ class PreviewRun:
                 mass_state = {name: getattr(model, name).copy() for name in ("body_mass", "body_ipos", "body_inertia", "body_iquat")}
                 checkpoint = (
                     model, tree, drive_spec, saved_data, dict(drives.supplies), dict(drives.energy), dict(thrust.supplies),
-                    mass_state, dict(sensitivity._found) if sensitivity is not None else {}, len(self._events)
+                    dict(thrust._manual_on), mass_state, dict(sensitivity._found) if sensitivity is not None else {}, len(self._events)
                 )
             contact_forces = None
             thrust_step = None
+            motor_overrides = {
+                ch: val for ch, val in active_controls.items() if self._actuators[ch] is ActuatorKind.MOTOR
+            }
+            thruster_overrides = {
+                ch: val for ch, val in active_controls.items() if self._actuators[ch] is ActuatorKind.THRUSTER
+            }
             for substep in range(self._substeps):
                 step_time = ((tick - 1) * self._substeps + substep) * self._timestep_s
-                drives.apply(data, commands_at(design, step_time), self._timestep_s)
-                thrust_step = thrust.begin_step(step_time)
+                step_commands = commands_at(design, step_time)
+                if motor_overrides:
+                    step_commands = {**step_commands, **motor_overrides}
+                drives.apply(data, step_commands, self._timestep_s)
+                thrust_step = (
+                    thrust.begin_step(step_time, overrides=thruster_overrides)
+                    if thruster_overrides
+                    else thrust.begin_step(step_time)
+                )
                 mujoco.mj_step1(model, data)
                 drag.apply(data)
                 mujoco.mj_step2(model, data)
@@ -441,11 +528,12 @@ class PreviewRun:
                 if any(data.warning[w].number for w in _UNSTABLE) or not np.isfinite(data.qpos).all():
                     good = tick - 1
                     if checkpoint is not None:
-                        model, tree, drive_spec, data, drive_supplies, drive_energy, thrust_supplies, mass_state, sensitivity_found, event_count = checkpoint
+                        model, tree, drive_spec, data, drive_supplies, drive_energy, thrust_supplies, thrust_manual_on, mass_state, sensitivity_found, event_count = checkpoint
                         drives = DriveRuntime(model, drive_spec, supplies=drive_supplies)
                         drives.energy = drive_energy
                         thrust = ThrustRun(self.compiled.thrust, model, data)
                         thrust.supplies = thrust_supplies
+                        thrust._manual_on = thrust_manual_on
                         thrust.rebind(model, data)
                         for name, values in mass_state.items():  # exact boundary mass, COM and inertia, not a fresh full-tank load
                             getattr(model, name)[:] = values
