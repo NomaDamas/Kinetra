@@ -431,9 +431,11 @@ export interface Density {
   unit: "kg/m^3";
 }
 
-/** Everything the numbers were computed from, so a reviewer can redo them by hand. */
+/** Everything the numbers were computed from, so a reviewer can redo them by hand or reproduce them in the kernel. */
 export interface Derivation {
-  method?: "analytic-primitives";
+  method?: "analytic-primitives" | "build123d-kernel";
+  kernel_version?: string | null;
+  tolerance?: Quantity | null;
   shape: Provenance;
   material_id?: string | null;
   density: Density;

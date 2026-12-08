@@ -75,3 +75,15 @@ result = mass_properties(part_def, material, {"width": q})   # 덮어쓸 파라�
 - **크기 [계산: PyPI 메타데이터, macOS arm64, cp312].** build123d 0.13.0 휠 0.37 MiB(라이선스 Apache-2.0). 닫힌 의존성 58개, 휠 합계 약 202 MiB: `threejs-materials` 85 MiB, `cadquery-ocp-novtk` 60 MiB(Apache-2.0), `scipy` 19 MiB, `scikit-learn` 7 MiB, `sympy` 6 MiB, `numpy` 5 MiB 등. 원장 행 58개가 필요하고 `lib3mf`는 macOS arm64 휠 크기를 확인하지 못했다. 설치해서 잰 값이 아니다.
 - **레거시 `cad.py`는 질량을 계산하지 않았다.** 그것은 STEP·STL 내보내기(`write_part`)이고 부피만 반환했다. 이식할 질량 코드가 없다. 내보내기는 HW-02의 일이다.
 - **후속: [#484 (B-01e) build123d 커널로 임의 형상 질량·관성](https://github.com/NomaDamas/Kinetra/issues/484).** 커널이 필요한 곳(겹치거나 걸친 빈 곳, 모깎기)은 거기서 자원 가드를 통과한 머신에 build123d를 더하고, 이 모듈의 닫힌 식과 커널 부피를 대조한다. 닫힌 식은 그때도 해석해 기준으로 남는다. STEP·STL은 HW-02, glTF는 B-01c.
+
+## build123d 커널 경로 (B-01e)
+
+- 상태: 구현됨(`packages/engine/src/kinetra_engine/parts/kernel.py`, 테스트 `packages/engine/tests/test_inertia.py`).
+- B-01a의 닫힌 식 경로(`mass_properties`, `derivation.method == "analytic-primitives"`)는 해석해 기준이자 기본 경로로 그대로 남는다.
+- 커널 경로(`kernel_mass_properties(part, material, parameters=None, tolerance=None)`)는 `PartDef.shape`의 각 요소를 build123d / OCCT B-Rep 기본형(`Box`, `Cylinder`, `Sphere`)으로 만들고 회전·이동한 뒤 `add` 요소의 합집합에서 `subtract` 요소를 불리언 차집합(`fuse` → `cut`)해 `BRepGProp.VolumeProperties_s`로 부피, 무게중심, 관성 텐서를 적분한다.
+- 겹치는 합집합, 겹치는 빈 곳, 두 요소에 걸친 빈 곳, 가장자리 밖으로 튀어나온 빈 곳(노치·안장 홈)을 이중 계산 없이 처리한다. `build_part_solid`와 `integrate_solid_properties`는 모깎기(fillet) 같은 임의 B-Rep 솔리드의 부피·무게중심·관성 계산에도 쓴다.
+- 결과는 B-01a와 같은 `MassProperties`·`Derivation` 계약을 쓴다:
+  - `derivation.method == "build123d-kernel"`
+  - `derivation.kernel_version`: 설치된 커널 이름과 버전(예: `build123d 0.14.0 (cadquery-ocp-novtk 8.0.1.1.0)`)
+  - `derivation.tolerance`: `BRepGProp.VolumeProperties_s`에 넘긴 상대 적분 공차 `eps`(`Quantity`, 단위 `1`, 기본 `1e-6`, 배지 `default` 또는 호출자 지정)
+- 설치: `tools/dev/resource_guard.py --profile heavy` 통과 뒤 `build123d==0.14.0`(Apache-2.0)을 `packages/engine/pyproject.toml`에 고정했다(닫힌 의존성 52건 신규 원장 등록, `.venv` 증가 +709 MiB: 452 → 1,161 MiB).
