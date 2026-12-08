@@ -57,6 +57,19 @@
     "confidence": "low",
     "editable": false
   },
+  "surface_liquids": {
+    "liquids": [
+      "seawater",
+      "freshwater"
+    ],
+    "note": "표면에 안정한 액체 물(해수와 담수)이 존재한다. 지구의 바다가 표면의 약 71%를 덮으며(전체 물의 96.54%), 호수·하천에 담수가 존재한다.",
+    "badge": "cite",
+    "source": {
+      "ref": "NASA Science 'Facts About Earth' (modified 2025-12-05) and USGS Water Science School 'Where is Earth's Water?' (Shiklomanov 1993 table), accessed 2026-12-08. Earth is the only planet in the solar system with liquid water on the surface; global ocean covers ~71% of the surface (oceans/seas/bays 96.54% of total water), and freshwater exists in surface lakes (91,000 km^3) and rivers (2,120 km^3).",
+      "locator": "NASA 'Surface' section; USGS table 'One estimate of global water distribution'",
+      "url": "https://www.usgs.gov/water-science-school/science/where-earths-water"
+    }
+  },
   "unverified": [
     {
       "item": "ground_friction",

@@ -101,3 +101,27 @@
 ## 교차 참조 (C-01c 이월)
 
 `check_world_references(world, planets=..., materials=...)`: `World.planet`이 `planets`에 없거나 `terrain_props[].material`이 `materials`(프로젝트의 재료 ID, `DesignSpec.materials`)에 없으면 `ValueError`로 문제를 모두 나열한다. 재료가 `None`인 소품(행성 지면)은 재료가 필요 없다. `World`가 이것을 스스로 못 보는 이유는 `world.py` 머리말에 있다. 검증기(C-02c, `validator._world_findings`)가 이 함수를 부른다: 행성 쪽은 `validate_command`가 `unknown_id`로 거부하고, 재료 쪽은 `Project`가 이미 닫는다.
+
+## 액체 데이터와 행성별 표면 액체 표 (FL-02a)
+
+- 상태: 구현됨. 데이터는 `data/liquids/{freshwater,seawater}.json`과 `data/bodies/{earth,mars,moon}.json`의 `surface_liquids`, 모델과 로더는 `packages/core/src/kinetra_core/liquids.py`(`load_liquid`, `load_liquids`) 및 `bodies.py`(`SurfaceLiquids`, `surface_liquid_table`, `has_natural_surface_liquid`), 테스트는 `packages/core/tests/test_liquids.py`와 `packages/engine/tests/test_liquids.py`.
+- 근거: 이슈 #288, 핵심 가치 V1·V5. 휠은 `packages/core/pyproject.toml`의 `force-include`로 `data/liquids`를 `kinetra_core/liquids_data/`에 싣는다.
+- 새 단위: `Pa*s`(`Unit.PA_S`, 동점성), `K`(`Unit.K`, 기준 절대온도).
+- **코드 리터럴 검사:** `test_liquids_no_density_literal_in_engine_or_client_code`가 `packages`, `apps`, `scripts`, `tools`의 코드 파일에서 기준 액체 밀도(담수 998.2072, 해수 1026.021 kg/m³)의 0.3% 안쪽 숫자를 검사한다(`1000`, `1024` 정수는 밀도·유체 문맥 키워드가 있는 행에서만 잡는다; 예외 표식 `liquid-density-scan: ok <이유>`).
+
+### 액체 물성 값과 출처 (`data/liquids/`)
+
+| 액체 (`id`) | 기준 상태 | 밀도 [kg/m³] | 동점성 [Pa·s] | 절대염분 [g/kg] | 배지 | 출처 |
+|---|---|---|---|---|---|---|
+| 담수 (`freshwater`) | 20 °C (293.15 K), 101325 Pa | 998.2072 | 0.001002 | 0.0 | `인용` | [ITTC 7.5-02-01-03 Rev. 03 (2024)](https://www.ittc.info/media/11764/75-02-01-03.pdf) 표 1 (p. 6), IAPWS-95 / IAPWS-2008 (NIST) |
+| 해수 (`seawater`) | 15 °C (288.15 K), 101325 Pa | 1026.021 | 0.00122 | 35.16504 | `인용` | [ITTC 7.5-02-01-03 Rev. 03 (2024)](https://www.ittc.info/media/11764/75-02-01-03.pdf) 표 3 (p. 10), TEOS-10 / Sharqawy 외 (2010) |
+
+모두 2026-12-08에 읽었다. 수온·염분·수심에 따른 변화는 모델링하지 않고 단일 균일 상수로 둔다(범위 밖).
+
+### 행성별 표면 액체 표 (`Body.surface_liquids`)
+
+| 행성 | 자연 표면 액체 (`liquids`) | 요약 (`note`) | 배지 | 출처 |
+|---|---|---|---|---|
+| 지구 (`earth`) | `seawater`, `freshwater` | 표면에 안정한 액체 물(해수와 담수)이 존재. 바다 ~71%(전체 물 96.54%), 호수·하천 담수 | `인용` | [USGS Where is Earth's Water?](https://www.usgs.gov/water-science-school/science/where-earths-water) · [NASA Facts About Earth](https://science.nasa.gov/earth/facts/) |
+| 화성 (`mars`) | `()` | 표면에 안정한 액체 물 없음(얇은 대기: 평균 기압 6.36 mb, ~214 K) | `인용` | [NASA Mars Facts](https://science.nasa.gov/mars/facts/) · [NASA NSSDCA Mars Fact Sheet](https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html) |
+| 달 (`moon`) | `()` | 표면에 안정한 액체 물 없음(사실상 진공: 야간 기압 ~3e-15 bar, 극지방 얼음·분자만 확인) | `인용` | [NASA Water & Ices on the Moon](https://science.nasa.gov/moon/moon-water-and-ices/) · [NASA NSSDCA Moon Fact Sheet](https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html) |

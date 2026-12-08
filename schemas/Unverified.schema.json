@@ -8,7 +8,8 @@
         "gravity",
         "atmosphere_density",
         "insolation",
-        "ground_friction"
+        "ground_friction",
+        "surface_liquids"
       ],
       "title": "Item",
       "type": "string"

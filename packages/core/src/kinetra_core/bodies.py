@@ -1,4 +1,5 @@
-"""Planet data (W-01): gravity, atmosphere density, ground friction and insolation of Earth, Mars and the Moon.
+"""Planet data (W-01, FL-02a): gravity, atmosphere density, ground friction, insolation, and surface liquid availability
+of Earth, Mars and the Moon.
 
 The numbers live in `data/bodies/{earth,mars,moon}.json`, one file per planet, never in code. A wheel carries the same
 files as package data (`kinetra_core/bodies_data/`, hatch `force-include` in `packages/core/pyproject.toml`), so a
@@ -16,6 +17,12 @@ the files to the same rules the tests state: badges only `cite`, `default` or `e
 edit a planet; `docs/architecture/client-adapter.md` rule C4). That `Assumption` is not a row of the project's
 `AssumptionTable`, which rejects planet keys; the verdict's table adds it at judge time (`verdict_assumption_table`, W-03c).
 See `docs/architecture/bodies.md`, "가정표에서의 자리".
+
+`surface_liquids` (FL-02a) records which reference liquids (`data/liquids/*.json`) naturally exist on the planet's
+surface, together with a cited note and provenance (`badge` + `source`). Earth lists `seawater` and `freshwater`;
+Mars and the Moon list `()` with an honest cited note explaining that no stable liquid water exists on the surface.
+`surface_liquid_table` collects this mapping across planets so downstream water-body schemas (FL-02b) and availability
+guards (FL-02c) read one source of truth.
 
 `unverified` lists the constants whose value is not a cited number (badge `estimate` or `default`): a value that is a
 modelling choice, or a proxy for something no source measured. The loader requires the list to match the badges, so a
@@ -44,7 +51,7 @@ from .assumption import ENGINE_CONSTANT_NAMES, Assumption, AssumptionTable
 from .break_window import BREAK_LOAD_WINDOW
 from .conventions import ID_PATTERN, Unit
 from .designspec import DesignSpec
-from .provenance import Badge, Quantity
+from .provenance import Badge, Provenance, Quantity
 from .world import PLANET_CONSTANT_NAMES, World
 
 BODY_IDS = ("earth", "mars", "moon")
@@ -59,7 +66,7 @@ PACKAGED_DIR = "bodies_data"
 _Positive = Annotated[float, Field(strict=True, allow_inf_nan=False, gt=0)]
 _NonNegative = Annotated[float, Field(strict=True, allow_inf_nan=False, ge=0)]
 
-BodyItem = Literal["gravity", "atmosphere_density", "insolation", "ground_friction"]
+BodyItem = Literal["gravity", "atmosphere_density", "insolation", "ground_friction", "surface_liquids"]
 _WEAK = frozenset({Badge.ESTIMATE, Badge.DEFAULT})
 _ALLOWED_BADGES = frozenset({Badge.CITE, Badge.DEFAULT, Badge.ESTIMATE})
 
@@ -85,6 +92,25 @@ class Insolation(Quantity):
     unit: Literal[Unit.W_PER_M2]
 
 
+class SurfaceLiquids(Provenance):
+    """Reference liquids naturally present on a planet's surface (FL-02a), with a cited note.
+
+    `liquids` holds canonical IDs from `data/liquids/*.json` (empty when the planet has no stable surface liquid).
+    `note` explains the surface state using only claims backed by `source`.
+    """
+
+    liquids: tuple[Annotated[str, Field(pattern=ID_PATTERN)], ...] = ()
+    note: str = Field(min_length=1, max_length=1000)
+
+    @model_validator(mode="after")
+    def _unique_liquids_and_non_blank_note(self) -> "SurfaceLiquids":
+        if len(set(self.liquids)) != len(self.liquids):
+            raise ValueError("duplicate liquid id in surface_liquids.liquids")
+        if not self.note.strip():
+            raise ValueError("surface_liquids.note must not be blank")
+        return self
+
+
 class Unverified(BaseModel):
     """A constant that is not a cited number, and why."""
 
@@ -103,6 +129,7 @@ class Body(BaseModel):
     atmosphere_density: AtmosphereDensity
     insolation: Insolation
     ground_friction: Assumption
+    surface_liquids: SurfaceLiquids
     unverified: tuple[Unverified, ...] = ()
 
     @model_validator(mode="after")
@@ -115,6 +142,7 @@ class Body(BaseModel):
             "atmosphere_density": self.atmosphere_density.badge,
             "insolation": self.insolation.badge,
             "ground_friction.value": self.ground_friction.value.badge,
+            "surface_liquids": self.surface_liquids.badge,
         }
         if d.kind != "fixed":
             items["ground_friction.distribution"] = d.badge
@@ -155,6 +183,7 @@ class Body(BaseModel):
             "insolation": self.insolation.badge in _WEAK,
             "ground_friction": self.ground_friction.value.badge in _WEAK
             or (d.kind != "fixed" and d.badge in _WEAK),
+            "surface_liquids": self.surface_liquids.badge in _WEAK,
         }
         for item, is_weak in weak.items():
             if is_weak and item not in listed:
@@ -195,6 +224,16 @@ def load_body(body_id: str, *, directory: Path | None = None) -> Body:
 def load_bodies(*, directory: Path | None = None) -> Mapping[str, Body]:
     """All three planets by id."""
     return {i: load_body(i, directory=directory) for i in BODY_IDS}
+
+
+def surface_liquid_table(*, directory: Path | None = None) -> Mapping[str, SurfaceLiquids]:
+    """Planetary surface liquid availability table keyed by planet id (`earth`, `mars`, `moon`)."""
+    return {i: b.surface_liquids for i, b in load_bodies(directory=directory).items()}
+
+
+def has_natural_surface_liquid(planet_id: str, liquid_id: str, *, directory: Path | None = None) -> bool:
+    """True iff `liquid_id` is listed as naturally occurring on `planet_id`'s surface."""
+    return liquid_id in load_body(planet_id, directory=directory).surface_liquids.liquids
 
 
 class VerdictAssumptionTable(BaseModel):

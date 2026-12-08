@@ -25,6 +25,9 @@
     "ground_friction": {
       "$ref": "#/$defs/Assumption"
     },
+    "surface_liquids": {
+      "$ref": "#/$defs/SurfaceLiquids"
+    },
     "unverified": {
       "default": [],
       "items": {
@@ -40,7 +43,8 @@
     "gravity",
     "atmosphere_density",
     "insolation",
-    "ground_friction"
+    "ground_friction",
+    "surface_liquids"
   ],
   "title": "Body",
   "type": "object",
@@ -517,6 +521,40 @@
       "title": "Source",
       "type": "object"
     },
+    "SurfaceLiquids": {
+      "additionalProperties": false,
+      "description": "Reference liquids naturally present on a planet's surface (FL-02a), with a cited note.\n\n`liquids` holds canonical IDs from `data/liquids/*.json` (empty when the planet has no stable surface liquid).\n`note` explains the surface state using only claims backed by `source`.",
+      "properties": {
+        "badge": {
+          "$ref": "#/$defs/Badge"
+        },
+        "source": {
+          "$ref": "#/$defs/Source"
+        },
+        "liquids": {
+          "default": [],
+          "items": {
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+            "type": "string"
+          },
+          "title": "Liquids",
+          "type": "array"
+        },
+        "note": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "title": "Note",
+          "type": "string"
+        }
+      },
+      "required": [
+        "badge",
+        "source",
+        "note"
+      ],
+      "title": "SurfaceLiquids",
+      "type": "object"
+    },
     "UniformDistribution": {
       "additionalProperties": false,
       "properties": {
@@ -571,6 +609,8 @@
         "N*s/m",
         "N*m/rad",
         "Pa",
+        "Pa*s",
+        "K",
         "kg/m^3",
         "kg*m^2",
         "J",
@@ -591,7 +631,8 @@
             "gravity",
             "atmosphere_density",
             "insolation",
-            "ground_friction"
+            "ground_friction",
+            "surface_liquids"
           ],
           "title": "Item",
           "type": "string"

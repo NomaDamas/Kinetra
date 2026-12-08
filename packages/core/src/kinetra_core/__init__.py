@@ -21,11 +21,14 @@ from .bodies import (
     Body,
     Gravity,
     Insolation,
+    SurfaceLiquids,
     Unverified,
     VerdictAssumptionTable,
     check_world_references,
+    has_natural_surface_liquid,
     load_bodies,
     load_body,
+    surface_liquid_table,
     verdict_assumption_table,
 )
 from .break_window import BREAK_LOAD_WINDOW, BREAK_LOAD_WINDOW_KEY, MAX_TIMESTEP_S
@@ -150,6 +153,18 @@ from .frames import (
 )
 from .geometry import AxisExpr, ParamTerm, Position, Quaternion
 from .history import EditResult, History, HistoryEntry, Origin
+from .liquids import (
+    LIQUID_IDS,
+    LIQUIDS_DIR,
+    DynamicViscosity,
+    Liquid,
+    LiquidDensity,
+    LiquidUnverified,
+    ReferencePressure,
+    ReferenceTemperature,
+    load_liquid,
+    load_liquids,
+)
 from .massprops import (
     ComponentContribution,
     Derivation,
@@ -257,6 +272,8 @@ __all__ = [
     "PLACEMENT_TOLERANCE",
     "BODIES_DIR",
     "BODY_IDS",
+    "LIQUIDS_DIR",
+    "LIQUID_IDS",
     "COORDINATE_FRAME",
     "MOTOR_CURVE",
     "MOTOR_RATED_VOLTAGE",
@@ -454,8 +471,19 @@ __all__ = [
     "dump_project",
     "export_json",
     "joint_dof",
+    "DynamicViscosity",
+    "Liquid",
+    "LiquidDensity",
+    "LiquidUnverified",
+    "ReferencePressure",
+    "ReferenceTemperature",
+    "SurfaceLiquids",
+    "has_natural_surface_liquid",
     "load_bodies",
     "load_body",
+    "load_liquid",
+    "load_liquids",
+    "surface_liquid_table",
     "load_material_catalog",
     "material_catalog_hashes",
     "missing_definitions",
