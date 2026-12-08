@@ -1,0 +1,575 @@
+/* Goal condition block editor & timeline satisfaction strip styles (J-02b).
+   Every colour, spacing, radius, and typography token comes strictly from @kinetra/ui/tokens.css.
+   No raw hex or rgb colour literals. */
+
+.kin-goal-editor {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kin-space-300);
+  padding: var(--kin-space-300);
+  background: var(--kin-color-bg-panel);
+  border: 1px solid var(--kin-color-border-subtle);
+  border-radius: var(--kin-radius-lg);
+  color: var(--kin-color-text-primary);
+  font: var(--kin-type-body);
+  font-variant-numeric: tabular-nums;
+}
+
+.kin-goal-editor__mono {
+  font-family: var(--kin-font-mono);
+}
+
+.kin-goal-editor__header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kin-space-200);
+}
+
+.kin-goal-editor__title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--kin-space-200);
+}
+
+.kin-goal-editor__title {
+  margin: 0;
+  font: var(--kin-type-title);
+  color: var(--kin-color-text-primary);
+}
+
+.kin-goal-editor__count {
+  font: var(--kin-type-caption);
+  color: var(--kin-color-text-secondary);
+}
+
+.kin-goal-editor__subtitle {
+  margin: 0;
+  font: var(--kin-type-caption);
+  color: var(--kin-color-text-secondary);
+}
+
+/* Verdict invalidation banner (V1) */
+.kin-goal-invalidation {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kin-space-100);
+  padding: var(--kin-space-200) var(--kin-space-300);
+  border-radius: var(--kin-radius-md);
+  border: 1px solid var(--kin-color-status-warning);
+  background: var(--kin-color-bg-card);
+}
+
+.kin-goal-invalidation__head {
+  display: flex;
+  align-items: center;
+  gap: var(--kin-space-200);
+  color: var(--kin-color-status-warning);
+  font: var(--kin-type-label);
+}
+
+.kin-goal-invalidation__detail {
+  margin: 0;
+  font: var(--kin-type-caption);
+  color: var(--kin-color-text-secondary);
+}
+
+.kin-goal-invalidation__prev {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--kin-space-100);
+  font: var(--kin-type-caption);
+  color: var(--kin-color-text-tertiary);
+}
+
+/* Add condition toolbar */
+.kin-goal-add-bar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kin-space-100);
+  padding-top: var(--kin-space-200);
+  border-top: 1px solid var(--kin-color-border-subtle);
+}
+
+.kin-goal-add-bar__label {
+  font: var(--kin-type-label);
+  color: var(--kin-color-text-secondary);
+}
+
+.kin-goal-add-bar__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--kin-space-100);
+}
+
+.kin-goal-add-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--kin-space-100);
+  height: var(--kin-size-control-md);
+  padding: 0 var(--kin-space-200);
+  border: 1px solid var(--kin-color-border-default);
+  border-radius: var(--kin-radius-sm);
+  background: var(--kin-color-bg-card);
+  color: var(--kin-color-text-primary);
+  font: var(--kin-type-label);
+  cursor: pointer;
+  transition:
+    background var(--kin-motion-duration-fast) var(--kin-motion-ease-standard),
+    border-color var(--kin-motion-duration-fast) var(--kin-motion-ease-standard);
+}
+
+.kin-goal-add-btn:hover:not(:disabled) {
+  background: var(--kin-color-bg-hover);
+  border-color: var(--kin-color-accent-primary);
+}
+
+.kin-goal-add-btn:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+/* Validation summary */
+.kin-goal-validation {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kin-space-100);
+  padding: var(--kin-space-200) var(--kin-space-300);
+  border-radius: var(--kin-radius-md);
+  border: 1px solid var(--kin-color-status-danger);
+  background: var(--kin-color-bg-card);
+}
+
+.kin-goal-validation__title {
+  font: var(--kin-type-label);
+  color: var(--kin-color-status-danger);
+}
+
+.kin-goal-validation__list {
+  margin: 0;
+  padding-left: var(--kin-space-400);
+  display: flex;
+  flex-direction: column;
+  gap: var(--kin-space-050);
+  font: var(--kin-type-caption);
+  color: var(--kin-color-text-secondary);
+}
+
+/* Condition block list */
+.kin-goal-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kin-space-200);
+}
+
+.kin-goal-empty {
+  padding: var(--kin-space-300);
+  border-radius: var(--kin-radius-md);
+  border: 1px dashed var(--kin-color-border-default);
+  background: var(--kin-color-bg-card);
+  font: var(--kin-type-body);
+  color: var(--kin-color-text-secondary);
+}
+
+.kin-goal-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kin-space-200);
+  padding: var(--kin-space-300);
+  border-radius: var(--kin-radius-md);
+  border: 1px solid var(--kin-color-border-default);
+  background: var(--kin-color-bg-card);
+}
+
+.kin-goal-card--invalid {
+  border-color: var(--kin-color-status-danger);
+}
+
+.kin-goal-card--met {
+  border-left: 3px solid var(--kin-color-accent-primary);
+}
+
+.kin-goal-card--failed {
+  border-left: 3px solid var(--kin-color-status-danger);
+}
+
+.kin-goal-card--undetermined {
+  border-left: 3px solid var(--kin-color-status-warning);
+}
+
+.kin-goal-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--kin-space-200);
+}
+
+.kin-goal-card__head-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--kin-space-200);
+  min-width: 0;
+}
+
+.kin-goal-card__kind {
+  font: var(--kin-type-label);
+  color: var(--kin-color-text-primary);
+}
+
+.kin-goal-card__head-right {
+  display: flex;
+  align-items: center;
+  gap: var(--kin-space-100);
+  flex: none;
+}
+
+.kin-goal-card__desc {
+  margin: 0;
+  font: var(--kin-type-caption);
+  color: var(--kin-color-text-secondary);
+}
+
+.kin-goal-card__remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--kin-size-control-sm);
+  height: var(--kin-size-control-sm);
+  padding: 0;
+  border: 1px solid var(--kin-color-border-default);
+  border-radius: var(--kin-radius-sm);
+  background: var(--kin-color-bg-raised);
+  color: var(--kin-color-text-secondary);
+  cursor: pointer;
+}
+
+.kin-goal-card__remove:hover:not(:disabled) {
+  background: var(--kin-color-bg-hover);
+  color: var(--kin-color-status-danger);
+  border-color: var(--kin-color-status-danger);
+}
+
+.kin-goal-card__remove:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Status pills (single-run evaluation) */
+.kin-goal-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--kin-space-100);
+  height: var(--kin-size-badge);
+  padding: 0 var(--kin-space-200);
+  border-radius: var(--kin-radius-pill);
+  border: 1px solid var(--kin-color-border-default);
+  background: var(--kin-color-bg-raised);
+  font: var(--kin-type-caption);
+  white-space: nowrap;
+}
+
+.kin-goal-status-pill--met {
+  border-color: var(--kin-color-accent-primary);
+  background: var(--kin-color-bg-selected);
+  color: var(--kin-color-text-primary);
+}
+
+.kin-goal-status-pill--failed {
+  border-color: var(--kin-color-status-danger);
+  color: var(--kin-color-status-danger);
+}
+
+.kin-goal-status-pill--undetermined {
+  border-color: var(--kin-color-status-warning);
+  color: var(--kin-color-status-warning);
+}
+
+/* Fields */
+.kin-goal-fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kin-space-200);
+}
+
+.kin-goal-field-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--kin-space-200);
+}
+
+.kin-goal-field-row--triple {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.kin-goal-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kin-space-100);
+  min-width: 0;
+}
+
+.kin-goal-field__label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--kin-space-100);
+}
+
+.kin-goal-field__label {
+  font: var(--kin-type-caption);
+  color: var(--kin-color-text-secondary);
+}
+
+.kin-goal-field__input-wrap {
+  display: flex;
+  align-items: center;
+  gap: var(--kin-space-100);
+  height: var(--kin-size-control-md);
+  padding: 0 var(--kin-space-200);
+  border: 1px solid var(--kin-color-border-default);
+  border-radius: var(--kin-radius-sm);
+  background: var(--kin-color-bg-field);
+}
+
+.kin-goal-field__input-wrap:focus-within {
+  border-color: var(--kin-color-accent-primary);
+}
+
+.kin-goal-field__input,
+.kin-goal-field__select {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--kin-color-text-primary);
+  font: var(--kin-type-mono);
+  outline: none;
+}
+
+.kin-goal-field__select {
+  font: var(--kin-type-body);
+}
+
+.kin-goal-field__unit {
+  flex: none;
+  font: var(--kin-type-caption);
+  font-family: var(--kin-font-mono);
+  color: var(--kin-color-text-tertiary);
+}
+
+.kin-goal-fieldset {
+  margin: 0;
+  padding: var(--kin-space-200);
+  border: 1px solid var(--kin-color-border-subtle);
+  border-radius: var(--kin-radius-sm);
+  background: var(--kin-color-bg-panel);
+  display: flex;
+  flex-direction: column;
+  gap: var(--kin-space-200);
+}
+
+.kin-goal-fieldset__legend {
+  padding: 0 var(--kin-space-100);
+  font: var(--kin-type-caption);
+  color: var(--kin-color-text-secondary);
+}
+
+.kin-goal-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--kin-space-100);
+}
+
+.kin-goal-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--kin-space-100);
+  height: var(--kin-size-badge);
+  padding: 0 var(--kin-space-200);
+  border: 1px solid var(--kin-color-border-default);
+  border-radius: var(--kin-radius-sm);
+  background: var(--kin-color-bg-raised);
+  color: var(--kin-color-text-secondary);
+  font: var(--kin-type-caption);
+  font-family: var(--kin-font-mono);
+  cursor: pointer;
+}
+
+.kin-goal-chip[aria-pressed="true"] {
+  border-color: var(--kin-color-accent-primary);
+  background: var(--kin-color-bg-selected);
+  color: var(--kin-color-text-primary);
+}
+
+.kin-goal-card__eval-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--kin-space-200);
+  padding: var(--kin-space-100) var(--kin-space-200);
+  border-radius: var(--kin-radius-sm);
+  background: var(--kin-color-bg-field);
+  border: 1px solid var(--kin-color-border-subtle);
+  font: var(--kin-type-caption);
+  color: var(--kin-color-text-secondary);
+}
+
+.kin-goal-card__errors {
+  margin: 0;
+  padding-left: var(--kin-space-400);
+  font: var(--kin-type-caption);
+  color: var(--kin-color-status-danger);
+}
+
+/* ---- GoalTimelineTrack ---- */
+.kin-goal-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kin-space-200);
+  padding: var(--kin-space-300);
+  border-radius: var(--kin-radius-md);
+  border: 1px solid var(--kin-color-border-default);
+  background: var(--kin-color-bg-card);
+  color: var(--kin-color-text-primary);
+  font: var(--kin-type-body);
+  font-variant-numeric: tabular-nums;
+}
+
+.kin-goal-timeline__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--kin-space-200);
+}
+
+.kin-goal-timeline__title-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--kin-space-200);
+}
+
+.kin-goal-timeline__title {
+  font: var(--kin-type-label);
+  color: var(--kin-color-text-primary);
+}
+
+.kin-goal-timeline__honesty {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--kin-space-200);
+  padding: var(--kin-space-100) var(--kin-space-200);
+  border-radius: var(--kin-radius-sm);
+  border: 1px solid var(--kin-color-evidence-l1);
+  background: var(--kin-color-evidence-l1-bg);
+  color: var(--kin-color-evidence-l1);
+  font: var(--kin-type-caption);
+}
+
+.kin-goal-timeline__axis-wrap {
+  position: relative;
+  height: var(--kin-size-control-lg);
+  display: flex;
+  align-items: center;
+  padding: 0 var(--kin-space-200);
+  border-radius: var(--kin-radius-sm);
+  background: var(--kin-color-bg-field);
+  border: 1px solid var(--kin-color-border-subtle);
+}
+
+.kin-goal-timeline__axis-line {
+  width: 100%;
+  height: 2px;
+  background: var(--kin-color-border-strong);
+  border-radius: var(--kin-radius-pill);
+}
+
+.kin-goal-timeline__marker {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 14px;
+  height: 14px;
+  padding: 0;
+  border-radius: var(--kin-radius-pill);
+  border: 2px solid var(--kin-color-bg-field);
+  cursor: pointer;
+}
+
+.kin-goal-timeline__marker--met {
+  background: var(--kin-color-accent-primary);
+}
+
+.kin-goal-timeline__marker--failed {
+  background: var(--kin-color-status-danger);
+}
+
+.kin-goal-timeline__marker--undetermined {
+  background: var(--kin-color-status-warning);
+}
+
+.kin-goal-timeline__rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--kin-space-100);
+}
+
+.kin-goal-timeline__row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--kin-space-200);
+  padding: var(--kin-space-100) var(--kin-space-200);
+  border-radius: var(--kin-radius-sm);
+  border: 1px solid var(--kin-color-border-subtle);
+  background: var(--kin-color-bg-panel);
+}
+
+.kin-goal-timeline__row-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kin-space-050);
+  min-width: 0;
+}
+
+.kin-goal-timeline__row-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--kin-space-100);
+  font: var(--kin-type-caption);
+  color: var(--kin-color-text-primary);
+}
+
+.kin-goal-timeline__row-reason {
+  font: var(--kin-type-caption);
+  color: var(--kin-color-text-secondary);
+}
+
+.kin-goal-timeline__row-time {
+  font: var(--kin-type-caption);
+  font-family: var(--kin-font-mono);
+  color: var(--kin-color-text-secondary);
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+.kin-goal-timeline__labels {
+  margin: 0;
+  padding-left: var(--kin-space-400);
+  display: flex;
+  flex-direction: column;
+  gap: var(--kin-space-050);
+  font: var(--kin-type-caption);
+  color: var(--kin-color-text-tertiary);
+}
