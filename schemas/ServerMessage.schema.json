@@ -1295,6 +1295,54 @@
       "title": "ContactEvent",
       "type": "object"
     },
+    "ControlAppliedEvent": {
+      "description": "A manual control input applied to actuator `channel` starting at `tick` (X-02c, F5).\n\n`value` is the clamped actuator command (`[-1, 1]` for a motor, `[0, 1]` for a thruster) held from `tick` until a\nlater `control` changes it. Recorded in the run stream so replaying the recorded inputs against the same project\nand seed reproduces the trajectory.",
+      "properties": {
+        "kind": {
+          "const": "control",
+          "title": "Kind",
+          "type": "string"
+        },
+        "tick": {
+          "maximum": 4294967295,
+          "minimum": 0,
+          "title": "Tick",
+          "type": "integer"
+        },
+        "channel": {
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "title": "Channel",
+          "type": "string"
+        },
+        "value": {
+          "maximum": 1.0,
+          "minimum": -1.0,
+          "title": "Value",
+          "type": "number"
+        },
+        "seq": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Seq"
+        }
+      },
+      "required": [
+        "kind",
+        "tick",
+        "channel",
+        "value"
+      ],
+      "title": "ControlAppliedEvent",
+      "type": "object"
+    },
     "ControlSchedule": {
       "additionalProperties": false,
       "description": "The time-axis control program. Entries are kept in the order given; time order is not required. Entry ids\nare unique inside the schedule.",
@@ -1675,6 +1723,7 @@
                 "break": "#/$defs/BreakEvent",
                 "condition_met": "#/$defs/ConditionMetEvent",
                 "contact": "#/$defs/ContactEvent",
+                "control": "#/$defs/ControlAppliedEvent",
                 "overturn": "#/$defs/OverturnEvent",
                 "propellant_depleted": "#/$defs/PropellantDepletedEvent",
                 "separation": "#/$defs/SeparationEvent",
@@ -1695,6 +1744,9 @@
               },
               {
                 "$ref": "#/$defs/ConditionMetEvent"
+              },
+              {
+                "$ref": "#/$defs/ControlAppliedEvent"
               },
               {
                 "$ref": "#/$defs/OverturnEvent"

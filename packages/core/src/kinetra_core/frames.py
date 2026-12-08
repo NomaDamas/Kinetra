@@ -422,12 +422,27 @@ class ConditionMetEvent(_Obj):
     condition: _Id
 
 
+class ControlAppliedEvent(_Obj):
+    """A manual control input applied to actuator `channel` starting at `tick` (X-02c, F5).
+
+    `value` is the clamped actuator command (`[-1, 1]` for a motor, `[0, 1]` for a thruster) held from `tick` until a
+    later `control` changes it. Recorded in the run stream so replaying the recorded inputs against the same project
+    and seed reproduces the trajectory."""
+
+    kind: Literal["control"]
+    tick: _Tick
+    channel: _Id
+    value: Annotated[float, Field(strict=True, allow_inf_nan=False, ge=-1.0, le=1.0)]
+    seq: Annotated[int, Field(strict=True, ge=0)] | None = None
+
+
 FrameEvent = Annotated[
     Union[
         ContactEvent,
         BreakEvent,
         SeparationEvent,
         ConditionMetEvent,
+        ControlAppliedEvent,
         OverturnEvent,
         SlipEvent,
         TorqueShortageEvent,

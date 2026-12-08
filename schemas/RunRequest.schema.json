@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "description": "Compile the subscribed document as it is now and run it once (X-02a; a preview, never a verdict: F6, C7).\n\n`id` names the request and becomes the stream's `run_id`. `duration_s` [s] is the simulated time to run; the run\nends at the first tick at or after it. `seed` is recorded in `run_started` (the preview run draws nothing from it\nyet). `speed` paces the core against the wall clock: the core sends the frame of simulated time `t` no earlier than\n`t / speed` seconds after the run started (`1` real time, `0` as fast as the core and the connection allow). The\npace never changes the trajectory (`client-adapter.md` 4.1).",
+  "description": "Compile the subscribed document as it is now and run it once (X-02a; a preview, never a verdict: F6, C7).\n\n`id` names the request and becomes the stream's `run_id`. `duration_s` [s] is the simulated time to run; the run\nends at the first tick at or after it. `seed` is recorded in `run_started` (the preview run draws nothing from it\nyet). `speed` paces the core against the wall clock: the core sends the frame of simulated time `t` no earlier than\n`t / speed` seconds after the run started (`1` real time, `0` as fast as the core and the connection allow). The\npace never changes the trajectory (`client-adapter.md` 4.1). `controls` (optional, X-02c) replays previously\nrecorded manual inputs at their exact recorded ticks.",
   "properties": {
     "type": {
       "const": "run",
@@ -30,6 +30,14 @@
       "minimum": 0,
       "title": "Speed",
       "type": "number"
+    },
+    "controls": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/RecordedControl"
+      },
+      "title": "Controls",
+      "type": "array"
     }
   },
   "required": [
@@ -38,5 +46,49 @@
     "duration_s"
   ],
   "title": "RunRequest",
-  "type": "object"
+  "type": "object",
+  "$defs": {
+    "RecordedControl": {
+      "description": "One recorded manual control input to replay at `tick` on actuator `channel` (`client-adapter.md` F5, X-02c).",
+      "properties": {
+        "tick": {
+          "maximum": 4294967295,
+          "minimum": 0,
+          "title": "Tick",
+          "type": "integer"
+        },
+        "channel": {
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "title": "Channel",
+          "type": "string"
+        },
+        "value": {
+          "maximum": 1.0,
+          "minimum": -1.0,
+          "title": "Value",
+          "type": "number"
+        },
+        "seq": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Seq"
+        }
+      },
+      "required": [
+        "tick",
+        "channel",
+        "value"
+      ],
+      "title": "RecordedControl",
+      "type": "object"
+    }
+  }
 }

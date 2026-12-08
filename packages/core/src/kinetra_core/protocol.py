@@ -6,7 +6,7 @@ live in `kinetra_core` so `export_schemas.py` turns them into JSON Schema and Ty
 client sees.
 
 Messages carry a literal `type` tag (required, so a union of them is a discriminated union; see the exporter's check).
-Client to core: `hello`, `subscribe`, `publish`, `request`, `run`. Core to client: `hello`, `snapshot`, `resumed`,
+Client to core: `hello`, `subscribe`, `publish`, `request`, `run`, `control`. Core to client: `hello`, `snapshot`, `resumed`,
 `applied`, `accepted`, `rejected`, `error`, and the run stream `run_started`, `frame`, `run_ended` (`frames.py`, C-05b).
 `ClientMessage` and `ServerMessage` are the two unions.
 
@@ -56,6 +56,9 @@ Rules (read by C-05b, C-05c, B-05, B-05a, G-08):
   `run_id`, then the frames and `run_ended`, or a `rejected` with that `id` and the reasons (a missing definition, a
   design that does not compile, a run already going on this connection). A core that does not serve `run` answers
   `error` (an unknown `type`), so the message is added without a new `PROTOCOL_VERSION`.
+- **Manual control (X-02c).** `control` sends a live actuator value for the active run on this connection (I5: does not
+  change the project or enter history). The core applies it at the next simulation tick and records a
+  `ControlAppliedEvent` in that tick's frame so replaying `RunRequest.controls` reproduces the exact trajectory (F5).
 
 Not here: derived values and the definition hash in `snapshot` and `applied` (D4; the model-label and derived-value
 leaves B-05 and C-03 add optional fields, G5), a stop request (not in X-02a) and judge requests (the J epic), the asset channel (3.4).
@@ -72,7 +75,7 @@ from .assumption import AssumptionTable
 from .commands import Command, Reason
 from .conventions import ID_PATTERN
 from .designspec import ActuateEntry, Actuator, ControlSchedule, DesignSpec, Instance, Joint
-from .frames import MAX_SEED, Frame, RunEnded, RunStarted
+from .frames import MAX_SEED, MAX_TICK, Frame, RunEnded, RunStarted
 from .history import Origin
 from .material import Material
 from .partdef import PartDef
@@ -153,6 +156,15 @@ class Request(_Msg):
     origin: Origin
 
 
+class RecordedControl(_Msg):
+    """One recorded manual control input to replay at `tick` on actuator `channel` (`client-adapter.md` F5, X-02c)."""
+
+    tick: Annotated[int, Field(strict=True, ge=0, le=MAX_TICK)]
+    channel: _ProjectId
+    value: Annotated[float, Field(strict=True, allow_inf_nan=False, ge=-1.0, le=1.0)]
+    seq: Annotated[int, Field(strict=True, ge=0)] | None = None
+
+
 class RunRequest(_Msg):
     """Compile the subscribed document as it is now and run it once (X-02a; a preview, never a verdict: F6, C7).
 
@@ -160,16 +172,34 @@ class RunRequest(_Msg):
     ends at the first tick at or after it. `seed` is recorded in `run_started` (the preview run draws nothing from it
     yet). `speed` paces the core against the wall clock: the core sends the frame of simulated time `t` no earlier than
     `t / speed` seconds after the run started (`1` real time, `0` as fast as the core and the connection allow). The
-    pace never changes the trajectory (`client-adapter.md` 4.1)."""
+    pace never changes the trajectory (`client-adapter.md` 4.1). `controls` (optional, X-02c) replays previously
+    recorded manual inputs at their exact recorded ticks."""
 
     type: Literal["run"]
     id: _CommandId
     duration_s: Annotated[float, Field(strict=True, allow_inf_nan=False, gt=0)]
     seed: Annotated[int, Field(strict=True, ge=0, le=MAX_SEED)] = 0
     speed: Annotated[float, Field(strict=True, allow_inf_nan=False, ge=0)] = 1.0
+    controls: tuple[RecordedControl, ...] = ()
 
 
-ClientMessage = Annotated[Union[Hello, Subscribe, Publish, Request, RunRequest], Field(discriminator="type")]
+class ControlMessage(_Msg):
+    """Live manual control input during an active run (X-02c; `client-adapter.md` 3.3, 3.5 I5).
+
+    `run_id` names the active run on this connection, `channel` is an actuator id in the project, `value` is the
+    command (`[-1, 1]` for a motor, `[0, 1]` for a thruster), and optional `seq` lets the client correlate the frame
+    where the core applied the input (`ControlAppliedEvent`). Does not change the project or enter history (I5)."""
+
+    type: Literal["control"]
+    run_id: _CommandId
+    channel: _ProjectId
+    value: Annotated[float, Field(strict=True, allow_inf_nan=False, ge=-1.0, le=1.0)]
+    seq: Annotated[int, Field(strict=True, ge=0)] | None = None
+
+
+ClientMessage = Annotated[
+    Union[Hello, Subscribe, Publish, Request, RunRequest, ControlMessage], Field(discriminator="type")
+]
 """Anything a client sends."""
 
 

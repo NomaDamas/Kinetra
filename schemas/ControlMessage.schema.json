@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Live manual control input during an active run (X-02c; `client-adapter.md` 3.3, 3.5 I5).\n\n`run_id` names the active run on this connection, `channel` is an actuator id in the project, `value` is the\ncommand (`[-1, 1]` for a motor, `[0, 1]` for a thruster), and optional `seq` lets the client correlate the frame\nwhere the core applied the input (`ControlAppliedEvent`). Does not change the project or enter history (I5).",
+  "properties": {
+    "type": {
+      "const": "control",
+      "title": "Type",
+      "type": "string"
+    },
+    "run_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "title": "Run Id",
+      "type": "string"
+    },
+    "channel": {
+      "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+      "title": "Channel",
+      "type": "string"
+    },
+    "value": {
+      "maximum": 1.0,
+      "minimum": -1.0,
+      "title": "Value",
+      "type": "number"
+    },
+    "seq": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Seq"
+    }
+  },
+  "required": [
+    "type",
+    "run_id",
+    "channel",
+    "value"
+  ],
+  "title": "ControlMessage",
+  "type": "object"
+}
