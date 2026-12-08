@@ -1,0 +1,43 @@
+"""GD-01 Godot adapter-fit gate & conformance compatibility package."""
+
+from .godot_adapter import (
+    ADAPTER_FIT_SCHEMA_VERSION,
+    CONFORMANCE_CASES_REQUIRED,
+    GODOT_PLAY_PHYSICS_LABELS,
+    UNVERIFIED_MARKER,
+    AdapterFitCheck,
+    AdapterFitStatus,
+    ConformanceCaseResult,
+    ConformanceSummary,
+    GodotAdapterFitEvaluator,
+    GodotAdapterFitReport,
+    GodotAdapterInputs,
+    GodotBinaryStatus,
+    build_repository_snapshot_inputs,
+    detect_godot_binary,
+    evaluate_godot_adapter_fit,
+    evaluate_repository_godot_adapter_fit,
+    render_markdown_summary,
+    run_conformance_gate_check,
+)
+
+__all__ = [
+    "ADAPTER_FIT_SCHEMA_VERSION",
+    "CONFORMANCE_CASES_REQUIRED",
+    "GODOT_PLAY_PHYSICS_LABELS",
+    "UNVERIFIED_MARKER",
+    "AdapterFitCheck",
+    "AdapterFitStatus",
+    "ConformanceCaseResult",
+    "ConformanceSummary",
+    "GodotAdapterFitEvaluator",
+    "GodotAdapterFitReport",
+    "GodotAdapterInputs",
+    "GodotBinaryStatus",
+    "build_repository_snapshot_inputs",
+    "detect_godot_binary",
+    "evaluate_godot_adapter_fit",
+    "evaluate_repository_godot_adapter_fit",
+    "render_markdown_summary",
+    "run_conformance_gate_check",
+]
