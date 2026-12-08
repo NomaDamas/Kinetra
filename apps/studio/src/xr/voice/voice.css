@@ -1,0 +1,153 @@
+/* XR Push-to-Talk Voice Confirmation Panel (`XR-04a`, Issue #218).
+   All tokens come strictly from `@kinetra/ui/tokens.css` — no raw hex literals. */
+
+.kin-xr-voice {
+  display: inline-flex;
+  flex-direction: column;
+  gap: var(--kin-space-200);
+  padding: var(--kin-space-200) var(--kin-space-300);
+  background: var(--kin-color-bg-panel);
+  border: 1px solid var(--kin-color-border-subtle);
+  border-radius: var(--kin-radius-lg);
+  color: var(--kin-color-text-primary);
+  font: var(--kin-type-body);
+}
+
+.kin-xr-voice-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--kin-space-200);
+}
+
+.kin-xr-voice-title {
+  color: var(--kin-color-text-secondary);
+  font: var(--kin-type-caption);
+}
+
+.kin-xr-voice-phase {
+  color: var(--kin-color-text-primary);
+  font: var(--kin-type-label);
+}
+
+.kin-xr-voice-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--kin-space-200);
+}
+
+.kin-xr-voice-ptt-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--kin-size-control-md);
+  padding: 0 var(--kin-space-300);
+  border: 1px solid var(--kin-color-accent-primary);
+  border-radius: var(--kin-radius-pill);
+  background: var(--kin-color-bg-card);
+  color: var(--kin-color-text-primary);
+  font: var(--kin-type-label);
+  cursor: pointer;
+}
+
+.kin-xr-voice-ptt-btn[aria-pressed="true"] {
+  background: var(--kin-color-bg-selected);
+  border-color: var(--kin-color-status-danger);
+}
+
+.kin-xr-voice-timer {
+  font: var(--kin-type-mono);
+  color: var(--kin-color-text-secondary);
+}
+
+.kin-xr-voice-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kin-space-200);
+  padding: var(--kin-space-200);
+  border: 1px solid var(--kin-color-border-default);
+  border-radius: var(--kin-radius-md);
+  background: var(--kin-color-bg-field);
+}
+
+.kin-xr-voice-card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--kin-space-200);
+  font: var(--kin-type-label);
+}
+
+.kin-xr-voice-confidence {
+  font: var(--kin-type-mono);
+  color: var(--kin-color-text-secondary);
+}
+
+.kin-xr-voice-transcript-label {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kin-space-100);
+  color: var(--kin-color-text-secondary);
+  font: var(--kin-type-caption);
+}
+
+.kin-xr-voice-transcript-input {
+  height: var(--kin-size-control-md);
+  padding: 0 var(--kin-space-200);
+  border: 1px solid var(--kin-color-border-default);
+  border-radius: var(--kin-radius-sm);
+  background: var(--kin-color-bg-card);
+  color: var(--kin-color-text-primary);
+  font: var(--kin-type-body);
+}
+
+.kin-xr-voice-warnings,
+.kin-xr-voice-reasons {
+  margin: 0;
+  padding-left: var(--kin-space-300);
+  font: var(--kin-type-caption);
+  color: var(--kin-color-status-danger);
+}
+
+.kin-xr-voice-card-actions {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--kin-space-100);
+}
+
+.kin-xr-voice-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--kin-size-control-md);
+  padding: 0 var(--kin-space-200);
+  border: 1px solid var(--kin-color-border-default);
+  border-radius: var(--kin-radius-sm);
+  background: var(--kin-color-bg-card);
+  color: var(--kin-color-text-primary);
+  font: var(--kin-type-label);
+  cursor: pointer;
+}
+
+.kin-xr-voice-btn-primary {
+  border-color: var(--kin-color-accent-primary);
+  background: var(--kin-color-bg-selected);
+}
+
+.kin-xr-voice-btn-danger {
+  border-color: var(--kin-color-status-danger);
+  color: var(--kin-color-status-danger);
+}
+
+.kin-xr-voice-status {
+  margin: 0;
+  color: var(--kin-color-text-secondary);
+  font: var(--kin-type-caption);
+}
+
+.kin-xr-voice-error {
+  margin: 0;
+  color: var(--kin-color-status-danger);
+  font: var(--kin-type-caption);
+}
