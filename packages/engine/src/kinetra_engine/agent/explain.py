@@ -114,11 +114,11 @@ def _value(written: str) -> Decimal | None:
     return value if abs(value.adjusted()) <= MAX_EXPONENT else None
 
 
-def _data(value: Any, path: str = "") -> Iterator[tuple[str, Decimal]]:
-    """Every number of a JSON value, in document order: `(path, value)`, as the model reads it in the JSON text: a float is its
-    shortest round-trip decimal (`repr`, what `json.dumps` writes: 0.145, not the binary 0.14499…), an int is itself, a number in a
-    string (a hash, a sentence) is read by `NUMBER` when it is one value and a finite double. Booleans and non-finite numbers are not
-    numbers."""
+def _data(value: Any, path: str = "") -> Iterator[tuple[str, Decimal, bool]]:
+    """Every number of a JSON value, in document order: `(path, value, from_string)`, as the model reads it in the JSON text: a
+    float is its shortest round-trip decimal (`repr`, what `json.dumps` writes: 0.145, not the binary 0.14499…), an int is itself,
+    a number in a string (a hash, a sentence) is read by `NUMBER` when it is one value and a finite double. Booleans and non-finite
+    numbers are not numbers."""
     stack: list[tuple[str, Any]] = [(path, value)]
     while stack:
         here, v = stack.pop()
@@ -126,15 +126,15 @@ def _data(value: Any, path: str = "") -> Iterator[tuple[str, Decimal]]:
             continue
         if isinstance(v, int):
             if abs(v) <= sys.float_info.max:
-                yield here, Decimal(v)
+                yield here, Decimal(v), False
         elif isinstance(v, float):
             if math.isfinite(v):
-                yield here, Decimal(repr(v))
+                yield here, Decimal(repr(v)), False
         elif isinstance(v, str):
             for m in NUMBER.finditer(v):
                 d = _value(m.group())
                 if d is not None and math.isfinite(float(d)):
-                    yield here, d
+                    yield here, d, True
         elif isinstance(v, Mapping):
             stack.extend(reversed([(f"{here}.{k}" if here else str(k), x) for k, x in v.items()]))
         elif isinstance(v, (list, tuple)):
@@ -167,28 +167,29 @@ class Citation:
 
 
 def check_numbers(text: str, evidence: Mapping[str, Any]) -> tuple[tuple[Citation, ...], tuple[str, ...]]:
-    """Each number of `text` against the data: `(citations, ungrounded)`. A number is cited from the datum closest to it (the
-    first in document order on a tie); a number no datum rounds to, or that is not one value (`_value`), is ungrounded."""
+    """Each number of `text` against the data: `(citations, ungrounded)`. A number is cited from the datum closest to it (on a
+    tie, a numeric JSON field beats digits inside a string, then first in document order); a number no datum rounds to, or that is
+    not one value (`_value`), is ungrounded."""
     data = list(_data(evidence))
-    span = max((len(d.as_tuple().digits) for _, d in data), default=1)
+    span = max((len(d.as_tuple().digits) for _, d, _ in data), default=1)
     cited: list[Citation] = []
     ungrounded: list[str] = []
     for m in NUMBER.finditer(text):
         written = m.group()
         value = _value(written)
-        best: tuple[Decimal, str, Decimal] | None = None
+        best: tuple[Decimal, bool, str, Decimal] | None = None
         if value is not None:
             with localcontext() as ctx:
                 # exact: the digits of the widest datum, the value's (exponent within ±MAX_EXPONENT) and a double's (down to 1e-341)
                 ctx.prec = len(written) + span + 2 * MAX_EXPONENT + 400
-                for path, datum in data:
+                for path, datum, from_string in data:
                     gap = _gap(written, value, datum)
-                    if gap is not None and (best is None or gap < best[0]):
-                        best = (gap, path, datum)
+                    if gap is not None and (best is None or (gap, from_string) < (best[0], best[1])):
+                        best = (gap, from_string, path, datum)
         if best is None:
             ungrounded.append(written)
         else:
-            cited.append(Citation(written, best[1], float(best[2])))
+            cited.append(Citation(written, best[2], float(best[3])))
     return tuple(cited), tuple(ungrounded)
 
 

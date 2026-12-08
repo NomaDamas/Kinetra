@@ -194,6 +194,13 @@ def test_explain_number_check_cites_the_closest_datum_and_its_path():
     assert missing == () and [(c.text, c.path, c.value) for c in cited] == [("0.1", "a[1]", 0.1), ("0.12", "b.c", 0.12)]
 
 
+def test_explain_number_check_prefers_numeric_field_over_digits_in_earlier_string_on_tie():
+    # A commit hash or sha256 string starting with "2c..." must not steal citation of tick=2 from numeric fields.
+    data = {"commit": "2c6cc742ec1e1c582281dc12939b31b8b162eef8", "breaks": [{"tick": 2}]}
+    cited, missing = check_numbers("틱 2에서 끊어짐", data)
+    assert missing == () and [(c.text, c.path, c.value) for c in cited] == [("2", "breaks[0].tick", 2.0)]
+
+
 @pytest.mark.parametrize("written", ["1e999", "9e999", "-1e999", "1E+999", "1e-999", "0e999", "1" + "0" * 500])
 def test_explain_a_number_too_large_or_small_for_any_datum_is_never_cited(written):
     """`float("1e999")` is infinity: such a number is not one value (`MAX_EXPONENT`), whatever the data holds."""
