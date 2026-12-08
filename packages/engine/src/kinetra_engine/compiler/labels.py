@@ -1,8 +1,9 @@
-"""Model labels of a compile (X-01a, W-03b): the approximations the model makes, stated where the user reads the assumptions.
+"""Model labels of a compile (X-01a, W-03b, FL-03a): the approximations the model makes, stated where the user reads the assumptions.
 
-    model_labels(tree) -> tuple[ModelLabel, ...]    # proxy labels, contact labels (X-01e), then the drag label
+    model_labels(tree) -> tuple[ModelLabel, ...]    # proxy labels, contact labels (X-01e), drag label, buoyancy label (FL-03a)
     proxy_labels(tree) -> tuple[ModelLabel, ...]
     drag_labels(tree) -> tuple[ModelLabel, ...]
+    buoyancy_labels(tree) -> tuple[ModelLabel, ...]
 
 A collision proxy is made of convex primitives, so it cannot have a hole. A void it could not keep is filled; a through-bore it
 could keep is approximated by box pieces (`collision-proxy.md`). Either way the contact geometry differs from the part, and the
@@ -18,6 +19,8 @@ other fields say what it is about (D4: the core computes them, a client shows th
 - A part with no void has no label.
 - **(c) lumped drag** (W-03b, `drag.py`): `근사: 집중 항력`, one per compile, when the planet's atmosphere density is above 0
   (Earth, Mars). On the Moon the density is 0, no drag force is applied and there is no label.
+- **(d) buoyancy** (FL-03a, `fluid/buoyancy.py`): `근사: 부력(프록시의 잠긴 부피)`, one per compile, when the world has one or
+  more water bodies.
 
 Percentages are written with three significant digits (`+7.0%`, `-2.47%`, `10%`) and a sign on N.
 """
@@ -34,17 +37,18 @@ from .drag import DRAG_LABEL
 
 FILLED_PREFIX = "근사: 충돌 프록시가 빈 곳을 메움"
 DECOMPOSED_PREFIX = "근사: 충돌 프록시가 빈 곳을 상자 조각으로 근사함"
+BUOYANCY_LABEL = "근사: 부력(프록시의 잠긴 부피)"
 
 
 @dataclass(frozen=True)
 class ModelLabel:
     """One approximation label. `kind` `filled` or `decomposed` (collision proxy, here), `contact` (`contact.contact_labels`,
-    X-01e) or `drag` (`drag_labels`, W-03b); `instance` and `part` say whose proxy or friction it is (`None` for a model-wide
-    label); `host` is the decomposed host component (`None` otherwise); `percent` is N, the number in the text (percent,
-    signed for `decomposed`; `None` for `contact` and `drag`)."""
+    X-01e), `drag` (`drag_labels`, W-03b), or `buoyancy` (`buoyancy_labels`, FL-03a); `instance` and `part` say whose proxy
+    or friction it is (`None` for a model-wide label); `host` is the decomposed host component (`None` otherwise); `percent`
+    is N, the number in the text (percent, signed for `decomposed`; `None` for `contact`, `drag`, and `buoyancy`)."""
 
     text: str
-    kind: Literal["filled", "decomposed", "contact", "drag"]
+    kind: Literal["filled", "decomposed", "contact", "drag", "buoyancy"]
     instance: str | None
     part: str | None
     host: str | None
@@ -86,9 +90,18 @@ def drag_labels(tree: BodyTree) -> tuple[ModelLabel, ...]:
     return ()
 
 
+def buoyancy_labels(tree: BodyTree) -> tuple[ModelLabel, ...]:
+    """`(d)`: the proxy-submerged-volume buoyancy label when the compiled tree has water bodies, else nothing."""
+    waters = getattr(tree, "water_bodies", ())
+    if waters:
+        return (ModelLabel(BUOYANCY_LABEL, "buoyancy", None, None, None, None),)
+    return ()
+
+
 def model_labels(tree: BodyTree) -> tuple[ModelLabel, ...]:
     """Every model label of the compile: `proxy_labels`, the contact labels (`contact.contact_labels` of the nominal ground
-    friction, X-01e), then `drag_labels`. The list the run's `model_labels` and the verdict's assumption table show."""
+    friction, X-01e), `drag_labels`, then `buoyancy_labels` (FL-03a). The list the run's `model_labels` and the verdict's
+    assumption table show."""
     from .contact import contact_friction, contact_labels  # contact.py imports ModelLabel from here
 
-    return proxy_labels(tree) + contact_labels(contact_friction(tree)) + drag_labels(tree)
+    return proxy_labels(tree) + contact_labels(contact_friction(tree)) + drag_labels(tree) + buoyancy_labels(tree)
