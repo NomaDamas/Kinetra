@@ -715,3 +715,320 @@ def test_inertia_a_void_that_leaves_a_sliver_is_rejected_as_not_physical():
     p = part([box("a", 1.0, 1.0, 1.0), box("v", 1.0, 1.0, 0.999999999, at=(0.0, 0.0, 1e-9), op="subtract")])
     with pytest.raises(ShapeError, match="not physical"):
         mass_properties(p, material())
+
+
+# --- B-01e: build123d / OCCT B-Rep kernel -----------------------------------------------------------------------------
+
+
+def _assert_mass_props_agree(got: MassProperties, want: MassProperties, rel: float = 0.01, abs_com: float = 1e-4, abs_prod: float = 1e-6):
+    """Compare volume, mass, centre of mass and all 6 inertia tensor components within `rel` (1 % DoD)."""
+    assert got.volume.value == pytest.approx(want.volume.value, rel=rel)
+    assert got.mass.value == pytest.approx(want.mass.value, rel=rel)
+    for a, b in (
+        (got.center_of_mass.x, want.center_of_mass.x),
+        (got.center_of_mass.y, want.center_of_mass.y),
+        (got.center_of_mass.z, want.center_of_mass.z),
+    ):
+        assert a == pytest.approx(b, rel=rel, abs=abs_com)
+    gi, wi = inertia(got), inertia(want)
+    for k in range(3):
+        assert gi[k] == pytest.approx(wi[k], rel=rel)
+    for k in range(3, 6):
+        assert gi[k] == pytest.approx(wi[k], rel=rel, abs=abs_prod)
+
+
+@pytest.mark.parametrize(
+    "name,comps",
+    [
+        ("box", [box("b", 0.2, 0.1, 0.3)]),
+        ("cylinder", [cyl("c", 0.05, 0.4, at=(0.0, 0.0, 0.2))]),
+        ("sphere", [sphere("s", 0.1, at=(0.3, -0.2, 0.1))]),
+        ("l-bracket", [box("foot", 0.4, 0.1, 0.1, at=(0.2, 0.05, 0.05)), box("upright", 0.1, 0.1, 0.3, at=(0.05, 0.05, 0.25))]),
+        ("plate-with-hole", [box("plate", 0.3, 0.2, 0.02), cyl("hole", 0.05, 0.02, at=(0.05, 0.0, 0.0), op="subtract")]),
+        ("thick-tube", [cyl("outer", 0.05, 0.5, at=(0, 0, 0.25)), cyl("bore", 0.04, 0.5, at=(0, 0, 0.25), op="subtract")]),
+        ("rotated-box-45z", [box("b", 0.4, 0.1, 0.1, quat={"x": 0.0, "y": 0.0, "z": math.sin(math.pi / 8), "w": math.cos(math.pi / 8)})]),
+        ("rotated-box-45x", [box("b", 0.1, 0.2, 0.4, quat={"x": math.sin(math.pi / 8), "y": 0.0, "z": 0.0, "w": math.cos(math.pi / 8)})]),
+        (
+            "composite-mixed",
+            [
+                box("base", 0.4, 0.2, 0.1, at=(0.0, 0.0, 0.05)),
+                cyl("bore", 0.04, 0.1, at=(-0.1, 0.0, 0.05), op="subtract"),
+                cyl("rod", 0.03, 0.2, at=(0.1, 0.0, 0.13), quat={"x": 0.0, "y": S2, "z": 0.0, "w": S2}),
+                sphere("ball", 0.05, at=(0.0, 0.0, 0.22)),
+            ],
+        ),
+    ],
+)
+def test_inertia_kernel_matches_analytic_closed_form_within_one_percent(name, comps):
+    from kinetra_engine.parts import kernel_mass_properties
+
+    p = part(comps)
+    m = material()
+    analytic = mass_properties(p, m)
+    kernel = kernel_mass_properties(p, m)
+    assert analytic.derivation.method == "analytic-primitives"
+    assert kernel.derivation.method == "build123d-kernel"
+    _assert_mass_props_agree(kernel, analytic, rel=1e-4, abs_com=1e-6, abs_prod=1e-9)
+
+
+def test_inertia_kernel_overlapping_boxes_union_matches_exact_box():
+    """Two overlapping 0.2 m cubes shifted by 0.1 m along x form one 0.3 x 0.2 x 0.2 m box centred at (0.05, 0, 0).
+
+    B-01a rejects this as overlapping; the build123d kernel evaluates the exact boolean union without double-counting.
+    """
+    from kinetra_engine.parts import kernel_mass_properties
+
+    overlapping = part([box("a", 0.2, 0.2, 0.2), box("b", 0.2, 0.2, 0.2, at=(0.1, 0.0, 0.0))])
+    with pytest.raises(ShapeError, match="overlap"):
+        mass_properties(overlapping, material())
+
+    got = kernel_mass_properties(overlapping, material())
+    # Exact analytic reference: a single 0.3 x 0.2 x 0.2 box at (0.05, 0, 0).
+    exact = mass_properties(part([box("single", 0.3, 0.2, 0.2, at=(0.05, 0.0, 0.0))]), material())
+    _assert_mass_props_agree(got, exact, rel=1e-6, abs_com=1e-9, abs_prod=1e-12)
+
+
+def test_inertia_kernel_crossing_cylinders_steinmetz_union_matches_analytic_volume_and_numeric_inertia():
+    """Two perpendicular cylinders of radius r=0.1, length L=0.4 intersecting at the origin (Steinmetz solid).
+
+    Exact union volume: 2 pi r^2 L - (16/3) r^3. Inertia is checked against independent column-chord integration.
+    """
+    from kinetra_engine.parts import kernel_mass_properties
+
+    r, L = 0.1, 0.4
+    p = part([cyl("cz", r, L), cyl("cx", r, L, quat={"x": 0.0, "y": S2, "z": 0.0, "w": S2})])
+    with pytest.raises(ShapeError, match="overlap"):
+        mass_properties(p, material())
+
+    got = kernel_mass_properties(p, material())
+    v_exact = 2.0 * math.pi * r * r * L - (16.0 / 3.0) * r**3
+    assert got.volume.value == pytest.approx(v_exact, rel=1e-6)
+    assert got.mass.value == pytest.approx(RHO * v_exact, rel=1e-6)
+    assert (got.center_of_mass.x, got.center_of_mass.y, got.center_of_mass.z) == (
+        pytest.approx(0.0, abs=1e-9),
+        pytest.approx(0.0, abs=1e-9),
+        pytest.approx(0.0, abs=1e-9),
+    )
+
+    # Independent z-chord integration over (x, y) in [-0.2, 0.2] x [-0.1, 0.1]:
+    # union of z-intervals for each column (no closed forms shared with kernel).
+    def chords(x, y):
+        intervals = []
+        if x * x + y * y <= r * r:
+            intervals.append((-L / 2, L / 2))
+        if abs(x) <= L / 2 and abs(y) <= r:
+            hz = math.sqrt(max(0.0, r * r - y * y))
+            intervals.append((-hz, hz))
+        if not intervals:
+            return []
+        intervals.sort()
+        merged = [intervals[0]]
+        for lo, hi in intervals[1:]:
+            if lo <= merged[-1][1]:
+                merged[-1] = (merged[-1][0], max(merged[-1][1], hi))
+            else:
+                merged.append((lo, hi))
+        return [(lo, hi, +1) for lo, hi in merged]
+
+    s = _column_moments(chords, 300, 200, -L / 2, L / 2, -r, r)
+    ixx_num = RHO * (s["yy"] + s["zz"])
+    iyy_num = RHO * (s["xx"] + s["zz"])
+    izz_num = RHO * (s["xx"] + s["yy"])
+    assert got.volume.value == pytest.approx(s["1"], rel=0.01)
+    assert got.inertia.ixx == pytest.approx(ixx_num, rel=0.01)
+    assert got.inertia.iyy == pytest.approx(iyy_num, rel=0.01)
+    assert got.inertia.izz == pytest.approx(izz_num, rel=0.01)
+    assert abs(got.inertia.ixy) < 1e-6 and abs(got.inertia.ixz) < 1e-6 and abs(got.inertia.iyz) < 1e-6
+
+
+def test_inertia_kernel_void_spanning_two_added_components_matches_analytic():
+    """A cylindrical hole crossing the seam between two touching blocks (rejected by B-01a, exact in kernel)."""
+    from kinetra_engine.parts import kernel_mass_properties
+
+    spanning = part(
+        [
+            box("left", 0.2, 0.2, 0.2, at=(-0.1, 0.0, 0.0)),
+            box("right", 0.2, 0.2, 0.2, at=(0.1, 0.0, 0.0)),
+            cyl("hole", 0.05, 0.1, op="subtract", quat=ROT_X90),
+        ]
+    )
+    with pytest.raises(ShapeError, match="not inside a single added component"):
+        mass_properties(spanning, material())
+
+    got = kernel_mass_properties(spanning, material())
+    # Geometrically identical to a single 0.4 x 0.2 x 0.2 block with the same centred hole.
+    equiv = mass_properties(
+        part([box("whole", 0.4, 0.2, 0.2), cyl("hole", 0.05, 0.1, op="subtract", quat=ROT_X90)]),
+        material(),
+    )
+    _assert_mass_props_agree(got, equiv, rel=1e-6, abs_com=1e-9, abs_prod=1e-12)
+
+
+def test_inertia_kernel_protruding_edge_notch_and_overlapping_voids_match_analytic():
+    """A void protruding half outside a plate (edge notch) and two overlapping voids inside a block."""
+    from kinetra_engine.parts import kernel_mass_properties
+
+    # Plate 0.2 x 0.2 x 0.1 centred at origin, cut by a 0.1 x 0.1 x 0.1 cube at (0.1, 0, 0):
+    # only the [0.05, 0.1] x [-0.05, 0.05] x [-0.05, 0.05] half removes material.
+    notched = part([box("plate", 0.2, 0.2, 0.1), box("notch", 0.1, 0.1, 0.1, at=(0.1, 0.0, 0.0), op="subtract")])
+    with pytest.raises(ShapeError, match="not inside"):
+        mass_properties(notched, material())
+
+    got_notch = kernel_mass_properties(notched, material())
+    equiv_notch = mass_properties(
+        part([box("plate", 0.2, 0.2, 0.1), box("cut", 0.05, 0.1, 0.1, at=(0.075, 0.0, 0.0), op="subtract")]),
+        material(),
+    )
+    _assert_mass_props_agree(got_notch, equiv_notch, rel=1e-6, abs_com=1e-9, abs_prod=1e-12)
+
+    # Overlapping voids: two 0.2 x 0.1 x 0.1 boxes at (-0.05, 0, 0) and (+0.05, 0, 0) union to 0.3 x 0.1 x 0.1.
+    ov_voids = part(
+        [
+            box("block", 0.4, 0.4, 0.4),
+            box("v1", 0.2, 0.1, 0.1, at=(-0.05, 0.0, 0.0), op="subtract"),
+            box("v2", 0.2, 0.1, 0.1, at=(0.05, 0.0, 0.0), op="subtract"),
+        ]
+    )
+    with pytest.raises(ShapeError, match="voids .v1. and .v2. overlap"):
+        mass_properties(ov_voids, material())
+
+    got_ov = kernel_mass_properties(ov_voids, material())
+    equiv_ov = mass_properties(
+        part([box("block", 0.4, 0.4, 0.4), box("slot", 0.3, 0.1, 0.1, op="subtract")]),
+        material(),
+    )
+    _assert_mass_props_agree(got_ov, equiv_ov, rel=1e-6, abs_com=1e-9, abs_prod=1e-12)
+
+
+def test_inertia_kernel_curved_protruding_saddle_notch_matches_independent_numeric_integration():
+    """A tilted/offset cylindrical cutout poking out of a block (saddle notch), checked against z-chord integration."""
+    from kinetra_engine.parts import kernel_mass_properties
+
+    # Block 0.2 x 0.2 x 0.1 centred at (0, 0, 0.05); cylindrical void r=0.06, length=0.1 at (0.08, 0.03, 0.05) protrudes past x=0.1.
+    p = part([box("blk", 0.2, 0.2, 0.1, at=(0.0, 0.0, 0.05)), cyl("notch", 0.06, 0.1, at=(0.08, 0.03, 0.05), op="subtract")])
+    with pytest.raises(ShapeError, match="not inside"):
+        mass_properties(p, material())
+
+    got = kernel_mass_properties(p, material())
+
+    def chords(x, y):
+        if abs(x) <= 0.1 and abs(y) <= 0.1 and (x - 0.08) ** 2 + (y - 0.03) ** 2 > 0.06**2:
+            return [(0.0, 0.1, +1)]
+        return []
+
+    s = _column_moments(chords, 300, 300, -0.1, 0.1, -0.1, 0.1)
+    v = s["1"]
+    cx_, cy_, cz_ = s["x"] / v, s["y"] / v, s["z"] / v
+    m = RHO * v
+    ixx = RHO * (s["yy"] + s["zz"]) - m * (cy_**2 + cz_**2)
+    iyy = RHO * (s["xx"] + s["zz"]) - m * (cx_**2 + cz_**2)
+    izz = RHO * (s["xx"] + s["yy"]) - m * (cx_**2 + cy_**2)
+    ixy = -(RHO * s["xy"] - m * cx_ * cy_)
+
+    assert got.volume.value == pytest.approx(v, rel=0.01)
+    assert got.mass.value == pytest.approx(m, rel=0.01)
+    assert got.center_of_mass.x == pytest.approx(cx_, abs=0.002)
+    assert got.center_of_mass.y == pytest.approx(cy_, abs=0.002)
+    assert got.center_of_mass.z == pytest.approx(cz_, abs=0.002)
+    assert got.inertia.ixx == pytest.approx(ixx, rel=0.01)
+    assert got.inertia.iyy == pytest.approx(iyy, rel=0.01)
+    assert got.inertia.izz == pytest.approx(izz, rel=0.01)
+    assert got.inertia.ixy == pytest.approx(ixy, rel=0.02, abs=1e-5)
+
+
+def test_inertia_kernel_filleted_solid_matches_exact_minkowski_volume():
+    """Verify arbitrary B-Rep geometry (filleted cube via `build_part_solid` + `integrate_solid_properties`)."""
+    from kinetra_engine.parts import build_part_solid, integrate_solid_properties
+
+    L, rf = 0.2, 0.02
+    cube = build_part_solid(part([box("c", L, L, L)]))
+    filleted = cube.fillet(rf, cube.edges())
+    vol, com, unit_i, err = integrate_solid_properties(filleted, eps=1e-6)
+    # Minkowski sum of (L - 2*rf)^3 core cube and sphere of radius rf:
+    s = L - 2.0 * rf
+    v_exact = s**3 + 6.0 * s**2 * rf + 12.0 * s * (math.pi / 4.0) * rf**2 + (4.0 / 3.0) * math.pi * rf**3
+    assert vol == pytest.approx(v_exact, rel=1e-9)
+    assert com == (pytest.approx(0.0, abs=1e-9), pytest.approx(0.0, abs=1e-9), pytest.approx(0.0, abs=1e-9))
+    assert unit_i[0] == pytest.approx(unit_i[1], rel=1e-9) and unit_i[1] == pytest.approx(unit_i[2], rel=1e-9)
+    assert all(abs(off) < 1e-12 for off in unit_i[3:])
+    assert err <= 1e-6
+
+
+def test_inertia_kernel_derivation_contract_version_tolerance_and_round_trip():
+    """B-01e uses the same MassProperties and Derivation contract, with method, kernel_version, tolerance and round-trip."""
+    from kinetra_engine.parts import DEFAULT_KERNEL_TOLERANCE, kernel_mass_properties
+
+    cited = {"ref": "Test handbook, Table 1", "locator": "row 3", "license": "CC0-1.0"}
+    p = part(
+        [box("a", 0.2, 0.2, 0.2), box("b", 0.2, 0.2, 0.2, at=(0.1, 0.0, 0.0))],
+        badge="cite",
+        source={"ref": "Drawing 99", "locator": "sheet 2"},
+    )
+    r = kernel_mass_properties(p, material(2700.0, "cite", cited))
+    for v in (r.volume, r.mass, r.center_of_mass, r.inertia):
+        assert v.badge is Badge.SIM
+        assert "kernel_mass_properties" in v.source.ref and "build123d" in v.source.ref
+    d = r.derivation
+    assert d.method == "build123d-kernel"
+    assert d.kernel_version is not None and "build123d" in d.kernel_version
+    assert d.tolerance is not None and d.tolerance.value == DEFAULT_KERNEL_TOLERANCE and d.tolerance.badge is Badge.DEFAULT
+    assert d.input_badges == (Badge.CITE,)
+    assert d.material_id == "test-material"
+    assert [c.id for c in d.components] == ["a", "b"]
+    assert any("B-Rep" in a for a in d.assumptions)
+
+    # JSON round-trip and hashability
+    assert MassProperties.model_validate_json(r.model_dump_json()) == r
+    assert isinstance(hash(r), int)
+
+    # Caller-specified tolerance carries declared badge; invalid tolerances rejected
+    r_custom = kernel_mass_properties(p, material(2700.0, "cite", cited), tolerance=1e-5)
+    assert r_custom.derivation.tolerance.value == 1e-5 and r_custom.derivation.tolerance.badge is Badge.DECLARED
+    with pytest.raises(ShapeError, match="tolerance"):
+        kernel_mass_properties(p, material(), tolerance=0.0)
+    with pytest.raises(ShapeError, match="unit"):
+        kernel_mass_properties(p, material(), tolerance=Quantity.model_validate(q(1e-5, "m")))
+
+    # Model enforces method <-> (kernel_version, tolerance) coupling
+    bad = r.model_dump(mode="json")
+    bad["derivation"]["kernel_version"] = None
+    with pytest.raises(ValueError, match="kernel_version"):
+        MassProperties.model_validate(bad)
+    bad2 = r.model_dump(mode="json")
+    bad2["derivation"]["tolerance"] = None
+    with pytest.raises(ValueError, match="tolerance"):
+        MassProperties.model_validate(bad2)
+    analytic_bad = mass_properties(part([box("b", 0.2, 0.1, 0.3)]), material()).model_dump(mode="json")
+    analytic_bad["derivation"]["kernel_version"] = "build123d 0.14.0"
+    with pytest.raises(ValueError, match="kernel_version"):
+        MassProperties.model_validate(analytic_bad)
+
+
+def test_inertia_kernel_handles_declared_mass_parameter_and_empty_cut_rejection():
+    from kinetra_engine.parts import kernel_mass_properties
+
+    p = PartDef.model_validate(
+        {
+            "id": "payload-overlap",
+            "name": "Payload with overlapping recipe",
+            "mass_parameter": "m",
+            "parameters": [
+                {"name": "m", "unit": "kg", "default": q(5.0, "kg"), "min": q(1.0, "kg"), "max": q(10.0, "kg")},
+            ],
+            "shape": {
+                "badge": "declared",
+                "source": SRC,
+                "components": [box("a", 0.2, 0.2, 0.2), box("b", 0.2, 0.2, 0.2, at=(0.1, 0.0, 0.0))],
+            },
+        }
+    )
+    r = kernel_mass_properties(p, None)
+    assert r.mass.value == approx(5.0)
+    assert r.volume.value == pytest.approx(0.3 * 0.2 * 0.2, rel=1e-6)
+    assert r.derivation.material_id is None
+    assert r.derivation.density.value == pytest.approx(5.0 / 0.012, rel=1e-6)
+
+    # Empty cut (void removes everything) is rejected
+    empty = part([box("a", 0.2, 0.2, 0.2), box("v", 0.3, 0.3, 0.3, op="subtract")])
+    with pytest.raises(ShapeError, match="net volume"):
+        kernel_mass_properties(empty, material())

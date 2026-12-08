@@ -1,10 +1,17 @@
-"""Part compiler: shape recipe to physical properties (B-01a), collision proxy (B-01b), visual glTF (B-01c), cache (B-01d), battery and tank supply (B-03d), spring-dampers (B-03e), assembly mass (B-02)."""
+"""Part compiler: shape recipe to physical properties (B-01a, B-01e), collision proxy (B-01b), visual glTF (B-01c), cache (B-01d), battery and tank supply (B-03d), spring-dampers (B-03e), assembly mass (B-02)."""
 
 from ._shape import ShapeError
 from .assembly import AssemblyMass, InstanceMass, assembly_mass
 from .cache import CacheStats, PartCache, part_key, material_key
 from .collision import collision_proxy
 from .curves import CurveError, CurveRangeError, MotorCharacteristics, evaluate, motor_characteristics, motor_torque_limit
+from .kernel import (
+    DEFAULT_KERNEL_TOLERANCE,
+    build_part_solid,
+    integrate_solid_properties,
+    kernel_mass_properties,
+    kernel_version_string,
+)
 from .library import library_hashes, library_parts
 from .mass import mass_properties
 from .separator import ASSUMPTION_LABEL as SEPARATION_ASSUMPTION_LABEL, Separator, SeparatorError, separation_assumption, separator_from_part
@@ -20,6 +27,7 @@ __all__ = [
     "CatalogFinding",
     "CurveError",
     "CurveRangeError",
+    "DEFAULT_KERNEL_TOLERANCE",
     "Draw",
     "InstanceMass",
     "MotorCharacteristics",
@@ -36,11 +44,15 @@ __all__ = [
     "ThrusterError",
     "assembly_mass",
     "battery_supply",
+    "build_part_solid",
     "burn",
     "catalog_finding",
     "collision_proxy",
     "electrical_power",
     "evaluate",
+    "integrate_solid_properties",
+    "kernel_mass_properties",
+    "kernel_version_string",
     "library_hashes",
     "library_parts",
     "mass_properties",
