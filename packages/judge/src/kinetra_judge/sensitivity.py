@@ -261,7 +261,7 @@ def run_sensitivity(
     binding consumption check puts it in `sampled`; unbound and unconsumed rows are reported separately and are never
     silently treated as zero measured sensitivity.
     """
-    table = verdict_assumption_table(project.assumptions, load_body(project.world.planet))
+    table = verdict_assumption_table(project.assumptions, load_body(project.world.planet), project.design)
     baseline = run_verdict(
         project, goal, n=n, seed=seed, duration_s=duration_s,
         project_id=project_id, revision=revision, cache=cache,

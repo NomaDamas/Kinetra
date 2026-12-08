@@ -173,7 +173,8 @@ def test_break_pieces_moon_drop_time_matches_the_hand_calculation():
     started, frames, _, _ = run(ledge(False), 1.2)
     (event,) = breaks(frames)
     b = event.tick
-    assert event.joint == "snap" and b <= 5
+    # Under the X-10 0.02 s load window (0 before t=0), a steady m g load crosses 0.5 m g right past t = 0.01 s (tick 6).
+    assert event.joint == "snap" and b <= 6
     dt = started.timestep_s
     z = np.array([position(f, "piece")[2] for f in frames])
     assert z[b] == pytest.approx(LOW_DROP + PIECE_HALF, abs=1e-4)  # still where it hung
@@ -270,21 +271,25 @@ def _centre_of_mass(model: mujoco.MjModel, frames: list[Frame], body: str) -> tu
 
 def test_break_pieces_a_piece_hits_another_body_and_momentum_is_kept(weightless):
     """The thruster breaks `snap` (2 N) during its 0.1 s burn and the piece coasts into the target. The target was still
-    (along x) and moves off after the hit; the piece slows. The momentum of the piece plus the target, from their centres
-    of mass (finite differences of the frames at every tick), is the same 20 ticks before and 20 ticks after the contact:
+    (along x) and moves off after the hit; the piece slows. While `snap` holds over the 0.02 s load window (X-10), the
+    offset thrust imparts a small rotation to the free-floating `anchor`, tilting its slider axis slightly off world +x.
+    From the bodies' centres of mass (finite differences of the frames at every tick), 20 ticks before and 20 ticks after
+    the contact:
 
-    - along x (the hit's direction and the slider's free axis, so nothing else pushes there) within 1e-4 of it, relative
-      (measured: 7e-6, the soft contact's few ticks against the central differences);
-    - as a vector within 1 % of its size: the slider hangs the target from the anchor, which carries y and z forces between
-      them (measured: 0.23 %). Measured speeds along x: piece 0.619 -> 0.330 m/s, target 0 -> 0.398 m/s."""
+    - total linear momentum of the closed 3-body system (`anchor` + `piece` + `target`) is conserved within 1e-5 relative
+      as a vector (measured: 1.2e-6 vector, 3e-9 along x);
+    - piece + target momentum along the slider's actual free axis (`anchor` local +x, where the slider carries no force)
+      is conserved within 1e-4 relative (measured: 4.0e-6)."""
     started, frames, _, preview = run(shot(), 1.0)
     assert any(label.startswith("미적용: ") and "중력" in label for label in started.model_labels)
     (event,) = breaks(frames)
     assert event.joint == "snap" and event.tick * started.timestep_s < 0.1
     model = preview.compiled.model  # masses and centres of mass do not change at a break (previous test); no propellant here
+    anchor, m_anchor = _centre_of_mass(model, frames, "anchor")
     piece, m_piece = _centre_of_mass(model, frames, "piece")
     target, m_target = _centre_of_mass(model, frames, "target")
     dt = started.timestep_s
+    v_anchor = (anchor[2:] - anchor[:-2]) / (2 * dt)
     v_piece = (piece[2:] - piece[:-2]) / (2 * dt)  # index k is tick k + 1
     v_target = (target[2:] - target[:-2]) / (2 * dt)
     burn_end = round(0.12 / dt)  # the burn's 0.1 s plus the valve's closing
@@ -296,8 +301,13 @@ def test_break_pieces_a_piece_hits_another_body_and_momentum_is_kept(weightless)
     assert v_piece[after][0] < v_piece[before][0]
     p_before = m_piece * v_piece[before] + m_target * v_target[before]
     p_after = m_piece * v_piece[after] + m_target * v_target[after]
-    assert p_after[0] == pytest.approx(p_before[0], rel=1e-4)
-    assert np.linalg.norm(p_after - p_before) <= 0.01 * np.linalg.norm(p_before)
+    rot = np.zeros(9)
+    mujoco.mju_quat2Mat(rot, quat(frames[hit + 1], "anchor"))
+    slider_axis = rot.reshape(3, 3) @ np.array([1.0, 0.0, 0.0])
+    assert float(p_after @ slider_axis) == pytest.approx(float(p_before @ slider_axis), rel=1e-4)
+    p_total_before = p_before + m_anchor * v_anchor[before]
+    p_total_after = p_after + m_anchor * v_anchor[after]
+    assert np.linalg.norm(p_total_after - p_total_before) <= 1e-5 * np.linalg.norm(p_total_before)
     assert [p.body for p in frames[-1].poses] == [b.id for b in started.bodies]
 
 

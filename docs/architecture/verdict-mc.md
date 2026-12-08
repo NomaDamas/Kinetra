@@ -8,7 +8,7 @@
 
 `run_verdict(project, goal, n=, seed=, duration_s=, project_id=, revision=)`가 판정 하나를 낸다.
 
-1. 판정 가정표를 만든다: `verdict_assumption_table(project.assumptions, load_body(planet))`(행성 행 다음 프로젝트 행, W-03c).
+1. 판정 가정표를 만든다: `verdict_assumption_table(project.assumptions, load_body(planet), project.design)`(행성 행, 파단 설계면 엔진 행, 다음 프로젝트 행; W-03c/X-10).
 2. 행마다 표본 `n`개를 뽑는다(`sample_assumptions`). legacy와 같다: 행마다 자기 스트림 `np.random.default_rng(derive_seed(seed, "assumption", key))`를 쓰므로 행을 더하거나 빼도 다른 행의 표본이 바뀌지 않는다. `fixed`는 공칭, `uniform`은 `uniform(low, high, n)`, `normal`은 `normal(mean, std, n)`을 `clip_low`/`clip_high`로 자른다.
 3. 표본 i마다 엔진을 한 번 돌린다: `PreviewRun` 종류 `verdict_sample`, 실행 id `verdict-{seed}-{i}`, 판정의 시드, 틱마다 프레임(조건을 틱 단위로 본다, goal-eval.md 2), 지면 마찰은 그 표본의 `ground_friction`이다. 바인딩된 프로젝트 행은 `apply_assumption_values`가 만든 표본별 컴파일 입력에 실제로 들어간다(`assumption_values=values`). 원 프로젝트와 그 정의 해시는 바꾸지 않으며, 결합이 풀려 다시 컴파일할 때도 표본이 적용된 바디 트리와 같은 지면 마찰을 유지한다. 바인딩되지 않은 행은 컴파일 입력을 바꾸지 않는다.
 4. 스트림마다 `evaluate_goal`(J-02a)이 `met`, `failed`, `undetermined`를 낸다. p_success = `met / (met + failed)`, 95% 신뢰구간은 같은 분모의 Wilson 점수 구간(z = 1.959963984540054, p를 품도록 넓힌다. legacy `wilson_ci`).
