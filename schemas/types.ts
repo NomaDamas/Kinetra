@@ -120,7 +120,7 @@ export interface Applied {
   id: string;
   cause: "publish" | "undo" | "redo";
   origin: Origin;
-  command: AddPartDef | ReplacePartDef | RemovePartDef | AddMaterialDef | ReplaceMaterialDef | RemoveMaterialDef | AddInstance | RemoveInstance | MoveInstance | SetParameter | ClearParameter | SetInstanceMaterial | RelinkInstance | AddJoint | ReplaceJoint | RemoveJoint | AddActuator | RemoveActuator | AddControlEntry | RemoveControlEntry | ReplaceControlEntry | AddAssumption | SetAssumption | RemoveAssumption | SelectPlanet | AddTerrainProp | ReplaceTerrainProp | RemoveTerrainProp | CommandBatch;
+  command: AddPartDef | ReplacePartDef | RemovePartDef | AddMaterialDef | ReplaceMaterialDef | RemoveMaterialDef | AddInstance | RemoveInstance | MoveInstance | SetParameter | ClearParameter | SetInstanceMaterial | RelinkInstance | AddJoint | ReplaceJoint | RemoveJoint | AddActuator | RemoveActuator | AddControlEntry | RemoveControlEntry | ReplaceControlEntry | AddAssumption | SetAssumption | RemoveAssumption | SelectPlanet | AddTerrainProp | ReplaceTerrainProp | RemoveTerrainProp | SetWaterBody | RemoveWaterBody | CommandBatch;
   changes: ProjectChanges;
   verdict: VerdictState;
 }
@@ -131,7 +131,7 @@ export interface Applied {
  */
 export interface ApplyResult {
   project: Project;
-  inverse: AddPartDef | ReplacePartDef | RemovePartDef | AddMaterialDef | ReplaceMaterialDef | RemoveMaterialDef | AddInstance | RemoveInstance | MoveInstance | SetParameter | ClearParameter | SetInstanceMaterial | RelinkInstance | AddJoint | ReplaceJoint | RemoveJoint | AddActuator | RemoveActuator | AddControlEntry | RemoveControlEntry | ReplaceControlEntry | AddAssumption | SetAssumption | RemoveAssumption | SelectPlanet | AddTerrainProp | ReplaceTerrainProp | RemoveTerrainProp | CommandBatch;
+  inverse: AddPartDef | ReplacePartDef | RemovePartDef | AddMaterialDef | ReplaceMaterialDef | RemoveMaterialDef | AddInstance | RemoveInstance | MoveInstance | SetParameter | ClearParameter | SetInstanceMaterial | RelinkInstance | AddJoint | ReplaceJoint | RemoveJoint | AddActuator | RemoveActuator | AddControlEntry | RemoveControlEntry | ReplaceControlEntry | AddAssumption | SetAssumption | RemoveAssumption | SelectPlanet | AddTerrainProp | ReplaceTerrainProp | RemoveTerrainProp | SetWaterBody | RemoveWaterBody | CommandBatch;
 }
 
 /** One assumption of the verdict, as the human-review panel shows it. */
@@ -294,7 +294,7 @@ export interface CollisionProxy {
  */
 export interface CommandBatch {
   type: "batch";
-  commands: (AddPartDef | ReplacePartDef | RemovePartDef | AddMaterialDef | ReplaceMaterialDef | RemoveMaterialDef | AddInstance | RemoveInstance | MoveInstance | SetParameter | ClearParameter | SetInstanceMaterial | RelinkInstance | AddJoint | ReplaceJoint | RemoveJoint | AddActuator | RemoveActuator | AddControlEntry | RemoveControlEntry | ReplaceControlEntry | AddAssumption | SetAssumption | RemoveAssumption | SelectPlanet | AddTerrainProp | ReplaceTerrainProp | RemoveTerrainProp)[];
+  commands: (AddPartDef | ReplacePartDef | RemovePartDef | AddMaterialDef | ReplaceMaterialDef | RemoveMaterialDef | AddInstance | RemoveInstance | MoveInstance | SetParameter | ClearParameter | SetInstanceMaterial | RelinkInstance | AddJoint | ReplaceJoint | RemoveJoint | AddActuator | RemoveActuator | AddControlEntry | RemoveControlEntry | ReplaceControlEntry | AddAssumption | SetAssumption | RemoveAssumption | SelectPlanet | AddTerrainProp | ReplaceTerrainProp | RemoveTerrainProp | SetWaterBody | RemoveWaterBody)[];
 }
 
 /**
@@ -620,8 +620,8 @@ export interface History {
 /** One undo step: `command` as it was applied, its `inverse`, and the `origin` it came from. */
 export interface HistoryEntry {
   origin: Origin;
-  command: AddPartDef | ReplacePartDef | RemovePartDef | AddMaterialDef | ReplaceMaterialDef | RemoveMaterialDef | AddInstance | RemoveInstance | MoveInstance | SetParameter | ClearParameter | SetInstanceMaterial | RelinkInstance | AddJoint | ReplaceJoint | RemoveJoint | AddActuator | RemoveActuator | AddControlEntry | RemoveControlEntry | ReplaceControlEntry | AddAssumption | SetAssumption | RemoveAssumption | SelectPlanet | AddTerrainProp | ReplaceTerrainProp | RemoveTerrainProp | CommandBatch;
-  inverse: AddPartDef | ReplacePartDef | RemovePartDef | AddMaterialDef | ReplaceMaterialDef | RemoveMaterialDef | AddInstance | RemoveInstance | MoveInstance | SetParameter | ClearParameter | SetInstanceMaterial | RelinkInstance | AddJoint | ReplaceJoint | RemoveJoint | AddActuator | RemoveActuator | AddControlEntry | RemoveControlEntry | ReplaceControlEntry | AddAssumption | SetAssumption | RemoveAssumption | SelectPlanet | AddTerrainProp | ReplaceTerrainProp | RemoveTerrainProp | CommandBatch;
+  command: AddPartDef | ReplacePartDef | RemovePartDef | AddMaterialDef | ReplaceMaterialDef | RemoveMaterialDef | AddInstance | RemoveInstance | MoveInstance | SetParameter | ClearParameter | SetInstanceMaterial | RelinkInstance | AddJoint | ReplaceJoint | RemoveJoint | AddActuator | RemoveActuator | AddControlEntry | RemoveControlEntry | ReplaceControlEntry | AddAssumption | SetAssumption | RemoveAssumption | SelectPlanet | AddTerrainProp | ReplaceTerrainProp | RemoveTerrainProp | SetWaterBody | RemoveWaterBody | CommandBatch;
+  inverse: AddPartDef | ReplacePartDef | RemovePartDef | AddMaterialDef | ReplaceMaterialDef | RemoveMaterialDef | AddInstance | RemoveInstance | MoveInstance | SetParameter | ClearParameter | SetInstanceMaterial | RelinkInstance | AddJoint | ReplaceJoint | RemoveJoint | AddActuator | RemoveActuator | AddControlEntry | RemoveControlEntry | ReplaceControlEntry | AddAssumption | SetAssumption | RemoveAssumption | SelectPlanet | AddTerrainProp | ReplaceTerrainProp | RemoveTerrainProp | SetWaterBody | RemoveWaterBody | CommandBatch;
 }
 
 /** An impulse in newton-seconds (`unit` is always `N*s`). */
@@ -921,8 +921,8 @@ export interface PbrSlots {
 }
 
 /**
- * Where a prop stands on the ground: centre `x`, `y` [m] and rotation `yaw` [rad] about +Z (counter-clockwise
- * seen from above). One badge and source cover the whole placement.
+ * Where a prop or water body stands on the ground: centre `x`, `y` [m] and rotation `yaw` [rad] about +Z
+ * (counter-clockwise seen from above). One badge and source cover the whole placement.
  */
 export interface Placement {
   badge: Badge;
@@ -1097,7 +1097,7 @@ export interface Publish {
   type: "publish";
   id: string;
   base_revision: number;
-  command: AddPartDef | ReplacePartDef | RemovePartDef | AddMaterialDef | ReplaceMaterialDef | RemoveMaterialDef | AddInstance | RemoveInstance | MoveInstance | SetParameter | ClearParameter | SetInstanceMaterial | RelinkInstance | AddJoint | ReplaceJoint | RemoveJoint | AddActuator | RemoveActuator | AddControlEntry | RemoveControlEntry | ReplaceControlEntry | AddAssumption | SetAssumption | RemoveAssumption | SelectPlanet | AddTerrainProp | ReplaceTerrainProp | RemoveTerrainProp | CommandBatch;
+  command: AddPartDef | ReplacePartDef | RemovePartDef | AddMaterialDef | ReplaceMaterialDef | RemoveMaterialDef | AddInstance | RemoveInstance | MoveInstance | SetParameter | ClearParameter | SetInstanceMaterial | RelinkInstance | AddJoint | ReplaceJoint | RemoveJoint | AddActuator | RemoveActuator | AddControlEntry | RemoveControlEntry | ReplaceControlEntry | AddAssumption | SetAssumption | RemoveAssumption | SelectPlanet | AddTerrainProp | ReplaceTerrainProp | RemoveTerrainProp | SetWaterBody | RemoveWaterBody | CommandBatch;
   origin: Origin;
 }
 
@@ -1159,7 +1159,7 @@ export interface Ref {
   id: string;
 }
 
-export type RefKind = "instance" | "joint" | "actuator" | "part" | "material" | "snap_point" | "schedule_entry" | "assumption" | "parameter" | "planet" | "prop";
+export type RefKind = "instance" | "joint" | "actuator" | "part" | "material" | "snap_point" | "schedule_entry" | "assumption" | "parameter" | "planet" | "prop" | "water_body" | "liquid";
 
 /** Reference pressure at which liquid properties are tabulated, Pa, > 0. */
 export interface ReferencePressure {
@@ -1255,6 +1255,12 @@ export interface RemovePartDef {
 /** Remove the prop with this id. */
 export interface RemoveTerrainProp {
   type: "remove_terrain_prop";
+  id: string;
+}
+
+/** Remove the water body with this id (FL-02b). */
+export interface RemoveWaterBody {
+  type: "remove_water_body";
   id: string;
 }
 
@@ -1481,6 +1487,18 @@ export interface SetParameter {
 }
 
 /**
+ * Add a water body to the world, or replace the water body with the same id (`water_body.id`) in place (FL-02b).
+ *
+ * `index` is where a new water body goes in `world.water_bodies` (default: the end); for one that already exists,
+ * `index` must be absent (same rule as `SetParameter`).
+ */
+export interface SetWaterBody {
+  type: "set_water_body";
+  water_body: WaterBody;
+  index?: number | null;
+}
+
+/**
  * The recipe: one or more components. At least one is `add`; ids are unique.
  *
  * The offsets and factors inside the expressions are plain numbers; like a snap point's pose, the recipe carries
@@ -1696,6 +1714,40 @@ export interface WasmEngine {
   artifact_hash: string;
 }
 
+/**
+ * A calm horizontal water region on the flat ground (FL-02b).
+ *
+ * The water column is the `length` x `width` horizontal rectangle centred at `placement` (`x`, `y`, `yaw`),
+ * extruded vertically from the bed `z = surface_elevation - depth` up to the flat water surface
+ * `z = surface_elevation`. `liquid_id` references a liquid entry in `data/liquids/` (FL-02a).
+ */
+export interface WaterBody {
+  id: string;
+  /** ID of the liquid in data/liquids/ (e.g. 'freshwater', 'seawater'). */
+  liquid_id: string;
+  placement: Placement;
+  length: PropSize;
+  width: PropSize;
+  surface_elevation: WaterElevation;
+  depth: WaterDepth;
+}
+
+/** Water column depth below `surface_elevation`, in metres, > 0. */
+export interface WaterDepth {
+  badge: Badge;
+  source: Source;
+  value: number;
+  unit: "m";
+}
+
+/** Vertical height of the flat water surface in the world frame (+Z up, ground z = 0), in metres. */
+export interface WaterElevation {
+  badge: Badge;
+  source: Source;
+  value: number;
+  unit: "m";
+}
+
 /** Distributed as a package wheel (PyPI): the hash of the distributed file identifies the binary. */
 export interface WheelEngine {
   name: string;
@@ -1704,10 +1756,14 @@ export interface WheelEngine {
   artifact_hash: string;
 }
 
-/** `planet` is an ID (same pattern as every other ID); `terrain_props` sit on that planet's flat ground. */
+/**
+ * `planet` is an ID (same pattern as every other ID); `terrain_props` and `water_bodies` sit on that planet's
+ * flat ground.
+ */
 export interface World {
   planet: string;
   terrain_props?: (RampProp | StepProp)[];
+  water_bodies?: WaterBody[];
 }
 
 /** A position in metres, world frame. */
@@ -1728,13 +1784,13 @@ export type AssumptionBinding = InstanceParameterBinding | MaterialPropertyBindi
 
 export type ClientMessage = Hello | Subscribe | Publish | Request | RunRequest | ControlMessage;
 
-export type Command = AddPartDef | ReplacePartDef | RemovePartDef | AddMaterialDef | ReplaceMaterialDef | RemoveMaterialDef | AddInstance | RemoveInstance | MoveInstance | SetParameter | ClearParameter | SetInstanceMaterial | RelinkInstance | AddJoint | ReplaceJoint | RemoveJoint | AddActuator | RemoveActuator | AddControlEntry | RemoveControlEntry | ReplaceControlEntry | AddAssumption | SetAssumption | RemoveAssumption | SelectPlanet | AddTerrainProp | ReplaceTerrainProp | RemoveTerrainProp | CommandBatch;
+export type Command = AddPartDef | ReplacePartDef | RemovePartDef | AddMaterialDef | ReplaceMaterialDef | RemoveMaterialDef | AddInstance | RemoveInstance | MoveInstance | SetParameter | ClearParameter | SetInstanceMaterial | RelinkInstance | AddJoint | ReplaceJoint | RemoveJoint | AddActuator | RemoveActuator | AddControlEntry | RemoveControlEntry | ReplaceControlEntry | AddAssumption | SetAssumption | RemoveAssumption | SelectPlanet | AddTerrainProp | ReplaceTerrainProp | RemoveTerrainProp | SetWaterBody | RemoveWaterBody | CommandBatch;
 
 export type ContactTarget = BodyTarget | PropTarget | GroundTarget;
 
 export type Distribution = FixedDistribution | UniformDistribution | NormalDistribution;
 
-export type EditCommand = AddPartDef | ReplacePartDef | RemovePartDef | AddMaterialDef | ReplaceMaterialDef | RemoveMaterialDef | AddInstance | RemoveInstance | MoveInstance | SetParameter | ClearParameter | SetInstanceMaterial | RelinkInstance | AddJoint | ReplaceJoint | RemoveJoint | AddActuator | RemoveActuator | AddControlEntry | RemoveControlEntry | ReplaceControlEntry | AddAssumption | SetAssumption | RemoveAssumption | SelectPlanet | AddTerrainProp | ReplaceTerrainProp | RemoveTerrainProp;
+export type EditCommand = AddPartDef | ReplacePartDef | RemovePartDef | AddMaterialDef | ReplaceMaterialDef | RemoveMaterialDef | AddInstance | RemoveInstance | MoveInstance | SetParameter | ClearParameter | SetInstanceMaterial | RelinkInstance | AddJoint | ReplaceJoint | RemoveJoint | AddActuator | RemoveActuator | AddControlEntry | RemoveControlEntry | ReplaceControlEntry | AddAssumption | SetAssumption | RemoveAssumption | SelectPlanet | AddTerrainProp | ReplaceTerrainProp | RemoveTerrainProp | SetWaterBody | RemoveWaterBody;
 
 export type EngineTag = WheelEngine | WasmEngine | CustomBuildEngine;
 

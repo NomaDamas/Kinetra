@@ -25,6 +25,8 @@ class RefKind(StrEnum):
     PARAMETER = "parameter"
     PLANET = "planet"
     PROP = "prop"
+    WATER_BODY = "water_body"
+    LIQUID = "liquid"
 
 
 class Ref(BaseModel):

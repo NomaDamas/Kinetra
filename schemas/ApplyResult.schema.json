@@ -29,6 +29,7 @@
           "remove_material_def": "#/$defs/RemoveMaterialDef",
           "remove_part_def": "#/$defs/RemovePartDef",
           "remove_terrain_prop": "#/$defs/RemoveTerrainProp",
+          "remove_water_body": "#/$defs/RemoveWaterBody",
           "replace_control_entry": "#/$defs/ReplaceControlEntry",
           "replace_joint": "#/$defs/ReplaceJoint",
           "replace_material_def": "#/$defs/ReplaceMaterialDef",
@@ -37,7 +38,8 @@
           "select_planet": "#/$defs/SelectPlanet",
           "set_assumption": "#/$defs/SetAssumption",
           "set_instance_material": "#/$defs/SetInstanceMaterial",
-          "set_parameter": "#/$defs/SetParameter"
+          "set_parameter": "#/$defs/SetParameter",
+          "set_water_body": "#/$defs/SetWaterBody"
         },
         "propertyName": "type"
       },
@@ -125,6 +127,12 @@
         },
         {
           "$ref": "#/$defs/RemoveTerrainProp"
+        },
+        {
+          "$ref": "#/$defs/SetWaterBody"
+        },
+        {
+          "$ref": "#/$defs/RemoveWaterBody"
         },
         {
           "$ref": "#/$defs/CommandBatch"
@@ -802,6 +810,7 @@
                 "remove_material_def": "#/$defs/RemoveMaterialDef",
                 "remove_part_def": "#/$defs/RemovePartDef",
                 "remove_terrain_prop": "#/$defs/RemoveTerrainProp",
+                "remove_water_body": "#/$defs/RemoveWaterBody",
                 "replace_control_entry": "#/$defs/ReplaceControlEntry",
                 "replace_joint": "#/$defs/ReplaceJoint",
                 "replace_material_def": "#/$defs/ReplaceMaterialDef",
@@ -810,7 +819,8 @@
                 "select_planet": "#/$defs/SelectPlanet",
                 "set_assumption": "#/$defs/SetAssumption",
                 "set_instance_material": "#/$defs/SetInstanceMaterial",
-                "set_parameter": "#/$defs/SetParameter"
+                "set_parameter": "#/$defs/SetParameter",
+                "set_water_body": "#/$defs/SetWaterBody"
               },
               "propertyName": "type"
             },
@@ -898,6 +908,12 @@
               },
               {
                 "$ref": "#/$defs/RemoveTerrainProp"
+              },
+              {
+                "$ref": "#/$defs/SetWaterBody"
+              },
+              {
+                "$ref": "#/$defs/RemoveWaterBody"
               }
             ]
           },
@@ -1808,7 +1824,7 @@
     },
     "Placement": {
       "additionalProperties": false,
-      "description": "Where a prop stands on the ground: centre `x`, `y` [m] and rotation `yaw` [rad] about +Z (counter-clockwise\nseen from above). One badge and source cover the whole placement.",
+      "description": "Where a prop or water body stands on the ground: centre `x`, `y` [m] and rotation `yaw` [rad] about +Z\n(counter-clockwise seen from above). One badge and source cover the whole placement.",
       "properties": {
         "badge": {
           "$ref": "#/$defs/Badge"
@@ -2271,6 +2287,28 @@
       "title": "RemoveTerrainProp",
       "type": "object"
     },
+    "RemoveWaterBody": {
+      "additionalProperties": false,
+      "description": "Remove the water body with this id (FL-02b).",
+      "properties": {
+        "type": {
+          "const": "remove_water_body",
+          "title": "Type",
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "title": "Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "id"
+      ],
+      "title": "RemoveWaterBody",
+      "type": "object"
+    },
     "ReplaceControlEntry": {
       "additionalProperties": false,
       "description": "Replace the schedule entry with the same id (`entry.id`), in place. The new entry may be of the other type.",
@@ -2557,6 +2595,39 @@
         "parameter"
       ],
       "title": "SetParameter",
+      "type": "object"
+    },
+    "SetWaterBody": {
+      "additionalProperties": false,
+      "description": "Add a water body to the world, or replace the water body with the same id (`water_body.id`) in place (FL-02b).\n\n`index` is where a new water body goes in `world.water_bodies` (default: the end); for one that already exists,\n`index` must be absent (same rule as `SetParameter`).",
+      "properties": {
+        "type": {
+          "const": "set_water_body",
+          "title": "Type",
+          "type": "string"
+        },
+        "water_body": {
+          "$ref": "#/$defs/WaterBody"
+        },
+        "index": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Index"
+        }
+      },
+      "required": [
+        "type",
+        "water_body"
+      ],
+      "title": "SetWaterBody",
       "type": "object"
     },
     "Shape": {
@@ -2963,9 +3034,111 @@
       "title": "Unit",
       "type": "string"
     },
+    "WaterBody": {
+      "additionalProperties": false,
+      "description": "A calm horizontal water region on the flat ground (FL-02b).\n\nThe water column is the `length` x `width` horizontal rectangle centred at `placement` (`x`, `y`, `yaw`),\nextruded vertically from the bed `z = surface_elevation - depth` up to the flat water surface\n`z = surface_elevation`. `liquid_id` references a liquid entry in `data/liquids/` (FL-02a).",
+      "properties": {
+        "id": {
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "liquid_id": {
+          "description": "ID of the liquid in data/liquids/ (e.g. 'freshwater', 'seawater').",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "title": "Liquid Id",
+          "type": "string"
+        },
+        "placement": {
+          "$ref": "#/$defs/Placement"
+        },
+        "length": {
+          "$ref": "#/$defs/PropSize"
+        },
+        "width": {
+          "$ref": "#/$defs/PropSize"
+        },
+        "surface_elevation": {
+          "$ref": "#/$defs/WaterElevation"
+        },
+        "depth": {
+          "$ref": "#/$defs/WaterDepth"
+        }
+      },
+      "required": [
+        "id",
+        "liquid_id",
+        "placement",
+        "length",
+        "width",
+        "surface_elevation",
+        "depth"
+      ],
+      "title": "WaterBody",
+      "type": "object"
+    },
+    "WaterDepth": {
+      "additionalProperties": false,
+      "description": "Water column depth below `surface_elevation`, in metres, > 0.",
+      "properties": {
+        "badge": {
+          "$ref": "#/$defs/Badge"
+        },
+        "source": {
+          "$ref": "#/$defs/Source"
+        },
+        "value": {
+          "exclusiveMinimum": 0,
+          "title": "Value",
+          "type": "number"
+        },
+        "unit": {
+          "const": "m",
+          "title": "Unit",
+          "type": "string"
+        }
+      },
+      "required": [
+        "badge",
+        "source",
+        "value",
+        "unit"
+      ],
+      "title": "WaterDepth",
+      "type": "object"
+    },
+    "WaterElevation": {
+      "additionalProperties": false,
+      "description": "Vertical height of the flat water surface in the world frame (+Z up, ground z = 0), in metres.",
+      "properties": {
+        "badge": {
+          "$ref": "#/$defs/Badge"
+        },
+        "source": {
+          "$ref": "#/$defs/Source"
+        },
+        "value": {
+          "title": "Value",
+          "type": "number"
+        },
+        "unit": {
+          "const": "m",
+          "title": "Unit",
+          "type": "string"
+        }
+      },
+      "required": [
+        "badge",
+        "source",
+        "value",
+        "unit"
+      ],
+      "title": "WaterElevation",
+      "type": "object"
+    },
     "World": {
       "additionalProperties": false,
-      "description": "`planet` is an ID (same pattern as every other ID); `terrain_props` sit on that planet's flat ground.",
+      "description": "`planet` is an ID (same pattern as every other ID); `terrain_props` and `water_bodies` sit on that planet's\nflat ground.",
       "properties": {
         "planet": {
           "pattern": "^[a-z][a-z0-9_-]{0,63}$",
@@ -2992,6 +3165,14 @@
             ]
           },
           "title": "Terrain Props",
+          "type": "array"
+        },
+        "water_bodies": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/WaterBody"
+          },
+          "title": "Water Bodies",
           "type": "array"
         }
       },

@@ -299,18 +299,32 @@ def verdict_assumption_table(table: AssumptionTable, body: Body, design: DesignS
     return VerdictAssumptionTable(planet=body.id, planet_rows=(body.ground_friction,), engine_rows=engine, project=table)
 
 
-def check_world_references(world: World, *, planets: Iterable[str], materials: Iterable[str]) -> None:
-    """Reject a `World` that names a planet that has no data, or a terrain prop whose material is not in `materials`.
+def check_world_references(
+    world: World,
+    *,
+    planets: Iterable[str],
+    materials: Iterable[str],
+    liquids: Iterable[str] | None = None,
+) -> None:
+    """Reject a `World` that names a planet that has no data, a terrain prop whose material is not in `materials`,
+    or (when `liquids` is given) a water body whose `liquid_id` is not in `liquids`.
 
     `materials` are the IDs of the project's own materials (`DesignSpec.materials`). A prop without a material stands on
     the planet's ground and needs none. Raises `ValueError` listing every problem.
     """
     known_planets, known_materials = set(planets), set(materials)
+    known_liquids = None if liquids is None else set(liquids)
     problems = []
     if world.planet not in known_planets:
         problems.append(f"unknown planet {world.planet!r}; known: {', '.join(sorted(known_planets))}")
     for prop in world.terrain_props:
         if prop.material is not None and prop.material not in known_materials:
             problems.append(f"terrain prop {prop.id!r}: unknown material {prop.material!r}")
+    if known_liquids is not None:
+        for wb in world.water_bodies:
+            if wb.liquid_id not in known_liquids:
+                problems.append(
+                    f"water body {wb.id!r}: unknown liquid {wb.liquid_id!r}; known: {', '.join(sorted(known_liquids))}"
+                )
     if problems:
         raise ValueError("; ".join(problems))

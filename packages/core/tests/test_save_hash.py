@@ -719,6 +719,7 @@ OMITTED_DEFAULTS = {
     "Source.url": None,
     "StepProp.material": None,
     "World.terrain_props": [],
+    "World.water_bodies": [],
 }
 
 

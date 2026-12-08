@@ -30,7 +30,7 @@ Shape rules (read by C-02b, C-02c, C-03, C-05a, XR-02):
   (`in_use`), because the user never deleted the users. A definition that is in use cannot be removed by any
   command; it can be replaced in place (next point).
 - Lists keep order (`project-model.md`: order is part of the value). `ReplacePartDef`, `ReplaceMaterialDef`,
-  `ReplaceJoint`, `ReplaceControlEntry`, `ReplaceTerrainProp`, `SetAssumption` change the item with the same id in place: position and
+  `ReplaceJoint`, `ReplaceControlEntry`, `ReplaceTerrainProp`, `SetWaterBody`, `SetAssumption` change the item with the same id in place: position and
   everything that references the id stay. The whole project is validated again, so a replacement that breaks a
   user (a part without a parameter an instance sets, a joint that is fixed now under a motor, an instance
   parameter outside the new range) is rejected with the validator's sentence and the ref of what broke.
@@ -57,7 +57,7 @@ Shape rules (read by C-02b, C-02c, C-03, C-05a, XR-02):
   review of #497). Tracked in its own issue; it does not change the command shapes.
 
 Not here: the issuer and history (C-02b), policy checks and placement (C-02c, `validator.py`), save format
-and hashes (C-03), the wire messages (C-05a), water (FL-02b).
+and hashes (C-03), the wire messages (C-05a), user-declared liquids (FL-02c).
 """
 
 from __future__ import annotations
@@ -76,7 +76,7 @@ from .missing import MissingDefinition
 from .partdef import PartDef
 from .project import Project
 from .refs import Ref, RefError, RefKind
-from .world import TerrainProp
+from .world import TerrainProp, WaterBody
 
 _Id = Annotated[str, Field(pattern=ID_PATTERN)]
 _Index = Annotated[int, Field(strict=True, ge=0)]
@@ -359,6 +359,25 @@ class RemoveTerrainProp(_Cmd):
     id: _Id
 
 
+class SetWaterBody(_Cmd):
+    """Add a water body to the world, or replace the water body with the same id (`water_body.id`) in place (FL-02b).
+
+    `index` is where a new water body goes in `world.water_bodies` (default: the end); for one that already exists,
+    `index` must be absent (same rule as `SetParameter`).
+    """
+
+    type: Literal["set_water_body"]
+    water_body: WaterBody
+    index: _Index | None = None
+
+
+class RemoveWaterBody(_Cmd):
+    """Remove the water body with this id (FL-02b)."""
+
+    type: Literal["remove_water_body"]
+    id: _Id
+
+
 _EditCommands = Union[
     AddPartDef,
     ReplacePartDef,
@@ -388,6 +407,8 @@ _EditCommands = Union[
     AddTerrainProp,
     ReplaceTerrainProp,
     RemoveTerrainProp,
+    SetWaterBody,
+    RemoveWaterBody,
 ]
 
 EditCommand = Annotated[_EditCommands, Field(discriminator="type")]
@@ -770,6 +791,31 @@ def _apply_edit(project: Project, c: EditCommand) -> tuple[Project, tuple[EditCo
             at = _find(props, c.id, RefKind.PROP, "terrain prop")
             new = _rebuild(project, lambda x: x["world"]["terrain_props"].pop(at), (_ref(RefKind.PROP, c.id),))
             return new, (AddTerrainProp(type="add_terrain_prop", prop=props[at], index=at),)
+
+        case SetWaterBody():
+            waters = project.world.water_bodies
+            ref = _ref(RefKind.WATER_BODY, c.water_body.id)
+            ids = [w.id for w in waters]
+            if c.water_body.id in ids:
+                if c.index is not None:
+                    raise _reject(
+                        ReasonCode.INVALID_COMMAND,
+                        f"water body {c.water_body.id!r} already exists: no index",
+                        ref,
+                    )
+                at = ids.index(c.water_body.id)
+                new = _replace_in_place(project, (ref,), lambda x: x["world"]["water_bodies"], c.water_body.id, c.water_body)
+                return new, (SetWaterBody(type="set_water_body", water_body=waters[at]),)
+            at = _slot(c.index, len(waters), "water bodies", ref)
+            new = _rebuild(project, lambda x: x["world"]["water_bodies"].insert(at, _dump(c.water_body)), (ref,))
+            return new, (RemoveWaterBody(type="remove_water_body", id=c.water_body.id),)
+
+        case RemoveWaterBody():
+            waters = project.world.water_bodies
+            ref = _ref(RefKind.WATER_BODY, c.id)
+            at = _find(waters, c.id, RefKind.WATER_BODY, "water body")
+            new = _rebuild(project, lambda x: x["world"]["water_bodies"].pop(at), (ref,))
+            return new, (SetWaterBody(type="set_water_body", water_body=waters[at], index=at),)
 
     raise AssertionError(f"unhandled command {type(c).__name__}")  # pragma: no cover  (the union is closed)
 

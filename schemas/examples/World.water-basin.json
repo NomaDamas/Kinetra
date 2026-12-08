@@ -1,0 +1,61 @@
+{
+  "planet": "earth",
+  "terrain_props": [],
+  "water_bodies": [
+    {
+      "id": "harbor-basin",
+      "liquid_id": "seawater",
+      "placement": {
+        "x": 0.0,
+        "y": 0.0,
+        "yaw": 0.0,
+        "badge": "declared",
+        "source": {
+          "ref": "Kinetra schema example: illustrative water region, not a measured bathymetry",
+          "declared_by": "kinetra-docs",
+          "declared_at": "2026-12-08T00:00:00Z"
+        }
+      },
+      "length": {
+        "value": 20.0,
+        "unit": "m",
+        "badge": "declared",
+        "source": {
+          "ref": "Kinetra schema example: illustrative water region, not a measured bathymetry",
+          "declared_by": "kinetra-docs",
+          "declared_at": "2026-12-08T00:00:00Z"
+        }
+      },
+      "width": {
+        "value": 10.0,
+        "unit": "m",
+        "badge": "declared",
+        "source": {
+          "ref": "Kinetra schema example: illustrative water region, not a measured bathymetry",
+          "declared_by": "kinetra-docs",
+          "declared_at": "2026-12-08T00:00:00Z"
+        }
+      },
+      "surface_elevation": {
+        "value": 0.0,
+        "unit": "m",
+        "badge": "declared",
+        "source": {
+          "ref": "Kinetra schema example: illustrative water region, not a measured bathymetry",
+          "declared_by": "kinetra-docs",
+          "declared_at": "2026-12-08T00:00:00Z"
+        }
+      },
+      "depth": {
+        "value": 3.0,
+        "unit": "m",
+        "badge": "declared",
+        "source": {
+          "ref": "Kinetra schema example: illustrative water region, not a measured bathymetry",
+          "declared_by": "kinetra-docs",
+          "declared_at": "2026-12-08T00:00:00Z"
+        }
+      }
+    }
+  ]
+}

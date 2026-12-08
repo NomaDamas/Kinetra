@@ -65,6 +65,7 @@ from pydantic import TypeAdapter, ValidationError
 from . import convex as cx
 from .assumption import Assumption
 from .bodies import check_world_references, load_bodies
+from .liquids import load_liquids
 from .commands import (
     AddAssumption,
     AddMaterialDef,
@@ -466,21 +467,36 @@ def _body_findings(project: Project, tol: float) -> list[_Finding]:
 
 
 def _world_findings(project: Project) -> list[_Finding]:
-    try:
-        check_world_references(
-            project.world, planets=load_bodies().keys(), materials=[m.id for m in project.design.materials]
-        )
-    except ValueError as e:
-        refs = []
-        if project.world.planet not in load_bodies():
-            refs.append(Ref(kind=RefKind.PLANET, id=project.world.planet))
-        return [
+    bodies = load_bodies()
+    liquids = load_liquids()
+    out: list[_Finding] = []
+    if project.world.planet not in bodies:
+        out.append(
             (
                 frozenset({("planet", project.world.planet)}),
-                Reason(code=ReasonCode.UNKNOWN_ID, message=str(e), ids=tuple(refs)),
+                Reason(
+                    code=ReasonCode.UNKNOWN_ID,
+                    message=f"unknown planet {project.world.planet!r}; known: {', '.join(sorted(bodies))}",
+                    ids=(Ref(kind=RefKind.PLANET, id=project.world.planet),),
+                ),
             )
-        ]
-    return []
+        )
+    for wb in project.world.water_bodies:
+        if wb.liquid_id not in liquids:
+            out.append(
+                (
+                    frozenset({("water_body_liquid", wb.id, wb.liquid_id)}),
+                    Reason(
+                        code=ReasonCode.UNKNOWN_ID,
+                        message=(
+                            f"water body {wb.id!r}: unknown liquid {wb.liquid_id!r}; "
+                            f"known: {', '.join(sorted(liquids))}"
+                        ),
+                        ids=(Ref(kind=RefKind.WATER_BODY, id=wb.id), Ref(kind=RefKind.LIQUID, id=wb.liquid_id)),
+                    ),
+                )
+            )
+    return out
 
 
 def _findings(project: Project, tol: float) -> list[_Finding]:

@@ -104,6 +104,7 @@ _ORDER: dict[tuple[type, str], Callable[[Any], Any]] = {
     (DesignSpec, "actuators"): _id,
     (ControlSchedule, "entries"): _id,
     (World, "terrain_props"): _id,
+    (World, "water_bodies"): _id,
     (PartDef, "parameters"): _name,
     (PartDef, "specs"): _name,
     (PartDef, "snap_points"): _id,

@@ -1755,7 +1755,8 @@
             "unit": "rad"
           }
         }
-      ]
+      ],
+      "water_bodies": []
     },
     "assumptions": {
       "assumptions": [

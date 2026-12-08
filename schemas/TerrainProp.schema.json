@@ -60,7 +60,7 @@
     },
     "Placement": {
       "additionalProperties": false,
-      "description": "Where a prop stands on the ground: centre `x`, `y` [m] and rotation `yaw` [rad] about +Z (counter-clockwise\nseen from above). One badge and source cover the whole placement.",
+      "description": "Where a prop or water body stands on the ground: centre `x`, `y` [m] and rotation `yaw` [rad] about +Z\n(counter-clockwise seen from above). One badge and source cover the whole placement.",
       "properties": {
         "badge": {
           "$ref": "#/$defs/Badge"

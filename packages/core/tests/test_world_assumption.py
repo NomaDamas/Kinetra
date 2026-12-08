@@ -90,7 +90,7 @@ def test_world_without_props_is_valid():
 
 
 def test_world_references_planet_by_id_only():
-    assert set(World.model_fields) == {"planet", "terrain_props"}
+    assert set(World.model_fields) == {"planet", "terrain_props", "water_bodies"}
     assert World.model_fields["planet"].annotation is str
     for bad in ("Mars", "mars planet", "", "9mars", {"id": "mars"}, 1):
         with pytest.raises(ValidationError):
@@ -241,7 +241,7 @@ def test_world_validates_from_json_text():
 def test_world_json_schema_carries_ids_units_and_required_kinds():
     s = World.model_json_schema()
     defs = s["$defs"]
-    assert set(s["properties"]) == {"planet", "terrain_props"}
+    assert set(s["properties"]) == {"planet", "terrain_props", "water_bodies"}
     assert s["properties"]["planet"]["pattern"] == "^[a-z][a-z0-9_-]{0,63}$"
     assert set(defs["RampProp"]["required"]) >= {"kind", "id", "placement", "length", "width", "incline"}
     assert "material" not in defs["RampProp"]["required"]

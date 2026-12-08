@@ -31,7 +31,9 @@
         "assumption",
         "parameter",
         "planet",
-        "prop"
+        "prop",
+        "water_body",
+        "liquid"
       ],
       "title": "RefKind",
       "type": "string"

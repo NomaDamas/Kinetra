@@ -31,7 +31,7 @@ from jsonschema import Draft202012Validator
 from pydantic import BaseModel, ValidationError
 
 import kinetra_core
-from kinetra_core import ActuatorKind, Project, check_world_references, load_bodies
+from kinetra_core import ActuatorKind, Project, check_world_references, load_bodies, load_liquids
 
 ROOT = Path(__file__).resolve().parents[3]
 SCHEMAS = ROOT / "schemas"
@@ -80,6 +80,7 @@ def validate_file(path: Path) -> list[str]:
                 validated.world,
                 planets=load_bodies().keys(),
                 materials=(m.id for m in validated.design.materials),
+                liquids=load_liquids().keys(),
             )
         except ValueError as e:
             problems.append(f"{path.name}: planet data: {e}")
