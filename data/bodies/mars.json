@@ -57,6 +57,16 @@
     "confidence": "low",
     "editable": false
   },
+  "surface_liquids": {
+    "liquids": [],
+    "note": "표면에 안정한 액체 물 없음. 화성 대기가 너무 얇아(평균 기압 6.36 mb, 평균 기온 ~214 K) 액체 물이 표면에 오래 존재할 수 없으며, 극지방 지하 얼음 등 비액체 형태로 존재한다.",
+    "badge": "cite",
+    "source": {
+      "ref": "NASA Science 'Mars Facts' (modified 2026-07-10) and NASA NSSDCA Mars Fact Sheet (updated 19 May 2025), accessed 2026-12-08. 'The Martian atmosphere is too thin for liquid water to exist for long on the surface' (mean surface pressure 6.36 mb, seasonal range 4.0 to 8.7 mb, average temperature ~214 K / -59 C). Water is present mainly as subsurface polar water-ice, not stable surface liquid bodies.",
+      "locator": "Surface > 'Water on Mars'; Mars Fact Sheet 'Martian Atmosphere'",
+      "url": "https://science.nasa.gov/mars/facts/"
+    }
+  },
   "unverified": [
     {
       "item": "ground_friction",

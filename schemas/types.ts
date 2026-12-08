@@ -180,6 +180,7 @@ export interface Body {
   atmosphere_density: AtmosphereDensity;
   insolation: Insolation;
   ground_friction: Assumption;
+  surface_liquids: SurfaceLiquids;
   unverified?: Unverified[];
 }
 
@@ -520,6 +521,14 @@ export interface Dimension {
   value: number;
 }
 
+/** Dynamic (absolute) viscosity of a liquid at its reference state, Pa*s, > 0. */
+export interface DynamicViscosity {
+  badge: Badge;
+  source: Source;
+  value: number;
+  unit: "Pa*s";
+}
+
 /**
  * What `execute`, `undo` and `redo` return. `entry` is the entry that was added (`execute`), taken back
  * (`undo`) or replayed (`redo`); it is `None` only when `execute` was given a command that changes nothing, in
@@ -707,6 +716,32 @@ export interface JointLimits {
 export interface LengthM {
   value: number;
   unit: "m";
+}
+
+/** Physical properties of one reference liquid at a documented temperature/pressure state. */
+export interface Liquid {
+  id: string;
+  name: string;
+  density: LiquidDensity;
+  dynamic_viscosity: DynamicViscosity;
+  reference_temperature: ReferenceTemperature;
+  reference_pressure: ReferencePressure;
+  salinity_g_per_kg?: number;
+  unverified?: LiquidUnverified[];
+}
+
+/** Uniform mass density of a liquid at its reference state, kg/m^3, > 0. */
+export interface LiquidDensity {
+  badge: Badge;
+  source: Source;
+  value: number;
+  unit: "kg/m^3";
+}
+
+/** A liquid property that is not a cited number, and why. */
+export interface LiquidUnverified {
+  item: "density" | "dynamic_viscosity" | "reference_temperature" | "reference_pressure";
+  reason: string;
 }
 
 /** A non-negative mass in kilograms. */
@@ -1125,6 +1160,22 @@ export interface Ref {
 }
 
 export type RefKind = "instance" | "joint" | "actuator" | "part" | "material" | "snap_point" | "schedule_entry" | "assumption" | "parameter" | "planet" | "prop";
+
+/** Reference pressure at which liquid properties are tabulated, Pa, > 0. */
+export interface ReferencePressure {
+  badge: Badge;
+  source: Source;
+  value: number;
+  unit: "Pa";
+}
+
+/** Thermodynamic reference temperature at which liquid properties are tabulated, K, > 0. */
+export interface ReferenceTemperature {
+  badge: Badge;
+  source: Source;
+  value: number;
+  unit: "K";
+}
 
 /** To the publisher: `id` changed nothing, for these reasons (never empty: C3). */
 export interface Rejected {
@@ -1553,6 +1604,19 @@ export interface Subscribe {
   epoch?: string | null;
 }
 
+/**
+ * Reference liquids naturally present on a planet's surface (FL-02a), with a cited note.
+ *
+ * `liquids` holds canonical IDs from `data/liquids/*.json` (empty when the planet has no stable surface liquid).
+ * `note` explains the surface state using only claims backed by `source`.
+ */
+export interface SurfaceLiquids {
+  badge: Badge;
+  source: Source;
+  liquids?: string[];
+  note: string;
+}
+
 /** ⑧ Thread counts of the physics step and of the solver. */
 export interface ThreadTag {
   physics: number;
@@ -1595,11 +1659,11 @@ export interface UniformDistribution {
 }
 
 /** Closed unit vocabulary (SI, written the way the JSON carries it). */
-export type Unit = "1" | "m" | "m^2" | "m^3" | "kg" | "kg/s" | "s" | "rad" | "m/s" | "m/s^2" | "rad/s" | "N" | "N*s" | "N*m" | "N/m" | "N*s/m" | "N*m/rad" | "Pa" | "kg/m^3" | "kg*m^2" | "J" | "W" | "W/m^2" | "V" | "A";
+export type Unit = "1" | "m" | "m^2" | "m^3" | "kg" | "kg/s" | "s" | "rad" | "m/s" | "m/s^2" | "rad/s" | "N" | "N*s" | "N*m" | "N/m" | "N*s/m" | "N*m/rad" | "Pa" | "Pa*s" | "K" | "kg/m^3" | "kg*m^2" | "J" | "W" | "W/m^2" | "V" | "A";
 
 /** A constant that is not a cited number, and why. */
 export interface Unverified {
-  item: "gravity" | "atmosphere_density" | "insolation" | "ground_friction";
+  item: "gravity" | "atmosphere_density" | "insolation" | "ground_friction" | "surface_liquids";
   reason: string;
 }
 

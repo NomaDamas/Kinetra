@@ -57,6 +57,16 @@
     "confidence": "low",
     "editable": false
   },
+  "surface_liquids": {
+    "liquids": [],
+    "note": "표면에 안정한 액체 물 없음. 대기가 사실상 진공(야간 기압 ~3e-15 bar)이어서 노출된 액체 물은 즉시 증발한다. 극지방 영구음영 크레이터의 얼음과 토양 내 분자 형태만 확인됐다.",
+    "badge": "cite",
+    "source": {
+      "ref": "NASA Science 'Water & Ices on the Moon' (modified 2026-02-12) and NASA NSSDCA Moon Fact Sheet (updated 11 Jan 2024), accessed 2026-12-08. With essentially no atmosphere (~3e-15 bar night surface pressure), any liquid water exposed on the lunar surface evaporates immediately; confirmed lunar water is water ice in permanently shadowed polar regions (2018 M3) and H2O molecules bound in sunlit dust grains (2020 SOFIA).",
+      "locator": "'Totally Dry Moon', 'Confirmation of Moon Water (2018, 2020)'; Moon Fact Sheet 'Lunar Atmosphere'",
+      "url": "https://science.nasa.gov/moon/moon-water-and-ices/"
+    }
+  },
   "unverified": [
     {
       "item": "atmosphere_density",

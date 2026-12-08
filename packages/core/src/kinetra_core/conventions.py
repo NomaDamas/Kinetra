@@ -44,6 +44,8 @@ class Unit(StrEnum):
     N_S_PER_M = "N*s/m"
     N_M_PER_RAD = "N*m/rad"
     PA = "Pa"
+    PA_S = "Pa*s"  # dynamic viscosity (liquids, FL-02a)
+    K = "K"  # thermodynamic temperature (reference conditions, FL-02a)
     KG_PER_M3 = "kg/m^3"
     KG_M2 = "kg*m^2"
     J = "J"
