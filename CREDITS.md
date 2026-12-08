@@ -949,8 +949,8 @@
 - 라이선스: Apache-2.0
 - 원본: https://www.npmjs.com/package/@mujoco/mujoco/v/4.0.0 https://github.com/google-deepmind/mujoco/tree/4.0.0/wasm https://github.com/google-deepmind/mujoco/blob/main/LICENSE
 - 경로: `spikes/mujoco-wasm/package.json`
-- 용도: 실행 의존성: 브라우저 WASM 실행과 네이티브 대비 궤적 차이 측정 스파이크(A0-01b). 공식 MuJoCo JavaScript/WASM 바인딩
-- 변경 내역: 없음(npm 패키지 @mujoco/mujoco 4.0.0 을 pnpm-lock 으로 고정, 수정 없이 사용). 해시는 `npm pack @mujoco/mujoco@4.0.0` 이 만든 tgz 의 sha256
+- 용도: 실행 의존성: 브라우저 WASM 실행과 네이티브 대비 궤적 차이 측정 스파이크(A0-01b). 공식 MuJoCo JavaScript/WASM 바인딩 및 Studio 브라우저 WASM 미리보기 어댑터(X-05 #140)
+- 변경 내역: 없음(npm 패키지 @mujoco/mujoco 4.0.0 을 pnpm-lock 으로 고정, 수정 없이 사용). 해시는 `npm pack @mujoco/mujoco@4.0.0` 이 만든 tgz 의 sha256. X-05(#140) 부터 추가 소비자 apps/studio/package.json 의 직접 의존성(`@mujoco/mujoco: 4.0.0`, 루트 pnpm-lock.yaml 고정, 브라우저 WASM 미리보기 어댑터 `apps/studio/src/wasm-preview/`)
 - 받은 날짜: 2026-11-10
 - 원본 해시: `sha256:66b97038b28d323dee676cf6c696074ef57e5e6f62521a5f48045ebaebdd27a0`
 - 확인자: omp
