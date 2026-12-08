@@ -264,8 +264,8 @@ class TimestepSensitivity:
         """Before releasing `over`, report a sampled window load that overshoots its threshold by more than the proposed 10 %.
         Such an overshoot depends on where the threshold falls in a step; without it, the 10 % cross-run spread is guaranteed."""
         for event in over:
-            overshoot = (event.load - event.threshold) / event.threshold
-            if overshoot > BREAK_LOAD_SPREAD_LIMIT:
+            if event.load > event.threshold * (1.0 + BREAK_LOAD_SPREAD_LIMIT):
+                overshoot = (event.load - event.threshold) / event.threshold
                 self._report(
                     f"overshoot:{event.joint}",
                     f"파단 하중 초과 {event.joint}: {overshoot:.1%} > {BREAK_LOAD_SPREAD_LIMIT:.0%}",

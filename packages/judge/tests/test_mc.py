@@ -85,7 +85,7 @@ def slid_goal(project: Project) -> Goal:
 
 
 def drawn_mu(project: Project, n: int, seed: int) -> tuple[float, ...]:
-    rows = verdict_assumption_table(project.assumptions, load_body("earth")).rows
+    rows = verdict_assumption_table(project.assumptions, load_body("earth"), project.design).rows
     return sample_assumptions(rows, n, seed)["ground_friction"]
 
 
@@ -102,7 +102,8 @@ def test_mc_samples_per_row_streams_reproducible_and_independent_of_other_rows()
     friction = load_body("earth").ground_friction
     mass = {"key": "vehicle_mass", "label": "Vehicle mass", "value": q(10.0, "kg"), "confidence": "med",
             "distribution": {"kind": "normal", "mean": 10.0, "std": 2.0, "clip_low": 9.0, "badge": "estimate", "source": SRC}}
-    table = verdict_assumption_table(block_on_ramp([mass]).assumptions, load_body("earth"))
+    ramp = block_on_ramp([mass])
+    table = verdict_assumption_table(ramp.assumptions, load_body("earth"), ramp.design)
     both = sample_assumptions(table.rows, 200, SEED)
     assert both == sample_assumptions(table.rows, 200, SEED)  # same seed, same draws
     assert both["ground_friction"] == sample_assumptions([friction], 200, SEED)["ground_friction"]  # adding a row shifts nothing
@@ -241,7 +242,7 @@ def engine_sample(project: Project, *, kind: RunKind = RunKind.VERDICT_SAMPLE, s
 
 
 def table_of(project: Project):
-    return verdict_assumption_table(project.assumptions, load_body(project.world.planet))
+    return verdict_assumption_table(project.assumptions, load_body(project.world.planet), project.design)
 
 
 def test_mc_bound_material_friction_at_both_distribution_ends_changes_the_hand_computed_result(monkeypatch):

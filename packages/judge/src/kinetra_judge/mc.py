@@ -417,7 +417,7 @@ def run_verdict(
     planet (W-03c), and sample i is one `PreviewRun` of kind `verdict_sample` (run id `verdict-{seed}-{i}`, the verdict's
     seed, one frame per tick) with the ground at the sample's `ground_friction` and every bound project row applied to its
     typed target. The base project is never mutated; its hash remains the run/request identity."""
-    table = verdict_assumption_table(project.assumptions, load_body(project.world.planet))
+    table = verdict_assumption_table(project.assumptions, load_body(project.world.planet), project.design)
     return _run_verdict_table(
         project, goal, table, n=n, seed=seed, duration_s=duration_s,
         project_id=project_id, revision=revision, cache=cache,

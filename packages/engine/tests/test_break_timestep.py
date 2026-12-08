@@ -416,7 +416,7 @@ def test_break_timestep_ten_percent_overshoot_is_the_cross_run_spread_bound():
     assert spread([threshold, at_bound]) == pytest.approx(BREAK_LOAD_SPREAD_LIMIT)
     sensitivity.observe_breaks([OverThreshold("seat", "load", at_bound, threshold)])
     assert sensitivity.reasons == []
-    sensitivity.observe_breaks([OverThreshold("seat", "load", at_bound + 0.001, threshold)])
+    sensitivity.observe_breaks([OverThreshold("seat", "load", math.nextafter(at_bound, math.inf), threshold)])
     label = sensitivity.label()
     assert label is not None and label.startswith(TIMESTEP_SENSITIVE_LABEL) and "파단 하중 초과 seat" in label
 
