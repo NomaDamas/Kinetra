@@ -1,0 +1,396 @@
+/* W-04b Three-Planet Comparison View styles.
+   Every colour, spacing, radius, and typography token comes strictly from @kinetra/ui/tokens.css.
+   No raw hex or rgb colour literals. */
+
+.kin-planet-compare {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kin-space-300);
+  padding: var(--kin-space-400);
+  background: var(--kin-color-bg-app);
+  border: 1px solid var(--kin-color-border-subtle);
+  border-radius: var(--kin-radius-lg);
+  color: var(--kin-color-text-primary);
+  font: var(--kin-type-body);
+  font-variant-numeric: tabular-nums;
+}
+
+.kin-planet-compare__mono {
+  font-family: var(--kin-font-mono);
+}
+
+.kin-planet-compare__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--kin-space-300);
+  padding-bottom: var(--kin-space-300);
+  border-bottom: 1px solid var(--kin-color-border-subtle);
+}
+
+.kin-planet-compare__title-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--kin-space-200);
+}
+
+.kin-planet-compare__title {
+  margin: 0;
+  font: var(--kin-type-heading);
+  color: var(--kin-color-text-primary);
+}
+
+.kin-planet-compare__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--kin-space-200);
+}
+
+.kin-planet-compare__segmented {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--kin-space-050);
+  padding: var(--kin-space-050);
+  background: var(--kin-color-bg-panel);
+  border: 1px solid var(--kin-color-border-subtle);
+  border-radius: var(--kin-radius-md);
+}
+
+.kin-planet-compare__seg-btn {
+  height: var(--kin-size-control-sm);
+  padding: 0 var(--kin-space-200);
+  border: 0;
+  border-radius: var(--kin-radius-sm);
+  background: transparent;
+  color: var(--kin-color-text-secondary);
+  font: var(--kin-type-label);
+  cursor: pointer;
+}
+
+.kin-planet-compare__seg-btn[aria-pressed="true"],
+.kin-planet-compare__seg-btn[aria-checked="true"] {
+  background: var(--kin-color-bg-selected);
+  color: var(--kin-color-text-primary);
+}
+
+.kin-planet-compare__field {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--kin-space-100);
+  font: var(--kin-type-label);
+  color: var(--kin-color-text-secondary);
+}
+
+.kin-planet-compare__input {
+  width: 84px;
+  height: var(--kin-size-control-md);
+  padding: 0 var(--kin-space-200);
+  background: var(--kin-color-bg-field);
+  border: 1px solid var(--kin-color-border-default);
+  border-radius: var(--kin-radius-sm);
+  color: var(--kin-color-text-primary);
+  font: var(--kin-type-mono);
+}
+
+.kin-planet-compare__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--kin-space-100);
+  height: var(--kin-size-control-md);
+  padding: 0 var(--kin-space-300);
+  border: 1px solid var(--kin-color-border-default);
+  border-radius: var(--kin-radius-md);
+  background: var(--kin-color-bg-raised);
+  color: var(--kin-color-text-primary);
+  font: var(--kin-type-label);
+  cursor: pointer;
+}
+
+.kin-planet-compare__btn:hover {
+  background: var(--kin-color-bg-hover);
+}
+
+.kin-planet-compare__btn--primary {
+  background: var(--kin-color-accent-primary);
+  border-color: var(--kin-color-accent-primary);
+  color: var(--kin-color-accent-on);
+}
+
+.kin-planet-compare__btn--danger {
+  border-color: var(--kin-color-status-danger);
+  color: var(--kin-color-status-danger);
+}
+
+/* Honesty & platform banners */
+.kin-planet-compare__banners {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kin-space-200);
+}
+
+.kin-planet-compare__notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--kin-space-200);
+  padding: var(--kin-space-200) var(--kin-space-300);
+  background: var(--kin-color-bg-panel);
+  border: 1px solid var(--kin-color-border-subtle);
+  border-radius: var(--kin-radius-md);
+  font: var(--kin-type-caption);
+  color: var(--kin-color-text-secondary);
+}
+
+.kin-planet-compare__notice--platform-ok {
+  border-color: var(--kin-color-status-info);
+}
+
+.kin-planet-compare__notice--platform-mismatch {
+  border-color: var(--kin-color-status-danger);
+  background: var(--kin-color-bg-card);
+  color: var(--kin-color-status-danger);
+}
+
+.kin-planet-compare__notice-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kin-space-100);
+  margin: 0;
+  padding-left: var(--kin-space-400);
+}
+
+/* 3-column side-by-side planet viewport grid */
+.kin-planet-compare__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--kin-space-300);
+}
+
+.kin-planet-compare__card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kin-space-200);
+  padding: var(--kin-space-300);
+  background: var(--kin-color-bg-panel);
+  border: 1px solid var(--kin-color-border-subtle);
+  border-radius: var(--kin-radius-lg);
+}
+
+.kin-planet-compare__card--baseline {
+  border-color: var(--kin-color-border-strong);
+}
+
+.kin-planet-compare__card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--kin-space-200);
+}
+
+.kin-planet-compare__planet-name {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--kin-space-100);
+  margin: 0;
+  font: var(--kin-type-title);
+}
+
+.kin-planet-compare__pill {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--kin-space-050) var(--kin-space-200);
+  border-radius: var(--kin-radius-pill);
+  border: 1px solid var(--kin-color-border-default);
+  background: var(--kin-color-bg-card);
+  color: var(--kin-color-text-secondary);
+  font: var(--kin-type-caption);
+}
+
+.kin-planet-compare__pill--warn {
+  border-color: var(--kin-color-status-warning);
+  color: var(--kin-color-status-warning);
+}
+
+.kin-planet-compare__pill--danger {
+  border-color: var(--kin-color-status-danger);
+  color: var(--kin-color-status-danger);
+}
+
+.kin-planet-compare__env-rows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kin-space-100);
+  padding: var(--kin-space-200);
+  background: var(--kin-color-bg-card);
+  border-radius: var(--kin-radius-md);
+}
+
+.kin-planet-compare__env-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--kin-space-200);
+  font: var(--kin-type-caption);
+}
+
+.kin-planet-compare__env-label {
+  color: var(--kin-color-text-secondary);
+}
+
+.kin-planet-compare__env-value {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--kin-space-100);
+}
+
+.kin-planet-compare__viewport {
+  position: relative;
+  min-height: 140px;
+  padding: var(--kin-space-200);
+  background: var(--kin-color-bg-field);
+  border: 1px solid var(--kin-color-border-subtle);
+  border-radius: var(--kin-radius-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--kin-space-100);
+}
+
+.kin-planet-compare__svg {
+  width: 100%;
+  height: 112px;
+  display: block;
+}
+
+.kin-planet-compare__svg-ground {
+  stroke: var(--kin-color-border-default);
+  stroke-width: 1;
+}
+
+.kin-planet-compare__svg-path {
+  fill: none;
+  stroke: var(--kin-color-accent-primary);
+  stroke-width: 2;
+}
+
+.kin-planet-compare__svg-marker {
+  fill: var(--kin-color-text-primary);
+  stroke: var(--kin-color-accent-primary);
+  stroke-width: 2;
+}
+
+.kin-planet-compare__pose-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--kin-space-100);
+  font: var(--kin-type-caption);
+  color: var(--kin-color-text-secondary);
+}
+
+.kin-planet-compare__verdict-box {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kin-space-100);
+  padding: var(--kin-space-200);
+  background: var(--kin-color-evidence-l2-bg);
+  border: 1px solid var(--kin-color-evidence-l2);
+  border-radius: var(--kin-radius-md);
+}
+
+.kin-planet-compare__verdict-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--kin-space-200);
+}
+
+.kin-planet-compare__verdict-prob {
+  font: var(--kin-type-title);
+  color: var(--kin-color-evidence-l2);
+}
+
+.kin-planet-compare__meta-foot {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kin-space-050);
+  font: var(--kin-type-caption);
+  color: var(--kin-color-text-tertiary);
+  word-break: break-all;
+}
+
+.kin-planet-compare__error {
+  padding: var(--kin-space-200);
+  border: 1px solid var(--kin-color-status-danger);
+  border-radius: var(--kin-radius-sm);
+  color: var(--kin-color-status-danger);
+  font: var(--kin-type-caption);
+}
+
+/* Synchronized playback bar */
+.kin-planet-compare__playback {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--kin-space-300);
+  padding: var(--kin-space-200) var(--kin-space-300);
+  background: var(--kin-color-bg-panel);
+  border: 1px solid var(--kin-color-border-subtle);
+  border-radius: var(--kin-radius-md);
+}
+
+.kin-planet-compare__scrubber {
+  flex: 1 1 200px;
+}
+
+.kin-planet-compare__clock {
+  font: var(--kin-type-mono);
+  color: var(--kin-color-text-primary);
+}
+
+/* Side-by-side delta table */
+.kin-planet-compare__table-wrap {
+  overflow-x: auto;
+  background: var(--kin-color-bg-panel);
+  border: 1px solid var(--kin-color-border-subtle);
+  border-radius: var(--kin-radius-lg);
+}
+
+.kin-planet-compare__table {
+  width: 100%;
+  border-collapse: collapse;
+  font: var(--kin-type-body);
+}
+
+.kin-planet-compare__table th,
+.kin-planet-compare__table td {
+  padding: var(--kin-space-200) var(--kin-space-300);
+  text-align: left;
+  border-bottom: 1px solid var(--kin-color-border-subtle);
+  white-space: nowrap;
+}
+
+.kin-planet-compare__table th {
+  font: var(--kin-type-caption);
+  color: var(--kin-color-text-secondary);
+  background: var(--kin-color-bg-card);
+}
+
+.kin-planet-compare__table tr:last-child td {
+  border-bottom: 0;
+}
+
+.kin-planet-compare__delta-sub {
+  display: block;
+  font: var(--kin-type-caption);
+  color: var(--kin-color-text-secondary);
+}
+
+.kin-planet-compare__delta-withheld {
+  color: var(--kin-color-status-danger);
+  font: var(--kin-type-caption);
+}

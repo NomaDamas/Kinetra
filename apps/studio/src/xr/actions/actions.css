@@ -1,0 +1,132 @@
+/* XR Wrist Action Menu (`XR-02d`, Issue #212).
+   All tokens come strictly from `@kinetra/ui/tokens.css` — no raw hex literals. */
+
+.kin-xr-actions {
+  display: inline-flex;
+  flex-direction: column;
+  gap: var(--kin-space-200);
+  padding: var(--kin-space-200) var(--kin-space-300);
+  background: var(--kin-color-bg-panel);
+  border: 1px solid var(--kin-color-border-subtle);
+  border-radius: var(--kin-radius-lg);
+  color: var(--kin-color-text-primary);
+  font: var(--kin-type-body);
+}
+
+.kin-xr-actions-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--kin-space-200);
+}
+
+.kin-xr-actions-title {
+  color: var(--kin-color-text-secondary);
+  font: var(--kin-type-caption);
+}
+
+.kin-xr-actions-pin-btn {
+  display: inline-flex;
+  align-items: center;
+  height: var(--kin-size-control-sm);
+  padding: 0 var(--kin-space-200);
+  border: 1px solid var(--kin-color-border-subtle);
+  border-radius: var(--kin-radius-sm);
+  background: var(--kin-color-bg-field);
+  color: var(--kin-color-text-secondary);
+  font: var(--kin-type-caption);
+  cursor: pointer;
+}
+
+.kin-xr-actions-pin-btn[aria-pressed="true"] {
+  background: var(--kin-color-bg-selected);
+  border-color: var(--kin-color-accent-primary);
+  color: var(--kin-color-text-primary);
+}
+
+.kin-xr-actions-row {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--kin-space-100);
+}
+
+.kin-xr-actions-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--kin-space-100);
+  height: var(--kin-size-control-md);
+  padding: 0 var(--kin-space-200);
+  border: 1px solid var(--kin-color-border-default);
+  border-radius: var(--kin-radius-sm);
+  background: var(--kin-color-bg-card);
+  color: var(--kin-color-text-primary);
+  font: var(--kin-type-label);
+  cursor: pointer;
+}
+
+.kin-xr-actions-btn:hover:not(:disabled) {
+  background: var(--kin-color-bg-hover);
+}
+
+.kin-xr-actions-btn:focus-visible,
+.kin-xr-actions-pin-btn:focus-visible {
+  outline: 2px solid var(--kin-color-focus-ring);
+  outline-offset: 2px;
+}
+
+.kin-xr-actions-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.kin-xr-actions-btn-danger {
+  border-color: var(--kin-color-status-danger);
+  color: var(--kin-color-status-danger);
+}
+
+.kin-xr-actions-btn-danger[aria-pressed="true"] {
+  background: var(--kin-color-bg-selected);
+}
+
+.kin-xr-actions-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--kin-size-badge);
+  height: var(--kin-size-badge);
+  padding: 0 var(--kin-space-100);
+  border-radius: var(--kin-radius-pill);
+  background: var(--kin-color-bg-raised);
+  color: var(--kin-color-text-primary);
+  font: var(--kin-type-mono);
+}
+
+.kin-xr-actions-confirm {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kin-space-100);
+  padding: var(--kin-space-200);
+  border: 1px solid var(--kin-color-status-danger);
+  border-radius: var(--kin-radius-md);
+  background: var(--kin-color-bg-field);
+}
+
+.kin-xr-actions-confirm-text {
+  margin: 0;
+  color: var(--kin-color-text-primary);
+  font: var(--kin-type-label);
+}
+
+.kin-xr-actions-confirm-btns {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--kin-space-100);
+}
+
+.kin-xr-actions-status {
+  margin: 0;
+  color: var(--kin-color-text-secondary);
+  font: var(--kin-type-caption);
+}

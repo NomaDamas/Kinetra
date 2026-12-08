@@ -1,0 +1,203 @@
+/* Workbench 3D viewport styles (B-05a).
+   Every colour, radius, font, and spacing value comes exclusively from @kinetra/ui/tokens.css. */
+
+.kin-viewport {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  user-select: none;
+  background: var(--kin-color-bg-app);
+  color: var(--kin-color-text-primary);
+  font-family: var(--kin-font-ui);
+  font-size: 12px;
+  line-height: 16px;
+  font-variant-numeric: tabular-nums;
+  outline: none;
+}
+
+.kin-viewport__svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: default;
+  touch-action: none;
+}
+
+.kin-viewport--dragging .kin-viewport__svg {
+  cursor: grabbing;
+}
+
+/* Metric ground grid */
+.kin-viewport__grid-minor {
+  stroke: var(--kin-color-border-subtle);
+  stroke-width: 1;
+  stroke-opacity: 0.45;
+  vector-effect: non-scaling-stroke;
+}
+
+.kin-viewport__grid-major {
+  stroke: var(--kin-color-border-default);
+  stroke-width: 1.25;
+  stroke-opacity: 0.85;
+  vector-effect: non-scaling-stroke;
+}
+
+.kin-viewport__axis-x {
+  stroke: var(--kin-color-status-danger);
+  stroke-width: 1.75;
+  stroke-opacity: 0.9;
+  vector-effect: non-scaling-stroke;
+}
+
+.kin-viewport__axis-y {
+  stroke: var(--kin-color-status-warning);
+  stroke-width: 1.75;
+  stroke-opacity: 0.9;
+  vector-effect: non-scaling-stroke;
+}
+
+.kin-viewport__axis-z {
+  stroke: var(--kin-color-accent-primary);
+  stroke-width: 1.75;
+  stroke-opacity: 0.9;
+  vector-effect: non-scaling-stroke;
+}
+
+/* Instance geometry */
+.kin-viewport__face {
+  fill: var(--kin-color-bg-raised);
+  fill-opacity: 0.86;
+  stroke: var(--kin-color-border-strong);
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.kin-viewport__instance--hovered .kin-viewport__face {
+  fill: var(--kin-color-bg-hover);
+  stroke: var(--kin-color-status-info);
+  stroke-width: 1.6;
+}
+
+.kin-viewport__instance--selected .kin-viewport__face {
+  fill: var(--kin-color-bg-selected);
+  fill-opacity: 0.92;
+  stroke: var(--kin-color-accent-primary);
+  stroke-width: 2;
+}
+
+.kin-viewport__instance--primary .kin-viewport__face {
+  stroke: var(--kin-color-focus-ring);
+  stroke-width: 2.25;
+}
+
+.kin-viewport__instance--missing .kin-viewport__face {
+  stroke-dasharray: 4 3;
+  stroke: var(--kin-color-status-warning);
+}
+
+.kin-viewport__instance-label {
+  fill: var(--kin-color-text-primary);
+  font-family: var(--kin-font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  pointer-events: none;
+}
+
+/* Screen-space box selection marquee */
+.kin-viewport__marquee {
+  fill: var(--kin-color-accent-primary);
+  fill-opacity: 0.14;
+  stroke: var(--kin-color-accent-primary);
+  stroke-width: 1.25;
+}
+
+.kin-viewport__marquee--crossing {
+  stroke-dasharray: 5 3;
+}
+
+/* Overlay HUD */
+.kin-viewport__hud-top-left {
+  position: absolute;
+  top: var(--kin-space-300);
+  left: var(--kin-space-300);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--kin-space-200);
+  pointer-events: none;
+}
+
+.kin-viewport__hud-top-right {
+  position: absolute;
+  top: var(--kin-space-300);
+  right: var(--kin-space-300);
+  display: flex;
+  align-items: center;
+  gap: var(--kin-space-100);
+}
+
+.kin-viewport__hud-bottom-left {
+  position: absolute;
+  bottom: var(--kin-space-300);
+  left: var(--kin-space-300);
+  display: flex;
+  align-items: center;
+  gap: var(--kin-space-200);
+  pointer-events: none;
+}
+
+.kin-viewport__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: var(--kin-size-badge);
+  padding: 0 var(--kin-space-200);
+  border-radius: var(--kin-radius-sm);
+  border: 1px solid var(--kin-color-border-subtle);
+  background: var(--kin-color-bg-panel);
+  color: var(--kin-color-text-secondary);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.kin-viewport__chip--accent {
+  border-color: var(--kin-color-accent-primary);
+  background: var(--kin-color-bg-selected);
+  color: var(--kin-color-text-primary);
+}
+
+.kin-viewport__chip--mcp {
+  border-color: var(--kin-color-status-info);
+  background: var(--kin-color-bg-raised);
+  color: var(--kin-color-status-info);
+}
+
+.kin-viewport__mono {
+  font-family: var(--kin-font-mono);
+}
+
+.kin-viewport__btn {
+  height: var(--kin-size-control-sm);
+  padding: 0 var(--kin-space-200);
+  border: 1px solid var(--kin-color-border-default);
+  border-radius: var(--kin-radius-sm);
+  background: var(--kin-color-bg-panel);
+  color: var(--kin-color-text-primary);
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.kin-viewport__btn:hover {
+  background: var(--kin-color-bg-hover);
+  border-color: var(--kin-color-border-strong);
+}
+
+.kin-viewport__btn[aria-pressed="true"] {
+  background: var(--kin-color-bg-selected);
+  border-color: var(--kin-color-accent-primary);
+}
