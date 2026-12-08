@@ -132,7 +132,7 @@ from ..compiler import (
 )
 from ..parts import PartCache
 from .contacts import ContactWatch
-from .failure_observations import FailureObservationWatch
+from .failure_observations import FailureObservationWatch, sample_contact_forces
 from .platform_tag import platform_tag
 
 FRAME_RATE_CEILING_HZ = 60.0
@@ -390,6 +390,7 @@ class PreviewRun:
             mujoco.mj_step1(model, data)
             drag.apply(data)
             mujoco.mj_step2(model, data)
+            contact_forces = sample_contact_forces(model, data)
             over = watch.over(model, data)  # with this step's applied forces (thrust, drag) and masses
             drag.restore(data)
             thrust.end_step()
@@ -418,7 +419,14 @@ class PreviewRun:
                 )
             self._events.extend(contacts.events(model, data, tick))
             self._events.extend(
-                observations.events(model, data, tick, motor_steps=drives.last_steps, thrust_step=thrust_step)
+                observations.events(
+                    model,
+                    data,
+                    tick,
+                    contact_forces=contact_forces,
+                    motor_steps=drives.last_steps,
+                    thrust_step=thrust_step,
+                )
             )
             trajectory.update(data.qpos.tobytes())
             final = tick == self.end_tick

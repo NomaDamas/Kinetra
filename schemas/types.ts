@@ -768,7 +768,7 @@ export interface OverturnEvent {
   tick: number;
   grounded: boolean;
   margin: LengthM;
-  reference_length: LengthM;
+  reference_length: PositiveLengthM;
 }
 
 /** A named parameter of the part with its default and allowed range, all in `unit`. */
@@ -892,6 +892,12 @@ export interface Position {
   x: AxisExpr;
   y: AxisExpr;
   z: AxisExpr;
+}
+
+/** A strictly positive length in metres (e.g. overturn reference length used as a divisor). */
+export interface PositiveLengthM {
+  value: number;
+  unit: "m";
 }
 
 export interface Project {

@@ -274,6 +274,13 @@ class LengthM(_Obj):
     unit: Literal[Unit.M]
 
 
+class PositiveLengthM(_Obj):
+    """A strictly positive length in metres (e.g. overturn reference length used as a divisor)."""
+
+    value: _Positive
+    unit: Literal[Unit.M]
+
+
 class TorqueNm(_Obj):
     """A non-negative torque magnitude in newton-metres."""
 
@@ -296,7 +303,7 @@ class OverturnEvent(_Obj):
     tick: _Tick
     grounded: bool
     margin: LengthM
-    reference_length: LengthM
+    reference_length: PositiveLengthM
 
 
 class TorqueShortageEvent(_Obj):

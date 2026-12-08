@@ -127,8 +127,10 @@ def _cause(
 
 def _convert(event, dt: float) -> FailureCause | None:
     if isinstance(event, OverturnEvent):
-        if not event.grounded:
+        if not event.grounded or event.margin.value >= 0.0:
             return None
+        if event.reference_length.value <= 0.0:
+            raise ValueError("overturn event requires a strictly positive reference_length")
         return _cause(
             "overturn",
             event.tick,
