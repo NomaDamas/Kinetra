@@ -1,4 +1,4 @@
-"""Project to engine model: body tree (X-01a), joints' springs and motors (X-01b), contact friction and parameters (X-01e), MJCF, model labels, planet constants (W-03a), terrain props (W-05), lumped drag (W-03b), errors per part (X-01d), thrusters and propellant mass (X-01c), breakable joints at run time (X-04b) with a window-averaged load and its time-step sensitivity (X-10), intended separation (X-08)."""
+"""Project to engine model: body tree (X-01a), joints' springs and motors (X-01b), contact friction and parameters (X-01e), MJCF, model labels, planet constants (W-03a), terrain props (W-05), lumped drag (W-03b), errors per part (X-01d), thrusters and propellant mass (X-01c), breakable joints at run time (X-04b) with a window-averaged load and its time-step sensitivity (X-10), intended separation (X-08), buoyancy label (FL-03a)."""
 
 from .bodytree import Body, BodyGeom, BodyJoint, BodyTree, CompiledInstance, build_body_tree
 from .breaks import (
@@ -34,7 +34,7 @@ from .contact import (
 from .drag import DRAG_LABEL, BodyDrag, Drag, DragRuntime, MediumDensity, compile_drag, drag_force, geom_drag_area, planet_medium
 from .drives import DriveRuntime, Drives, JointSpring, MotorDrive, compile_drives
 from .errors import CompileError, CompileErrorCode
-from .labels import ModelLabel, drag_labels, model_labels, proxy_labels
+from .labels import BUOYANCY_LABEL, ModelLabel, buoyancy_labels, drag_labels, model_labels, proxy_labels
 from .mjcf import to_mjcf
 from .planet import PlanetPhysics, planet_physics
 from .separation import SEPARATION_LABEL, SeparationSchedule, SeparatorJoint, check_separations, push_apart, separator_joints
@@ -47,6 +47,7 @@ __all__ = [
     "BREAK_LOAD_SPREAD_LIMIT",
     "BREAK_MAX_INTERNAL_TIMESTEP_S",
     "BREAK_SUBSTEPS_PER_TICK",
+    "BUOYANCY_LABEL",
     "CONTACT_PARAMETERS",
     "DEFAULT_FRICTION",
     "GROUND_GEOM",
@@ -95,6 +96,7 @@ __all__ = [
     "TimestepSensitivity",
     "build_body_tree",
     "breakable_joints",
+    "buoyancy_labels",
     "carry_state",
     "compile_drag",
     "compile_drives",
