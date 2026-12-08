@@ -1,0 +1,130 @@
+/* Assemble ↔ Run Mode Switcher & Evidence Badge styles (`B-05d`).
+   All colours, spacing, radii, and typography come exclusively from `@kinetra/ui/tokens.css`.
+   No raw hex literals; evidence level colour never signals pass/fail (V1 / SC-01). */
+
+.kin-mode-bar {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--kin-space-200);
+  color: var(--kin-color-text-primary);
+  font: var(--kin-type-body);
+}
+
+.kin-mode-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--kin-space-050);
+  padding: var(--kin-space-050);
+  background: var(--kin-color-bg-field);
+  border: 1px solid var(--kin-color-border-subtle);
+  border-radius: var(--kin-radius-md);
+}
+
+.kin-mode-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--kin-space-100);
+  height: var(--kin-size-control-sm);
+  padding: 0 var(--kin-space-300);
+  border: 1px solid transparent;
+  border-radius: var(--kin-radius-sm);
+  background: transparent;
+  color: var(--kin-color-text-secondary);
+  font: var(--kin-type-label);
+  cursor: pointer;
+}
+
+.kin-mode-tab:hover {
+  background: var(--kin-color-bg-hover);
+  color: var(--kin-color-text-primary);
+}
+
+.kin-mode-tab[aria-selected="true"] {
+  background: var(--kin-color-bg-selected);
+  border-color: var(--kin-color-accent-primary);
+  color: var(--kin-color-text-primary);
+}
+
+.kin-mode-tab:focus-visible {
+  outline: 2px solid var(--kin-color-focus-ring);
+  outline-offset: 1px;
+}
+
+.kin-mode-evidence {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--kin-space-100);
+  height: var(--kin-size-badge);
+  padding: 0 var(--kin-space-200);
+  border-radius: var(--kin-radius-pill);
+  border: 1px solid var(--kin-color-border-subtle);
+  font: var(--kin-type-caption);
+  white-space: nowrap;
+}
+
+.kin-mode-evidence--l0 {
+  background: var(--kin-color-evidence-l0-bg);
+  border-color: var(--kin-color-evidence-l0);
+  color: var(--kin-color-evidence-l0);
+}
+
+.kin-mode-evidence--l1 {
+  background: var(--kin-color-evidence-l1-bg);
+  border-color: var(--kin-color-evidence-l1);
+  color: var(--kin-color-evidence-l1);
+}
+
+.kin-mode-evidence__code {
+  font-family: var(--kin-font-mono);
+  font-weight: 600;
+}
+
+.kin-mode-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--kin-space-100);
+  height: var(--kin-size-badge);
+  padding: 0 var(--kin-space-200);
+  border-radius: var(--kin-radius-pill);
+  border: 1px solid var(--kin-color-border-subtle);
+  background: var(--kin-color-bg-card);
+  color: var(--kin-color-text-secondary);
+  font: var(--kin-type-caption);
+}
+
+.kin-mode-status-pill--locked {
+  border-color: var(--kin-color-evidence-l1);
+  background: var(--kin-color-evidence-l1-bg);
+  color: var(--kin-color-text-primary);
+}
+
+.kin-mode-status-pill--physics-off {
+  border-color: var(--kin-color-evidence-l0);
+  background: var(--kin-color-evidence-l0-bg);
+  color: var(--kin-color-text-secondary);
+}
+
+.kin-mode-lock-notice {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--kin-space-200);
+  padding: var(--kin-space-100) var(--kin-space-200);
+  border-radius: var(--kin-radius-md);
+  border: 1px solid var(--kin-color-status-warning);
+  background: var(--kin-color-bg-card);
+  color: var(--kin-color-text-primary);
+  font: var(--kin-type-caption);
+}
+
+.kin-mode-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
