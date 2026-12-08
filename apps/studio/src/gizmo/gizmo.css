@@ -1,0 +1,102 @@
+/* Workbench translate/rotate gizmo styles (B-05b).
+   Every colour and sizing token comes exclusively from @kinetra/ui/tokens.css. */
+
+.kin-gizmo__axis {
+  cursor: pointer;
+}
+
+.kin-gizmo__axis line {
+  stroke-width: 2.25;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.kin-gizmo__axis--x line,
+.kin-gizmo__ring--x {
+  stroke: var(--kin-color-status-danger);
+}
+
+.kin-gizmo__axis--x circle {
+  fill: var(--kin-color-status-danger);
+}
+
+.kin-gizmo__axis--y line,
+.kin-gizmo__ring--y {
+  stroke: var(--kin-color-status-warning);
+}
+
+.kin-gizmo__axis--y circle {
+  fill: var(--kin-color-status-warning);
+}
+
+.kin-gizmo__axis--z line,
+.kin-gizmo__ring--z {
+  stroke: var(--kin-color-accent-primary);
+}
+
+.kin-gizmo__axis--z circle {
+  fill: var(--kin-color-accent-primary);
+}
+
+.kin-gizmo__plane {
+  cursor: pointer;
+  fill-opacity: 0.22;
+  stroke-width: 1.2;
+  vector-effect: non-scaling-stroke;
+}
+
+.kin-gizmo__plane--xy {
+  fill: var(--kin-color-accent-primary);
+  stroke: var(--kin-color-accent-primary);
+}
+
+.kin-gizmo__plane--yz {
+  fill: var(--kin-color-status-danger);
+  stroke: var(--kin-color-status-danger);
+}
+
+.kin-gizmo__plane--xz {
+  fill: var(--kin-color-status-warning);
+  stroke: var(--kin-color-status-warning);
+}
+
+.kin-gizmo__ring {
+  cursor: pointer;
+  stroke-width: 2;
+  stroke-opacity: 0.85;
+  vector-effect: non-scaling-stroke;
+}
+
+.kin-gizmo__handle--hovered line,
+.kin-gizmo__handle--hovered.kin-gizmo__ring {
+  stroke-width: 3;
+  stroke-opacity: 1;
+}
+
+.kin-gizmo__handle--hovered.kin-gizmo__plane {
+  fill-opacity: 0.42;
+}
+
+.kin-gizmo__handle--active line,
+.kin-gizmo__handle--active.kin-gizmo__ring {
+  stroke: var(--kin-color-focus-ring);
+  stroke-width: 3.25;
+  stroke-opacity: 1;
+}
+
+.kin-gizmo__handle--active circle {
+  fill: var(--kin-color-focus-ring);
+}
+
+.kin-gizmo__handle--active.kin-gizmo__plane {
+  fill: var(--kin-color-focus-ring);
+  stroke: var(--kin-color-focus-ring);
+  fill-opacity: 0.45;
+}
+
+.kin-gizmo__pivot {
+  fill: var(--kin-color-bg-panel);
+  stroke: var(--kin-color-text-primary);
+  stroke-width: 1.5;
+  pointer-events: none;
+}
