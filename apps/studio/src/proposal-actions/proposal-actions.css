@@ -1,0 +1,257 @@
+/* Proposal actions panel styles (G-03c, issue #150).
+   Every colour, radius, spacing, motion, and typography value comes exclusively from
+   @kinetra/ui/tokens.css (zero raw hex/rgb literals). */
+
+.kin-proposal-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kin-space-300);
+  padding: var(--kin-space-300);
+  border-radius: var(--kin-radius-md);
+  border: 1px solid var(--kin-color-border-default);
+  background: var(--kin-color-bg-card);
+  color: var(--kin-color-text-primary);
+  font: var(--kin-type-body);
+  font-variant-numeric: tabular-nums;
+}
+
+.kin-proposal-actions__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--kin-space-200);
+}
+
+.kin-proposal-actions__title-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--kin-space-200);
+}
+
+.kin-proposal-actions__title {
+  margin: 0;
+  font: var(--kin-type-title);
+  color: var(--kin-color-text-primary);
+}
+
+.kin-proposal-actions__meta {
+  font: var(--kin-type-caption);
+  font-family: var(--kin-font-mono);
+  color: var(--kin-color-text-tertiary);
+}
+
+.kin-proposal-actions__pill {
+  display: inline-flex;
+  align-items: center;
+  height: var(--kin-size-badge);
+  padding: 0 var(--kin-space-200);
+  border-radius: var(--kin-radius-pill);
+  border: 1px solid var(--kin-color-border-strong);
+  font: var(--kin-type-caption);
+  color: var(--kin-color-text-secondary);
+  white-space: nowrap;
+}
+
+.kin-proposal-actions__explanation {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kin-space-100);
+  padding: var(--kin-space-200);
+  border-radius: var(--kin-radius-sm);
+  border: 1px solid var(--kin-color-border-subtle);
+  background: var(--kin-color-bg-field);
+  font: var(--kin-type-caption);
+  color: var(--kin-color-text-secondary);
+}
+
+.kin-proposal-actions__explanation p {
+  margin: 0;
+  color: var(--kin-color-text-primary);
+}
+
+.kin-proposal-actions__list-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kin-space-200);
+  padding-top: var(--kin-space-200);
+  border-top: 1px solid var(--kin-color-border-subtle);
+}
+
+.kin-proposal-actions__list-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--kin-space-200);
+  font: var(--kin-type-label);
+  color: var(--kin-color-text-secondary);
+}
+
+.kin-proposal-actions__bulk {
+  display: flex;
+  align-items: center;
+  gap: var(--kin-space-200);
+}
+
+.kin-proposal-actions__link {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--kin-color-accent-primary);
+  font: var(--kin-type-caption);
+  cursor: pointer;
+}
+
+.kin-proposal-actions__link:disabled {
+  color: var(--kin-color-text-tertiary);
+  cursor: not-allowed;
+}
+
+.kin-proposal-actions__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--kin-space-100);
+}
+
+.kin-proposal-actions__item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kin-space-100);
+  padding: var(--kin-space-200);
+  border-radius: var(--kin-radius-sm);
+  border: 1px solid var(--kin-color-border-subtle);
+  background: var(--kin-color-bg-panel);
+}
+
+.kin-proposal-actions__item--selected {
+  border-color: var(--kin-color-border-strong);
+  background: var(--kin-color-bg-selected);
+}
+
+.kin-proposal-actions__item--auto {
+  border-left: 3px solid var(--kin-color-status-info);
+}
+
+.kin-proposal-actions__item-label {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--kin-space-200);
+  cursor: pointer;
+}
+
+.kin-proposal-actions__item-label input[type="checkbox"] {
+  accent-color: var(--kin-color-accent-primary);
+}
+
+.kin-proposal-actions__tag {
+  font: var(--kin-type-caption);
+  font-family: var(--kin-font-mono);
+  color: var(--kin-color-text-secondary);
+  white-space: nowrap;
+}
+
+.kin-proposal-actions__summary {
+  font: var(--kin-type-body);
+  color: var(--kin-color-text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.kin-proposal-actions__cmd-count {
+  font: var(--kin-type-caption);
+  font-family: var(--kin-font-mono);
+  color: var(--kin-color-text-tertiary);
+  white-space: nowrap;
+}
+
+.kin-proposal-actions__deps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--kin-space-200);
+  padding-left: var(--kin-space-400);
+  font: var(--kin-type-caption);
+  font-family: var(--kin-font-mono);
+  color: var(--kin-color-text-tertiary);
+}
+
+.kin-proposal-actions__alert,
+.kin-proposal-actions__ooc,
+.kin-proposal-actions__error,
+.kin-proposal-actions__note {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kin-space-100);
+  padding: var(--kin-space-200);
+  border-radius: var(--kin-radius-sm);
+  border: 1px solid var(--kin-color-border-default);
+  background: var(--kin-color-bg-panel);
+  font: var(--kin-type-caption);
+}
+
+.kin-proposal-actions__alert,
+.kin-proposal-actions__error {
+  border-color: var(--kin-color-status-danger);
+  color: var(--kin-color-status-danger);
+}
+
+.kin-proposal-actions__ooc {
+  border-color: var(--kin-color-status-warning);
+}
+
+.kin-proposal-actions__ooc-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--kin-space-200);
+}
+
+.kin-proposal-actions__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--kin-space-200);
+}
+
+.kin-proposal-actions__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--kin-space-100);
+  height: var(--kin-size-control-md);
+  padding: 0 var(--kin-space-300);
+  border-radius: var(--kin-radius-sm);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--kin-color-text-primary);
+  font: var(--kin-type-label);
+  cursor: pointer;
+  transition:
+    background var(--kin-motion-duration-fast) var(--kin-motion-ease-standard),
+    border-color var(--kin-motion-duration-fast) var(--kin-motion-ease-standard);
+}
+
+.kin-proposal-actions__btn--secondary {
+  border-color: var(--kin-color-border-strong);
+}
+
+.kin-proposal-actions__btn--ghost {
+  border-color: transparent;
+}
+
+.kin-proposal-actions__btn--danger {
+  border-color: var(--kin-color-status-danger);
+  color: var(--kin-color-status-danger);
+}
+
+.kin-proposal-actions__btn:hover:not(:disabled) {
+  background: var(--kin-color-bg-hover);
+}
+
+.kin-proposal-actions__btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
