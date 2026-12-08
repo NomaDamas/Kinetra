@@ -1,13 +1,41 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "additionalProperties": false,
-  "description": "Everything the numbers were computed from, so a reviewer can redo them by hand.",
+  "description": "Everything the numbers were computed from, so a reviewer can redo them by hand or reproduce them in the kernel.",
   "properties": {
     "method": {
-      "const": "analytic-primitives",
       "default": "analytic-primitives",
+      "enum": [
+        "analytic-primitives",
+        "build123d-kernel"
+      ],
       "title": "Method",
       "type": "string"
+    },
+    "kernel_version": {
+      "anyOf": [
+        {
+          "maxLength": 200,
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Kernel Version"
+    },
+    "tolerance": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Quantity"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
     },
     "shape": {
       "$ref": "#/$defs/Provenance"

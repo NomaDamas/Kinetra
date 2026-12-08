@@ -318,6 +318,32 @@
 - 원본 해시: `sha256:59bb03251907983d1603d27c3087ddb1e93299ea2163adcdba37899a4fb12ffb`
 - 확인자: omp
 
+### dep-anytree-2.13.0
+
+- 표기: anytree, Apache License 2.0.
+- 저작자: c0fec0de
+- 라이선스: Apache-2.0
+- 원본: https://pypi.org/project/anytree/2.13.0/ https://github.com/c0fec0de/anytree
+- 경로: `packages/engine/pyproject.toml`
+- 용도: 실행 의존성: build123d 형상 커널(B-01e)의 추이 의존성
+- 변경 내역: 없음(수정 없이 사용). 추이 의존성: build123d 이(가) 요구하며 uv.lock 에서 2.13.0 로 고정(루트는 build123d). 해시는 sdist
+- 받은 날짜: 2026-12-08
+- 원본 해시: `sha256:c9d3aa6825fdd06af7ebb05b4ef291d2db63e62bb1f9b7d9b71354be9d362714`
+- 확인자: omp
+
+### dep-asttokens-3.0.2
+
+- 표기: asttokens, Copyright Grist Labs. Apache License 2.0.
+- 저작자: Dmitry Sagalovskiy, Grist Labs
+- 라이선스: Apache-2.0
+- 원본: https://pypi.org/project/asttokens/3.0.2/ https://github.com/gristlabs/asttokens
+- 경로: `packages/engine/pyproject.toml`
+- 용도: 실행 의존성: build123d 형상 커널(B-01e)의 추이 의존성
+- 변경 내역: 없음(수정 없이 사용). 추이 의존성: stack-data 이(가) 요구하며 uv.lock 에서 3.0.2 로 고정(루트는 build123d). 해시는 sdist
+- 받은 날짜: 2026-12-08
+- 원본 해시: `sha256:3ecdbd8f2cc195f53ccada3a613538bb5f9ef6f6869129f13e03c30a677b8fe2`
+- 확인자: omp
+
 ### dep-attrs-26.1.0
 
 - 표기: attrs, Copyright (c) 2015 Hynek Schlawack and the attrs contributors. MIT License.
@@ -344,6 +370,84 @@
 - 원본 해시: `sha256:47bfc286e1bc9de7ab4681fc2b575cd2460a66919d31ffe1bd5aa54fae531a28`
 - 확인자: omp
 
+### dep-bd-materials-0.2.6
+
+- 표기: bd_materials, Copyright Bernhard Walter. Apache License 2.0.
+- 저작자: Bernhard Walter
+- 라이선스: Apache-2.0
+- 원본: https://pypi.org/project/bd-materials/0.2.6/ https://github.com/bernhard-42/bd_materials
+- 경로: `packages/engine/pyproject.toml`
+- 용도: 실행 의존성: build123d 형상 커널(B-01e)의 추이 의존성
+- 변경 내역: 없음(수정 없이 사용). 추이 의존성: build123d 이(가) 요구하며 uv.lock 에서 0.2.6 로 고정(루트는 build123d). 해시는 sdist
+- 받은 날짜: 2026-12-08
+- 원본 해시: `sha256:150eefb474b0a9a4496839a84d5548153aca998c254a1ce3da28ebe22112ef5e`
+- 확인자: omp
+
+### dep-build123d-0.14.0
+
+- 표기: build123d, Copyright Roger Maitland and contributors. Apache License 2.0.
+- 저작자: Roger Maitland and build123d contributors
+- 라이선스: Apache-2.0
+- 원본: https://pypi.org/project/build123d/0.14.0/ https://github.com/gumyr/build123d
+- 경로: `packages/engine/pyproject.toml`
+- 용도: 실행 의존성: build123d 커널로 임의 형상 질량·관성 계산(B-01e) kinetra_engine.parts.kernel
+- 변경 내역: 없음(수정 없이 사용). packages/engine/pyproject.toml 의 dependencies(build123d==0.14.0)와 uv.lock 에서 고정. 해시는 PyPI sdist
+- 받은 날짜: 2026-12-08
+- 원본 해시: `sha256:6bece327297389b99d176c55116fb0a1f637692fbb7a31b9674cd13a72e35332`
+- 확인자: omp
+
+### dep-cadquery-ocp-novtk-8.0.1.1.0
+
+- 표기: cadquery-ocp-novtk (OCP), Copyright CadQuery / Bernhard Walter, Apache License 2.0; bundles Open CASCADE Technology (OCCT 8.0.1), LGPL-2.1-only with OCCT Exception 1.0.
+- 저작자: Bernhard Walter; CadQuery / OCP contributors; Open Cascade SAS
+- 라이선스: Apache-2.0 AND LGPL-2.1-only AND LicenseRef-OCCT-Exception-1.0
+- 원본: https://pypi.org/project/cadquery-ocp-novtk/8.0.1.1.0/ https://github.com/CadQuery/OCP https://dev.opencascade.org/resources/licensing
+- 경로: `packages/engine/pyproject.toml`
+- 용도: 실행 의존성: build123d 형상 커널(B-01e)의 추이 의존성
+- 변경 내역: 없음(수정 없이 사용). 추이 의존성: build123d 이(가) 요구하며 uv.lock 에서 8.0.1.1.0 로 고정(루트는 build123d). 해시는 PyPI 휠 cadquery_ocp_novtk-8.0.1.1.0-cp311-cp311-macosx_11_0_arm64.whl(sdist 없음). LicenseRef 사유: OCP Python 바인딩은 Apache-2.0 이고, 휠에 번들된 Open CASCADE Technology(OCCT 8.0.1)는 LGPL-2.1-only with OCCT Exception 1.0(SPDX 허용 목록 외 예외 문구; 정적·동적 링크 허용)이다
+- 받은 날짜: 2026-12-08
+- 원본 해시: `sha256:1068b21e450451afba778687f94e9d4c5b3d974c736e3748e31015c33d443d23`
+- 확인자: omp
+
+### dep-cadquery-ocp-proxy-8.0.1.1.0
+
+- 표기: cadquery-ocp-proxy, Copyright Bernhard Walter. Apache License 2.0.
+- 저작자: Bernhard Walter
+- 라이선스: Apache-2.0
+- 원본: https://pypi.org/project/cadquery-ocp-proxy/8.0.1.1.0/
+- 경로: `packages/engine/pyproject.toml`
+- 용도: 실행 의존성: build123d 형상 커널(B-01e)의 추이 의존성
+- 변경 내역: 없음(수정 없이 사용). 추이 의존성: cadquery-ocp-novtk, ocp-gordon, ocpsvg 이(가) 요구하며 uv.lock 에서 8.0.1.1.0 로 고정(루트는 build123d). 해시는 PyPI 휠 cadquery_ocp_proxy-8.0.1.1.0-py3-none-any.whl(sdist 없음)
+- 받은 날짜: 2026-12-08
+- 원본 해시: `sha256:98c71bb60cfb651afe179b134ab88580fd75384fce0cc6d633f727002cd18abd`
+- 확인자: omp
+
+### dep-certifi-2026.11.20
+
+- 표기: certifi, Mozilla Public License 2.0.
+- 저작자: Kenneth Reitz and certifi contributors
+- 라이선스: MPL-2.0
+- 원본: https://pypi.org/project/certifi/2026.11.20/ https://github.com/certifi/python-certifi
+- 경로: `packages/engine/pyproject.toml`
+- 용도: 실행 의존성: build123d 형상 커널(B-01e)의 추이 의존성
+- 변경 내역: 없음(수정 없이 사용). 추이 의존성: requests 이(가) 요구하며 uv.lock 에서 2026.11.20 로 고정(루트는 build123d). 해시는 sdist
+- 받은 날짜: 2026-12-08
+- 원본 해시: `sha256:af1cb240a8133f105aa52684a3a3258339d7f2fd0bd4e2812698ff5cf5588c4e`
+- 확인자: omp
+
+### dep-charset-normalizer-3.5.3
+
+- 표기: charset-normalizer, Copyright Ahmed R. Tahri. MIT License.
+- 저작자: Ahmed R. Tahri
+- 라이선스: MIT
+- 원본: https://pypi.org/project/charset-normalizer/3.5.3/ https://github.com/jawah/charset_normalizer
+- 경로: `packages/engine/pyproject.toml`
+- 용도: 실행 의존성: build123d 형상 커널(B-01e)의 추이 의존성
+- 변경 내역: 없음(수정 없이 사용). 추이 의존성: requests 이(가) 요구하며 uv.lock 에서 3.5.3 로 고정(루트는 build123d). 해시는 sdist
+- 받은 날짜: 2026-12-08
+- 원본 해시: `sha256:a250888753faa289e2997962fbb17c4960cbdb58575533ca6fceee68c224bdff`
+- 확인자: omp
+
 ### dep-click-8.5.1
 
 - 표기: click, BSD-3-Clause.
@@ -357,6 +461,19 @@
 - 원본 해시: `sha256:9bbfada76703fd1d784b83eea012e3e8c6a001a876543ef104fa56aaaeb072b4`
 - 확인자: omp
 
+### dep-colorama-0.4.6
+
+- 표기: colorama, Copyright Jonathan Hartley. BSD 3-Clause License.
+- 저작자: Jonathan Hartley
+- 라이선스: BSD-3-Clause
+- 원본: https://pypi.org/project/colorama/0.4.6/ https://github.com/tartley/colorama
+- 경로: `packages/engine/pyproject.toml`
+- 용도: 실행 의존성: build123d 형상 커널(B-01e)의 추이 의존성
+- 변경 내역: 없음(수정 없이 사용). 추이 의존성: ipython 이(가) 요구하며 uv.lock 에서 0.4.6 로 고정(루트는 build123d). 해시는 sdist
+- 받은 날짜: 2026-12-08
+- 원본 해시: `sha256:08695f5cb7ed6e0531a20572697297273c47b8cae5a63ffc6d6ed5c201be6e44`
+- 확인자: omp
+
 ### dep-ctranslate2-4.9.0
 
 - 표기: CTranslate2, Copyright (c) 2018 OpenNMT. MIT License. Linux 휠: Intel oneMKL (Intel Simplified Software License), oneDNN (Apache-2.0), libgomp (GPL-3.0-or-later WITH GCC-exception-3.1).
@@ -368,6 +485,45 @@
 - 변경 내역: 없음(수정 없이 사용). faster-whisper 1.2.1 의 의존성(ctranslate2<5,>=4.0)이며 uv.lock 에서 4.9.0 으로 고정. 해시는 macOS arm64 cp312 휠(sdist 없음). 다른 플랫폼의 휠 해시는 uv.lock. LicenseRef 사유: ctranslate2 자체는 MIT 이다. **Linux x86-64 휠(CI 와 배포가 설치하는 것, sha256 5d9b3edd73ba665f16a19cd3a498ce74fbfb6204bc0ac321f00f2600a41e8810)의 libctranslate2 에는 Intel oneMKL(바이너리로 정적 포함, 문자열 `Intel oneMKL …`)과 oneDNN(Apache-2.0)이 들어 있고 libgomp(GPL-3.0-or-later WITH GCC-exception-3.1, SBOM: almalinux libgomp 8.5.0)가 함께 온다.** oneMKL 은 Intel Simplified Software License(October 2022, https://www.intel.com/content/www/us/en/developer/articles/license/end-user-license-agreement.html)이다: 바이너리 재배포를 허용하되 저작권 고지와 약관을 배포물과 문서에 재현해야 하고(휠에는 그 라이선스 파일이 없다 [확인 필요]), 이름을 홍보에 쓸 수 없으며, 역공학·수정이 금지된다. 로열티와 재배포 수 제한은 없다(Intel oneMKL License FAQ 2019, `인용`). macOS arm64 휠에는 MKL 이 없다(Accelerate/Ruy 경로, libctranslate2.4.9.0.dylib 만 번들). 재배포하는 순간(S1 에는 없음) 고지문을 만들어야 한다
 - 받은 날짜: 2026-11-11
 - 원본 해시: `sha256:ca2cc29f5d561e231c15e9e97b13dcbd1913d6615b727fafa1eeffcb0c1f242a`
+- 확인자: omp
+
+### dep-dataclasses-json-0.6.7
+
+- 표기: dataclasses-json, MIT License.
+- 저작자: Charles Li and contributors
+- 라이선스: MIT
+- 원본: https://pypi.org/project/dataclasses-json/0.6.7/ https://github.com/lidatong/dataclasses-json
+- 경로: `packages/engine/pyproject.toml`
+- 용도: 실행 의존성: build123d 형상 커널(B-01e)의 추이 의존성
+- 변경 내역: 없음(수정 없이 사용). 추이 의존성: pygltflib 이(가) 요구하며 uv.lock 에서 0.6.7 로 고정(루트는 build123d). 해시는 sdist
+- 받은 날짜: 2026-12-08
+- 원본 해시: `sha256:b6b3e528266ea45b9535223bc53ca645f5208833c29229e847b3f26a1cc55fc0`
+- 확인자: omp
+
+### dep-deprecated-1.3.1
+
+- 표기: Deprecated, Copyright Laurent Laporte. MIT License.
+- 저작자: Laurent Laporte
+- 라이선스: MIT
+- 원본: https://pypi.org/project/deprecated/1.3.1/ https://github.com/laurent-laporte-pro/deprecated
+- 경로: `packages/engine/pyproject.toml`
+- 용도: 실행 의존성: build123d 형상 커널(B-01e)의 추이 의존성
+- 변경 내역: 없음(수정 없이 사용). 추이 의존성: pygltflib 이(가) 요구하며 uv.lock 에서 1.3.1 로 고정(루트는 build123d). 해시는 sdist (uv.lock 다중 Python 버전 해결에 포함)
+- 받은 날짜: 2026-12-08
+- 원본 해시: `sha256:b1b50e0ff0c1fddaa5708a2c6b0a6588bb09b892825ab2b214ac9ea9d92a5223`
+- 확인자: omp
+
+### dep-deprecated-3.0.1
+
+- 표기: Deprecated, Copyright Laurent Laporte. MIT License.
+- 저작자: Laurent Laporte
+- 라이선스: MIT
+- 원본: https://pypi.org/project/deprecated/3.0.1/ https://github.com/laurent-laporte-pro/deprecated
+- 경로: `packages/engine/pyproject.toml`
+- 용도: 실행 의존성: build123d 형상 커널(B-01e)의 추이 의존성
+- 변경 내역: 없음(수정 없이 사용). 추이 의존성: pygltflib 이(가) 요구하며 uv.lock 에서 3.0.1 로 고정(루트는 build123d). 해시는 sdist (uv.lock 다중 Python 버전 해결에 포함)
+- 받은 날짜: 2026-12-08
+- 원본 해시: `sha256:2f5a9fecc9961e26462846cf1e57f73a612b1d0b79c27dceeed8de647beadcee`
 - 확인자: omp
 
 ### dep-esbuild-0.28.2
@@ -394,6 +550,32 @@
 - 변경 내역: 없음(수정 없이 사용). 해시는 `npm pack esbuild@0.28.2` tgz 의 sha256. spikes/web-client/package.json 의 devDependencies 와 pnpm-lock.yaml 에서 0.28.2 로 고정
 - 받은 날짜: 2026-11-11
 - 원본 해시: `sha256:e045f94c235c7adc50e77ba2a579c7bec41b496b6b47c3a7845f7c1e19959a88`
+- 확인자: omp
+
+### dep-executing-2.3.0
+
+- 표기: executing, Copyright Alex Hall. MIT License.
+- 저작자: Alex Hall
+- 라이선스: MIT
+- 원본: https://pypi.org/project/executing/2.3.0/ https://github.com/alexmojaki/executing
+- 경로: `packages/engine/pyproject.toml`
+- 용도: 실행 의존성: build123d 형상 커널(B-01e)의 추이 의존성
+- 변경 내역: 없음(수정 없이 사용). 추이 의존성: stack-data 이(가) 요구하며 uv.lock 에서 2.3.0 로 고정(루트는 build123d). 해시는 sdist
+- 받은 날짜: 2026-12-08
+- 원본 해시: `sha256:15919cb5d667e5cb4e099511971d00d659573fff2dd5c4e6cd8b71636c7858d2`
+- 확인자: omp
+
+### dep-ezdxf-1.4.5
+
+- 표기: ezdxf, Copyright Manfred Moitzi. MIT License.
+- 저작자: Manfred Moitzi
+- 라이선스: MIT
+- 원본: https://pypi.org/project/ezdxf/1.4.5/ https://github.com/mozman/ezdxf
+- 경로: `packages/engine/pyproject.toml`
+- 용도: 실행 의존성: build123d 형상 커널(B-01e)의 추이 의존성
+- 변경 내역: 없음(수정 없이 사용). 추이 의존성: build123d 이(가) 요구하며 uv.lock 에서 1.4.5 로 고정(루트는 build123d). 해시는 sdist
+- 받은 날짜: 2026-12-08
+- 원본 해시: `sha256:a6c3bbc1a65ce764d97c5beafe6ae693d8ed14c6cdae366b50e1974a79d4a00a`
 - 확인자: omp
 
 ### dep-faster-whisper-1.2.1
@@ -433,6 +615,19 @@
 - 변경 내역: 없음(수정 없이 사용). 추이 의존성: onnxruntime 이(가) 요구하며 uv.lock 에서 25.12.19 로 고정(루트는 faster-whisper). 해시는 PyPI 휠 flatbuffers-25.12.19-py2.py3-none-any.whl(sdist 없음)
 - 받은 날짜: 2026-11-11
 - 원본 해시: `sha256:7634f50c427838bb021c2d66a3d1168e9d199b0607e6329399f04846d42e20b4`
+- 확인자: omp
+
+### dep-fonttools-4.69.1
+
+- 표기: fontTools, Copyright Just van Rossum and contributors. MIT License.
+- 저작자: Just van Rossum and fontTools contributors
+- 라이선스: MIT
+- 원본: https://pypi.org/project/fonttools/4.69.1/ https://github.com/fonttools/fonttools
+- 경로: `packages/engine/pyproject.toml`
+- 용도: 실행 의존성: build123d 형상 커널(B-01e)의 추이 의존성
+- 변경 내역: 없음(수정 없이 사용). 추이 의존성: build123d, ezdxf 이(가) 요구하며 uv.lock 에서 4.69.1 로 고정(루트는 build123d). 해시는 sdist
+- 받은 날짜: 2026-12-08
+- 원본 해시: `sha256:d09a2ea8ed4c71ac52e789ba9313da3e26cee3f812400d7e8a8b3a38d0f98dfe`
 - 확인자: omp
 
 ### dep-fsspec-2026.9.0
@@ -565,6 +760,32 @@
 - 원본 해시: `sha256:a7db850025b95ded1eae8a46181a1a6c56c92c96f0e2b005d9ff8dc0210cab44`
 - 확인자: omp
 
+### dep-ipython-9.19.1
+
+- 표기: IPython, Copyright The IPython Development Team. BSD 3-Clause License.
+- 저작자: The IPython Development Team
+- 라이선스: BSD-3-Clause
+- 원본: https://pypi.org/project/ipython/9.19.1/ https://github.com/ipython/ipython
+- 경로: `packages/engine/pyproject.toml`
+- 용도: 실행 의존성: build123d 형상 커널(B-01e)의 추이 의존성
+- 변경 내역: 없음(수정 없이 사용). 추이 의존성: build123d 이(가) 요구하며 uv.lock 에서 9.19.1 로 고정(루트는 build123d). 해시는 sdist
+- 받은 날짜: 2026-12-08
+- 원본 해시: `sha256:8d717edbe293adcb1b9fdeaad7ccfb1573f62d91bc10f0ae62604dbf31e6acac`
+- 확인자: omp
+
+### dep-ipython-pygments-lexers-1.2.0
+
+- 표기: ipython-pygments-lexers, Copyright The IPython Development Team. BSD 3-Clause License.
+- 저작자: The IPython Development Team
+- 라이선스: BSD-3-Clause
+- 원본: https://pypi.org/project/ipython-pygments-lexers/1.2.0/ https://github.com/ipython/ipython-pygments-lexers
+- 경로: `packages/engine/pyproject.toml`
+- 용도: 실행 의존성: build123d 형상 커널(B-01e)의 추이 의존성
+- 변경 내역: 없음(수정 없이 사용). 추이 의존성: ipython 이(가) 요구하며 uv.lock 에서 1.2.0 로 고정(루트는 build123d). 해시는 sdist
+- 받은 날짜: 2026-12-08
+- 원본 해시: `sha256:d610f5400a7a0d81db15fb96b0a066d422b574b1f1af7c93910435b5f4a34d68`
+- 확인자: omp
+
 ### dep-iwer-2.8.0
 
 - 표기: IWER (Immersive Web Emulation Runtime), Copyright (c) Meta Platforms, Inc. and affiliates. MIT License.
@@ -576,6 +797,19 @@
 - 변경 내역: 없음(수정 없이 사용). npm 배포 tarball 의 sha256. spikes/webxr/package.json 의 dependencies 와 pnpm-lock.yaml 에서 2.8.0 으로 고정. 추이 의존성 gl-matrix 3.4.4(MIT), webxr-layers-polyfill 1.1.0(Apache-2.0)
 - 받은 날짜: 2026-11-11
 - 원본 해시: `sha256:dd945dce10f8e8561615214a0015918296c93732d25c1fbd917b7de262cd977a`
+- 확인자: omp
+
+### dep-jedi-0.20.1
+
+- 표기: Jedi, Copyright David Halter. MIT License.
+- 저작자: David Halter
+- 라이선스: MIT
+- 원본: https://pypi.org/project/jedi/0.20.1/ https://github.com/davidhalter/jedi
+- 경로: `packages/engine/pyproject.toml`
+- 용도: 실행 의존성: build123d 형상 커널(B-01e)의 추이 의존성
+- 변경 내역: 없음(수정 없이 사용). 추이 의존성: ipython 이(가) 요구하며 uv.lock 에서 0.20.1 로 고정(루트는 build123d). 해시는 sdist
+- 받은 날짜: 2026-12-08
+- 원본 해시: `sha256:2f71208c3f9c1bca057c0e90d3f272aba44ace88fc4067d7587e9e069331b7e5`
 - 확인자: omp
 
 ### dep-jsonschema-4.26.0
@@ -602,6 +836,45 @@
 - 변경 내역: 없음(수정 없이 사용). 루트 pyproject.toml 의 dev 그룹(jsonschema>=4.26)과 uv.lock 에서 2025.9.1 로 고정. 해시는 PyPI sdist 의 sha256
 - 받은 날짜: 2026-11-11
 - 원본 해시: `sha256:b540987f239e745613c7a9176f3edb72b832a4ac465cf02712288397832b5e8d`
+- 확인자: omp
+
+### dep-lib3mf-2.5.0
+
+- 표기: lib3mf, Copyright 2024 3MF Consortium. BSD 3-Clause License.
+- 저작자: 3MF Consortium
+- 라이선스: BSD-3-Clause
+- 원본: https://pypi.org/project/lib3mf/2.5.0/ https://github.com/3MFConsortium/lib3mf
+- 경로: `packages/engine/pyproject.toml`
+- 용도: 실행 의존성: build123d 형상 커널(B-01e)의 추이 의존성
+- 변경 내역: 없음(수정 없이 사용). 추이 의존성: build123d 이(가) 요구하며 uv.lock 에서 2.5.0 로 고정(루트는 build123d). 해시는 PyPI 휠 lib3mf-2.5.0-py3-none-macosx_10_9_universal2.whl(sdist 없음)
+- 받은 날짜: 2026-12-08
+- 원본 해시: `sha256:f7dc57ea22214fa92dac728ba66e58c4b24b775d467888262a820338d7d84145`
+- 확인자: omp
+
+### dep-marshmallow-3.26.2
+
+- 표기: marshmallow, Copyright Steven Loria and contributors. MIT License.
+- 저작자: Steven Loria and contributors
+- 라이선스: MIT
+- 원본: https://pypi.org/project/marshmallow/3.26.2/ https://github.com/marshmallow-code/marshmallow
+- 경로: `packages/engine/pyproject.toml`
+- 용도: 실행 의존성: build123d 형상 커널(B-01e)의 추이 의존성
+- 변경 내역: 없음(수정 없이 사용). 추이 의존성: dataclasses-json 이(가) 요구하며 uv.lock 에서 3.26.2 로 고정(루트는 build123d). 해시는 sdist
+- 받은 날짜: 2026-12-08
+- 원본 해시: `sha256:bbe2adb5a03e6e3571b573f42527c6fe926e17467833660bebd11593ab8dfd57`
+- 확인자: omp
+
+### dep-matplotlib-inline-0.2.2
+
+- 표기: matplotlib-inline, Copyright The IPython Development Team. BSD 3-Clause License.
+- 저작자: The IPython Development Team
+- 라이선스: BSD-3-Clause
+- 원본: https://pypi.org/project/matplotlib-inline/0.2.2/ https://github.com/ipython/matplotlib-inline
+- 경로: `packages/engine/pyproject.toml`
+- 용도: 실행 의존성: build123d 형상 커널(B-01e)의 추이 의존성
+- 변경 내역: 없음(수정 없이 사용). 추이 의존성: ipython 이(가) 요구하며 uv.lock 에서 0.2.2 로 고정(루트는 build123d). 해시는 sdist
+- 받은 날짜: 2026-12-08
+- 원본 해시: `sha256:72f3fe8fce36b70d4a5b612f899090cd0401deddc4ea90e1572b9f4bfb058c79`
 - 확인자: omp
 
 ### dep-model-faster-whisper-small-536b0662
@@ -656,6 +929,19 @@
 - 원본 해시: `sha256:66b97038b28d323dee676cf6c696074ef57e5e6f62521a5f48045ebaebdd27a0`
 - 확인자: omp
 
+### dep-mypy-extensions-1.2.0
+
+- 표기: mypy_extensions, Copyright The mypy developers. MIT License.
+- 저작자: The mypy developers
+- 라이선스: MIT
+- 원본: https://pypi.org/project/mypy-extensions/1.2.0/ https://github.com/python/mypy_extensions
+- 경로: `packages/engine/pyproject.toml`
+- 용도: 실행 의존성: build123d 형상 커널(B-01e)의 추이 의존성
+- 변경 내역: 없음(수정 없이 사용). 추이 의존성: typing-inspect 이(가) 요구하며 uv.lock 에서 1.2.0 로 고정(루트는 build123d). 해시는 sdist
+- 받은 날짜: 2026-12-08
+- 원본 해시: `sha256:c6e275a07f1c2fc096b62940452d0eaa3f3af7de45d704787866240a7c6d5a51`
+- 확인자: omp
+
 ### dep-numpy-2.4.6
 
 - 표기: numpy, BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0.
@@ -682,6 +968,32 @@
 - 원본 해시: `sha256:9a94cf751c9ad8ebaa835bcd3d40dacf8534ad086b88c38029b65123c7999d2a`
 - 확인자: omp
 
+### dep-ocp-gordon-0.3.1
+
+- 표기: ocp_gordon, Copyright Fan Gong. Apache License 2.0.
+- 저작자: Fan Gong
+- 라이선스: Apache-2.0
+- 원본: https://pypi.org/project/ocp-gordon/0.3.1/ https://github.com/gongfan99/ocp_gordon
+- 경로: `packages/engine/pyproject.toml`
+- 용도: 실행 의존성: build123d 형상 커널(B-01e)의 추이 의존성
+- 변경 내역: 없음(수정 없이 사용). 추이 의존성: build123d 이(가) 요구하며 uv.lock 에서 0.3.1 로 고정(루트는 build123d). 해시는 sdist
+- 받은 날짜: 2026-12-08
+- 원본 해시: `sha256:e55e695fd421e4dc10fe91636e7f2fa376ad81572faaf74e7bbed4b78c7918b7`
+- 확인자: omp
+
+### dep-ocpsvg-0.7.0
+
+- 표기: ocpsvg, Apache License 2.0.
+- 저작자: ocpsvg contributors
+- 라이선스: Apache-2.0
+- 원본: https://pypi.org/project/ocpsvg/0.7.0/ https://github.com/snoyer/ocpsvg
+- 경로: `packages/engine/pyproject.toml`
+- 용도: 실행 의존성: build123d 형상 커널(B-01e)의 추이 의존성
+- 변경 내역: 없음(수정 없이 사용). 추이 의존성: build123d 이(가) 요구하며 uv.lock 에서 0.7.0 로 고정(루트는 build123d). 해시는 sdist
+- 받은 날짜: 2026-12-08
+- 원본 해시: `sha256:e8a03495e873943398df61e1cd02bd0d6f0f206665a2c9f86430b75bd2ecc152`
+- 확인자: omp
+
 ### dep-onnxruntime-1.31.1
 
 - 표기: ONNX Runtime, Copyright (c) Microsoft Corporation. MIT License.
@@ -695,6 +1007,58 @@
 - 원본 해시: `sha256:96dd2564b10ea7153ad9c207e7cd8e5917cb3ba521e0e0a62ac03486fdc8d56c`
 - 확인자: omp
 
+### dep-packaging-26.3
+
+- 표기: packaging, Copyright Donald Stufft and contributors. Apache-2.0 OR BSD-2-Clause.
+- 저작자: Donald Stufft and individual contributors
+- 라이선스: Apache-2.0 OR BSD-2-Clause
+- 원본: https://pypi.org/project/packaging/26.3/ https://github.com/pypa/packaging
+- 경로: `packages/engine/pyproject.toml`
+- 용도: 실행 의존성: build123d 형상 커널(B-01e)의 추이 의존성
+- 변경 내역: 없음(수정 없이 사용). 추이 의존성: marshmallow 이(가) 요구하며 uv.lock 에서 26.3 로 고정(루트는 build123d). 해시는 sdist
+- 받은 날짜: 2026-12-08
+- 원본 해시: `sha256:94edc256424af38762eb31306eed28beb9f0efc50a8837492c9d6fd6004aed79`
+- 확인자: omp
+
+### dep-parso-0.8.7
+
+- 표기: parso, Copyright David Halter. MIT License.
+- 저작자: David Halter
+- 라이선스: MIT
+- 원본: https://pypi.org/project/parso/0.8.7/ https://github.com/davidhalter/parso
+- 경로: `packages/engine/pyproject.toml`
+- 용도: 실행 의존성: build123d 형상 커널(B-01e)의 추이 의존성
+- 변경 내역: 없음(수정 없이 사용). 추이 의존성: jedi 이(가) 요구하며 uv.lock 에서 0.8.7 로 고정(루트는 build123d). 해시는 sdist
+- 받은 날짜: 2026-12-08
+- 원본 해시: `sha256:eaaac4c9fdd5e9e8852dc778d2d7405897ec510f2a298071453e5e3a07914bb1`
+- 확인자: omp
+
+### dep-pexpect-4.9.0
+
+- 표기: pexpect, ISC License.
+- 저작자: Noah Spurrier; Thomas Kluyver; Jeff Quast
+- 라이선스: ISC
+- 원본: https://pypi.org/project/pexpect/4.9.0/ https://github.com/pexpect/pexpect
+- 경로: `packages/engine/pyproject.toml`
+- 용도: 실행 의존성: build123d 형상 커널(B-01e)의 추이 의존성
+- 변경 내역: 없음(수정 없이 사용). 추이 의존성: ipython 이(가) 요구하며 uv.lock 에서 4.9.0 로 고정(루트는 build123d). 해시는 sdist
+- 받은 날짜: 2026-12-08
+- 원본 해시: `sha256:ee7d41123f3c9911050ea2c2dac107568dc43b2d3b0c7557a33212c398ead30f`
+- 확인자: omp
+
+### dep-pillow-13.0.0
+
+- 표기: Pillow, Copyright Jeffrey Alex Clark and contributors. MIT-CMU License.
+- 저작자: Jeffrey Alex Clark and contributors; Secret Labs AB; Fredrik Lundh
+- 라이선스: LicenseRef-MIT-CMU
+- 원본: https://pypi.org/project/pillow/13.0.0/ https://github.com/python-pillow/Pillow
+- 경로: `packages/engine/pyproject.toml`
+- 용도: 실행 의존성: build123d 형상 커널(B-01e)의 추이 의존성
+- 변경 내역: 없음(수정 없이 사용). 추이 의존성: threejs-materials 이(가) 요구하며 uv.lock 에서 13.0.0 로 고정(루트는 build123d). 해시는 sdist. LicenseRef 사유: Pillow 13.0.0 의 PyPI license_expression 은 MIT-CMU(HPND 계열, 허용적 라이선스)이며 저장소 SPDX 허용 목록에 별도 등록되지 않아 LicenseRef 로 표기한다
+- 받은 날짜: 2026-12-08
+- 원본 해시: `sha256:cdcd1ba258178f7356d74170c9a81ba4eab6a5d55748bc402a5a2a6fe6be3510`
+- 확인자: omp
+
 ### dep-pixelmatch-8.0.0
 
 - 표기: pixelmatch, Copyright (c) 2025, Mapbox. ISC License.
@@ -706,6 +1070,19 @@
 - 변경 내역: 없음(수정 없이 사용). npm 배포 tarball 의 sha256. tools/design/package.json 의 devDependencies와 pnpm-lock.yaml 에서 8.0.0 로 고정.
 - 받은 날짜: 2026-11-10
 - 원본 해시: `sha256:ab59d4c4ec73fbf456c72cbd8200b1529a76142fd9291de72a62ba6e3a845e75`
+- 확인자: omp
+
+### dep-platformdirs-4.14.9
+
+- 표기: platformdirs, MIT License.
+- 저작자: Bernát Gábor; Julian Berman; Ofek Lev; Ronny Pfannschmidt
+- 라이선스: MIT
+- 원본: https://pypi.org/project/platformdirs/4.14.9/ https://github.com/tox-dev/platformdirs
+- 경로: `packages/engine/pyproject.toml`
+- 용도: 실행 의존성: build123d 형상 커널(B-01e)의 추이 의존성
+- 변경 내역: 없음(수정 없이 사용). 추이 의존성: threejs-materials 이(가) 요구하며 uv.lock 에서 4.14.9 로 고정(루트는 build123d). 해시는 sdist
+- 받은 날짜: 2026-12-08
+- 원본 해시: `sha256:c6b188e03ffd4dfe1bf8c4bcb47cd94711af244a9852dbff60297bd753684d5d`
 - 확인자: omp
 
 ### dep-playwright-1.65.0
@@ -747,6 +1124,19 @@
 - 원본 해시: `sha256:c4b71873d48a692dd5eeb1dcb62185c7aafe40f2180c7cc7f30ec71e89a080be`
 - 확인자: omp
 
+### dep-prompt-toolkit-3.0.53
+
+- 표기: prompt_toolkit, Copyright Jonathan Slenders. BSD 3-Clause License.
+- 저작자: Jonathan Slenders
+- 라이선스: BSD-3-Clause
+- 원본: https://pypi.org/project/prompt-toolkit/3.0.53/ https://github.com/prompt-toolkit/python-prompt-toolkit
+- 경로: `packages/engine/pyproject.toml`
+- 용도: 실행 의존성: build123d 형상 커널(B-01e)의 추이 의존성
+- 변경 내역: 없음(수정 없이 사용). 추이 의존성: ipython 이(가) 요구하며 uv.lock 에서 3.0.53 로 고정(루트는 build123d). 해시는 sdist
+- 받은 날짜: 2026-12-08
+- 원본 해시: `sha256:9ec8a0ad96d5c56148b3f914aa79c1564c3fde5d2e6b876e7bc327e353cf8fa6`
+- 확인자: omp
+
 ### dep-protobuf-7.36.2
 
 - 표기: protobuf, BSD-3-Clause.
@@ -758,6 +1148,58 @@
 - 변경 내역: 없음(수정 없이 사용). 추이 의존성: onnxruntime 이(가) 요구하며 uv.lock 에서 7.36.2 로 고정(루트는 faster-whisper). 해시는 sdist
 - 받은 날짜: 2026-11-11
 - 원본 해시: `sha256:497d0463ff3316681da6c0b9e8d06cb465d61abce00b613ab42226175644d1bb`
+- 확인자: omp
+
+### dep-psutil-7.2.2
+
+- 표기: psutil, Copyright Giampaolo Rodola. BSD 3-Clause License.
+- 저작자: Giampaolo Rodola
+- 라이선스: BSD-3-Clause
+- 원본: https://pypi.org/project/psutil/7.2.2/ https://github.com/giampaolo/psutil
+- 경로: `packages/engine/pyproject.toml`
+- 용도: 실행 의존성: build123d 형상 커널(B-01e)의 추이 의존성
+- 변경 내역: 없음(수정 없이 사용). 추이 의존성: ipython 이(가) 요구하며 uv.lock 에서 7.2.2 로 고정(루트는 build123d). 해시는 sdist
+- 받은 날짜: 2026-12-08
+- 원본 해시: `sha256:0746f5f8d406af344fd547f1c8daa5f5c33dbc293bb8d6a16d80b4bb88f59372`
+- 확인자: omp
+
+### dep-ptyprocess-0.7.0
+
+- 표기: ptyprocess, Copyright Thomas Kluyver. ISC License.
+- 저작자: Thomas Kluyver
+- 라이선스: ISC
+- 원본: https://pypi.org/project/ptyprocess/0.7.0/ https://github.com/pexpect/ptyprocess
+- 경로: `packages/engine/pyproject.toml`
+- 용도: 실행 의존성: build123d 형상 커널(B-01e)의 추이 의존성
+- 변경 내역: 없음(수정 없이 사용). 추이 의존성: pexpect 이(가) 요구하며 uv.lock 에서 0.7.0 로 고정(루트는 build123d). 해시는 sdist
+- 받은 날짜: 2026-12-08
+- 원본 해시: `sha256:5c5d0a3b48ceee0b48485e0c26037c0acd7d29765ca3fbb5cb3831d347423220`
+- 확인자: omp
+
+### dep-pure-eval-0.2.4
+
+- 표기: pure_eval, Copyright Alex Hall. MIT License.
+- 저작자: Alex Hall
+- 라이선스: MIT
+- 원본: https://pypi.org/project/pure-eval/0.2.4/ https://github.com/alexmojaki/pure_eval
+- 경로: `packages/engine/pyproject.toml`
+- 용도: 실행 의존성: build123d 형상 커널(B-01e)의 추이 의존성
+- 변경 내역: 없음(수정 없이 사용). 추이 의존성: stack-data 이(가) 요구하며 uv.lock 에서 0.2.4 로 고정(루트는 build123d). 해시는 sdist
+- 받은 날짜: 2026-12-08
+- 원본 해시: `sha256:260c2774686e651b79f8b8e7fc9d80b3599ea6a66334b47d5f4abb69fc2c0ea1`
+- 확인자: omp
+
+### dep-py-lib3mf-2.5.0
+
+- 표기: py-lib3mf, Apache License 2.0; wraps lib3mf (3MF Consortium, BSD-3-Clause).
+- 저작자: Jeremy Degenstein; 3MF Consortium
+- 라이선스: Apache-2.0 AND BSD-3-Clause
+- 원본: https://pypi.org/project/py-lib3mf/2.5.0/ https://github.com/jdegenstein/py-lib3mf https://github.com/3MFConsortium/lib3mf
+- 경로: `packages/engine/pyproject.toml`
+- 용도: 실행 의존성: build123d 형상 커널(B-01e)의 추이 의존성
+- 변경 내역: 없음(수정 없이 사용). 추이 의존성: build123d 이(가) 요구하며 uv.lock 에서 2.5.0 로 고정(루트는 build123d). 해시는 PyPI 휠 py_lib3mf-2.5.0-cp311-cp311-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl(sdist 없음)
+- 받은 날짜: 2026-12-08
+- 원본 해시: `sha256:b7d85abc8495107c00c0a8d8cda3f7f36d212d5661b8771780661bf3ddb10b76`
 - 확인자: omp
 
 ### dep-pydantic-2.14.3
@@ -784,6 +1226,45 @@
 - 변경 내역: 없음(수정 없이 사용). packages/core/pyproject.toml 의 pydantic>=2.14,<3 과 uv.lock 에서 고정. 해시는 PyPI sdist 의 sha256
 - 받은 날짜: 2026-11-11
 - 원본 해시: `sha256:aead3b74b68396bf0feab5d57e050b730ded7df55853c1e048a87e00aaf033c6`
+- 확인자: omp
+
+### dep-pygltflib-1.16.5
+
+- 표기: pygltflib, Copyright Luke Miller. MIT License.
+- 저작자: Luke Miller
+- 라이선스: MIT
+- 원본: https://pypi.org/project/pygltflib/1.16.5/ https://gitlab.com/dodgyville/pygltflib
+- 경로: `packages/engine/pyproject.toml`
+- 용도: 실행 의존성: build123d 형상 커널(B-01e)의 추이 의존성
+- 변경 내역: 없음(수정 없이 사용). 추이 의존성: threejs-materials 이(가) 요구하며 uv.lock 에서 1.16.5 로 고정(루트는 build123d). 해시는 sdist
+- 받은 날짜: 2026-12-08
+- 원본 해시: `sha256:1f15740d5a7aaf71a5083e285af6b361184958e255659132f4ba8fe4f3d21ea9`
+- 확인자: omp
+
+### dep-pygments-2.21.0
+
+- 표기: Pygments, Copyright Georg Brandl and contributors. BSD 2-Clause License.
+- 저작자: Georg Brandl and Pygments contributors
+- 라이선스: BSD-2-Clause
+- 원본: https://pypi.org/project/pygments/2.21.0/ https://github.com/pygments/pygments
+- 경로: `packages/engine/pyproject.toml`
+- 용도: 실행 의존성: build123d 형상 커널(B-01e)의 추이 의존성
+- 변경 내역: 없음(수정 없이 사용). 추이 의존성: ipython, ipython-pygments-lexers 이(가) 요구하며 uv.lock 에서 2.21.0 로 고정(루트는 build123d). 해시는 sdist
+- 받은 날짜: 2026-12-08
+- 원본 해시: `sha256:610ca751c9bc2492b38eb9a38a7fbc93edbbb2d7182edaf34e66ae493dee5c8c`
+- 확인자: omp
+
+### dep-pyparsing-3.3.3
+
+- 표기: pyparsing, Copyright Paul McGuire. MIT License.
+- 저작자: Paul McGuire
+- 라이선스: MIT
+- 원본: https://pypi.org/project/pyparsing/3.3.3/ https://github.com/pyparsing/pyparsing
+- 경로: `packages/engine/pyproject.toml`
+- 용도: 실행 의존성: build123d 형상 커널(B-01e)의 추이 의존성
+- 변경 내역: 없음(수정 없이 사용). 추이 의존성: ezdxf 이(가) 요구하며 uv.lock 에서 3.3.3 로 고정(루트는 build123d). 해시는 sdist
+- 받은 날짜: 2026-12-08
+- 원본 해시: `sha256:928ae7e20211f3b6f3915a72f06a0cfd29ab9d24279dd6346b6b1a7146397d36`
 - 확인자: omp
 
 ### dep-pyyaml-6.0.3
@@ -838,6 +1319,19 @@
 - 원본 해시: `sha256:44aefc3142c5b842538163acb373e24cce6632bd54bdb01b21ad5863489f50d8`
 - 확인자: omp
 
+### dep-requests-2.34.2
+
+- 표기: Requests, Copyright Kenneth Reitz. Apache License 2.0.
+- 저작자: Kenneth Reitz and requests contributors
+- 라이선스: Apache-2.0
+- 원본: https://pypi.org/project/requests/2.34.2/ https://github.com/psf/requests
+- 경로: `packages/engine/pyproject.toml`
+- 용도: 실행 의존성: build123d 형상 커널(B-01e)의 추이 의존성
+- 변경 내역: 없음(수정 없이 사용). 추이 의존성: build123d, threejs-materials 이(가) 요구하며 uv.lock 에서 2.34.2 로 고정(루트는 build123d). 해시는 sdist
+- 받은 날짜: 2026-12-08
+- 원본 해시: `sha256:f288924cae4e29463698d6d60bc6a4da69c89185ad1e0bcc4104f584e960b9ed`
+- 확인자: omp
+
 ### dep-rpds-py-2026.9.1
 
 - 표기: rpds-py, Copyright (c) 2023 Julian Berman. MIT License.
@@ -849,6 +1343,84 @@
 - 변경 내역: 없음(수정 없이 사용). 루트 pyproject.toml 의 dev 그룹(jsonschema>=4.26)과 uv.lock 에서 2026.9.1 로 고정. 해시는 PyPI sdist 의 sha256
 - 받은 날짜: 2026-11-11
 - 원본 해시: `sha256:4793ef7f78268b124b73fa933440f01d258bbae01de9fa53e9080c9ab0425a12`
+- 확인자: omp
+
+### dep-scipy-1.17.1
+
+- 표기: SciPy, Copyright SciPy Developers. BSD 3-Clause License.
+- 저작자: SciPy Developers
+- 라이선스: BSD-3-Clause
+- 원본: https://pypi.org/project/scipy/1.17.1/ https://github.com/scipy/scipy
+- 경로: `packages/engine/pyproject.toml`
+- 용도: 실행 의존성: build123d 형상 커널(B-01e)의 추이 의존성
+- 변경 내역: 없음(수정 없이 사용). 추이 의존성: build123d, ocp-gordon, svgpathtools 이(가) 요구하며 uv.lock 에서 1.17.1 로 고정(루트는 build123d). 해시는 sdist (uv.lock 다중 Python 버전 해결에 포함)
+- 받은 날짜: 2026-12-08
+- 원본 해시: `sha256:95d8e012d8cb8816c226aef832200b1d45109ed4464303e997c5b13122b297c0`
+- 확인자: omp
+
+### dep-scipy-1.18.1
+
+- 표기: SciPy, Copyright SciPy Developers. BSD 3-Clause License.
+- 저작자: SciPy Developers
+- 라이선스: BSD-3-Clause
+- 원본: https://pypi.org/project/scipy/1.18.1/ https://github.com/scipy/scipy
+- 경로: `packages/engine/pyproject.toml`
+- 용도: 실행 의존성: build123d 형상 커널(B-01e)의 추이 의존성
+- 변경 내역: 없음(수정 없이 사용). 추이 의존성: build123d, ocp-gordon, svgpathtools 이(가) 요구하며 uv.lock 에서 1.18.1 로 고정(루트는 build123d). 해시는 sdist (uv.lock 다중 Python 버전 해결에 포함)
+- 받은 날짜: 2026-12-08
+- 원본 해시: `sha256:52c4b7422442aba924d03ad4019852b08a92e64ea187b933135687bfe2747307`
+- 확인자: omp
+
+### dep-stack-data-0.6.3
+
+- 표기: stack_data, Copyright Alex Hall. MIT License.
+- 저작자: Alex Hall
+- 라이선스: MIT
+- 원본: https://pypi.org/project/stack-data/0.6.3/ https://github.com/alexmojaki/stack_data
+- 경로: `packages/engine/pyproject.toml`
+- 용도: 실행 의존성: build123d 형상 커널(B-01e)의 추이 의존성
+- 변경 내역: 없음(수정 없이 사용). 추이 의존성: ipython 이(가) 요구하며 uv.lock 에서 0.6.3 로 고정(루트는 build123d). 해시는 sdist
+- 받은 날짜: 2026-12-08
+- 원본 해시: `sha256:836a778de4fec4dcd1dcd89ed8abff8a221f58308462e1c4aa2a3cf30148f0b9`
+- 확인자: omp
+
+### dep-svgelements-1.9.6
+
+- 표기: svgelements, Copyright Tatarize. MIT License.
+- 저작자: Tatarize
+- 라이선스: MIT
+- 원본: https://pypi.org/project/svgelements/1.9.6/ https://github.com/meerk40t/svgelements
+- 경로: `packages/engine/pyproject.toml`
+- 용도: 실행 의존성: build123d 형상 커널(B-01e)의 추이 의존성
+- 변경 내역: 없음(수정 없이 사용). 추이 의존성: ocpsvg 이(가) 요구하며 uv.lock 에서 1.9.6 로 고정(루트는 build123d). 해시는 sdist
+- 받은 날짜: 2026-12-08
+- 원본 해시: `sha256:7c02ad6404cd3d1771fd50e40fbfc0550b0893933466f86a6eb815f3ba3f37f7`
+- 확인자: omp
+
+### dep-svgpathtools-1.8.0
+
+- 표기: svgpathtools, Copyright Andy Port. MIT License.
+- 저작자: Andy Port
+- 라이선스: MIT
+- 원본: https://pypi.org/project/svgpathtools/1.8.0/ https://github.com/mathandy/svgpathtools
+- 경로: `packages/engine/pyproject.toml`
+- 용도: 실행 의존성: build123d 형상 커널(B-01e)의 추이 의존성
+- 변경 내역: 없음(수정 없이 사용). 추이 의존성: build123d 이(가) 요구하며 uv.lock 에서 1.8.0 로 고정(루트는 build123d). 해시는 sdist
+- 받은 날짜: 2026-12-08
+- 원본 해시: `sha256:e5fc4a7b5aae744e4a9de698e0ff54a9d3769c578d1e420cc452eedcaf1650fb`
+- 확인자: omp
+
+### dep-svgwrite-1.4.3
+
+- 표기: svgwrite, Copyright Manfred Moitzi. MIT License.
+- 저작자: Manfred Moitzi
+- 라이선스: MIT
+- 원본: https://pypi.org/project/svgwrite/1.4.3/ https://github.com/mozman/svgwrite
+- 경로: `packages/engine/pyproject.toml`
+- 용도: 실행 의존성: build123d 형상 커널(B-01e)의 추이 의존성
+- 변경 내역: 없음(수정 없이 사용). 추이 의존성: svgpathtools 이(가) 요구하며 uv.lock 에서 1.4.3 로 고정(루트는 build123d). 해시는 sdist
+- 받은 날짜: 2026-12-08
+- 원본 해시: `sha256:a8fbdfd4443302a6619a7f76bc937fc683daf2628d9b737c891ec08b8ce524c3`
 - 확인자: omp
 
 ### dep-three-0.187.0
@@ -890,6 +1462,19 @@
 - 원본 해시: `sha256:ff540832ded0cfe919764d24a3d88f3e2a05f23303f876423e4f893841e90728`
 - 확인자: omp
 
+### dep-threejs-materials-1.2.5
+
+- 표기: threejs-materials, Copyright Bernhard Walter. Apache License 2.0.
+- 저작자: Bernhard Walter
+- 라이선스: Apache-2.0
+- 원본: https://pypi.org/project/threejs-materials/1.2.5/ https://github.com/bernhard-42/threejs-materials
+- 경로: `packages/engine/pyproject.toml`
+- 용도: 실행 의존성: build123d 형상 커널(B-01e)의 추이 의존성
+- 변경 내역: 없음(수정 없이 사용). 추이 의존성: bd-materials, build123d 이(가) 요구하며 uv.lock 에서 1.2.5 로 고정(루트는 build123d). 해시는 sdist
+- 받은 날짜: 2026-12-08
+- 원본 해시: `sha256:20c515709d26accb043a2ea28801ef7d9d7ad0cad7cbba99cb3004bd22dc5c40`
+- 확인자: omp
+
 ### dep-tokenizers-0.23.3
 
 - 표기: tokenizers, Copyright Hugging Face Inc. Apache License 2.0.
@@ -914,6 +1499,32 @@
 - 변경 내역: 없음(수정 없이 사용). 추이 의존성: faster-whisper, huggingface-hub 이(가) 요구하며 uv.lock 에서 4.70.1 로 고정(루트는 faster-whisper). 해시는 sdist
 - 받은 날짜: 2026-11-11
 - 원본 해시: `sha256:cefd0eca11b2a37a3aee776544d4f4ae913f02688135b5556b8788dfa474afc4`
+- 확인자: omp
+
+### dep-traitlets-5.16.1
+
+- 표기: traitlets, Copyright The IPython Development Team. BSD 3-Clause License.
+- 저작자: The IPython Development Team
+- 라이선스: BSD-3-Clause
+- 원본: https://pypi.org/project/traitlets/5.16.1/ https://github.com/ipython/traitlets
+- 경로: `packages/engine/pyproject.toml`
+- 용도: 실행 의존성: build123d 형상 커널(B-01e)의 추이 의존성
+- 변경 내역: 없음(수정 없이 사용). 추이 의존성: ipython, matplotlib-inline 이(가) 요구하며 uv.lock 에서 5.16.1 로 고정(루트는 build123d). 해시는 sdist
+- 받은 날짜: 2026-12-08
+- 원본 해시: `sha256:ed900c2b631aa3a112811139fa97b8d2c3bad5e989656bba4b7e52c7852c18c1`
+- 확인자: omp
+
+### dep-trianglesolver-1.2
+
+- 표기: trianglesolver, Copyright Steven Byrnes. MIT License.
+- 저작자: Steven Byrnes
+- 라이선스: MIT
+- 원본: https://pypi.org/project/trianglesolver/1.2/
+- 경로: `packages/engine/pyproject.toml`
+- 용도: 실행 의존성: build123d 형상 커널(B-01e)의 추이 의존성
+- 변경 내역: 없음(수정 없이 사용). 추이 의존성: build123d 이(가) 요구하며 uv.lock 에서 1.2 로 고정(루트는 build123d). 해시는 sdist
+- 받은 날짜: 2026-12-08
+- 원본 해시: `sha256:4af18aade579d5c0d64389b3e65aeaf06cff26319762ccd859e3268559a76aea`
 - 확인자: omp
 
 ### dep-truststore-0.10.5
@@ -955,6 +1566,19 @@
 - 원본 해시: `sha256:dc983d19a509c94dba722ee6abd33940f7c05a89e243c47e907eb4db6f1a43e5`
 - 확인자: omp
 
+### dep-typing-inspect-0.9.0
+
+- 표기: typing_inspect, Copyright Ivan Levkivskyi. MIT License.
+- 저작자: Ivan Levkivskyi
+- 라이선스: MIT
+- 원본: https://pypi.org/project/typing-inspect/0.9.0/ https://github.com/ilevkivskyi/typing_inspect
+- 경로: `packages/engine/pyproject.toml`
+- 용도: 실행 의존성: build123d 형상 커널(B-01e)의 추이 의존성
+- 변경 내역: 없음(수정 없이 사용). 추이 의존성: dataclasses-json 이(가) 요구하며 uv.lock 에서 0.9.0 로 고정(루트는 build123d). 해시는 sdist
+- 받은 날짜: 2026-12-08
+- 원본 해시: `sha256:b23fc42ff6f6ef6954e4852c1fb512cdd18dbea03134f91f856a95ccc9461f78`
+- 확인자: omp
+
 ### dep-typing-inspection-0.4.5
 
 - 표기: typing-inspection, Copyright (c) Pydantic Services Inc. 2025 to present. MIT License.
@@ -968,6 +1592,19 @@
 - 원본 해시: `sha256:7f16c411e7930dc79596d42ab44672a3fe5f60eb34b781a1647e7872363120c7`
 - 확인자: omp
 
+### dep-urllib3-2.8.0
+
+- 표기: urllib3, Copyright Andrey Petrov and contributors. MIT License.
+- 저작자: Andrey Petrov and contributors
+- 라이선스: MIT
+- 원본: https://pypi.org/project/urllib3/2.8.0/ https://github.com/urllib3/urllib3
+- 경로: `packages/engine/pyproject.toml`
+- 용도: 실행 의존성: build123d 형상 커널(B-01e)의 추이 의존성
+- 변경 내역: 없음(수정 없이 사용). 추이 의존성: requests 이(가) 요구하며 uv.lock 에서 2.8.0 로 고정(루트는 build123d). 해시는 sdist
+- 받은 날짜: 2026-12-08
+- 원본 해시: `sha256:63bf2ead4c879426ebf22ef2a781eeb4aa3b4ae798a0435506f8687fd5bb9b63`
+- 확인자: omp
+
 ### dep-vitest-5.1.0
 
 - 표기: Vitest, Copyright (c) 2021-Present VoidZero Inc. and Vitest contributors. MIT License.
@@ -979,6 +1616,32 @@
 - 변경 내역: 없음(수정 없이 사용). npm 배포 tarball 의 sha256. packages/ui/package.json 의 devDependencies와 pnpm-lock.yaml 에서 5.1.0 로 고정. 하위 의존성의 라이선스는 pnpm licenses list 로 확인(MIT, Apache-2.0, BSD-3-Clause, ISC, MPL-2.0)
 - 받은 날짜: 2026-11-10
 - 원본 해시: `sha256:3a56217bdf139acc6514819b274de08c02350cc96e6df616a0bc5219f4c7edad`
+- 확인자: omp
+
+### dep-wcwidth-0.9.6
+
+- 표기: wcwidth, Copyright Jeff Quast. MIT License.
+- 저작자: Jeff Quast
+- 라이선스: MIT
+- 원본: https://pypi.org/project/wcwidth/0.9.6/ https://github.com/jquast/wcwidth
+- 경로: `packages/engine/pyproject.toml`
+- 용도: 실행 의존성: build123d 형상 커널(B-01e)의 추이 의존성
+- 변경 내역: 없음(수정 없이 사용). 추이 의존성: prompt-toolkit 이(가) 요구하며 uv.lock 에서 0.9.6 로 고정(루트는 build123d). 해시는 sdist
+- 받은 날짜: 2026-12-08
+- 원본 해시: `sha256:17ed780897b9dcc95eb71324425b2bc0500a6f4d4f2461db6ac4fd212daa3f3c`
+- 확인자: omp
+
+### dep-webcolors-24.8.0
+
+- 표기: webcolors, Copyright James Bennett. BSD 3-Clause License.
+- 저작자: James Bennett
+- 라이선스: BSD-3-Clause
+- 원본: https://pypi.org/project/webcolors/24.8.0/ https://github.com/ubernostrum/webcolors
+- 경로: `packages/engine/pyproject.toml`
+- 용도: 실행 의존성: build123d 형상 커널(B-01e)의 추이 의존성
+- 변경 내역: 없음(수정 없이 사용). 추이 의존성: bd-materials, build123d 이(가) 요구하며 uv.lock 에서 24.8.0 로 고정(루트는 build123d). 해시는 sdist
+- 받은 날짜: 2026-12-08
+- 원본 해시: `sha256:08b07af286a01bcd30d583a7acadf629583d1f79bfef27dd2c2c5c263817277d`
 - 확인자: omp
 
 ### dep-websockets-17.4
@@ -1005,6 +1668,19 @@
 - 변경 내역: 없음(수정 없이 복사). 이 패키지 tarball 의 dist/profiles/profilesList.json (sha256 fe0442d7b206e74d1d3d597ed5a28759e9f0a26d5814dabd179acdf1560b4ad4) 과 dist/profiles/meta-quest-touch-plus/profile.json (sha256 f69041753f555fb91c36d97fd4a58885f3ceb35e2273b179f59cedd464aec688) 두 파일만 spikes/webxr/fixtures/profiles/ 에 넣었다. 컨트롤러 3D 모델(.glb)은 넣지 않았다. 원본 해시는 tarball 의 sha256
 - 받은 날짜: 2026-11-11
 - 원본 해시: `sha256:30df2a2268220fc0d0e034bed1550aabdd7a2500573c5216f64fc70d59c3d91e`
+- 확인자: omp
+
+### dep-wrapt-2.5.2
+
+- 표기: wrapt, Copyright Graham Dumpleton. BSD 2-Clause License.
+- 저작자: Graham Dumpleton
+- 라이선스: BSD-2-Clause
+- 원본: https://pypi.org/project/wrapt/2.5.2/ https://github.com/GrahamDumpleton/wrapt
+- 경로: `packages/engine/pyproject.toml`
+- 용도: 실행 의존성: build123d 형상 커널(B-01e)의 추이 의존성
+- 변경 내역: 없음(수정 없이 사용). 추이 의존성: deprecated 이(가) 요구하며 uv.lock 에서 2.5.2 로 고정(루트는 build123d). 해시는 sdist
+- 받은 날짜: 2026-12-08
+- 원본 해시: `sha256:551cb49e88b3722faad780303833bc4fa70685fb1773270fb98b40d39d9fddbf`
 - 확인자: omp
 
 ### dep-ws-8.22.2

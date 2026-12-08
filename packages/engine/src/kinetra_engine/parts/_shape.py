@@ -1,9 +1,10 @@
-"""Evaluating a part's shape recipe at parameter values (B-01a), shared by mass (B-01a) and the collision proxy (B-01b).
+"""Evaluating a part's shape recipe at parameter values (B-01a, B-01e), shared by mass (B-01a, B-01e) and the collision proxy (B-01b).
 
 `resolve_shape` turns the recipe into placed primitives: resolved dimensions, volume, centre, rotation and the convex body
-used by the overlap tests. It rejects what the recipe's closed-form maths cannot honour (unknown or out-of-range
-parameters, non-positive dimensions, components that break the disjoint-sum rule of `kinetra_core.shape`), so both users
-get the same answer to "is this recipe evaluable".
+used by the overlap tests. With `check_disjoint=True` (default, B-01a/B-01b/B-01c) it rejects what the closed-form maths
+cannot honour (unknown or out-of-range parameters, non-positive dimensions, components that break the disjoint-sum rule of
+`kinetra_core.shape`), so those consumers get the same answer to "is this recipe evaluable". With `check_disjoint=False`
+(B-01e CAD kernel boolean path) it resolves parameters, dimensions and poses without rejecting overlaps or spanning voids.
 """
 
 from __future__ import annotations
@@ -93,8 +94,16 @@ class Resolved:
     placed: tuple[Placed, ...]  # in recipe order
 
 
-def resolve_shape(part: PartDef, parameters: Mapping[str, Quantity] | None = None) -> Resolved:
-    """Evaluate `part.shape` at the part's parameter defaults or `parameters`, and check the disjoint-sum rule."""
+def resolve_shape(
+    part: PartDef,
+    parameters: Mapping[str, Quantity] | None = None,
+    *,
+    check_disjoint: bool = True,
+) -> Resolved:
+    """Evaluate `part.shape` at the part's parameter defaults or `parameters`.
+
+    When `check_disjoint` is True (default), also enforce the disjoint-sum rule of B-01a.
+    """
     if part.shape is None:
         raise ShapeError(f"part {part.id!r} has no shape recipe")
     quantities = _resolve_parameters(part, parameters)
@@ -110,7 +119,8 @@ def resolve_shape(part: PartDef, parameters: Mapping[str, Quantity] | None = Non
         r = cx.rotation(comp.orientation)
         placed.append(Placed(comp, dims, primitive_volume(comp.primitive, dims), center, r, cx.make_body(comp.primitive, dims, center, r)))
 
-    _check_disjoint_sum([(p.component, p.body) for p in placed])
+    if check_disjoint:
+        _check_disjoint_sum([(p.component, p.body) for p in placed])
     return Resolved(quantities, tuple(placed))
 
 
