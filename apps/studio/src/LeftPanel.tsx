@@ -1,4 +1,4 @@
-import type { Dispatch, KeyboardEvent, ReactElement } from "react";
+import type { Dispatch, KeyboardEvent, MouseEvent, ReactElement } from "react";
 import { useEffect, useRef } from "react";
 import { ValueBadge } from "@kinetra/ui";
 import {
@@ -189,7 +189,7 @@ export function LeftPanel({ state, dispatch }: LeftPanelProps): ReactElement {
                       kind="cite"
                       tabIndex={-1}
                       aria-label="값 배지 인용. 누르면 출처를 엽니다"
-                      onClick={(e) => {
+                      onClick={(e: MouseEvent<HTMLButtonElement>) => {
                         e.stopPropagation();
                         dispatch({ type: "toggle_popover", surface: "evidence" });
                       }}
