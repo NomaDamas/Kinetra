@@ -1,5 +1,6 @@
 import type { Dispatch, ReactElement } from "react";
-import { deriveEvidenceState, type ShellAction, type ShellState } from "./state.ts";
+import { PLANET_SWITCH_INVALIDATION_LABEL } from "./planetSwitch.ts";
+import { deriveEvidenceState, PLANET_LABELS, type ShellAction, type ShellState } from "./state.ts";
 import { StrengthBarsSvg } from "./icons.tsx";
 
 interface PopoversProps {
@@ -35,9 +36,16 @@ export function Popovers({ state, dispatch }: PopoversProps): ReactElement | nul
       phrase = "탐색 + 몬테카를로 판정";
       basis = "시뮬 표본 기반. 실물 검증은 아닙니다";
     } else if (ev.reason === "invalid") {
-      titleName = "무효";
-      phrase = "무효: 다시 판정해야 합니다";
-      basis = "행성 또는 설계가 바뀌어 이전 판정이 무효가 되었습니다";
+      const byPlanet = state.verdictInvalidationReason === "planet_changed";
+      titleName = byPlanet ? PLANET_SWITCH_INVALIDATION_LABEL : "무효";
+      phrase = byPlanet
+        ? `${PLANET_SWITCH_INVALIDATION_LABEL} · 다시 판정해야 합니다`
+        : "무효: 다시 판정해야 합니다";
+      basis = byPlanet
+        ? state.previousPlanet
+          ? `${PLANET_LABELS[state.previousPlanet]}에서 ${PLANET_LABELS[state.planet]}(으)로 바뀌어 설계는 그대로 두고 다시 컴파일했습니다. 이전 판정은 무효입니다`
+          : `행성이 ${PLANET_LABELS[state.planet]}(으)로 바뀌어 이전 판정이 무효가 되었습니다`
+        : "행성 또는 설계가 바뀌어 이전 판정이 무효가 되었습니다";
     } else if (ev.reason === "no-verdict-single-run") {
       titleName = "판정 없음: 1회 실행";
       phrase = "판정 없음: 1회 실행";
