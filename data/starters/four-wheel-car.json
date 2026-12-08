@@ -1,0 +1,1915 @@
+{
+  "badge": "declared",
+  "source": {
+    "ref": "Kinetra L-03 starter project (four-wheel-car starter project bundle); illustrative declared starter geometry and schedule, not a measured physical vehicle",
+    "locator": null,
+    "url": null,
+    "license": null,
+    "declared_by": "kinetra-l03-starters",
+    "declared_at": "2026-12-09T00:00:00Z"
+  },
+  "schema_version": "kinetra-starter/1",
+  "starter_id": "four-wheel-car",
+  "name": "4륜차 (Four-Wheel Car)",
+  "summary": "Rear-driven four-wheel vehicle with cited Al 6061-T6 chassis, POM wheels, 37D gearmotors, and ramp terrain prop.",
+  "default_planet": "earth",
+  "supported_planets": [
+    "earth",
+    "mars",
+    "moon"
+  ],
+  "is_verdict": false,
+  "project": {
+    "design": {
+      "materials": [
+        {
+          "id": "al6061-t6",
+          "name": "Aluminum 6061-T6",
+          "density": {
+            "badge": "cite",
+            "source": {
+              "ref": "Kaiser Aluminum, Rod & Bar Alloy 6061 Technical Data (KA-RBH-6061-8.10), typical values; accessed 2026-11-11. Nominal Density (68 F / 20 C) 0.098 lb/in3 = 2.70 Mg/m3. Chosen 2700 kg/m^3 = the printed SI value; no range given.",
+              "locator": "Typical Physical Properties, Nominal Density (page 2)",
+              "url": "https://online.kaiseraluminum.com/depot/PublicProductInformation/Document/1025/Kaiser_Aluminum_6061_Rod_and_Bar.pdf",
+              "license": null,
+              "declared_by": null,
+              "declared_at": null
+            },
+            "value": 2700.0,
+            "unit": "kg/m^3"
+          },
+          "yield_strength": {
+            "badge": "cite",
+            "source": {
+              "ref": "Kaiser Aluminum, Rod & Bar Alloy 6061 Technical Data (KA-RBH-6061-8.10), typical values; accessed 2026-11-11. Basis: TYPICAL (not a guaranteed minimum). Temper T6, T651: tensile yield 40 ksi = 276 MPa (ultimate 45 ksi = 310 MPa). Chosen 276 MPa = the printed SI value; the Kaiser Sheet, Coil & Plate 6061 sheet (Rev. 05/06) is the same document family.",
+              "locator": "Typical Mechanical Properties, row T6, T651, Yield MPa (page 1)",
+              "url": "https://online.kaiseraluminum.com/depot/PublicProductInformation/Document/1025/Kaiser_Aluminum_6061_Rod_and_Bar.pdf",
+              "license": null,
+              "declared_by": null,
+              "declared_at": null
+            },
+            "value": 276000000.0,
+            "unit": "Pa"
+          },
+          "elastic_modulus": {
+            "badge": "cite",
+            "source": {
+              "ref": "Kaiser Aluminum, Rod & Bar Alloy 6061 Technical Data (KA-RBH-6061-8.10), typical values; accessed 2026-11-11. Modulus of Elasticity printed as 10.0 x 10^3 ksi (US column) and 68.3 GPa (metric column). The two disagree: 10.0 x 10^3 ksi x 6.894757 MPa/ksi = 68.95 GPa, 0.95% above the printed 68.3 GPa. Chosen 68.95 GPa, the exact conversion of the primary US value; range 68.3 to 68.95 GPa.",
+              "locator": "Typical Mechanical Properties, row T6, T651, Modulus KSI x 10^3 and GPa (page 1)",
+              "url": "https://online.kaiseraluminum.com/depot/PublicProductInformation/Document/1025/Kaiser_Aluminum_6061_Rod_and_Bar.pdf",
+              "license": null,
+              "declared_by": null,
+              "declared_at": null
+            },
+            "value": 68950000000.0,
+            "unit": "Pa"
+          },
+          "friction": {
+            "badge": "cite",
+            "source": {
+              "ref": "Blau, 'Appendix: Static and Kinetic Friction Coefficients for Selected Materials', ASM Handbook Vol. 18, ASM Intl 1992, ISBN 0-87170-380-7 (dry, room temp.). Rule (all metals): steel 1032 fixed, test material moving, kinetic; Magnaplate 1988 rig, 1.96 N, 54% RH. Steel 1032 / Al 6061-T6: static 0.47, kinetic 0.38. Reverse (Al fixed / steel moving): 0.35, 0.25. Engineering ToolBox Al on mild steel kinetic 0.47. Range 0.25 to 0.47.",
+              "locator": "ASM Hb 18 pp. 70-75, Table 1, row Steel 1032 / Al alloy 6061-T6, Kinetic",
+              "url": null,
+              "license": null,
+              "declared_by": null,
+              "declared_at": null
+            },
+            "value": 0.38,
+            "unit": "1"
+          }
+        },
+        {
+          "id": "pom-delrin-150",
+          "name": "POM acetal homopolymer (Delrin 150)",
+          "density": {
+            "badge": "cite",
+            "source": {
+              "ref": "DuPont Delrin 150 NC010 Product Information sheet (c) 2006, as distributed by Boedeker Plastics (cdn.thomasnet.com); accessed 2026-11-11. Density 1420 kg/m3 (1.42 g/cm3), ISO 1183. Chosen 1420 kg/m^3; DuPont's 2018 and 2020 revisions of the sheet (third-party copies) print the same.",
+              "locator": "Other properties, Density (page 3)",
+              "url": "https://cdn.thomasnet.com/ccp/00072207/74788.pdf",
+              "license": null,
+              "declared_by": null,
+              "declared_at": null
+            },
+            "value": 1420.0,
+            "unit": "kg/m^3"
+          },
+          "yield_strength": {
+            "badge": "cite",
+            "source": {
+              "ref": "DuPont Delrin 150 NC010 Product Information sheet (c) 2006, as distributed by Boedeker Plastics (cdn.thomasnet.com); accessed 2026-11-11. Basis: TYPICAL (the sheet says not for design). Yield Stress 72 MPa (10.4 kpsi), ISO 527. Range 69 to 76.5 MPa: DuPont's 2018 sheet 73 MPa; an unattributed distributor sheet (Protolabs) 11,100 psi = 76.5 MPa (ASTM D638); HPC Europe 69 N/mm2. Chosen 72 MPa. Values shift with temperature and rate.",
+              "locator": "Mechanical, Yield Stress, ISO 527 (page 1)",
+              "url": "https://cdn.thomasnet.com/ccp/00072207/74788.pdf",
+              "license": null,
+              "declared_by": null,
+              "declared_at": null
+            },
+            "value": 72000000.0,
+            "unit": "Pa"
+          },
+          "elastic_modulus": {
+            "badge": "cite",
+            "source": {
+              "ref": "DuPont Delrin 150 NC010 Product Information sheet (c) 2006, as distributed by Boedeker Plastics (cdn.thomasnet.com); accessed 2026-11-11. Tensile Modulus 3100 MPa (450 kpsi), ISO 527; DuPont's 2018 sheet and the HPC Europe sheet print 3100 too. Chosen 3100 MPa. Creep is not modelled.",
+              "locator": "Mechanical, Tensile Modulus, ISO 527 (page 1)",
+              "url": "https://cdn.thomasnet.com/ccp/00072207/74788.pdf",
+              "license": null,
+              "declared_by": null,
+              "declared_at": null
+            },
+            "value": 3100000000.0,
+            "unit": "Pa"
+          },
+          "friction": {
+            "badge": "cite",
+            "source": {
+              "ref": "Blau, 'Appendix: Static and Kinetic Friction Coefficients for Selected Materials', ASM Handbook Vol. 18, ASM Intl 1992, ISBN 0-87170-380-7 (dry, room temp.). Table 3, steel mild / acetal, thrust washer 0.28 MPa, 0.25 m/s (ICI Lubricomp bulletin): static 0.14, kinetic 0.21 (steel fixed, polymer moving). Generic acetal, not Delrin 150. Range 0.20 to 0.45: distributor Delrin 150 sheet dynamic 0.2 on steel (ASTM D3702); POM on steel 52100 0.45 (Table 3).",
+              "locator": "ASM Hb 18 pp. 70-75, Table 3, row Steel, mild / Acetal, Kinetic",
+              "url": null,
+              "license": null,
+              "declared_by": null,
+              "declared_at": null
+            },
+            "value": 0.21,
+            "unit": "1"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "id": "chassis",
+          "name": "Chassis",
+          "parameters": [
+            {
+              "name": "length",
+              "unit": "m",
+              "default": {
+                "badge": "declared",
+                "source": {
+                  "ref": "Kinetra schema example: illustrative value, not a measured part",
+                  "locator": null,
+                  "url": null,
+                  "license": null,
+                  "declared_by": "kinetra-docs",
+                  "declared_at": "2026-11-11T00:00:00Z"
+                },
+                "value": 0.4,
+                "unit": "m"
+              },
+              "min": {
+                "badge": "declared",
+                "source": {
+                  "ref": "Kinetra schema example: illustrative value, not a measured part",
+                  "locator": null,
+                  "url": null,
+                  "license": null,
+                  "declared_by": "kinetra-docs",
+                  "declared_at": "2026-11-11T00:00:00Z"
+                },
+                "value": 0.2,
+                "unit": "m"
+              },
+              "max": {
+                "badge": "declared",
+                "source": {
+                  "ref": "Kinetra schema example: illustrative value, not a measured part",
+                  "locator": null,
+                  "url": null,
+                  "license": null,
+                  "declared_by": "kinetra-docs",
+                  "declared_at": "2026-11-11T00:00:00Z"
+                },
+                "value": 0.8,
+                "unit": "m"
+              }
+            }
+          ],
+          "snap_points": [
+            {
+              "badge": "declared",
+              "source": {
+                "ref": "Kinetra schema example: illustrative value, not a measured part",
+                "locator": null,
+                "url": null,
+                "license": null,
+                "declared_by": "kinetra-docs",
+                "declared_at": "2026-11-11T00:00:00Z"
+              },
+              "id": "axle-fl",
+              "kind": "axle_mount",
+              "accepts": [
+                "shaft"
+              ],
+              "position": {
+                "x": {
+                  "offset": 0.1,
+                  "terms": []
+                },
+                "y": {
+                  "offset": 0.1,
+                  "terms": []
+                },
+                "z": {
+                  "offset": 0.0,
+                  "terms": []
+                }
+              },
+              "orientation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              }
+            },
+            {
+              "badge": "declared",
+              "source": {
+                "ref": "Kinetra schema example: illustrative value, not a measured part",
+                "locator": null,
+                "url": null,
+                "license": null,
+                "declared_by": "kinetra-docs",
+                "declared_at": "2026-11-11T00:00:00Z"
+              },
+              "id": "axle-fr",
+              "kind": "axle_mount",
+              "accepts": [
+                "shaft"
+              ],
+              "position": {
+                "x": {
+                  "offset": 0.1,
+                  "terms": []
+                },
+                "y": {
+                  "offset": -0.1,
+                  "terms": []
+                },
+                "z": {
+                  "offset": 0.0,
+                  "terms": []
+                }
+              },
+              "orientation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              }
+            },
+            {
+              "badge": "declared",
+              "source": {
+                "ref": "Kinetra schema example: illustrative value, not a measured part",
+                "locator": null,
+                "url": null,
+                "license": null,
+                "declared_by": "kinetra-docs",
+                "declared_at": "2026-11-11T00:00:00Z"
+              },
+              "id": "motor-l",
+              "kind": "motor_mount",
+              "accepts": [
+                "motor_mount"
+              ],
+              "position": {
+                "x": {
+                  "offset": -0.1,
+                  "terms": []
+                },
+                "y": {
+                  "offset": 0.1,
+                  "terms": []
+                },
+                "z": {
+                  "offset": 0.0,
+                  "terms": []
+                }
+              },
+              "orientation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              }
+            },
+            {
+              "badge": "declared",
+              "source": {
+                "ref": "Kinetra schema example: illustrative value, not a measured part",
+                "locator": null,
+                "url": null,
+                "license": null,
+                "declared_by": "kinetra-docs",
+                "declared_at": "2026-11-11T00:00:00Z"
+              },
+              "id": "motor-r",
+              "kind": "motor_mount",
+              "accepts": [
+                "motor_mount"
+              ],
+              "position": {
+                "x": {
+                  "offset": -0.1,
+                  "terms": []
+                },
+                "y": {
+                  "offset": -0.1,
+                  "terms": []
+                },
+                "z": {
+                  "offset": 0.0,
+                  "terms": []
+                }
+              },
+              "orientation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              }
+            }
+          ],
+          "specs": [],
+          "shape": {
+            "badge": "declared",
+            "source": {
+              "ref": "Kinetra schema example: illustrative 0.056 m wide, 0.02 m thick box chassis; its length remains the existing length parameter, not a measured part",
+              "locator": null,
+              "url": null,
+              "license": null,
+              "declared_by": "kinetra-docs",
+              "declared_at": "2026-11-11T00:00:00Z"
+            },
+            "components": [
+              {
+                "id": "deck",
+                "primitive": {
+                  "kind": "box",
+                  "size_x": {
+                    "offset": 0.0,
+                    "terms": [
+                      {
+                        "param": "length",
+                        "factor": 1.0
+                      }
+                    ]
+                  },
+                  "size_y": {
+                    "offset": 0.056,
+                    "terms": []
+                  },
+                  "size_z": {
+                    "offset": 0.02,
+                    "terms": []
+                  }
+                },
+                "operation": "add",
+                "position": {
+                  "x": {
+                    "offset": 0.0,
+                    "terms": []
+                  },
+                  "y": {
+                    "offset": 0.0,
+                    "terms": []
+                  },
+                  "z": {
+                    "offset": 0.0,
+                    "terms": []
+                  }
+                },
+                "orientation": {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "z": 0.0,
+                  "w": 1.0
+                }
+              }
+            ]
+          },
+          "mass_parameter": null,
+          "role": null,
+          "curves": []
+        },
+        {
+          "id": "motor",
+          "name": "Motor",
+          "parameters": [
+            {
+              "name": "mass",
+              "unit": "kg",
+              "default": {
+                "badge": "cite",
+                "source": {
+                  "ref": "Pololu 37D Metal Gearmotor item #4753 (50:1, 12 V, 64 CPR encoder, helical pinion), Pololu product page",
+                  "locator": "Specs table: Weight 205 g",
+                  "url": "https://www.pololu.com/product/4753/specs",
+                  "license": null,
+                  "declared_by": null,
+                  "declared_at": null
+                },
+                "value": 0.205,
+                "unit": "kg"
+              },
+              "min": {
+                "badge": "cite",
+                "source": {
+                  "ref": "Pololu 37D Metal Gearmotor item #4753 (50:1, 12 V, 64 CPR encoder, helical pinion), Pololu product page",
+                  "locator": "Specs table: Weight 205 g",
+                  "url": "https://www.pololu.com/product/4753/specs",
+                  "license": null,
+                  "declared_by": null,
+                  "declared_at": null
+                },
+                "value": 0.205,
+                "unit": "kg"
+              },
+              "max": {
+                "badge": "cite",
+                "source": {
+                  "ref": "Pololu 37D Metal Gearmotor item #4753 (50:1, 12 V, 64 CPR encoder, helical pinion), Pololu product page",
+                  "locator": "Specs table: Weight 205 g",
+                  "url": "https://www.pololu.com/product/4753/specs",
+                  "license": null,
+                  "declared_by": null,
+                  "declared_at": null
+                },
+                "value": 0.205,
+                "unit": "kg"
+              }
+            }
+          ],
+          "snap_points": [
+            {
+              "badge": "declared",
+              "source": {
+                "ref": "Kinetra schema example: illustrative value, not a measured part",
+                "locator": null,
+                "url": null,
+                "license": null,
+                "declared_by": "kinetra-docs",
+                "declared_at": "2026-11-11T00:00:00Z"
+              },
+              "id": "mount",
+              "kind": "motor_mount",
+              "accepts": [
+                "motor_mount"
+              ],
+              "position": {
+                "x": {
+                  "offset": 0.0,
+                  "terms": []
+                },
+                "y": {
+                  "offset": 0.0,
+                  "terms": []
+                },
+                "z": {
+                  "offset": 0.0,
+                  "terms": []
+                }
+              },
+              "orientation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              }
+            },
+            {
+              "badge": "declared",
+              "source": {
+                "ref": "Kinetra schema example: illustrative value, not a measured part",
+                "locator": null,
+                "url": null,
+                "license": null,
+                "declared_by": "kinetra-docs",
+                "declared_at": "2026-11-11T00:00:00Z"
+              },
+              "id": "shaft",
+              "kind": "shaft",
+              "accepts": [
+                "shaft"
+              ],
+              "position": {
+                "x": {
+                  "offset": 0.0,
+                  "terms": []
+                },
+                "y": {
+                  "offset": 0.06,
+                  "terms": []
+                },
+                "z": {
+                  "offset": 0.0,
+                  "terms": []
+                }
+              },
+              "orientation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              }
+            }
+          ],
+          "specs": [
+            {
+              "badge": "cite",
+              "source": {
+                "ref": "Pololu 37D Metal Gearmotor item #4753 (50:1, 12 V, 64 CPR encoder, helical pinion), Pololu 37D Metal Gearmotors datasheet rev 1.2 (January 2020); kgf*mm x 9.80665e-3",
+                "locator": "Performance summary table note (2): recommended upper limit for continuously applied loads 100 kg*mm",
+                "url": "https://www.pololu.com/file/0J1736/pololu-37d-metal-gearmotors-rev-1-2.pdf",
+                "license": null,
+                "declared_by": null,
+                "declared_at": null
+              },
+              "value": 0.980665,
+              "unit": "N*m",
+              "name": "continuous_torque_limit"
+            },
+            {
+              "badge": "cite",
+              "source": {
+                "ref": "Pololu 37D Metal Gearmotor item #4753 (50:1, 12 V, 64 CPR encoder, helical pinion), Pololu 37D Metal Gearmotors datasheet rev 1.2 (January 2020)",
+                "locator": "Performance summary table: Gear Ratio 50, exact (25x30x25x40)/(10x10x15x10) on the product page",
+                "url": "https://www.pololu.com/file/0J1736/pololu-37d-metal-gearmotors-rev-1-2.pdf",
+                "license": null,
+                "declared_by": null,
+                "declared_at": null
+              },
+              "value": 50.0,
+              "unit": "1",
+              "name": "gear_ratio"
+            },
+            {
+              "badge": "cite",
+              "source": {
+                "ref": "Pololu 37D Metal Gearmotor item #4753 (50:1, 12 V, 64 CPR encoder, helical pinion), Pololu 37D Metal Gearmotors datasheet rev 1.2 (January 2020)",
+                "locator": "Performance summary table: No Load Current 0.2 A",
+                "url": "https://www.pololu.com/file/0J1736/pololu-37d-metal-gearmotors-rev-1-2.pdf",
+                "license": null,
+                "declared_by": null,
+                "declared_at": null
+              },
+              "value": 0.2,
+              "unit": "A",
+              "name": "no_load_current"
+            },
+            {
+              "badge": "cite",
+              "source": {
+                "ref": "Pololu 37D Metal Gearmotor item #4753 (50:1, 12 V, 64 CPR encoder, helical pinion), Pololu 37D Metal Gearmotors datasheet rev 1.2 (January 2020)",
+                "locator": "Performance summary table: No Load Speed 200 RPM at 12 V, items 4743/4753",
+                "url": "https://www.pololu.com/file/0J1736/pololu-37d-metal-gearmotors-rev-1-2.pdf",
+                "license": null,
+                "declared_by": null,
+                "declared_at": null
+              },
+              "value": 20.943951023931955,
+              "unit": "rad/s",
+              "name": "no_load_speed"
+            },
+            {
+              "badge": "cite",
+              "source": {
+                "ref": "Pololu 37D Metal Gearmotor item #4753 (50:1, 12 V, 64 CPR encoder, helical pinion), Pololu 37D Metal Gearmotors datasheet rev 1.2 (January 2020)",
+                "locator": "Performance summary table: Rated Voltage 12 V, items 4743/4753",
+                "url": "https://www.pololu.com/file/0J1736/pololu-37d-metal-gearmotors-rev-1-2.pdf",
+                "license": null,
+                "declared_by": null,
+                "declared_at": null
+              },
+              "value": 12.0,
+              "unit": "V",
+              "name": "rated_voltage"
+            },
+            {
+              "badge": "cite",
+              "source": {
+                "ref": "Pololu 37D Metal Gearmotor item #4753 (50:1, 12 V, 64 CPR encoder, helical pinion), Pololu 37D Metal Gearmotors datasheet rev 1.2 (January 2020); theoretical extrapolation (page 13 graph labels 5.4 A)",
+                "locator": "Performance summary table: Stall Extrapolation 5.5 A",
+                "url": "https://www.pololu.com/file/0J1736/pololu-37d-metal-gearmotors-rev-1-2.pdf",
+                "license": null,
+                "declared_by": null,
+                "declared_at": null
+              },
+              "value": 5.5,
+              "unit": "A",
+              "name": "stall_current"
+            },
+            {
+              "badge": "cite",
+              "source": {
+                "ref": "Pololu 37D Metal Gearmotor item #4753 (50:1, 12 V, 64 CPR encoder, helical pinion), Pololu 37D Metal Gearmotors datasheet rev 1.2 (January 2020); kgf*mm x 9.80665e-3; theoretical extrapolation, see the torque_speed curve",
+                "locator": "Performance summary table: Stall Extrapolation 210 kg*mm",
+                "url": "https://www.pololu.com/file/0J1736/pololu-37d-metal-gearmotors-rev-1-2.pdf",
+                "license": null,
+                "declared_by": null,
+                "declared_at": null
+              },
+              "value": 2.0593964999999996,
+              "unit": "N*m",
+              "name": "stall_torque"
+            }
+          ],
+          "shape": {
+            "badge": "cite",
+            "source": {
+              "ref": "Pololu 37D Metal Gearmotor item #4753 (50:1, 12 V, 64 CPR encoder, helical pinion), Pololu dimension drawing dated 10 January 2020. Simplified: the D-flat on the shaft, six M3 holes, motor terminals, the encoder end cap shape and the leads are not modelled",
+              "locator": "Dimension diagram: shaft 6 mm dia x 16 mm (22.0 mm from face plate, 6.0 mm boss 12.0 mm dia), gearbox 36.8 mm dia x 24.0 mm, motor 34.8 mm dia x 30.7 mm, encoder 34.0 mm dia x 15.4 mm",
+              "url": "https://www.pololu.com/file/0J1735/37d-metal-gearmotors-dimension-diagram.pdf",
+              "license": null,
+              "declared_by": null,
+              "declared_at": null
+            },
+            "components": [
+              {
+                "id": "boss",
+                "primitive": {
+                  "kind": "cylinder",
+                  "radius": {
+                    "offset": 0.006,
+                    "terms": []
+                  },
+                  "length": {
+                    "offset": 0.006,
+                    "terms": []
+                  }
+                },
+                "operation": "add",
+                "position": {
+                  "x": {
+                    "offset": 0.0,
+                    "terms": []
+                  },
+                  "y": {
+                    "offset": 0.003,
+                    "terms": []
+                  },
+                  "z": {
+                    "offset": 0.0,
+                    "terms": []
+                  }
+                },
+                "orientation": {
+                  "x": -0.7071067811865476,
+                  "y": 0.0,
+                  "z": 0.0,
+                  "w": 0.7071067811865476
+                }
+              },
+              {
+                "id": "encoder",
+                "primitive": {
+                  "kind": "cylinder",
+                  "radius": {
+                    "offset": 0.017,
+                    "terms": []
+                  },
+                  "length": {
+                    "offset": 0.0154,
+                    "terms": []
+                  }
+                },
+                "operation": "add",
+                "position": {
+                  "x": {
+                    "offset": 0.0,
+                    "terms": []
+                  },
+                  "y": {
+                    "offset": -0.0624,
+                    "terms": []
+                  },
+                  "z": {
+                    "offset": 0.0,
+                    "terms": []
+                  }
+                },
+                "orientation": {
+                  "x": -0.7071067811865476,
+                  "y": 0.0,
+                  "z": 0.0,
+                  "w": 0.7071067811865476
+                }
+              },
+              {
+                "id": "gearbox",
+                "primitive": {
+                  "kind": "cylinder",
+                  "radius": {
+                    "offset": 0.0184,
+                    "terms": []
+                  },
+                  "length": {
+                    "offset": 0.024,
+                    "terms": []
+                  }
+                },
+                "operation": "add",
+                "position": {
+                  "x": {
+                    "offset": 0.0,
+                    "terms": []
+                  },
+                  "y": {
+                    "offset": -0.012,
+                    "terms": []
+                  },
+                  "z": {
+                    "offset": 0.0,
+                    "terms": []
+                  }
+                },
+                "orientation": {
+                  "x": -0.7071067811865476,
+                  "y": 0.0,
+                  "z": 0.0,
+                  "w": 0.7071067811865476
+                }
+              },
+              {
+                "id": "motor",
+                "primitive": {
+                  "kind": "cylinder",
+                  "radius": {
+                    "offset": 0.0174,
+                    "terms": []
+                  },
+                  "length": {
+                    "offset": 0.0307,
+                    "terms": []
+                  }
+                },
+                "operation": "add",
+                "position": {
+                  "x": {
+                    "offset": 0.0,
+                    "terms": []
+                  },
+                  "y": {
+                    "offset": -0.03935,
+                    "terms": []
+                  },
+                  "z": {
+                    "offset": 0.0,
+                    "terms": []
+                  }
+                },
+                "orientation": {
+                  "x": -0.7071067811865476,
+                  "y": 0.0,
+                  "z": 0.0,
+                  "w": 0.7071067811865476
+                }
+              },
+              {
+                "id": "shaft",
+                "primitive": {
+                  "kind": "cylinder",
+                  "radius": {
+                    "offset": 0.003,
+                    "terms": []
+                  },
+                  "length": {
+                    "offset": 0.016,
+                    "terms": []
+                  }
+                },
+                "operation": "add",
+                "position": {
+                  "x": {
+                    "offset": 0.0,
+                    "terms": []
+                  },
+                  "y": {
+                    "offset": 0.014,
+                    "terms": []
+                  },
+                  "z": {
+                    "offset": 0.0,
+                    "terms": []
+                  }
+                },
+                "orientation": {
+                  "x": -0.7071067811865476,
+                  "y": 0.0,
+                  "z": 0.0,
+                  "w": 0.7071067811865476
+                }
+              }
+            ]
+          },
+          "mass_parameter": "mass",
+          "role": "motor",
+          "curves": [
+            {
+              "name": "torque_speed",
+              "curve": {
+                "badge": "cite",
+                "source": {
+                  "ref": "Pololu 37D Metal Gearmotor item #4753 (50:1, 12 V, 64 CPR encoder, helical pinion), Pololu 37D Metal Gearmotors datasheet rev 1.2 (January 2020); kg*mm read as kgf*mm (x 9.80665e-3 N*m); only these two summary values are used, the line between them is the DC-motor model, the stall point is the datasheet's theoretical extrapolation (a real unit stalls earlier and the stall torque falls as the motor heats)",
+                  "locator": "Performance summary table: no load 200 RPM, stall extrapolation 210 kg*mm (page 13 graph 'Performance at 12 V' plots speed against torque as a straight line between them)",
+                  "url": "https://www.pololu.com/file/0J1736/pololu-37d-metal-gearmotors-rev-1-2.pdf",
+                  "license": null,
+                  "declared_by": null,
+                  "declared_at": null
+                },
+                "x_unit": "rad/s",
+                "y_unit": "N*m",
+                "points": [
+                  {
+                    "x": 0.0,
+                    "y": 2.0593964999999996
+                  },
+                  {
+                    "x": 20.943951023931955,
+                    "y": 0.0
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "wheel",
+          "name": "Wheel",
+          "parameters": [
+            {
+              "name": "diameter",
+              "unit": "m",
+              "default": {
+                "badge": "declared",
+                "source": {
+                  "ref": "Kinetra schema example: illustrative value, not a measured part",
+                  "locator": null,
+                  "url": null,
+                  "license": null,
+                  "declared_by": "kinetra-docs",
+                  "declared_at": "2026-11-11T00:00:00Z"
+                },
+                "value": 0.1,
+                "unit": "m"
+              },
+              "min": {
+                "badge": "declared",
+                "source": {
+                  "ref": "Kinetra schema example: illustrative value, not a measured part",
+                  "locator": null,
+                  "url": null,
+                  "license": null,
+                  "declared_by": "kinetra-docs",
+                  "declared_at": "2026-11-11T00:00:00Z"
+                },
+                "value": 0.05,
+                "unit": "m"
+              },
+              "max": {
+                "badge": "declared",
+                "source": {
+                  "ref": "Kinetra schema example: illustrative value, not a measured part",
+                  "locator": null,
+                  "url": null,
+                  "license": null,
+                  "declared_by": "kinetra-docs",
+                  "declared_at": "2026-11-11T00:00:00Z"
+                },
+                "value": 0.2,
+                "unit": "m"
+              }
+            },
+            {
+              "name": "width",
+              "unit": "m",
+              "default": {
+                "badge": "default",
+                "source": {
+                  "ref": "B-03a: tread width (the contact width along the axle), chosen by Kinetra for game-scale cars; not a datasheet value and not a standard tire size; the sidewalls, rims and hub bosses are added beside it and are not part of this width",
+                  "locator": null,
+                  "url": null,
+                  "license": null,
+                  "declared_by": null,
+                  "declared_at": null
+                },
+                "value": 0.04,
+                "unit": "m"
+              },
+              "min": {
+                "badge": "default",
+                "source": {
+                  "ref": "B-03a: tread width (the contact width along the axle), chosen by Kinetra for game-scale cars; not a datasheet value and not a standard tire size; the sidewalls, rims and hub bosses are added beside it and are not part of this width",
+                  "locator": null,
+                  "url": null,
+                  "license": null,
+                  "declared_by": null,
+                  "declared_at": null
+                },
+                "value": 0.01,
+                "unit": "m"
+              },
+              "max": {
+                "badge": "default",
+                "source": {
+                  "ref": "B-03a: tread width (the contact width along the axle), chosen by Kinetra for game-scale cars; not a datasheet value and not a standard tire size; the sidewalls, rims and hub bosses are added beside it and are not part of this width",
+                  "locator": null,
+                  "url": null,
+                  "license": null,
+                  "declared_by": null,
+                  "declared_at": null
+                },
+                "value": 0.12,
+                "unit": "m"
+              }
+            }
+          ],
+          "snap_points": [
+            {
+              "badge": "declared",
+              "source": {
+                "ref": "Kinetra schema example: illustrative value, not a measured part",
+                "locator": null,
+                "url": null,
+                "license": null,
+                "declared_by": "kinetra-docs",
+                "declared_at": "2026-11-11T00:00:00Z"
+              },
+              "id": "hub",
+              "kind": "shaft",
+              "accepts": [
+                "axle_mount",
+                "shaft"
+              ],
+              "position": {
+                "x": {
+                  "offset": 0.0,
+                  "terms": []
+                },
+                "y": {
+                  "offset": 0.0,
+                  "terms": []
+                },
+                "z": {
+                  "offset": 0.0,
+                  "terms": []
+                }
+              },
+              "orientation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              }
+            }
+          ],
+          "specs": [
+            {
+              "badge": "cite",
+              "source": {
+                "ref": "OpenStax College Physics 2e, 5.1 Friction, Table 5.1, 'Rubber on dry concrete', kinetic 0.7 (one digit, approximate). Same reference-pair caveat as tread_friction_static. Book licence CC BY-NC-SA 4.0; only factual values cited, no text or table copied. Wikipedia 'Friction', approximate coefficients, concrete/rubber, dry kinetic 0.6-0.85, contains it (cross-check only). Accessed 2026-11-11",
+                "locator": "Table 5.1, row 'Rubber on dry concrete', column 'Kinetic friction'",
+                "url": "https://openstax.org/books/college-physics-2e/pages/5-1-friction",
+                "license": null,
+                "declared_by": null,
+                "declared_at": null
+              },
+              "value": 0.7,
+              "unit": "1",
+              "name": "tread_friction_kinetic"
+            },
+            {
+              "badge": "cite",
+              "source": {
+                "ref": "OpenStax College Physics 2e, 5.1 Friction, Table 5.1, 'Rubber on dry concrete', static 1.0 (the book gives one digit and says the values are approximate). A reference pair for a rubber tread, not this wheel on any Kinetra planet's ground (that is planet data in data/bodies; how the two combine is X-01's rule). Book licence CC BY-NC-SA 4.0; only factual values cited, no text or table copied. Accessed 2026-11-11",
+                "locator": "Table 5.1, row 'Rubber on dry concrete', column 'Static friction'",
+                "url": "https://openstax.org/books/college-physics-2e/pages/5-1-friction",
+                "license": null,
+                "declared_by": null,
+                "declared_at": null
+              },
+              "value": 1.0,
+              "unit": "1",
+              "name": "tread_friction_static"
+            }
+          ],
+          "shape": {
+            "badge": "default",
+            "source": {
+              "ref": "B-03a: drawn by Kinetra as a game-scale wheel, axle along part y. The tire (full diameter, the one element that touches flat ground) has on each side a sidewall (0.84 of the diameter, 0.06 of the tread width thick), a rim (0.64, 0.10) and a hub boss (0.2, 0.20); the proportions are Kinetra's choice, not a datasheet or a standard wheel. Solid discs: no spokes, no hollow rim, no tread pattern, no tire deformation",
+              "locator": null,
+              "url": null,
+              "license": null,
+              "declared_by": null,
+              "declared_at": null
+            },
+            "components": [
+              {
+                "id": "hub_in",
+                "primitive": {
+                  "kind": "cylinder",
+                  "radius": {
+                    "offset": 0.0,
+                    "terms": [
+                      {
+                        "param": "diameter",
+                        "factor": 0.1
+                      }
+                    ]
+                  },
+                  "length": {
+                    "offset": 0.0,
+                    "terms": [
+                      {
+                        "param": "width",
+                        "factor": 0.2
+                      }
+                    ]
+                  }
+                },
+                "operation": "add",
+                "position": {
+                  "x": {
+                    "offset": 0.0,
+                    "terms": []
+                  },
+                  "y": {
+                    "offset": 0.0,
+                    "terms": [
+                      {
+                        "param": "width",
+                        "factor": -0.76
+                      }
+                    ]
+                  },
+                  "z": {
+                    "offset": 0.0,
+                    "terms": []
+                  }
+                },
+                "orientation": {
+                  "x": -0.7071067811865476,
+                  "y": 0.0,
+                  "z": 0.0,
+                  "w": 0.7071067811865476
+                }
+              },
+              {
+                "id": "hub_out",
+                "primitive": {
+                  "kind": "cylinder",
+                  "radius": {
+                    "offset": 0.0,
+                    "terms": [
+                      {
+                        "param": "diameter",
+                        "factor": 0.1
+                      }
+                    ]
+                  },
+                  "length": {
+                    "offset": 0.0,
+                    "terms": [
+                      {
+                        "param": "width",
+                        "factor": 0.2
+                      }
+                    ]
+                  }
+                },
+                "operation": "add",
+                "position": {
+                  "x": {
+                    "offset": 0.0,
+                    "terms": []
+                  },
+                  "y": {
+                    "offset": 0.0,
+                    "terms": [
+                      {
+                        "param": "width",
+                        "factor": 0.76
+                      }
+                    ]
+                  },
+                  "z": {
+                    "offset": 0.0,
+                    "terms": []
+                  }
+                },
+                "orientation": {
+                  "x": -0.7071067811865476,
+                  "y": 0.0,
+                  "z": 0.0,
+                  "w": 0.7071067811865476
+                }
+              },
+              {
+                "id": "rim_in",
+                "primitive": {
+                  "kind": "cylinder",
+                  "radius": {
+                    "offset": 0.0,
+                    "terms": [
+                      {
+                        "param": "diameter",
+                        "factor": 0.32
+                      }
+                    ]
+                  },
+                  "length": {
+                    "offset": 0.0,
+                    "terms": [
+                      {
+                        "param": "width",
+                        "factor": 0.1
+                      }
+                    ]
+                  }
+                },
+                "operation": "add",
+                "position": {
+                  "x": {
+                    "offset": 0.0,
+                    "terms": []
+                  },
+                  "y": {
+                    "offset": 0.0,
+                    "terms": [
+                      {
+                        "param": "width",
+                        "factor": -0.61
+                      }
+                    ]
+                  },
+                  "z": {
+                    "offset": 0.0,
+                    "terms": []
+                  }
+                },
+                "orientation": {
+                  "x": -0.7071067811865476,
+                  "y": 0.0,
+                  "z": 0.0,
+                  "w": 0.7071067811865476
+                }
+              },
+              {
+                "id": "rim_out",
+                "primitive": {
+                  "kind": "cylinder",
+                  "radius": {
+                    "offset": 0.0,
+                    "terms": [
+                      {
+                        "param": "diameter",
+                        "factor": 0.32
+                      }
+                    ]
+                  },
+                  "length": {
+                    "offset": 0.0,
+                    "terms": [
+                      {
+                        "param": "width",
+                        "factor": 0.1
+                      }
+                    ]
+                  }
+                },
+                "operation": "add",
+                "position": {
+                  "x": {
+                    "offset": 0.0,
+                    "terms": []
+                  },
+                  "y": {
+                    "offset": 0.0,
+                    "terms": [
+                      {
+                        "param": "width",
+                        "factor": 0.61
+                      }
+                    ]
+                  },
+                  "z": {
+                    "offset": 0.0,
+                    "terms": []
+                  }
+                },
+                "orientation": {
+                  "x": -0.7071067811865476,
+                  "y": 0.0,
+                  "z": 0.0,
+                  "w": 0.7071067811865476
+                }
+              },
+              {
+                "id": "sidewall_in",
+                "primitive": {
+                  "kind": "cylinder",
+                  "radius": {
+                    "offset": 0.0,
+                    "terms": [
+                      {
+                        "param": "diameter",
+                        "factor": 0.42
+                      }
+                    ]
+                  },
+                  "length": {
+                    "offset": 0.0,
+                    "terms": [
+                      {
+                        "param": "width",
+                        "factor": 0.06
+                      }
+                    ]
+                  }
+                },
+                "operation": "add",
+                "position": {
+                  "x": {
+                    "offset": 0.0,
+                    "terms": []
+                  },
+                  "y": {
+                    "offset": 0.0,
+                    "terms": [
+                      {
+                        "param": "width",
+                        "factor": -0.53
+                      }
+                    ]
+                  },
+                  "z": {
+                    "offset": 0.0,
+                    "terms": []
+                  }
+                },
+                "orientation": {
+                  "x": -0.7071067811865476,
+                  "y": 0.0,
+                  "z": 0.0,
+                  "w": 0.7071067811865476
+                }
+              },
+              {
+                "id": "sidewall_out",
+                "primitive": {
+                  "kind": "cylinder",
+                  "radius": {
+                    "offset": 0.0,
+                    "terms": [
+                      {
+                        "param": "diameter",
+                        "factor": 0.42
+                      }
+                    ]
+                  },
+                  "length": {
+                    "offset": 0.0,
+                    "terms": [
+                      {
+                        "param": "width",
+                        "factor": 0.06
+                      }
+                    ]
+                  }
+                },
+                "operation": "add",
+                "position": {
+                  "x": {
+                    "offset": 0.0,
+                    "terms": []
+                  },
+                  "y": {
+                    "offset": 0.0,
+                    "terms": [
+                      {
+                        "param": "width",
+                        "factor": 0.53
+                      }
+                    ]
+                  },
+                  "z": {
+                    "offset": 0.0,
+                    "terms": []
+                  }
+                },
+                "orientation": {
+                  "x": -0.7071067811865476,
+                  "y": 0.0,
+                  "z": 0.0,
+                  "w": 0.7071067811865476
+                }
+              },
+              {
+                "id": "tire",
+                "primitive": {
+                  "kind": "cylinder",
+                  "radius": {
+                    "offset": 0.0,
+                    "terms": [
+                      {
+                        "param": "diameter",
+                        "factor": 0.5
+                      }
+                    ]
+                  },
+                  "length": {
+                    "offset": 0.0,
+                    "terms": [
+                      {
+                        "param": "width",
+                        "factor": 1.0
+                      }
+                    ]
+                  }
+                },
+                "operation": "add",
+                "position": {
+                  "x": {
+                    "offset": 0.0,
+                    "terms": []
+                  },
+                  "y": {
+                    "offset": 0.0,
+                    "terms": []
+                  },
+                  "z": {
+                    "offset": 0.0,
+                    "terms": []
+                  }
+                },
+                "orientation": {
+                  "x": -0.7071067811865476,
+                  "y": 0.0,
+                  "z": 0.0,
+                  "w": 0.7071067811865476
+                }
+              }
+            ]
+          },
+          "mass_parameter": null,
+          "role": "wheel",
+          "curves": []
+        }
+      ],
+      "instances": [
+        {
+          "id": "chassis-1",
+          "part": "chassis",
+          "parameters": [],
+          "material": "al6061-t6",
+          "pose": {
+            "badge": "declared",
+            "source": {
+              "ref": "Kinetra schema example: illustrative value, not a measured part",
+              "locator": null,
+              "url": null,
+              "license": null,
+              "declared_by": "kinetra-docs",
+              "declared_at": "2026-11-11T00:00:00Z"
+            },
+            "position": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.05
+            },
+            "orientation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 1.0
+            }
+          }
+        },
+        {
+          "id": "motor-l",
+          "part": "motor",
+          "parameters": [],
+          "material": null,
+          "pose": {
+            "badge": "declared",
+            "source": {
+              "ref": "Kinetra schema example: illustrative value, not a measured part",
+              "locator": null,
+              "url": null,
+              "license": null,
+              "declared_by": "kinetra-docs",
+              "declared_at": "2026-11-11T00:00:00Z"
+            },
+            "position": {
+              "x": -0.1,
+              "y": 0.1,
+              "z": 0.05
+            },
+            "orientation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 1.0
+            }
+          }
+        },
+        {
+          "id": "motor-r",
+          "part": "motor",
+          "parameters": [],
+          "material": null,
+          "pose": {
+            "badge": "declared",
+            "source": {
+              "ref": "Kinetra schema example: illustrative value, not a measured part",
+              "locator": null,
+              "url": null,
+              "license": null,
+              "declared_by": "kinetra-docs",
+              "declared_at": "2026-11-11T00:00:00Z"
+            },
+            "position": {
+              "x": -0.1,
+              "y": -0.1,
+              "z": 0.05
+            },
+            "orientation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 1.0,
+              "w": 0.0
+            }
+          }
+        },
+        {
+          "id": "wheel-fl",
+          "part": "wheel",
+          "parameters": [],
+          "material": "pom-delrin-150",
+          "pose": {
+            "badge": "declared",
+            "source": {
+              "ref": "Kinetra schema example: illustrative value, not a measured part",
+              "locator": null,
+              "url": null,
+              "license": null,
+              "declared_by": "kinetra-docs",
+              "declared_at": "2026-11-11T00:00:00Z"
+            },
+            "position": {
+              "x": 0.1,
+              "y": 0.1,
+              "z": 0.05
+            },
+            "orientation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 1.0
+            }
+          }
+        },
+        {
+          "id": "wheel-fr",
+          "part": "wheel",
+          "parameters": [],
+          "material": "pom-delrin-150",
+          "pose": {
+            "badge": "declared",
+            "source": {
+              "ref": "Kinetra schema example: illustrative value, not a measured part",
+              "locator": null,
+              "url": null,
+              "license": null,
+              "declared_by": "kinetra-docs",
+              "declared_at": "2026-11-11T00:00:00Z"
+            },
+            "position": {
+              "x": 0.1,
+              "y": -0.1,
+              "z": 0.05
+            },
+            "orientation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 1.0
+            }
+          }
+        },
+        {
+          "id": "wheel-rl",
+          "part": "wheel",
+          "parameters": [
+            {
+              "badge": "declared",
+              "source": {
+                "ref": "Kinetra schema example: illustrative value, not a measured part",
+                "locator": null,
+                "url": null,
+                "license": null,
+                "declared_by": "kinetra-docs",
+                "declared_at": "2026-11-11T00:00:00Z"
+              },
+              "value": 0.1,
+              "unit": "m",
+              "name": "diameter"
+            }
+          ],
+          "material": "pom-delrin-150",
+          "pose": {
+            "badge": "declared",
+            "source": {
+              "ref": "Kinetra schema example: illustrative value, not a measured part",
+              "locator": null,
+              "url": null,
+              "license": null,
+              "declared_by": "kinetra-docs",
+              "declared_at": "2026-11-11T00:00:00Z"
+            },
+            "position": {
+              "x": -0.1,
+              "y": 0.16,
+              "z": 0.05
+            },
+            "orientation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 1.0
+            }
+          }
+        },
+        {
+          "id": "wheel-rr",
+          "part": "wheel",
+          "parameters": [],
+          "material": "pom-delrin-150",
+          "pose": {
+            "badge": "declared",
+            "source": {
+              "ref": "Kinetra schema example: illustrative value, not a measured part",
+              "locator": null,
+              "url": null,
+              "license": null,
+              "declared_by": "kinetra-docs",
+              "declared_at": "2026-11-11T00:00:00Z"
+            },
+            "position": {
+              "x": -0.1,
+              "y": -0.16,
+              "z": 0.05
+            },
+            "orientation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 1.0
+            }
+          }
+        }
+      ],
+      "joints": [
+        {
+          "id": "axle-fl",
+          "kind": "hinge",
+          "a": {
+            "instance": "chassis-1",
+            "snap_point": "axle-fl"
+          },
+          "b": {
+            "instance": "wheel-fl",
+            "snap_point": "hub"
+          },
+          "axis": {
+            "badge": "declared",
+            "source": {
+              "ref": "Kinetra schema example: illustrative value, not a measured part",
+              "locator": null,
+              "url": null,
+              "license": null,
+              "declared_by": "kinetra-docs",
+              "declared_at": "2026-11-11T00:00:00Z"
+            },
+            "x": 0.0,
+            "y": 1.0,
+            "z": 0.0
+          },
+          "limits": null,
+          "break_threshold": null
+        },
+        {
+          "id": "axle-fr",
+          "kind": "hinge",
+          "a": {
+            "instance": "chassis-1",
+            "snap_point": "axle-fr"
+          },
+          "b": {
+            "instance": "wheel-fr",
+            "snap_point": "hub"
+          },
+          "axis": {
+            "badge": "declared",
+            "source": {
+              "ref": "Kinetra schema example: illustrative value, not a measured part",
+              "locator": null,
+              "url": null,
+              "license": null,
+              "declared_by": "kinetra-docs",
+              "declared_at": "2026-11-11T00:00:00Z"
+            },
+            "x": 0.0,
+            "y": 1.0,
+            "z": 0.0
+          },
+          "limits": null,
+          "break_threshold": null
+        },
+        {
+          "id": "drive-l",
+          "kind": "hinge",
+          "a": {
+            "instance": "motor-l",
+            "snap_point": "shaft"
+          },
+          "b": {
+            "instance": "wheel-rl",
+            "snap_point": "hub"
+          },
+          "axis": {
+            "badge": "declared",
+            "source": {
+              "ref": "Kinetra schema example: illustrative value, not a measured part",
+              "locator": null,
+              "url": null,
+              "license": null,
+              "declared_by": "kinetra-docs",
+              "declared_at": "2026-11-11T00:00:00Z"
+            },
+            "x": 0.0,
+            "y": 1.0,
+            "z": 0.0
+          },
+          "limits": null,
+          "break_threshold": null
+        },
+        {
+          "id": "drive-r",
+          "kind": "hinge",
+          "a": {
+            "instance": "motor-r",
+            "snap_point": "shaft"
+          },
+          "b": {
+            "instance": "wheel-rr",
+            "snap_point": "hub"
+          },
+          "axis": {
+            "badge": "declared",
+            "source": {
+              "ref": "Kinetra schema example: illustrative value, not a measured part",
+              "locator": null,
+              "url": null,
+              "license": null,
+              "declared_by": "kinetra-docs",
+              "declared_at": "2026-11-11T00:00:00Z"
+            },
+            "x": 0.0,
+            "y": 1.0,
+            "z": 0.0
+          },
+          "limits": null,
+          "break_threshold": null
+        },
+        {
+          "id": "weld-ml",
+          "kind": "fixed",
+          "a": {
+            "instance": "chassis-1",
+            "snap_point": "motor-l"
+          },
+          "b": {
+            "instance": "motor-l",
+            "snap_point": "mount"
+          },
+          "axis": null,
+          "limits": null,
+          "break_threshold": null
+        },
+        {
+          "id": "weld-mr",
+          "kind": "fixed",
+          "a": {
+            "instance": "chassis-1",
+            "snap_point": "motor-r"
+          },
+          "b": {
+            "instance": "motor-r",
+            "snap_point": "mount"
+          },
+          "axis": null,
+          "limits": null,
+          "break_threshold": null
+        }
+      ],
+      "actuators": [
+        {
+          "id": "drive-motor-l",
+          "kind": "motor",
+          "instance": "motor-l",
+          "joint": "drive-l",
+          "supply": null
+        },
+        {
+          "id": "drive-motor-r",
+          "kind": "motor",
+          "instance": "motor-r",
+          "joint": "drive-r",
+          "supply": null
+        }
+      ],
+      "schedule": {
+        "entries": [
+          {
+            "badge": "declared",
+            "source": {
+              "ref": "Kinetra L-03 starter project (four-wheel-car left rear motor forward command (+1.0)); illustrative declared starter geometry and schedule, not a measured physical vehicle",
+              "locator": null,
+              "url": null,
+              "license": null,
+              "declared_by": "kinetra-l03-starters",
+              "declared_at": "2026-12-09T00:00:00Z"
+            },
+            "type": "actuate",
+            "id": "run-l",
+            "actuator": "drive-motor-l",
+            "start": 0.0,
+            "end": 5.0,
+            "command": 1.0
+          },
+          {
+            "badge": "declared",
+            "source": {
+              "ref": "Kinetra L-03 starter project (four-wheel-car right rear motor forward command (-1.0 for mirrored +Y axis)); illustrative declared starter geometry and schedule, not a measured physical vehicle",
+              "locator": null,
+              "url": null,
+              "license": null,
+              "declared_by": "kinetra-l03-starters",
+              "declared_at": "2026-12-09T00:00:00Z"
+            },
+            "type": "actuate",
+            "id": "run-r",
+            "actuator": "drive-motor-r",
+            "start": 0.0,
+            "end": 5.0,
+            "command": -1.0
+          }
+        ]
+      }
+    },
+    "world": {
+      "planet": "earth",
+      "terrain_props": [
+        {
+          "id": "ramp-1",
+          "material": "al6061-t6",
+          "placement": {
+            "badge": "declared",
+            "source": {
+              "ref": "Kinetra schema example: illustrative value, not a measured part",
+              "locator": null,
+              "url": null,
+              "license": null,
+              "declared_by": "kinetra-docs",
+              "declared_at": "2026-11-11T00:00:00Z"
+            },
+            "x": 2.0,
+            "y": 0.0,
+            "yaw": 0.0
+          },
+          "length": {
+            "badge": "declared",
+            "source": {
+              "ref": "Kinetra schema example: illustrative value, not a measured part",
+              "locator": null,
+              "url": null,
+              "license": null,
+              "declared_by": "kinetra-docs",
+              "declared_at": "2026-11-11T00:00:00Z"
+            },
+            "value": 3.0,
+            "unit": "m"
+          },
+          "width": {
+            "badge": "declared",
+            "source": {
+              "ref": "Kinetra schema example: illustrative value, not a measured part",
+              "locator": null,
+              "url": null,
+              "license": null,
+              "declared_by": "kinetra-docs",
+              "declared_at": "2026-11-11T00:00:00Z"
+            },
+            "value": 1.0,
+            "unit": "m"
+          },
+          "kind": "ramp",
+          "incline": {
+            "badge": "declared",
+            "source": {
+              "ref": "Kinetra schema example: illustrative value, not a measured part",
+              "locator": null,
+              "url": null,
+              "license": null,
+              "declared_by": "kinetra-docs",
+              "declared_at": "2026-11-11T00:00:00Z"
+            },
+            "value": 0.2,
+            "unit": "rad"
+          }
+        }
+      ]
+    },
+    "assumptions": {
+      "assumptions": [
+        {
+          "key": "chassis_length",
+          "label": "Chassis length",
+          "value": {
+            "badge": "declared",
+            "source": {
+              "ref": "Kinetra L-03 starter project (four-wheel-car nominal chassis length); illustrative declared starter geometry and schedule, not a measured physical vehicle",
+              "locator": null,
+              "url": null,
+              "license": null,
+              "declared_by": "kinetra-l03-starters",
+              "declared_at": "2026-12-09T00:00:00Z"
+            },
+            "value": 0.4,
+            "unit": "m"
+          },
+          "distribution": {
+            "badge": "estimate",
+            "source": {
+              "ref": "Kinetra L-03 starter estimate: +/-5% manufacturing tolerance around 0.40 m chassis length",
+              "locator": null,
+              "url": null,
+              "license": null,
+              "declared_by": null,
+              "declared_at": null
+            },
+            "kind": "uniform",
+            "low": 0.38,
+            "high": 0.42
+          },
+          "confidence": "med",
+          "editable": true,
+          "binding": {
+            "kind": "instance_parameter",
+            "instance": "chassis-1",
+            "parameter": "length"
+          }
+        }
+      ]
+    }
+  },
+  "replay": {
+    "project_hash": "sha256:54f7b8d7203d1ec953be88fd74013b43385fd39a3994f25d09014ba9a89cedf0",
+    "definitions": [
+      {
+        "kind": "material",
+        "id": "al6061-t6",
+        "hash": "sha256:f6447dd3e0848cd1b66dfc5fdef9ca2ae75910c3e13cac3597a4e0fa2cf18a68"
+      },
+      {
+        "kind": "material",
+        "id": "pom-delrin-150",
+        "hash": "sha256:d9d4c765df610a9cc13da9c44270c43153ef65f06603d51cbcfae3f814f54bf7"
+      },
+      {
+        "kind": "part",
+        "id": "chassis",
+        "hash": "sha256:b86146bbe4df1f62321e975bf9dca320400b5d305f74a14c36353f0f864a31be"
+      },
+      {
+        "kind": "part",
+        "id": "motor",
+        "hash": "sha256:c55f7c0409a2d6e4dbe97e8848493d24f56b3afd9965348b70f68c7da2e1dd7d"
+      },
+      {
+        "kind": "part",
+        "id": "wheel",
+        "hash": "sha256:fcad7217bcb47e19f8a2f223b6e579d9ec3f2d702f2e27fa54c1efb123ad3473"
+      }
+    ],
+    "planet_project_hashes": {
+      "earth": "sha256:54f7b8d7203d1ec953be88fd74013b43385fd39a3994f25d09014ba9a89cedf0",
+      "mars": "sha256:c87e1ecfb8f2961481b4931e23468f677aba09ae1d560d294bb915cf60532ba2",
+      "moon": "sha256:66ef65098af7c6ce063bd352245be81df23837bd5af735cf622bf857f06dd49c"
+    },
+    "default_seed": 0,
+    "default_duration_s": 1.0,
+    "default_timestep_s": 0.002
+  }
+}
