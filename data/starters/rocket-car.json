@@ -1,0 +1,1554 @@
+{
+  "badge": "declared",
+  "source": {
+    "ref": "Kinetra L-03 starter project (rocket-car starter project bundle); illustrative declared starter geometry and schedule, not a measured physical vehicle",
+    "locator": null,
+    "url": null,
+    "license": null,
+    "declared_by": "kinetra-l03-starters",
+    "declared_at": "2026-12-09T00:00:00Z"
+  },
+  "schema_version": "kinetra-starter/1",
+  "starter_id": "rocket-car",
+  "name": "로켓 자동차 (Rocket Car)",
+  "summary": "Four-wheel thruster-propelled rocket car with cited CFRP chassis, POM wheels, and aft 5 N generic thruster.",
+  "default_planet": "mars",
+  "supported_planets": [
+    "earth",
+    "mars",
+    "moon"
+  ],
+  "is_verdict": false,
+  "project": {
+    "design": {
+      "materials": [
+        {
+          "id": "cfrp-8552-as4-pw",
+          "name": "CFRP (HexPly 8552 / AS4 plain-weave laminate)",
+          "density": {
+            "badge": "cite",
+            "source": {
+              "ref": "Hexcel HexPly 8552 product data sheet (EU ed. 2023), p.3, woven carbon prepreg AGP193-PW (AS4 3K plain weave, 37% resin, fibre volume 55.29%); accessed 2026-11-11. Nominal Laminate Density 1.57 g/cm3 (0.057 lb/in3). Chosen 1570 kg/m^3; other HexPly 8552 rows: unidirectional AS4 1.58, IM7 woven 1.56 g/cm3.",
+              "locator": "Prepreg Properties - HexPly 8552 Woven Carbon Prepregs (AS4 Fibre), Physical Properties, Nominal Laminate Density",
+              "url": "https://www.hexcel.com/wp-content/uploads/2025/12/HexPly_8552_eu_DataSheet1.pdf",
+              "license": null,
+              "declared_by": null,
+              "declared_at": null
+            },
+            "value": 1570.0,
+            "unit": "kg/m^3"
+          },
+          "yield_strength": {
+            "badge": "cite",
+            "source": {
+              "ref": "Hexcel HexPly 8552 product data sheet (EU ed. 2023), p.3, woven carbon prepreg AGP193-PW (AS4 3K plain weave, 37% resin, fibre volume 55.29%); accessed 2026-11-11. Basis: TYPICAL. CFRP has no yield point (linear elastic to brittle fracture): this field holds the 0 deg tensile STRENGTH at fracture, 828 MPa (120 ksi); 90 deg 793 MPa. Plain weave over unidirectional AS4 (2207 MPa along, 81 MPa across the fibre) because fibre direction is unknown.",
+              "locator": "Prepreg Properties - HexPly 8552 Woven Carbon Prepregs (AS4 Fibre), Mechanical Properties, 0 deg Tensile Strength, 25 C Dry, AGP193-PW",
+              "url": "https://www.hexcel.com/wp-content/uploads/2025/12/HexPly_8552_eu_DataSheet1.pdf",
+              "license": null,
+              "declared_by": null,
+              "declared_at": null
+            },
+            "value": 828000000.0,
+            "unit": "Pa"
+          },
+          "elastic_modulus": {
+            "badge": "cite",
+            "source": {
+              "ref": "Hexcel HexPly 8552 product data sheet (EU ed. 2023), p.3, woven carbon prepreg AGP193-PW (AS4 3K plain weave, 37% resin, fibre volume 55.29%); accessed 2026-11-11. 0 deg Tensile Modulus 68 GPa (9.8 msi), 90 deg 66 GPa. Chosen 68 GPa; unidirectional AS4 is 141 GPa along the fibre and 10 GPa across. In-plane, orthotropic data used as an isotropic scalar.",
+              "locator": "Prepreg Properties - HexPly 8552 Woven Carbon Prepregs (AS4 Fibre), Mechanical Properties, 0 deg Tensile Modulus, 25 C Dry, AGP193-PW",
+              "url": "https://www.hexcel.com/wp-content/uploads/2025/12/HexPly_8552_eu_DataSheet1.pdf",
+              "license": null,
+              "declared_by": null,
+              "declared_at": null
+            },
+            "value": 68000000000.0,
+            "unit": "Pa"
+          },
+          "friction": {
+            "badge": "estimate",
+            "source": {
+              "ref": "Midpoint 0.44 of the dry coefficient range 0.286 to 0.595 for unidirectional CFRP sheets sliding on DMLS-printed CX stainless, 20MnCr5 and 15MnCr4 steel (strip drawing, 4.1 to 12.2 MPa): Trzepieciński et al., Int J Adv Manuf Technol 143 (2026) 2101-2113, DOI 10.1007/s00170-026-17653-1; abstract only. Not this laminate; depends on layup, surface, pressure. Accessed 2026-11-11.",
+              "locator": "Abstract, COF ranges of CFRP-CX, CFRP-20MnCr5, CFRP-15MnCr4",
+              "url": "https://link.springer.com/article/10.1007/s00170-026-17653-1",
+              "license": null,
+              "declared_by": null,
+              "declared_at": null
+            },
+            "value": 0.44,
+            "unit": "1"
+          }
+        },
+        {
+          "id": "pom-delrin-150",
+          "name": "POM acetal homopolymer (Delrin 150)",
+          "density": {
+            "badge": "cite",
+            "source": {
+              "ref": "DuPont Delrin 150 NC010 Product Information sheet (c) 2006, as distributed by Boedeker Plastics (cdn.thomasnet.com); accessed 2026-11-11. Density 1420 kg/m3 (1.42 g/cm3), ISO 1183. Chosen 1420 kg/m^3; DuPont's 2018 and 2020 revisions of the sheet (third-party copies) print the same.",
+              "locator": "Other properties, Density (page 3)",
+              "url": "https://cdn.thomasnet.com/ccp/00072207/74788.pdf",
+              "license": null,
+              "declared_by": null,
+              "declared_at": null
+            },
+            "value": 1420.0,
+            "unit": "kg/m^3"
+          },
+          "yield_strength": {
+            "badge": "cite",
+            "source": {
+              "ref": "DuPont Delrin 150 NC010 Product Information sheet (c) 2006, as distributed by Boedeker Plastics (cdn.thomasnet.com); accessed 2026-11-11. Basis: TYPICAL (the sheet says not for design). Yield Stress 72 MPa (10.4 kpsi), ISO 527. Range 69 to 76.5 MPa: DuPont's 2018 sheet 73 MPa; an unattributed distributor sheet (Protolabs) 11,100 psi = 76.5 MPa (ASTM D638); HPC Europe 69 N/mm2. Chosen 72 MPa. Values shift with temperature and rate.",
+              "locator": "Mechanical, Yield Stress, ISO 527 (page 1)",
+              "url": "https://cdn.thomasnet.com/ccp/00072207/74788.pdf",
+              "license": null,
+              "declared_by": null,
+              "declared_at": null
+            },
+            "value": 72000000.0,
+            "unit": "Pa"
+          },
+          "elastic_modulus": {
+            "badge": "cite",
+            "source": {
+              "ref": "DuPont Delrin 150 NC010 Product Information sheet (c) 2006, as distributed by Boedeker Plastics (cdn.thomasnet.com); accessed 2026-11-11. Tensile Modulus 3100 MPa (450 kpsi), ISO 527; DuPont's 2018 sheet and the HPC Europe sheet print 3100 too. Chosen 3100 MPa. Creep is not modelled.",
+              "locator": "Mechanical, Tensile Modulus, ISO 527 (page 1)",
+              "url": "https://cdn.thomasnet.com/ccp/00072207/74788.pdf",
+              "license": null,
+              "declared_by": null,
+              "declared_at": null
+            },
+            "value": 3100000000.0,
+            "unit": "Pa"
+          },
+          "friction": {
+            "badge": "cite",
+            "source": {
+              "ref": "Blau, 'Appendix: Static and Kinetic Friction Coefficients for Selected Materials', ASM Handbook Vol. 18, ASM Intl 1992, ISBN 0-87170-380-7 (dry, room temp.). Table 3, steel mild / acetal, thrust washer 0.28 MPa, 0.25 m/s (ICI Lubricomp bulletin): static 0.14, kinetic 0.21 (steel fixed, polymer moving). Generic acetal, not Delrin 150. Range 0.20 to 0.45: distributor Delrin 150 sheet dynamic 0.2 on steel (ASTM D3702); POM on steel 52100 0.45 (Table 3).",
+              "locator": "ASM Hb 18 pp. 70-75, Table 3, row Steel, mild / Acetal, Kinetic",
+              "url": null,
+              "license": null,
+              "declared_by": null,
+              "declared_at": null
+            },
+            "value": 0.21,
+            "unit": "1"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "id": "chassis",
+          "name": "Chassis",
+          "parameters": [
+            {
+              "name": "length",
+              "unit": "m",
+              "default": {
+                "badge": "declared",
+                "source": {
+                  "ref": "Kinetra schema example: illustrative value, not a measured part",
+                  "locator": null,
+                  "url": null,
+                  "license": null,
+                  "declared_by": "kinetra-docs",
+                  "declared_at": "2026-11-11T00:00:00Z"
+                },
+                "value": 0.4,
+                "unit": "m"
+              },
+              "min": {
+                "badge": "declared",
+                "source": {
+                  "ref": "Kinetra schema example: illustrative value, not a measured part",
+                  "locator": null,
+                  "url": null,
+                  "license": null,
+                  "declared_by": "kinetra-docs",
+                  "declared_at": "2026-11-11T00:00:00Z"
+                },
+                "value": 0.2,
+                "unit": "m"
+              },
+              "max": {
+                "badge": "declared",
+                "source": {
+                  "ref": "Kinetra schema example: illustrative value, not a measured part",
+                  "locator": null,
+                  "url": null,
+                  "license": null,
+                  "declared_by": "kinetra-docs",
+                  "declared_at": "2026-11-11T00:00:00Z"
+                },
+                "value": 0.8,
+                "unit": "m"
+              }
+            }
+          ],
+          "snap_points": [
+            {
+              "badge": "declared",
+              "source": {
+                "ref": "Kinetra schema example: illustrative value, not a measured part",
+                "locator": null,
+                "url": null,
+                "license": null,
+                "declared_by": "kinetra-docs",
+                "declared_at": "2026-11-11T00:00:00Z"
+              },
+              "id": "axle-fl",
+              "kind": "axle_mount",
+              "accepts": [
+                "shaft"
+              ],
+              "position": {
+                "x": {
+                  "offset": 0.1,
+                  "terms": []
+                },
+                "y": {
+                  "offset": 0.1,
+                  "terms": []
+                },
+                "z": {
+                  "offset": 0.0,
+                  "terms": []
+                }
+              },
+              "orientation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              }
+            },
+            {
+              "badge": "declared",
+              "source": {
+                "ref": "Kinetra schema example: illustrative value, not a measured part",
+                "locator": null,
+                "url": null,
+                "license": null,
+                "declared_by": "kinetra-docs",
+                "declared_at": "2026-11-11T00:00:00Z"
+              },
+              "id": "axle-fr",
+              "kind": "axle_mount",
+              "accepts": [
+                "shaft"
+              ],
+              "position": {
+                "x": {
+                  "offset": 0.1,
+                  "terms": []
+                },
+                "y": {
+                  "offset": -0.1,
+                  "terms": []
+                },
+                "z": {
+                  "offset": 0.0,
+                  "terms": []
+                }
+              },
+              "orientation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              }
+            },
+            {
+              "badge": "declared",
+              "source": {
+                "ref": "Kinetra schema example: illustrative value, not a measured part",
+                "locator": null,
+                "url": null,
+                "license": null,
+                "declared_by": "kinetra-docs",
+                "declared_at": "2026-11-11T00:00:00Z"
+              },
+              "id": "axle-rl",
+              "kind": "axle_mount",
+              "accepts": [
+                "shaft"
+              ],
+              "position": {
+                "x": {
+                  "offset": -0.1,
+                  "terms": []
+                },
+                "y": {
+                  "offset": 0.1,
+                  "terms": []
+                },
+                "z": {
+                  "offset": 0.0,
+                  "terms": []
+                }
+              },
+              "orientation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              }
+            },
+            {
+              "badge": "declared",
+              "source": {
+                "ref": "Kinetra schema example: illustrative value, not a measured part",
+                "locator": null,
+                "url": null,
+                "license": null,
+                "declared_by": "kinetra-docs",
+                "declared_at": "2026-11-11T00:00:00Z"
+              },
+              "id": "axle-rr",
+              "kind": "axle_mount",
+              "accepts": [
+                "shaft"
+              ],
+              "position": {
+                "x": {
+                  "offset": -0.1,
+                  "terms": []
+                },
+                "y": {
+                  "offset": -0.1,
+                  "terms": []
+                },
+                "z": {
+                  "offset": 0.0,
+                  "terms": []
+                }
+              },
+              "orientation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              }
+            },
+            {
+              "badge": "declared",
+              "source": {
+                "ref": "Kinetra schema example: illustrative value, not a measured part",
+                "locator": null,
+                "url": null,
+                "license": null,
+                "declared_by": "kinetra-docs",
+                "declared_at": "2026-11-11T00:00:00Z"
+              },
+              "id": "thruster-mount",
+              "kind": "thruster_mount",
+              "accepts": [
+                "thruster_mount"
+              ],
+              "position": {
+                "x": {
+                  "offset": -0.2,
+                  "terms": []
+                },
+                "y": {
+                  "offset": 0.0,
+                  "terms": []
+                },
+                "z": {
+                  "offset": 0.0,
+                  "terms": []
+                }
+              },
+              "orientation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              }
+            }
+          ],
+          "specs": [],
+          "shape": {
+            "badge": "declared",
+            "source": {
+              "ref": "Kinetra schema example: illustrative 0.12 m wide, 0.02 m thick box chassis; its length remains the existing length parameter, not a measured part",
+              "locator": null,
+              "url": null,
+              "license": null,
+              "declared_by": "kinetra-docs",
+              "declared_at": "2026-11-11T00:00:00Z"
+            },
+            "components": [
+              {
+                "id": "deck",
+                "primitive": {
+                  "kind": "box",
+                  "size_x": {
+                    "offset": 0.0,
+                    "terms": [
+                      {
+                        "param": "length",
+                        "factor": 1.0
+                      }
+                    ]
+                  },
+                  "size_y": {
+                    "offset": 0.12,
+                    "terms": []
+                  },
+                  "size_z": {
+                    "offset": 0.02,
+                    "terms": []
+                  }
+                },
+                "operation": "add",
+                "position": {
+                  "x": {
+                    "offset": 0.0,
+                    "terms": []
+                  },
+                  "y": {
+                    "offset": 0.0,
+                    "terms": []
+                  },
+                  "z": {
+                    "offset": 0.0,
+                    "terms": []
+                  }
+                },
+                "orientation": {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "z": 0.0,
+                  "w": 1.0
+                }
+              }
+            ]
+          },
+          "mass_parameter": null,
+          "role": null,
+          "curves": []
+        },
+        {
+          "id": "rocket",
+          "name": "Rocket",
+          "parameters": [],
+          "snap_points": [
+            {
+              "badge": "declared",
+              "source": {
+                "ref": "Kinetra schema example: illustrative value, not a measured part",
+                "locator": null,
+                "url": null,
+                "license": null,
+                "declared_by": "kinetra-docs",
+                "declared_at": "2026-11-11T00:00:00Z"
+              },
+              "id": "mount",
+              "kind": "thruster_mount",
+              "accepts": [
+                "thruster_mount"
+              ],
+              "position": {
+                "x": {
+                  "offset": 0.0,
+                  "terms": []
+                },
+                "y": {
+                  "offset": 0.0,
+                  "terms": []
+                },
+                "z": {
+                  "offset": 0.0,
+                  "terms": []
+                }
+              },
+              "orientation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              }
+            },
+            {
+              "badge": "declared",
+              "source": {
+                "ref": "Kinetra schema example: illustrative generic thruster nozzle at the aft face; +Z is exhaust towards local -X, not a measured part",
+                "locator": null,
+                "url": null,
+                "license": null,
+                "declared_by": "kinetra-docs",
+                "declared_at": "2026-11-11T00:00:00Z"
+              },
+              "id": "nozzle",
+              "kind": "nozzle",
+              "accepts": [],
+              "position": {
+                "x": {
+                  "offset": -0.1,
+                  "terms": []
+                },
+                "y": {
+                  "offset": 0.0,
+                  "terms": []
+                },
+                "z": {
+                  "offset": 0.0,
+                  "terms": []
+                }
+              },
+              "orientation": {
+                "x": 0.0,
+                "y": -0.7071067811865476,
+                "z": 0.0,
+                "w": 0.7071067811865476
+              }
+            }
+          ],
+          "specs": [
+            {
+              "badge": "declared",
+              "source": {
+                "ref": "Kinetra schema example: illustrative generic thruster propellant mass flow at rated thrust, not a measured part",
+                "locator": null,
+                "url": null,
+                "license": null,
+                "declared_by": "kinetra-docs",
+                "declared_at": "2026-11-11T00:00:00Z"
+              },
+              "value": 0.01,
+              "unit": "kg/s",
+              "name": "propellant_flow"
+            },
+            {
+              "badge": "declared",
+              "source": {
+                "ref": "Kinetra schema example: illustrative value, not a measured part",
+                "locator": null,
+                "url": null,
+                "license": null,
+                "declared_by": "kinetra-docs",
+                "declared_at": "2026-11-11T00:00:00Z"
+              },
+              "value": 5.0,
+              "unit": "N",
+              "name": "rated_thrust"
+            }
+          ],
+          "shape": {
+            "badge": "declared",
+            "source": {
+              "ref": "Kinetra schema example: illustrative generic 0.1 m long, 0.01 m radius cylindrical thruster envelope aft of its mount, not a measured part",
+              "locator": null,
+              "url": null,
+              "license": null,
+              "declared_by": "kinetra-docs",
+              "declared_at": "2026-11-11T00:00:00Z"
+            },
+            "components": [
+              {
+                "id": "body",
+                "primitive": {
+                  "kind": "cylinder",
+                  "radius": {
+                    "offset": 0.01,
+                    "terms": []
+                  },
+                  "length": {
+                    "offset": 0.1,
+                    "terms": []
+                  }
+                },
+                "operation": "add",
+                "position": {
+                  "x": {
+                    "offset": -0.05,
+                    "terms": []
+                  },
+                  "y": {
+                    "offset": 0.0,
+                    "terms": []
+                  },
+                  "z": {
+                    "offset": 0.0,
+                    "terms": []
+                  }
+                },
+                "orientation": {
+                  "x": 0.0,
+                  "y": -0.7071067811865476,
+                  "z": 0.0,
+                  "w": 0.7071067811865476
+                }
+              }
+            ]
+          },
+          "mass_parameter": null,
+          "role": "thruster",
+          "curves": [
+            {
+              "name": "thrust",
+              "curve": {
+                "badge": "declared",
+                "source": {
+                  "ref": "Kinetra schema example: illustrative generic 0.05 s linear opening to the existing user-declared 5 N steady thrust, not a measured part",
+                  "locator": null,
+                  "url": null,
+                  "license": null,
+                  "declared_by": "kinetra-docs",
+                  "declared_at": "2026-11-11T00:00:00Z"
+                },
+                "x_unit": "s",
+                "y_unit": "N",
+                "points": [
+                  {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  {
+                    "x": 0.05,
+                    "y": 5.0
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "wheel",
+          "name": "Wheel",
+          "parameters": [
+            {
+              "name": "diameter",
+              "unit": "m",
+              "default": {
+                "badge": "declared",
+                "source": {
+                  "ref": "Kinetra schema example: illustrative value, not a measured part",
+                  "locator": null,
+                  "url": null,
+                  "license": null,
+                  "declared_by": "kinetra-docs",
+                  "declared_at": "2026-11-11T00:00:00Z"
+                },
+                "value": 0.1,
+                "unit": "m"
+              },
+              "min": {
+                "badge": "declared",
+                "source": {
+                  "ref": "Kinetra schema example: illustrative value, not a measured part",
+                  "locator": null,
+                  "url": null,
+                  "license": null,
+                  "declared_by": "kinetra-docs",
+                  "declared_at": "2026-11-11T00:00:00Z"
+                },
+                "value": 0.05,
+                "unit": "m"
+              },
+              "max": {
+                "badge": "declared",
+                "source": {
+                  "ref": "Kinetra schema example: illustrative value, not a measured part",
+                  "locator": null,
+                  "url": null,
+                  "license": null,
+                  "declared_by": "kinetra-docs",
+                  "declared_at": "2026-11-11T00:00:00Z"
+                },
+                "value": 0.2,
+                "unit": "m"
+              }
+            },
+            {
+              "name": "width",
+              "unit": "m",
+              "default": {
+                "badge": "default",
+                "source": {
+                  "ref": "B-03a: tread width (the contact width along the axle), chosen by Kinetra for game-scale cars; not a datasheet value and not a standard tire size; the sidewalls, rims and hub bosses are added beside it and are not part of this width",
+                  "locator": null,
+                  "url": null,
+                  "license": null,
+                  "declared_by": null,
+                  "declared_at": null
+                },
+                "value": 0.04,
+                "unit": "m"
+              },
+              "min": {
+                "badge": "default",
+                "source": {
+                  "ref": "B-03a: tread width (the contact width along the axle), chosen by Kinetra for game-scale cars; not a datasheet value and not a standard tire size; the sidewalls, rims and hub bosses are added beside it and are not part of this width",
+                  "locator": null,
+                  "url": null,
+                  "license": null,
+                  "declared_by": null,
+                  "declared_at": null
+                },
+                "value": 0.01,
+                "unit": "m"
+              },
+              "max": {
+                "badge": "default",
+                "source": {
+                  "ref": "B-03a: tread width (the contact width along the axle), chosen by Kinetra for game-scale cars; not a datasheet value and not a standard tire size; the sidewalls, rims and hub bosses are added beside it and are not part of this width",
+                  "locator": null,
+                  "url": null,
+                  "license": null,
+                  "declared_by": null,
+                  "declared_at": null
+                },
+                "value": 0.12,
+                "unit": "m"
+              }
+            }
+          ],
+          "snap_points": [
+            {
+              "badge": "declared",
+              "source": {
+                "ref": "Kinetra schema example: illustrative value, not a measured part",
+                "locator": null,
+                "url": null,
+                "license": null,
+                "declared_by": "kinetra-docs",
+                "declared_at": "2026-11-11T00:00:00Z"
+              },
+              "id": "hub",
+              "kind": "shaft",
+              "accepts": [
+                "axle_mount",
+                "shaft"
+              ],
+              "position": {
+                "x": {
+                  "offset": 0.0,
+                  "terms": []
+                },
+                "y": {
+                  "offset": 0.0,
+                  "terms": []
+                },
+                "z": {
+                  "offset": 0.0,
+                  "terms": []
+                }
+              },
+              "orientation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              }
+            }
+          ],
+          "specs": [
+            {
+              "badge": "cite",
+              "source": {
+                "ref": "OpenStax College Physics 2e, 5.1 Friction, Table 5.1, 'Rubber on dry concrete', kinetic 0.7 (one digit, approximate). Same reference-pair caveat as tread_friction_static. Book licence CC BY-NC-SA 4.0; only factual values cited, no text or table copied. Wikipedia 'Friction', approximate coefficients, concrete/rubber, dry kinetic 0.6-0.85, contains it (cross-check only). Accessed 2026-11-11",
+                "locator": "Table 5.1, row 'Rubber on dry concrete', column 'Kinetic friction'",
+                "url": "https://openstax.org/books/college-physics-2e/pages/5-1-friction",
+                "license": null,
+                "declared_by": null,
+                "declared_at": null
+              },
+              "value": 0.7,
+              "unit": "1",
+              "name": "tread_friction_kinetic"
+            },
+            {
+              "badge": "cite",
+              "source": {
+                "ref": "OpenStax College Physics 2e, 5.1 Friction, Table 5.1, 'Rubber on dry concrete', static 1.0 (the book gives one digit and says the values are approximate). A reference pair for a rubber tread, not this wheel on any Kinetra planet's ground (that is planet data in data/bodies; how the two combine is X-01's rule). Book licence CC BY-NC-SA 4.0; only factual values cited, no text or table copied. Accessed 2026-11-11",
+                "locator": "Table 5.1, row 'Rubber on dry concrete', column 'Static friction'",
+                "url": "https://openstax.org/books/college-physics-2e/pages/5-1-friction",
+                "license": null,
+                "declared_by": null,
+                "declared_at": null
+              },
+              "value": 1.0,
+              "unit": "1",
+              "name": "tread_friction_static"
+            }
+          ],
+          "shape": {
+            "badge": "default",
+            "source": {
+              "ref": "B-03a: drawn by Kinetra as a game-scale wheel, axle along part y. The tire (full diameter, the one element that touches flat ground) has on each side a sidewall (0.84 of the diameter, 0.06 of the tread width thick), a rim (0.64, 0.10) and a hub boss (0.2, 0.20); the proportions are Kinetra's choice, not a datasheet or a standard wheel. Solid discs: no spokes, no hollow rim, no tread pattern, no tire deformation",
+              "locator": null,
+              "url": null,
+              "license": null,
+              "declared_by": null,
+              "declared_at": null
+            },
+            "components": [
+              {
+                "id": "hub_in",
+                "primitive": {
+                  "kind": "cylinder",
+                  "radius": {
+                    "offset": 0.0,
+                    "terms": [
+                      {
+                        "param": "diameter",
+                        "factor": 0.1
+                      }
+                    ]
+                  },
+                  "length": {
+                    "offset": 0.0,
+                    "terms": [
+                      {
+                        "param": "width",
+                        "factor": 0.2
+                      }
+                    ]
+                  }
+                },
+                "operation": "add",
+                "position": {
+                  "x": {
+                    "offset": 0.0,
+                    "terms": []
+                  },
+                  "y": {
+                    "offset": 0.0,
+                    "terms": [
+                      {
+                        "param": "width",
+                        "factor": -0.76
+                      }
+                    ]
+                  },
+                  "z": {
+                    "offset": 0.0,
+                    "terms": []
+                  }
+                },
+                "orientation": {
+                  "x": -0.7071067811865476,
+                  "y": 0.0,
+                  "z": 0.0,
+                  "w": 0.7071067811865476
+                }
+              },
+              {
+                "id": "hub_out",
+                "primitive": {
+                  "kind": "cylinder",
+                  "radius": {
+                    "offset": 0.0,
+                    "terms": [
+                      {
+                        "param": "diameter",
+                        "factor": 0.1
+                      }
+                    ]
+                  },
+                  "length": {
+                    "offset": 0.0,
+                    "terms": [
+                      {
+                        "param": "width",
+                        "factor": 0.2
+                      }
+                    ]
+                  }
+                },
+                "operation": "add",
+                "position": {
+                  "x": {
+                    "offset": 0.0,
+                    "terms": []
+                  },
+                  "y": {
+                    "offset": 0.0,
+                    "terms": [
+                      {
+                        "param": "width",
+                        "factor": 0.76
+                      }
+                    ]
+                  },
+                  "z": {
+                    "offset": 0.0,
+                    "terms": []
+                  }
+                },
+                "orientation": {
+                  "x": -0.7071067811865476,
+                  "y": 0.0,
+                  "z": 0.0,
+                  "w": 0.7071067811865476
+                }
+              },
+              {
+                "id": "rim_in",
+                "primitive": {
+                  "kind": "cylinder",
+                  "radius": {
+                    "offset": 0.0,
+                    "terms": [
+                      {
+                        "param": "diameter",
+                        "factor": 0.32
+                      }
+                    ]
+                  },
+                  "length": {
+                    "offset": 0.0,
+                    "terms": [
+                      {
+                        "param": "width",
+                        "factor": 0.1
+                      }
+                    ]
+                  }
+                },
+                "operation": "add",
+                "position": {
+                  "x": {
+                    "offset": 0.0,
+                    "terms": []
+                  },
+                  "y": {
+                    "offset": 0.0,
+                    "terms": [
+                      {
+                        "param": "width",
+                        "factor": -0.61
+                      }
+                    ]
+                  },
+                  "z": {
+                    "offset": 0.0,
+                    "terms": []
+                  }
+                },
+                "orientation": {
+                  "x": -0.7071067811865476,
+                  "y": 0.0,
+                  "z": 0.0,
+                  "w": 0.7071067811865476
+                }
+              },
+              {
+                "id": "rim_out",
+                "primitive": {
+                  "kind": "cylinder",
+                  "radius": {
+                    "offset": 0.0,
+                    "terms": [
+                      {
+                        "param": "diameter",
+                        "factor": 0.32
+                      }
+                    ]
+                  },
+                  "length": {
+                    "offset": 0.0,
+                    "terms": [
+                      {
+                        "param": "width",
+                        "factor": 0.1
+                      }
+                    ]
+                  }
+                },
+                "operation": "add",
+                "position": {
+                  "x": {
+                    "offset": 0.0,
+                    "terms": []
+                  },
+                  "y": {
+                    "offset": 0.0,
+                    "terms": [
+                      {
+                        "param": "width",
+                        "factor": 0.61
+                      }
+                    ]
+                  },
+                  "z": {
+                    "offset": 0.0,
+                    "terms": []
+                  }
+                },
+                "orientation": {
+                  "x": -0.7071067811865476,
+                  "y": 0.0,
+                  "z": 0.0,
+                  "w": 0.7071067811865476
+                }
+              },
+              {
+                "id": "sidewall_in",
+                "primitive": {
+                  "kind": "cylinder",
+                  "radius": {
+                    "offset": 0.0,
+                    "terms": [
+                      {
+                        "param": "diameter",
+                        "factor": 0.42
+                      }
+                    ]
+                  },
+                  "length": {
+                    "offset": 0.0,
+                    "terms": [
+                      {
+                        "param": "width",
+                        "factor": 0.06
+                      }
+                    ]
+                  }
+                },
+                "operation": "add",
+                "position": {
+                  "x": {
+                    "offset": 0.0,
+                    "terms": []
+                  },
+                  "y": {
+                    "offset": 0.0,
+                    "terms": [
+                      {
+                        "param": "width",
+                        "factor": -0.53
+                      }
+                    ]
+                  },
+                  "z": {
+                    "offset": 0.0,
+                    "terms": []
+                  }
+                },
+                "orientation": {
+                  "x": -0.7071067811865476,
+                  "y": 0.0,
+                  "z": 0.0,
+                  "w": 0.7071067811865476
+                }
+              },
+              {
+                "id": "sidewall_out",
+                "primitive": {
+                  "kind": "cylinder",
+                  "radius": {
+                    "offset": 0.0,
+                    "terms": [
+                      {
+                        "param": "diameter",
+                        "factor": 0.42
+                      }
+                    ]
+                  },
+                  "length": {
+                    "offset": 0.0,
+                    "terms": [
+                      {
+                        "param": "width",
+                        "factor": 0.06
+                      }
+                    ]
+                  }
+                },
+                "operation": "add",
+                "position": {
+                  "x": {
+                    "offset": 0.0,
+                    "terms": []
+                  },
+                  "y": {
+                    "offset": 0.0,
+                    "terms": [
+                      {
+                        "param": "width",
+                        "factor": 0.53
+                      }
+                    ]
+                  },
+                  "z": {
+                    "offset": 0.0,
+                    "terms": []
+                  }
+                },
+                "orientation": {
+                  "x": -0.7071067811865476,
+                  "y": 0.0,
+                  "z": 0.0,
+                  "w": 0.7071067811865476
+                }
+              },
+              {
+                "id": "tire",
+                "primitive": {
+                  "kind": "cylinder",
+                  "radius": {
+                    "offset": 0.0,
+                    "terms": [
+                      {
+                        "param": "diameter",
+                        "factor": 0.5
+                      }
+                    ]
+                  },
+                  "length": {
+                    "offset": 0.0,
+                    "terms": [
+                      {
+                        "param": "width",
+                        "factor": 1.0
+                      }
+                    ]
+                  }
+                },
+                "operation": "add",
+                "position": {
+                  "x": {
+                    "offset": 0.0,
+                    "terms": []
+                  },
+                  "y": {
+                    "offset": 0.0,
+                    "terms": []
+                  },
+                  "z": {
+                    "offset": 0.0,
+                    "terms": []
+                  }
+                },
+                "orientation": {
+                  "x": -0.7071067811865476,
+                  "y": 0.0,
+                  "z": 0.0,
+                  "w": 0.7071067811865476
+                }
+              }
+            ]
+          },
+          "mass_parameter": null,
+          "role": "wheel",
+          "curves": []
+        }
+      ],
+      "instances": [
+        {
+          "id": "chassis-1",
+          "part": "chassis",
+          "parameters": [],
+          "material": "cfrp-8552-as4-pw",
+          "pose": {
+            "badge": "declared",
+            "source": {
+              "ref": "Kinetra schema example: illustrative value, not a measured part",
+              "locator": null,
+              "url": null,
+              "license": null,
+              "declared_by": "kinetra-docs",
+              "declared_at": "2026-11-11T00:00:00Z"
+            },
+            "position": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.05
+            },
+            "orientation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 1.0
+            }
+          }
+        },
+        {
+          "id": "rocket-1",
+          "part": "rocket",
+          "parameters": [],
+          "material": "cfrp-8552-as4-pw",
+          "pose": {
+            "badge": "declared",
+            "source": {
+              "ref": "Kinetra schema example: illustrative value, not a measured part",
+              "locator": null,
+              "url": null,
+              "license": null,
+              "declared_by": "kinetra-docs",
+              "declared_at": "2026-11-11T00:00:00Z"
+            },
+            "position": {
+              "x": -0.2,
+              "y": 0.0,
+              "z": 0.05
+            },
+            "orientation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 1.0
+            }
+          }
+        },
+        {
+          "id": "wheel-fl",
+          "part": "wheel",
+          "parameters": [],
+          "material": "pom-delrin-150",
+          "pose": {
+            "badge": "declared",
+            "source": {
+              "ref": "Kinetra schema example: illustrative value, not a measured part",
+              "locator": null,
+              "url": null,
+              "license": null,
+              "declared_by": "kinetra-docs",
+              "declared_at": "2026-11-11T00:00:00Z"
+            },
+            "position": {
+              "x": 0.1,
+              "y": 0.1,
+              "z": 0.05
+            },
+            "orientation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 1.0
+            }
+          }
+        },
+        {
+          "id": "wheel-fr",
+          "part": "wheel",
+          "parameters": [],
+          "material": "pom-delrin-150",
+          "pose": {
+            "badge": "declared",
+            "source": {
+              "ref": "Kinetra schema example: illustrative value, not a measured part",
+              "locator": null,
+              "url": null,
+              "license": null,
+              "declared_by": "kinetra-docs",
+              "declared_at": "2026-11-11T00:00:00Z"
+            },
+            "position": {
+              "x": 0.1,
+              "y": -0.1,
+              "z": 0.05
+            },
+            "orientation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 1.0
+            }
+          }
+        },
+        {
+          "id": "wheel-rl",
+          "part": "wheel",
+          "parameters": [],
+          "material": "pom-delrin-150",
+          "pose": {
+            "badge": "declared",
+            "source": {
+              "ref": "Kinetra schema example: illustrative value, not a measured part",
+              "locator": null,
+              "url": null,
+              "license": null,
+              "declared_by": "kinetra-docs",
+              "declared_at": "2026-11-11T00:00:00Z"
+            },
+            "position": {
+              "x": -0.1,
+              "y": 0.1,
+              "z": 0.05
+            },
+            "orientation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 1.0
+            }
+          }
+        },
+        {
+          "id": "wheel-rr",
+          "part": "wheel",
+          "parameters": [],
+          "material": "pom-delrin-150",
+          "pose": {
+            "badge": "declared",
+            "source": {
+              "ref": "Kinetra schema example: illustrative value, not a measured part",
+              "locator": null,
+              "url": null,
+              "license": null,
+              "declared_by": "kinetra-docs",
+              "declared_at": "2026-11-11T00:00:00Z"
+            },
+            "position": {
+              "x": -0.1,
+              "y": -0.1,
+              "z": 0.05
+            },
+            "orientation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 1.0
+            }
+          }
+        }
+      ],
+      "joints": [
+        {
+          "id": "axle-fl",
+          "kind": "hinge",
+          "a": {
+            "instance": "chassis-1",
+            "snap_point": "axle-fl"
+          },
+          "b": {
+            "instance": "wheel-fl",
+            "snap_point": "hub"
+          },
+          "axis": {
+            "badge": "declared",
+            "source": {
+              "ref": "Kinetra schema example: illustrative value, not a measured part",
+              "locator": null,
+              "url": null,
+              "license": null,
+              "declared_by": "kinetra-docs",
+              "declared_at": "2026-11-11T00:00:00Z"
+            },
+            "x": 0.0,
+            "y": 1.0,
+            "z": 0.0
+          },
+          "limits": null,
+          "break_threshold": null
+        },
+        {
+          "id": "axle-fr",
+          "kind": "hinge",
+          "a": {
+            "instance": "chassis-1",
+            "snap_point": "axle-fr"
+          },
+          "b": {
+            "instance": "wheel-fr",
+            "snap_point": "hub"
+          },
+          "axis": {
+            "badge": "declared",
+            "source": {
+              "ref": "Kinetra schema example: illustrative value, not a measured part",
+              "locator": null,
+              "url": null,
+              "license": null,
+              "declared_by": "kinetra-docs",
+              "declared_at": "2026-11-11T00:00:00Z"
+            },
+            "x": 0.0,
+            "y": 1.0,
+            "z": 0.0
+          },
+          "limits": null,
+          "break_threshold": null
+        },
+        {
+          "id": "axle-rl",
+          "kind": "hinge",
+          "a": {
+            "instance": "chassis-1",
+            "snap_point": "axle-rl"
+          },
+          "b": {
+            "instance": "wheel-rl",
+            "snap_point": "hub"
+          },
+          "axis": {
+            "badge": "declared",
+            "source": {
+              "ref": "Kinetra schema example: illustrative value, not a measured part",
+              "locator": null,
+              "url": null,
+              "license": null,
+              "declared_by": "kinetra-docs",
+              "declared_at": "2026-11-11T00:00:00Z"
+            },
+            "x": 0.0,
+            "y": 1.0,
+            "z": 0.0
+          },
+          "limits": null,
+          "break_threshold": null
+        },
+        {
+          "id": "axle-rr",
+          "kind": "hinge",
+          "a": {
+            "instance": "chassis-1",
+            "snap_point": "axle-rr"
+          },
+          "b": {
+            "instance": "wheel-rr",
+            "snap_point": "hub"
+          },
+          "axis": {
+            "badge": "declared",
+            "source": {
+              "ref": "Kinetra schema example: illustrative value, not a measured part",
+              "locator": null,
+              "url": null,
+              "license": null,
+              "declared_by": "kinetra-docs",
+              "declared_at": "2026-11-11T00:00:00Z"
+            },
+            "x": 0.0,
+            "y": 1.0,
+            "z": 0.0
+          },
+          "limits": null,
+          "break_threshold": null
+        },
+        {
+          "id": "weld-rocket",
+          "kind": "fixed",
+          "a": {
+            "instance": "chassis-1",
+            "snap_point": "thruster-mount"
+          },
+          "b": {
+            "instance": "rocket-1",
+            "snap_point": "mount"
+          },
+          "axis": null,
+          "limits": null,
+          "break_threshold": null
+        }
+      ],
+      "actuators": [
+        {
+          "id": "thrust-1",
+          "kind": "thruster",
+          "instance": "rocket-1",
+          "joint": null,
+          "supply": null
+        }
+      ],
+      "schedule": {
+        "entries": [
+          {
+            "badge": "declared",
+            "source": {
+              "ref": "Kinetra schema example: illustrative value, not a measured part",
+              "locator": null,
+              "url": null,
+              "license": null,
+              "declared_by": "kinetra-docs",
+              "declared_at": "2026-11-11T00:00:00Z"
+            },
+            "type": "actuate",
+            "id": "burn-1",
+            "actuator": "thrust-1",
+            "start": 0.0,
+            "end": 2.0,
+            "command": 1.0
+          }
+        ]
+      }
+    },
+    "world": {
+      "planet": "mars",
+      "terrain_props": []
+    },
+    "assumptions": {
+      "assumptions": [
+        {
+          "key": "thruster_rated_thrust",
+          "label": "Thruster rated thrust",
+          "value": {
+            "badge": "declared",
+            "source": {
+              "ref": "Kinetra L-03 starter project (rocket-car nominal generic thruster rated thrust); illustrative declared starter geometry and schedule, not a measured physical vehicle",
+              "locator": null,
+              "url": null,
+              "license": null,
+              "declared_by": "kinetra-l03-starters",
+              "declared_at": "2026-12-09T00:00:00Z"
+            },
+            "value": 5.0,
+            "unit": "N"
+          },
+          "distribution": {
+            "badge": "estimate",
+            "source": {
+              "ref": "Kinetra L-03 starter estimate: +/-5% thrust tolerance around 5.0 N rated thrust",
+              "locator": null,
+              "url": null,
+              "license": null,
+              "declared_by": null,
+              "declared_at": null
+            },
+            "kind": "uniform",
+            "low": 4.75,
+            "high": 5.25
+          },
+          "confidence": "low",
+          "editable": true,
+          "binding": {
+            "kind": "part_spec",
+            "part": "rocket",
+            "spec": "rated_thrust"
+          }
+        }
+      ]
+    }
+  },
+  "replay": {
+    "project_hash": "sha256:f455ecd2bc06e3103da57432dde14f5029cc7aefcf4407098b5d8e05b065bbcb",
+    "definitions": [
+      {
+        "kind": "material",
+        "id": "cfrp-8552-as4-pw",
+        "hash": "sha256:0a056f31531a299c9d8cdd78798ef80e8dd9d27d5cc9f00424f0362f392953df"
+      },
+      {
+        "kind": "material",
+        "id": "pom-delrin-150",
+        "hash": "sha256:d9d4c765df610a9cc13da9c44270c43153ef65f06603d51cbcfae3f814f54bf7"
+      },
+      {
+        "kind": "part",
+        "id": "chassis",
+        "hash": "sha256:c82f3657061c52adcd7c172a2d13b4521065d3a44909d16897f221dc1dcd30df"
+      },
+      {
+        "kind": "part",
+        "id": "rocket",
+        "hash": "sha256:b818b838fa067e07127a90952b273d4c27c611eec378271eed12eed0c322ce84"
+      },
+      {
+        "kind": "part",
+        "id": "wheel",
+        "hash": "sha256:fcad7217bcb47e19f8a2f223b6e579d9ec3f2d702f2e27fa54c1efb123ad3473"
+      }
+    ],
+    "planet_project_hashes": {
+      "earth": "sha256:5598cade1638b71d3320e779beb2b047ce152bb35f75025a5499bbafcaef1132",
+      "mars": "sha256:f455ecd2bc06e3103da57432dde14f5029cc7aefcf4407098b5d8e05b065bbcb",
+      "moon": "sha256:091d8b3061b6a12c046153191655c5caa59174ff6d93f3b856a728e553df0874"
+    },
+    "default_seed": 0,
+    "default_duration_s": 1.0,
+    "default_timestep_s": 0.002
+  }
+}
