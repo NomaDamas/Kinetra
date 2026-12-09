@@ -1,0 +1,375 @@
+/* CB-05c Combat Damage Events Timeline & Visual Marker Overlay styles (Issue #322, SC-13 S8).
+   Every colour, spacing, radius, font, and motion value comes exclusively from @kinetra/ui/tokens.css.
+   Zero raw hex or rgb/rgba colour literals.
+   Zero green/red win-loss colour coding: neutral/evidence tokens + shape glyphs + text labels only
+   (design-system.md 5.2 / sc-13.md 0절 rule 6). */
+
+.kin-dmg-timeline {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  background: var(--kin-color-bg-panel);
+  border: 1px solid var(--kin-color-border-subtle);
+  border-radius: var(--kin-radius-lg);
+  color: var(--kin-color-text-primary);
+  font: var(--kin-type-body);
+  font-variant-numeric: tabular-nums;
+  overflow: hidden;
+}
+
+/* Mandatory non-removable safety-line banner (CB-07c / combat-safety-line.md) */
+.kin-dmg-timeline__safety-banner {
+  flex: none;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--kin-space-200);
+  padding: var(--kin-space-200) var(--kin-space-300);
+  background: var(--kin-color-bg-raised);
+  border-bottom: 1px solid var(--kin-color-border-strong);
+  color: var(--kin-color-text-primary);
+  font: var(--kin-type-label);
+}
+
+.kin-dmg-timeline__safety-icon {
+  flex: none;
+  color: var(--kin-color-text-secondary);
+  margin-top: var(--kin-space-050);
+}
+
+.kin-dmg-timeline__safety-text {
+  margin: 0;
+  font-weight: 600;
+  color: var(--kin-color-text-primary);
+}
+
+.kin-dmg-timeline__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--kin-space-200);
+  padding: var(--kin-space-200) var(--kin-space-300);
+  border-bottom: 1px solid var(--kin-color-border-subtle);
+}
+
+.kin-dmg-timeline__title-group {
+  display: flex;
+  align-items: center;
+  gap: var(--kin-space-200);
+  min-width: 0;
+}
+
+.kin-dmg-timeline__title {
+  margin: 0;
+  font: var(--kin-type-title);
+  color: var(--kin-color-text-primary);
+}
+
+.kin-dmg-timeline__model-tag {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--kin-size-badge);
+  padding: 0 var(--kin-space-200);
+  border-radius: var(--kin-radius-pill);
+  border: 1px solid var(--kin-color-border-default);
+  background: var(--kin-color-bg-card);
+  color: var(--kin-color-text-secondary);
+  font: var(--kin-type-caption);
+  white-space: nowrap;
+}
+
+.kin-dmg-timeline__meta-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--kin-space-200);
+  padding: var(--kin-space-100) var(--kin-space-300);
+  background: var(--kin-color-bg-card);
+  border-bottom: 1px solid var(--kin-color-border-subtle);
+  font: var(--kin-type-caption);
+  color: var(--kin-color-text-secondary);
+}
+
+.kin-dmg-timeline__v4-notice {
+  margin: 0;
+  font: var(--kin-type-caption);
+  color: var(--kin-color-text-secondary);
+}
+
+.kin-dmg-timeline__mono {
+  font-family: var(--kin-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Filter bar (category + faction filters, zero primary buttons) */
+.kin-dmg-timeline__filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--kin-space-100);
+  padding: var(--kin-space-200) var(--kin-space-300);
+  border-bottom: 1px solid var(--kin-color-border-subtle);
+}
+
+.kin-dmg-timeline__filter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--kin-space-100);
+  min-height: var(--kin-size-control-sm);
+  padding: 0 var(--kin-space-200);
+  border: 1px solid var(--kin-color-border-default);
+  border-radius: var(--kin-radius-pill);
+  background: var(--kin-color-bg-card);
+  color: var(--kin-color-text-secondary);
+  font: var(--kin-type-caption);
+  cursor: pointer;
+}
+
+.kin-dmg-timeline__filter-btn:hover {
+  background: var(--kin-color-bg-hover);
+  color: var(--kin-color-text-primary);
+}
+
+.kin-dmg-timeline__filter-btn[aria-pressed="true"] {
+  border-color: var(--kin-color-evidence-l1);
+  background: var(--kin-color-evidence-l1-bg);
+  color: var(--kin-color-evidence-l1);
+}
+
+.kin-dmg-timeline__filter-btn:focus-visible,
+.kin-dmg-timeline__marker-pin:focus-visible,
+.kin-dmg-timeline__event-btn:focus-visible,
+.kin-dmg-timeline__nav-btn:focus-visible {
+  outline: 2px solid var(--kin-color-focus-ring);
+  outline-offset: 2px;
+}
+
+/* Timeline scrubber rail with positioned damage event markers */
+.kin-dmg-timeline__rail-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kin-space-100);
+  padding: var(--kin-space-200) var(--kin-space-300);
+  border-bottom: 1px solid var(--kin-color-border-subtle);
+}
+
+.kin-dmg-timeline__rail-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--kin-space-200);
+  font: var(--kin-type-caption);
+  color: var(--kin-color-text-secondary);
+}
+
+.kin-dmg-timeline__rail {
+  position: relative;
+  height: var(--kin-size-control-lg);
+  display: flex;
+  align-items: center;
+}
+
+.kin-dmg-timeline__track {
+  position: relative;
+  width: 100%;
+  height: 6px;
+  border-radius: var(--kin-radius-pill);
+  background: var(--kin-color-bg-field);
+  border: 1px solid var(--kin-color-border-subtle);
+}
+
+.kin-dmg-timeline__playhead {
+  position: absolute;
+  top: 50%;
+  width: 2px;
+  height: var(--kin-size-control-sm);
+  background: var(--kin-color-accent-primary);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.kin-dmg-timeline__marker-pin {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  min-width: var(--kin-size-control-sm);
+  min-height: var(--kin-size-control-sm);
+  padding: 0 var(--kin-space-050);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--kin-radius-sm);
+  border: 1px solid var(--kin-color-border-strong);
+  background: var(--kin-color-bg-raised);
+  color: var(--kin-color-text-primary);
+  font: var(--kin-type-caption);
+  cursor: pointer;
+}
+
+.kin-dmg-timeline__marker-pin:hover {
+  background: var(--kin-color-bg-hover);
+}
+
+.kin-dmg-timeline__marker-pin--selected {
+  border-color: var(--kin-color-focus-ring);
+  background: var(--kin-color-bg-selected);
+  color: var(--kin-color-text-primary);
+}
+
+.kin-dmg-timeline__marker-pin--impact {
+  border-color: var(--kin-color-status-info);
+  color: var(--kin-color-status-info);
+}
+
+.kin-dmg-timeline__marker-pin--joint_break {
+  border-color: var(--kin-color-evidence-l1);
+  color: var(--kin-color-evidence-l1);
+}
+
+.kin-dmg-timeline__marker-pin--function_loss {
+  border-color: var(--kin-color-status-warning);
+  color: var(--kin-color-status-warning);
+}
+
+.kin-dmg-timeline__marker-pin--ko {
+  border-color: var(--kin-color-evidence-l2);
+  background: var(--kin-color-evidence-l2-bg);
+  color: var(--kin-color-evidence-l2);
+}
+
+/* Navigation controls (secondary/ghost only, never primary) */
+.kin-dmg-timeline__nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--kin-space-200);
+}
+
+.kin-dmg-timeline__nav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--kin-size-control-sm);
+  padding: 0 var(--kin-space-200);
+  border: 1px solid var(--kin-color-border-default);
+  border-radius: var(--kin-radius-sm);
+  background: var(--kin-color-bg-raised);
+  color: var(--kin-color-text-primary);
+  font: var(--kin-type-caption);
+  cursor: pointer;
+}
+
+.kin-dmg-timeline__nav-btn:hover:not(:disabled) {
+  background: var(--kin-color-bg-hover);
+}
+
+.kin-dmg-timeline__nav-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Event log list */
+.kin-dmg-timeline__list {
+  margin: 0;
+  padding: var(--kin-space-200) var(--kin-space-300);
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--kin-space-100);
+}
+
+.kin-dmg-timeline__empty {
+  margin: 0;
+  padding: var(--kin-space-300);
+  font: var(--kin-type-caption);
+  color: var(--kin-color-text-secondary);
+}
+
+.kin-dmg-timeline__event-btn {
+  width: 100%;
+  min-height: var(--kin-size-control-md);
+  padding: var(--kin-space-100) var(--kin-space-200);
+  border: 1px solid var(--kin-color-border-subtle);
+  border-radius: var(--kin-radius-sm);
+  background: var(--kin-color-bg-card);
+  color: var(--kin-color-text-primary);
+  display: flex;
+  flex-direction: column;
+  gap: var(--kin-space-050);
+  text-align: left;
+  cursor: pointer;
+}
+
+.kin-dmg-timeline__event-btn:hover {
+  background: var(--kin-color-bg-hover);
+}
+
+.kin-dmg-timeline__event-btn--selected {
+  border-color: var(--kin-color-focus-ring);
+  background: var(--kin-color-bg-selected);
+}
+
+.kin-dmg-timeline__event-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--kin-space-200);
+  font: var(--kin-type-label);
+}
+
+.kin-dmg-timeline__event-left {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--kin-space-100);
+  min-width: 0;
+}
+
+.kin-dmg-timeline__glyph {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 16px;
+  font-weight: 600;
+}
+
+.kin-dmg-timeline__event-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--kin-space-100);
+  font: var(--kin-type-caption);
+  color: var(--kin-color-text-secondary);
+}
+
+.kin-dmg-timeline__event-sub {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--kin-space-100);
+  font: var(--kin-type-caption);
+  color: var(--kin-color-text-tertiary);
+}
+
+.kin-dmg-timeline__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--kin-space-200);
+  padding: var(--kin-space-200) var(--kin-space-300);
+  border-top: 1px solid var(--kin-color-border-subtle);
+  background: var(--kin-color-bg-card);
+  font: var(--kin-type-caption);
+  color: var(--kin-color-text-secondary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kin-dmg-timeline__marker-pin,
+  .kin-dmg-timeline__event-btn,
+  .kin-dmg-timeline__filter-btn,
+  .kin-dmg-timeline__nav-btn {
+    transition: opacity var(--kin-motion-duration-fast) linear;
+  }
+}
