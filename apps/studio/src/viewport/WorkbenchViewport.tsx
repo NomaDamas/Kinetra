@@ -53,6 +53,10 @@ import {
   type SelectionContextSnapshot,
   type SelectionState,
 } from "./selection.ts";
+import {
+  buildTerrainPropViewportMeshes,
+  projectTerrainPropMeshes,
+} from "../world/terrain-props.ts";
 
 /**
  * Interactive 3D workbench viewport component (`B-05a`).
@@ -84,6 +88,8 @@ export interface WorkbenchViewportProps {
   readonly onSelectionChange?: (snapshot: SelectionContextSnapshot) => void;
   readonly onInspectorSelection?: (payload: InspectorSelectionPayload) => void;
   readonly onAgentSelectionContext?: (context: AgentSelectionContext) => void;
+  readonly selectedTerrainPropId?: string | null;
+  readonly onSelectTerrainProp?: (propId: string) => void;
   readonly onCameraChange?: (camera: CameraState) => void;
   readonly onDocumentStateChange?: (state: DocumentChannelState) => void;
 }
@@ -216,6 +222,8 @@ export function WorkbenchViewport({
   onSelectionChange,
   onInspectorSelection,
   onAgentSelectionContext,
+  selectedTerrainPropId = null,
+  onSelectTerrainProp,
   onCameraChange,
   onDocumentStateChange,
 }: WorkbenchViewportProps): ReactElement {
@@ -497,6 +505,16 @@ export function WorkbenchViewport({
       .sort((a, b) => b.depth - a.depth);
   }, [camera, pickables, viewport]);
 
+  const terrainPropMeshes = useMemo(
+    () => buildTerrainPropViewportMeshes(activeProject),
+    [activeProject],
+  );
+
+  const renderedTerrainProps = useMemo(
+    () => projectTerrainPropMeshes(terrainPropMeshes, camera, viewport),
+    [camera, terrainPropMeshes, viewport],
+  );
+
   const selectedSet = useMemo(() => new Set(selection.selectedIds), [selection.selectedIds]);
 
   return (
@@ -506,6 +524,7 @@ export function WorkbenchViewport({
       tabIndex={0}
       data-viewport-frame={CAMERA_COORDINATE_FRAME}
       data-instance-count={pickables.length}
+      data-terrain-prop-count={terrainPropMeshes.length}
       data-selected-count={selection.selectedIds.length}
       data-revision={activeRevision ?? undefined}
       className={isDragging ? "kin-viewport kin-viewport--dragging" : "kin-viewport"}
@@ -551,6 +570,49 @@ export function WorkbenchViewport({
               className="kin-viewport__axis-z"
             />
           )}
+        </g>
+
+        {/* Terrain props (`world.terrain_props`: ramp triangular prism, step box) */}
+        <g data-layer="terrain-props">
+          {renderedTerrainProps.map(({ mesh, faces, labelScreen }) => {
+            const isSelected = selectedTerrainPropId === mesh.id;
+            const classes = [
+              "kin-viewport__terrain-prop",
+              `kin-viewport__terrain-prop--${mesh.kind}`,
+              isSelected ? "kin-viewport__terrain-prop--selected" : "",
+            ]
+              .filter(Boolean)
+              .join(" ");
+
+            return (
+              <g
+                key={mesh.id}
+                data-terrain-prop-id={mesh.id}
+                data-terrain-prop-kind={mesh.kind}
+                data-selected={isSelected ? "true" : "false"}
+                className={classes}
+                onClick={onSelectTerrainProp ? () => onSelectTerrainProp(mesh.id) : undefined}
+              >
+                {faces.map((face, i) => (
+                  <polygon
+                    key={`${face.name}-${i}`}
+                    data-face={face.name}
+                    points={face.points}
+                    className="kin-viewport__terrain-face"
+                  />
+                ))}
+                {labelScreen.visible && (
+                  <text
+                    x={(labelScreen.x + 6).toFixed(1)}
+                    y={(labelScreen.y - 6).toFixed(1)}
+                    className="kin-viewport__instance-label"
+                  >
+                    {mesh.id}
+                  </text>
+                )}
+              </g>
+            );
+          })}
         </g>
 
         {/* Scene instances */}

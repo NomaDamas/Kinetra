@@ -90,7 +90,7 @@ def tower(tools):
 
 def test_edit_tools_specs_are_function_tools_for_the_gateway():
     s = specs()
-    assert [t["function"]["name"] for t in s] == list(TOOL_NAMES) and len(s) == 13
+    assert [t["function"]["name"] for t in s] == list(TOOL_NAMES) and len(s) == 16
     for t in s:
         assert t["type"] == "function" and t["function"]["description"]
         params = t["function"]["parameters"]
@@ -644,3 +644,58 @@ def test_edit_tools_no_accepted_call_leaves_a_placeholder(tools, tower):
     ):
         p = ok(tools, p, tool, args).project
         assert missing_definitions(p) == (), tool
+
+
+# --- terrain prop tools (W-05 follow-up, #564) -------------------------------------------------------------------
+
+
+def test_edit_tools_terrain_prop_add_replace_remove_and_mcp_parity(tools):
+    from kinetra_engine.mcp import McpServer
+
+    p0 = empty()
+    # Add ramp
+    r1 = ok(tools, p0, "add_terrain_prop", {"kind": "ramp", "length": 2.0, "width": 1.0, "incline": 0.25, "x": 3.0, "y": 0.0, "heading_rad": 0.5, "material": "steel-a36"})
+    assert len(r1.project.world.terrain_props) == 1
+    ramp = r1.project.world.terrain_props[0]
+    assert ramp.id == "ramp-1" and ramp.kind == "ramp" and ramp.material == "steel-a36"
+    assert ramp.placement.x == 3.0 and ramp.placement.yaw == 0.5 and ramp.placement.badge is Badge.DECLARED
+    assert r1.effects["added"]["terrain_props"] == ["ramp-1"]
+
+    # Replace ramp in place (move + steeper incline + clear material)
+    r2 = ok(tools, r1.project, "replace_terrain_prop", {"id": "ramp-1", "x": 4.0, "incline": 0.4, "clear_material": True})
+    updated = r2.project.world.terrain_props[0]
+    assert updated.placement.x == 4.0 and updated.incline.value == 0.4 and updated.material is None
+
+    # Add step
+    r3 = ok(tools, r2.project, "add_terrain_prop", {"kind": "step", "id": "kerb", "length": 1.0, "width": 0.6, "height": 0.15, "x": -2.0, "y": 1.0})
+    assert [p.id for p in r3.project.world.terrain_props] == ["ramp-1", "kerb"]
+
+    # Invalid calls refused
+    assert codes(run(tools, r3.project, "add_terrain_prop", {"kind": "ramp", "length": 2.0, "width": 1.0})) == [ReasonCode.INVALID_COMMAND]
+    assert codes(run(tools, r3.project, "add_terrain_prop", {"kind": "step", "length": 1.0, "width": 1.0, "incline": 0.2})) == [ReasonCode.INVALID_COMMAND]
+    assert codes(run(tools, r3.project, "replace_terrain_prop", {"id": "kerb", "incline": 0.2})) == [ReasonCode.INVALID_COMMAND]
+    assert codes(run(tools, r3.project, "remove_terrain_prop", {"id": "missing"})) == [ReasonCode.UNKNOWN_ID]
+
+    # Remove step
+    r4 = ok(tools, r3.project, "remove_terrain_prop", {"id": "kerb"})
+    assert [p.id for p in r4.project.world.terrain_props] == ["ramp-1"]
+    assert r4.effects["removed"]["terrain_props"] == ["kerb"]
+
+    # MCP server exposes and executes the exact same terrain prop tools
+    hub = Hub({"desk": empty()})
+    server = McpServer(hub, "desk", tools=tools)
+    server.handle({"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {"protocolVersion": "2025-11-25"}})
+    listed = {t["name"] for t in server.handle({"jsonrpc": "2.0", "id": 2, "method": "tools/list"})["result"]["tools"]}
+    assert {"add_terrain_prop", "replace_terrain_prop", "remove_terrain_prop"} <= listed
+
+    mcp_add = server.handle({
+        "jsonrpc": "2.0",
+        "id": 3,
+        "method": "tools/call",
+        "params": {
+            "name": "add_terrain_prop",
+            "arguments": {"kind": "step", "id": "mcp-step", "length": 1.2, "width": 0.8, "height": 0.2, "x": 2.0, "y": 0.0},
+        },
+    })
+    assert not mcp_add["result"]["isError"]
+    assert [p.id for p in hub.documents["desk"].project.world.terrain_props] == ["mcp-step"]
