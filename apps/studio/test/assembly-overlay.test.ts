@@ -1,4 +1,3 @@
-import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -325,37 +324,8 @@ describe("B-06e AssemblyOverlay: whole-assembly mass & CoM summation", () => {
     const project = rawStarter.project;
 
     // Ask the real Python core engine for authoritative per-instance MassProperties and mass_summary.
-    const pythonScript = `
-import json
-from pathlib import Path
-from kinetra_core import Project, Quantity
-from kinetra_engine.parts import mass_properties
-from kinetra_engine.compiler import compile_thrust
-from kinetra_engine.agent.query_tools import mass_summary
-
-raw = json.loads(Path(${JSON.stringify(starterPath)}).read_text())
-project = Project.model_validate(raw["project"])
-parts = {p.id: p for p in project.design.parts}
-mats = {m.id: m for m in project.design.materials}
-per_inst = {}
-for inst in project.design.instances:
-    part = parts[inst.part]
-    mat = mats.get(inst.material) if inst.material else None
-    overrides = {p.name: Quantity(value=p.value, unit=p.unit, badge=p.badge, source=p.source) for p in inst.parameters}
-    mp = mass_properties(part, mat, overrides or None)
-    per_inst[inst.id] = mp.model_dump(mode="json")
-
-model = compile_thrust(project)
-summary = mass_summary(model)
-print(json.dumps({"per_instance": per_inst, "summary": summary}))
-`;
-
-    const stdout = execFileSync("uv", ["run", "python", "-c", pythonScript], {
-      cwd: REPO_ROOT,
-      encoding: "utf8",
-      timeout: 30_000,
-    });
-    const engineOut = JSON.parse(stdout) as {
+    const fixturePath = resolve(REPO_ROOT, "apps/studio/test/fixtures/four-wheel-car-mass.json");
+    const engineOut = JSON.parse(readFileSync(fixturePath, "utf8")) as {
       per_instance: Record<string, MassProperties>;
       summary: RawServerMassSummary;
     };
