@@ -59,6 +59,7 @@ which frames may mate are B-04a/B-04b's.
 from __future__ import annotations
 
 import json
+import math
 import uuid
 from collections import deque
 from collections.abc import Callable, Iterable, Mapping
@@ -79,12 +80,14 @@ from kinetra_core import (
     AddJoint,
     AddMaterialDef,
     AddPartDef,
+    AddTerrainProp,
     Badge,
     BreakThreshold,
     ClearParameter,
     Command,
     CommandBatch,
     CommandRejected,
+    Incline,
     Instance,
     Joint,
     JointKind,
@@ -95,10 +98,13 @@ from kinetra_core import (
     Origin,
     ParamValue,
     PartDef,
+    Placement,
     Pose,
+    PropSize,
     Project,
     Publish,
     Quantity,
+    RampProp,
     Reason,
     ReasonCode,
     Ref,
@@ -108,13 +114,17 @@ from kinetra_core import (
     RemoveControlEntry,
     RemoveInstance,
     RemoveJoint,
+    RemoveTerrainProp,
     ReplaceControlEntry,
     ReplaceJoint,
+    ReplaceTerrainProp,
     ScheduleEntry,
     SetInstanceMaterial,
     SetParameter,
     SnapRef,
     Source,
+    StepProp,
+    TerrainProp,
     Unit,
     WorldPosition,
     load_material_catalog,
@@ -296,6 +306,45 @@ class RemoveCommandArgs(_Args):
     entry: _Id
 
 
+_Incline = Annotated[float, Field(strict=True, allow_inf_nan=False, gt=0, lt=math.pi / 2)]
+
+
+class AddTerrainPropArgs(_Args):
+    """Place a terrain prop (`ramp` triangular prism or `step` box) on the planet ground z = 0."""
+
+    kind: Literal["ramp", "step"]
+    length: _Positive
+    width: _Positive
+    incline: _Incline | None = Field(default=None, description="Slope angle [rad] in (0, pi/2) for a ramp prop.")
+    height: _Positive | None = Field(default=None, description="Box height [m] (> 0) for a step prop.")
+    x: _Num = 0.0
+    y: _Num = 0.0
+    heading_rad: _Num = Field(default=0.0, description="Rotation angle [rad] about +Z on the ground plane.")
+    material: _Id | None = None
+    id: _Id | None = None
+    source: _Source = None
+
+
+class ReplaceTerrainPropArgs(_Args):
+    """Move, turn, resize, or change the surface material of an existing terrain prop in place."""
+
+    id: _Id
+    length: _Positive | None = None
+    width: _Positive | None = None
+    incline: _Incline | None = Field(default=None, description="Slope angle [rad] in (0, pi/2) for a ramp prop.")
+    height: _Positive | None = Field(default=None, description="Box height [m] (> 0) for a step prop.")
+    x: _Num | None = None
+    y: _Num | None = None
+    heading_rad: _Num | None = Field(default=None, description="Rotation angle [rad] about +Z on the ground plane.")
+    material: _Id | None = None
+    clear_material: StrictBool = False
+    source: _Source = None
+
+
+class RemoveTerrainPropArgs(_Args):
+    id: _Id
+
+
 _TOOLS: dict[str, tuple[type[_Args], str]] = {
     "add_part": (AddPartArgs, "Add a part of the library and place it, on the ground or at a snap point of a part already there. The snap point joins them."),
     "remove_part": (RemovePartArgs, "Delete a part with its joints, the actuators on it and their schedule entries."),
@@ -310,6 +359,9 @@ _TOOLS: dict[str, tuple[type[_Args], str]] = {
     "schedule_command": (ScheduleCommandArgs, "Add a control-schedule entry: command an actuator during [start, end) seconds."),
     "change_command": (ChangeCommandArgs, "Change the times or the command of a control-schedule entry."),
     "remove_command": (RemoveCommandArgs, "Remove a control-schedule entry."),
+    "add_terrain_prop": (AddTerrainPropArgs, "Place a terrain prop (ramp or step) on the planet ground."),
+    "replace_terrain_prop": (ReplaceTerrainPropArgs, "Move, resize, turn or change surface material of an existing terrain prop."),
+    "remove_terrain_prop": (RemoveTerrainPropArgs, "Remove a terrain prop from the world."),
 }
 
 TOOL_NAMES = tuple(_TOOLS)
@@ -386,6 +438,7 @@ def _changed_ids(before: Project, after: Project) -> dict[str, dict[str, list[st
             "joints": {x.id for x in d.joints},
             "actuators": {x.id for x in d.actuators},
             "schedule_entries": {x.id for x in d.schedule.entries},
+            "terrain_props": {x.id for x in p.world.terrain_props},
         }
 
     b, a = ids(before), ids(after)
@@ -889,6 +942,113 @@ class EditTools:
     def _remove_command(self, project: Project, a: RemoveCommandArgs) -> tuple[Command, str]:
         self._find_entry(project, a.entry)
         return RemoveControlEntry(type="remove_control_entry", id=a.entry), f"removed schedule entry {a.entry!r}"
+
+    def _find_terrain_prop(self, project: Project, ident: str) -> TerrainProp:
+        for prop in project.world.terrain_props:
+            if prop.id == ident:
+                return prop
+        raise _refuse(ReasonCode.UNKNOWN_ID, f"no terrain prop {ident!r}", Ref(kind=RefKind.PROP, id=ident))
+
+    def _add_terrain_prop(self, project: Project, a: AddTerrainPropArgs) -> tuple[Command, str]:
+        ident = a.id or self._fresh(a.kind, {p.id for p in project.world.terrain_props})
+        prov = self._declared(a.source)
+        edits: list = []
+        if a.material is not None:
+            mat, add_mat = self._material(project, a.material)
+            if add_mat and mat is not None:
+                edits.append(AddMaterialDef(type="add_material_def", material=mat))
+        placement = Placement(x=a.x, y=a.y, yaw=a.heading_rad, **prov)
+        length = PropSize(value=a.length, unit=Unit.M, **prov)
+        width = PropSize(value=a.width, unit=Unit.M, **prov)
+        if a.kind == "ramp":
+            if a.incline is None:
+                raise _refuse(ReasonCode.INVALID_COMMAND, "add_terrain_prop: a ramp requires `incline` (rad)", Ref(kind=RefKind.PROP, id=ident))
+            if a.height is not None:
+                raise _refuse(ReasonCode.INVALID_COMMAND, "add_terrain_prop: a ramp does not take `height`; use `incline`", Ref(kind=RefKind.PROP, id=ident))
+            prop: TerrainProp = RampProp(
+                id=ident,
+                kind="ramp",
+                material=a.material,
+                placement=placement,
+                length=length,
+                width=width,
+                incline=Incline(value=a.incline, unit=Unit.RAD, **prov),
+            )
+        else:
+            if a.height is None:
+                raise _refuse(ReasonCode.INVALID_COMMAND, "add_terrain_prop: a step requires `height` (m)", Ref(kind=RefKind.PROP, id=ident))
+            if a.incline is not None:
+                raise _refuse(ReasonCode.INVALID_COMMAND, "add_terrain_prop: a step does not take `incline`; use `height`", Ref(kind=RefKind.PROP, id=ident))
+            prop = StepProp(
+                id=ident,
+                kind="step",
+                material=a.material,
+                placement=placement,
+                length=length,
+                width=width,
+                height=PropSize(value=a.height, unit=Unit.M, **prov),
+            )
+        edits.append(AddTerrainProp(type="add_terrain_prop", prop=prop))
+        return self._batch(edits), f"added {a.kind} terrain prop {ident!r} at ({a.x:g}, {a.y:g}) m"
+
+    def _replace_terrain_prop(self, project: Project, a: ReplaceTerrainPropArgs) -> tuple[Command, str]:
+        old = self._find_terrain_prop(project, a.id)
+        if a.clear_material and a.material is not None:
+            raise _refuse(ReasonCode.INVALID_COMMAND, "replace_terrain_prop: pass either `material` or `clear_material`, not both", Ref(kind=RefKind.PROP, id=old.id))
+        prov = self._declared(a.source)
+        edits: list = []
+        material = old.material
+        if a.clear_material:
+            material = None
+        elif a.material is not None:
+            mat, add_mat = self._material(project, a.material)
+            if add_mat and mat is not None:
+                edits.append(AddMaterialDef(type="add_material_def", material=mat))
+            material = a.material
+        placement = (
+            Placement(
+                x=old.placement.x if a.x is None else a.x,
+                y=old.placement.y if a.y is None else a.y,
+                yaw=old.placement.yaw if a.heading_rad is None else a.heading_rad,
+                **prov,
+            )
+            if (a.x is not None or a.y is not None or a.heading_rad is not None)
+            else old.placement
+        )
+        length = old.length if a.length is None else PropSize(value=a.length, unit=Unit.M, **prov)
+        width = old.width if a.width is None else PropSize(value=a.width, unit=Unit.M, **prov)
+        if isinstance(old, RampProp):
+            if a.height is not None:
+                raise _refuse(ReasonCode.INVALID_COMMAND, f"replace_terrain_prop: ramp {old.id!r} does not take `height`; use `incline`", Ref(kind=RefKind.PROP, id=old.id))
+            incline = old.incline if a.incline is None else Incline(value=a.incline, unit=Unit.RAD, **prov)
+            new_prop: TerrainProp = RampProp(
+                id=old.id,
+                kind="ramp",
+                material=material,
+                placement=placement,
+                length=length,
+                width=width,
+                incline=incline,
+            )
+        else:
+            if a.incline is not None:
+                raise _refuse(ReasonCode.INVALID_COMMAND, f"replace_terrain_prop: step {old.id!r} does not take `incline`; use `height`", Ref(kind=RefKind.PROP, id=old.id))
+            height = old.height if a.height is None else PropSize(value=a.height, unit=Unit.M, **prov)
+            new_prop = StepProp(
+                id=old.id,
+                kind="step",
+                material=material,
+                placement=placement,
+                length=length,
+                width=width,
+                height=height,
+            )
+        edits.append(ReplaceTerrainProp(type="replace_terrain_prop", prop=new_prop))
+        return self._batch(edits), f"updated {new_prop.kind} terrain prop {old.id!r}"
+
+    def _remove_terrain_prop(self, project: Project, a: RemoveTerrainPropArgs) -> tuple[Command, str]:
+        self._find_terrain_prop(project, a.id)
+        return RemoveTerrainProp(type="remove_terrain_prop", id=a.id), f"removed terrain prop {a.id!r}"
 
 
 class HubEditTools:

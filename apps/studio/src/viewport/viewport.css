@@ -201,3 +201,29 @@
   background: var(--kin-color-bg-selected);
   border-color: var(--kin-color-accent-primary);
 }
+
+/* Terrain props (world.terrain_props: ramp triangular prism, step box) */
+.kin-viewport__terrain-face {
+  fill: var(--kin-color-bg-panel);
+  fill-opacity: 0.78;
+  stroke: var(--kin-color-border-strong);
+  stroke-width: 1.25;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.kin-viewport__terrain-prop--ramp .kin-viewport__terrain-face {
+  fill: var(--kin-color-bg-raised);
+  stroke: var(--kin-color-status-info);
+}
+
+.kin-viewport__terrain-prop--step .kin-viewport__terrain-face {
+  fill: var(--kin-color-bg-panel);
+  stroke: var(--kin-color-status-warning);
+}
+
+.kin-viewport__terrain-prop--selected .kin-viewport__terrain-face {
+  fill: var(--kin-color-bg-selected);
+  stroke: var(--kin-color-accent-primary);
+  stroke-width: 2;
+}
