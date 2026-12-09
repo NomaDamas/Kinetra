@@ -1,4 +1,4 @@
-"""LLM gateway: the only place in the core that holds the API key, enforces a per-project budget and records cost (G-01).
+"""LLM gateway: the only place in the core that holds the API key, enforces a per-project budget and records cost (G-01, G-01a).
 
     gw = Gateway(default_model="openai/gpt-6.1-sol", budgets={"proj-1": Budget(max_calls=50, max_cost_usd=2.0, assumed_call_cost_usd=0.2)},
                  ledger_path=Path("out/llm-cost.jsonl"))
@@ -28,10 +28,19 @@ import time
 import uuid
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Callable, Mapping, Sequence
+from typing import Any, Callable, Mapping, Sequence
 
 from .budget import MICRO, Budget, BudgetExceeded, CostLedger, GatewayError, ProjectUsage, to_micro
 from .redact import mask_exact, redact
+from .tools import (
+    ProviderError,
+    ToolCall,
+    extract_choice_payload,
+    format_upstream_error,
+    normalize_tool_choice,
+    normalize_tools,
+    parse_provider_error,
+)
 from .transport import HttpRequest, Transport, TransportError, check_base_url, urllib_transport
 
 KEY_ENV = "OPENROUTER_API_KEY"
@@ -39,11 +48,25 @@ BASE_URL = "https://openrouter.ai/api/v1"
 
 
 class UpstreamError(GatewayError):
-    """The provider answered with an error status (3xx included) or an unusable body. `status` is the HTTP status (0 = none)."""
+    """The provider answered with an error status (3xx included) or an unusable body.
 
-    def __init__(self, message: str, status: int = 0):
+    `status` is the HTTP status (0 = none).
+    `error_code` and `error_message` carry sanitized provider `error.code` / `error.message` fields when present;
+    the full HTTP error body is never attached.
+    """
+
+    def __init__(
+        self,
+        message: str,
+        status: int = 0,
+        *,
+        error_code: str | int | None = None,
+        error_message: str | None = None,
+    ):
         super().__init__(message)
         self.status = status
+        self.error_code = error_code
+        self.error_message = error_message
 
 
 class GatewayClosed(GatewayError):
@@ -72,6 +95,8 @@ class Reply:
     completion_tokens: int
     cost_usd: float | None  # provider-reported; None when the provider did not say
     charged_usd: float  # what the budget was charged (cost_usd, or the assumed cost when unknown)
+    tool_calls: tuple[ToolCall, ...] = ()
+    finish_reason: str | None = None
 
 
 def _count(v) -> int:
@@ -171,15 +196,23 @@ class Gateway:
     def chat(
         self,
         project_id: str,
-        messages: Sequence[Mapping[str, str]],
+        messages: Sequence[Mapping[str, Any]],
         *,
         model: str | None = None,
         max_tokens: int | None = None,
+        tools: Sequence[Mapping[str, Any]] | None = None,
+        tool_choice: str | Mapping[str, Any] | None = None,
     ) -> Reply:
         model = model or self._model
-        payload: dict = {"model": model, "messages": [dict(m) for m in messages], "usage": {"include": True}}
+        payload: dict[str, Any] = {"model": model, "messages": [dict(m) for m in messages], "usage": {"include": True}}
         if max_tokens is not None:
             payload["max_tokens"] = max_tokens
+        normalized_tools = normalize_tools(tools)
+        normalized_choice = normalize_tool_choice(tool_choice, has_tools=normalized_tools is not None)
+        if normalized_tools is not None:
+            payload["tools"] = normalized_tools
+        if normalized_choice is not None:
+            payload["tool_choice"] = normalized_choice
         # Build the request before reserving budget: a payload that cannot be serialised must not leave a reservation behind.
         req = HttpRequest(
             url=f"{self._base}/chat/completions",
@@ -266,10 +299,28 @@ class Gateway:
                 return charged / MICRO, f"cost ledger write failed ({type(e).__name__}); gateway closed, charged ${charged / MICRO:.6f} may not be on disk"
             return charged / MICRO, None
 
-    def _fail(self, project_id: str, model: str, rid: str, message: str, status: int = 0, kind: str = "transport_error", cost=None, prompt=None, completion=None):
+    def _fail(
+        self,
+        project_id: str,
+        model: str,
+        rid: str,
+        message: str,
+        status: int = 0,
+        kind: str = "transport_error",
+        cost=None,
+        prompt=None,
+        completion=None,
+        *,
+        provider_error: ProviderError | None = None,
+    ):
         """Settle a request that produced no usable answer and raise the matching error (LedgerWriteError when the books failed too)."""
         charged, werr = self._settle(project_id, model, rid, kind, status, cost, prompt, completion)
-        upstream = UpstreamError(message, status)
+        upstream = UpstreamError(
+            message,
+            status,
+            error_code=provider_error.code if provider_error else None,
+            error_message=provider_error.message if provider_error else None,
+        )
         if werr:
             raise LedgerWriteError(werr, charged, upstream=upstream) from None
         raise upstream from None
@@ -285,21 +336,37 @@ class Gateway:
         d = data if isinstance(data, dict) else {}
         usage = d.get("usage") if isinstance(d.get("usage"), dict) else {}
         cost, prompt, completion = _cost(usage.get("cost")), _count(usage.get("prompt_tokens")), _count(usage.get("completion_tokens"))
+        secrets = (self._key,)
         if not 200 <= status < 300:
-            err = d.get("error")
-            detail = err.get("message") if isinstance(err, dict) else err
-            note = " (redirects are not followed)" if 300 <= status < 400 else ""
-            self._fail(project_id, model, rid, self._mask(f"HTTP {status}{note}: {str(detail if detail else body[:200])[:300]}"), status, "http_error", cost, prompt, completion)
-        text = None
-        choices = d.get("choices")
-        if isinstance(choices, list) and choices and isinstance(choices[0], dict):
-            msg = choices[0].get("message")
-            if isinstance(msg, dict) and isinstance(msg.get("content"), str) and msg["content"].strip():
-                text = msg["content"]
-        if text is None:
-            self._fail(project_id, model, rid, "response has no message content", status, "malformed", cost, prompt, completion)
+            provider_error = parse_provider_error(d, secrets)
+            summary = format_upstream_error(status, provider_error, body, secrets)
+            self._fail(
+                project_id,
+                model,
+                rid,
+                summary,
+                status,
+                "http_error",
+                cost,
+                prompt,
+                completion,
+                provider_error=provider_error,
+            )
+        extracted = extract_choice_payload(d, secrets)
+        if extracted is None:
+            self._fail(project_id, model, rid, "response has no message content or tool_calls", status, "malformed", cost, prompt, completion)
+        text, tool_calls, finish_reason = extracted
         charged, werr = self._settle(project_id, model, rid, "ok", status, cost, prompt, completion)
-        reply = Reply(mask_exact(text, (self._key,)), str(mask_exact(str(d.get("model") or model), (self._key,))), prompt, completion, cost, charged)
+        reply = Reply(
+            text=text,
+            model=str(mask_exact(str(d.get("model") or model), secrets)),
+            prompt_tokens=prompt,
+            completion_tokens=completion,
+            cost_usd=cost,
+            charged_usd=charged,
+            tool_calls=tool_calls,
+            finish_reason=finish_reason,
+        )
         if werr:
             raise LedgerWriteError(werr, charged, reply=reply) from None
         return reply
