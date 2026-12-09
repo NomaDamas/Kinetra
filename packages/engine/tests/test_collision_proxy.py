@@ -37,7 +37,7 @@ import pytest
 from kinetra_core import BADGE_LABEL_KO, Badge, COORDINATE_FRAME
 from kinetra_core.spdx import check_spdx
 from kinetra_engine.parts import _tessellate as tess
-from kinetra_engine.parts.collision_proxy import (
+from kinetra_engine.parts.import_proxy import (
     BoxProxyShape,
     CollisionProxyError,
     ConvexHullProxyShape,
