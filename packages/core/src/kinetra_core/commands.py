@@ -52,9 +52,9 @@ Shape rules (read by C-02b, C-02c, C-03, C-05a, XR-02):
 - There is deliberately no command that carries a planet constant, or a verdict (`client-adapter.md` C4):
   `SelectPlanet` names a planet by id. A material or part definition is replaced as a whole and only by id; which
   origins may send definition commands at all: none is allowed or refused by origin (C-02c: the validator takes no origin).
-- Cost: every edit dumps the project to JSON and validates all of it again, so one edit costs O(project) and a
-  batch of n edits n x O(project) (about 11 ms per edit at 200 instances, 25 ms at 1000, measured in the
-  review of #497). Tracked in its own issue; it does not change the command shapes.
+- Cost (C-02a-perf, #499): `apply_command` delegates to dirty-region incremental validation in
+  `command_perf.apply_command_incremental` so single edits and multi-edit batches avoid O(n x |project|)
+  JSON dump + full revalidation while keeping identical results, inverse commands, and `CommandRejected` reasons.
 
 Not here: the issuer and history (C-02b), policy checks and placement (C-02c, `validator.py`), save format
 and hashes (C-03), the wire messages (C-05a), water (FL-02b).
@@ -781,16 +781,6 @@ def _pack(edits: tuple[EditCommand, ...]) -> Command:
 def apply_command(project: Project, command: Command) -> ApplyResult:
     """Apply `command` to `project`. Returns the new project and the inverse command; raises `CommandRejected`
     (project untouched) when the edit is refused or its result would not be a valid `Project`."""
-    if not isinstance(command, CommandBatch):
-        new, inverse = _apply_edit(project, command)
-        return ApplyResult(project=new, inverse=_pack(inverse))
-    current, inverse = project, ()
-    for n, edit in enumerate(command.commands):
-        try:
-            current, undo = _apply_edit(current, edit)
-        except CommandRejected as e:
-            raise CommandRejected(
-                tuple(Reason(code=r.code, message=f"commands[{n}] ({edit.type}): {r.message}", ids=r.ids) for r in e.reasons)
-            ) from e
-        inverse = undo + inverse
-    return ApplyResult(project=current, inverse=_pack(inverse))
+    from .command_perf import apply_command_incremental
+
+    return apply_command_incremental(project, command)
