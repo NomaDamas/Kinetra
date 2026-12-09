@@ -1,0 +1,2005 @@
+{
+  "per_instance": {
+    "chassis-1": {
+      "part_id": "chassis",
+      "volume": {
+        "badge": "sim",
+        "source": {
+          "ref": "kinetra_engine.parts.mass_properties (analytic primitives, parallel-axis composition)",
+          "locator": "part chassis, material cfrp-8552-as4-pw",
+          "url": null,
+          "license": null,
+          "declared_by": null,
+          "declared_at": null
+        },
+        "value": 0.00096,
+        "unit": "m^3"
+      },
+      "mass": {
+        "badge": "sim",
+        "source": {
+          "ref": "kinetra_engine.parts.mass_properties (analytic primitives, parallel-axis composition)",
+          "locator": "part chassis, material cfrp-8552-as4-pw",
+          "url": null,
+          "license": null,
+          "declared_by": null,
+          "declared_at": null
+        },
+        "value": 1.5072,
+        "unit": "kg"
+      },
+      "center_of_mass": {
+        "badge": "sim",
+        "source": {
+          "ref": "kinetra_engine.parts.mass_properties (analytic primitives, parallel-axis composition)",
+          "locator": "part chassis, material cfrp-8552-as4-pw",
+          "url": null,
+          "license": null,
+          "declared_by": null,
+          "declared_at": null
+        },
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "unit": "m"
+      },
+      "inertia": {
+        "badge": "sim",
+        "source": {
+          "ref": "kinetra_engine.parts.mass_properties (analytic primitives, parallel-axis composition)",
+          "locator": "part chassis, material cfrp-8552-as4-pw",
+          "url": null,
+          "license": null,
+          "declared_by": null,
+          "declared_at": null
+        },
+        "ixx": 0.00185888,
+        "iyy": 0.020146240000000006,
+        "izz": 0.021904640000000003,
+        "ixy": 0.0,
+        "ixz": 0.0,
+        "iyz": 0.0,
+        "unit": "kg*m^2"
+      },
+      "derivation": {
+        "method": "analytic-primitives",
+        "kernel_version": null,
+        "tolerance": null,
+        "shape": {
+          "badge": "declared",
+          "source": {
+            "ref": "Kinetra schema example: illustrative 0.12 m wide, 0.02 m thick box chassis; its length remains the existing length parameter, not a measured part",
+            "locator": null,
+            "url": null,
+            "license": null,
+            "declared_by": "kinetra-docs",
+            "declared_at": "2026-11-11T00:00:00Z"
+          }
+        },
+        "material_id": "cfrp-8552-as4-pw",
+        "density": {
+          "badge": "cite",
+          "source": {
+            "ref": "Hexcel HexPly 8552 product data sheet (EU ed. 2023), p.3, woven carbon prepreg AGP193-PW (AS4 3K plain weave, 37% resin, fibre volume 55.29%); accessed 2026-11-11. Nominal Laminate Density 1.57 g/cm3 (0.057 lb/in3). Chosen 1570 kg/m^3; other HexPly 8552 rows: unidirectional AS4 1.58, IM7 woven 1.56 g/cm3.",
+            "locator": "Prepreg Properties - HexPly 8552 Woven Carbon Prepregs (AS4 Fibre), Physical Properties, Nominal Laminate Density",
+            "url": "https://www.hexcel.com/wp-content/uploads/2025/12/HexPly_8552_eu_DataSheet1.pdf",
+            "license": null,
+            "declared_by": null,
+            "declared_at": null
+          },
+          "value": 1570.0,
+          "unit": "kg/m^3"
+        },
+        "parameters": [
+          {
+            "name": "length",
+            "value": {
+              "badge": "declared",
+              "source": {
+                "ref": "Kinetra schema example: illustrative value, not a measured part",
+                "locator": null,
+                "url": null,
+                "license": null,
+                "declared_by": "kinetra-docs",
+                "declared_at": "2026-11-11T00:00:00Z"
+              },
+              "value": 0.4,
+              "unit": "m"
+            }
+          }
+        ],
+        "components": [
+          {
+            "id": "deck",
+            "primitive": "box",
+            "operation": "add",
+            "dimensions": [
+              {
+                "name": "size_x",
+                "value": 0.4
+              },
+              {
+                "name": "size_y",
+                "value": 0.12
+              },
+              {
+                "name": "size_z",
+                "value": 0.02
+              }
+            ],
+            "volume": 0.00096,
+            "mass": 1.5072,
+            "center": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "orientation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 1.0
+            }
+          }
+        ],
+        "input_badges": [
+          "cite",
+          "declared"
+        ],
+        "assumptions": [
+          "Homogeneous rigid body: the material's single density applies to every added component; voids are empty.",
+          "Volumes and inertias are the exact closed forms of box, cylinder and sphere; fillets, chamfers and threads are not modelled.",
+          "Added components have disjoint interiors, voids have disjoint interiors, and each void lies inside one added component. This was tested with a separating-plane and a containment test on the primitives, not by a CAD boolean."
+        ]
+      }
+    },
+    "rocket-1": {
+      "part_id": "rocket",
+      "volume": {
+        "badge": "sim",
+        "source": {
+          "ref": "kinetra_engine.parts.mass_properties (analytic primitives, parallel-axis composition)",
+          "locator": "part rocket, material cfrp-8552-as4-pw",
+          "url": null,
+          "license": null,
+          "declared_by": null,
+          "declared_at": null
+        },
+        "value": 3.1415926535897935e-05,
+        "unit": "m^3"
+      },
+      "mass": {
+        "badge": "sim",
+        "source": {
+          "ref": "kinetra_engine.parts.mass_properties (analytic primitives, parallel-axis composition)",
+          "locator": "part rocket, material cfrp-8552-as4-pw",
+          "url": null,
+          "license": null,
+          "declared_by": null,
+          "declared_at": null
+        },
+        "value": 0.049323004661359755,
+        "unit": "kg"
+      },
+      "center_of_mass": {
+        "badge": "sim",
+        "source": {
+          "ref": "kinetra_engine.parts.mass_properties (analytic primitives, parallel-axis composition)",
+          "locator": "part rocket, material cfrp-8552-as4-pw",
+          "url": null,
+          "license": null,
+          "declared_by": null,
+          "declared_at": null
+        },
+        "x": -0.05,
+        "y": 0.0,
+        "z": 0.0,
+        "unit": "m"
+      },
+      "inertia": {
+        "badge": "sim",
+        "source": {
+          "ref": "kinetra_engine.parts.mass_properties (analytic primitives, parallel-axis composition)",
+          "locator": "part rocket, material cfrp-8552-as4-pw",
+          "url": null,
+          "license": null,
+          "declared_by": null,
+          "declared_at": null
+        },
+        "ixx": 2.4661502330679884e-06,
+        "iyy": 4.2335579001000465e-05,
+        "izz": 4.233557900100048e-05,
+        "ixy": 0.0,
+        "ixz": -8.852791559362246e-21,
+        "iyz": 0.0,
+        "unit": "kg*m^2"
+      },
+      "derivation": {
+        "method": "analytic-primitives",
+        "kernel_version": null,
+        "tolerance": null,
+        "shape": {
+          "badge": "declared",
+          "source": {
+            "ref": "Kinetra schema example: illustrative generic 0.1 m long, 0.01 m radius cylindrical thruster envelope aft of its mount, not a measured part",
+            "locator": null,
+            "url": null,
+            "license": null,
+            "declared_by": "kinetra-docs",
+            "declared_at": "2026-11-11T00:00:00Z"
+          }
+        },
+        "material_id": "cfrp-8552-as4-pw",
+        "density": {
+          "badge": "cite",
+          "source": {
+            "ref": "Hexcel HexPly 8552 product data sheet (EU ed. 2023), p.3, woven carbon prepreg AGP193-PW (AS4 3K plain weave, 37% resin, fibre volume 55.29%); accessed 2026-11-11. Nominal Laminate Density 1.57 g/cm3 (0.057 lb/in3). Chosen 1570 kg/m^3; other HexPly 8552 rows: unidirectional AS4 1.58, IM7 woven 1.56 g/cm3.",
+            "locator": "Prepreg Properties - HexPly 8552 Woven Carbon Prepregs (AS4 Fibre), Physical Properties, Nominal Laminate Density",
+            "url": "https://www.hexcel.com/wp-content/uploads/2025/12/HexPly_8552_eu_DataSheet1.pdf",
+            "license": null,
+            "declared_by": null,
+            "declared_at": null
+          },
+          "value": 1570.0,
+          "unit": "kg/m^3"
+        },
+        "parameters": [],
+        "components": [
+          {
+            "id": "body",
+            "primitive": "cylinder",
+            "operation": "add",
+            "dimensions": [
+              {
+                "name": "radius",
+                "value": 0.01
+              },
+              {
+                "name": "length",
+                "value": 0.1
+              }
+            ],
+            "volume": 3.1415926535897935e-05,
+            "mass": 0.049323004661359755,
+            "center": [
+              -0.05,
+              0.0,
+              0.0
+            ],
+            "orientation": {
+              "x": 0.0,
+              "y": -0.7071067811865476,
+              "z": 0.0,
+              "w": 0.7071067811865476
+            }
+          }
+        ],
+        "input_badges": [
+          "cite",
+          "declared"
+        ],
+        "assumptions": [
+          "Homogeneous rigid body: the material's single density applies to every added component; voids are empty.",
+          "Volumes and inertias are the exact closed forms of box, cylinder and sphere; fillets, chamfers and threads are not modelled.",
+          "Added components have disjoint interiors, voids have disjoint interiors, and each void lies inside one added component. This was tested with a separating-plane and a containment test on the primitives, not by a CAD boolean."
+        ]
+      }
+    },
+    "wheel-fl": {
+      "part_id": "wheel",
+      "volume": {
+        "badge": "sim",
+        "source": {
+          "ref": "kinetra_engine.parts.mass_properties (analytic primitives, parallel-axis composition)",
+          "locator": "part wheel, material pom-delrin-150",
+          "url": null,
+          "license": null,
+          "declared_by": null,
+          "declared_at": null
+        },
+        "value": 0.0003715222339394061,
+        "unit": "m^3"
+      },
+      "mass": {
+        "badge": "sim",
+        "source": {
+          "ref": "kinetra_engine.parts.mass_properties (analytic primitives, parallel-axis composition)",
+          "locator": "part wheel, material pom-delrin-150",
+          "url": null,
+          "license": null,
+          "declared_by": null,
+          "declared_at": null
+        },
+        "value": 0.5275615721939566,
+        "unit": "kg"
+      },
+      "center_of_mass": {
+        "badge": "sim",
+        "source": {
+          "ref": "kinetra_engine.parts.mass_properties (analytic primitives, parallel-axis composition)",
+          "locator": "part wheel, material pom-delrin-150",
+          "url": null,
+          "license": null,
+          "declared_by": null,
+          "declared_at": null
+        },
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "unit": "m"
+      },
+      "inertia": {
+        "badge": "sim",
+        "source": {
+          "ref": "kinetra_engine.parts.mass_properties (analytic primitives, parallel-axis composition)",
+          "locator": "part wheel, material pom-delrin-150",
+          "url": null,
+          "license": null,
+          "declared_by": null,
+          "declared_at": null
+        },
+        "ixx": 0.00040992420071575515,
+        "iyy": 0.0006100161511662408,
+        "izz": 0.00040992420071575526,
+        "ixy": 0.0,
+        "ixz": 0.0,
+        "iyz": -5.449470416364124e-20,
+        "unit": "kg*m^2"
+      },
+      "derivation": {
+        "method": "analytic-primitives",
+        "kernel_version": null,
+        "tolerance": null,
+        "shape": {
+          "badge": "default",
+          "source": {
+            "ref": "B-03a: drawn by Kinetra as a game-scale wheel, axle along part y. The tire (full diameter, the one element that touches flat ground) has on each side a sidewall (0.84 of the diameter, 0.06 of the tread width thick), a rim (0.64, 0.10) and a hub boss (0.2, 0.20); the proportions are Kinetra's choice, not a datasheet or a standard wheel. Solid discs: no spokes, no hollow rim, no tread pattern, no tire deformation",
+            "locator": null,
+            "url": null,
+            "license": null,
+            "declared_by": null,
+            "declared_at": null
+          }
+        },
+        "material_id": "pom-delrin-150",
+        "density": {
+          "badge": "cite",
+          "source": {
+            "ref": "DuPont Delrin 150 NC010 Product Information sheet (c) 2006, as distributed by Boedeker Plastics (cdn.thomasnet.com); accessed 2026-11-11. Density 1420 kg/m3 (1.42 g/cm3), ISO 1183. Chosen 1420 kg/m^3; DuPont's 2018 and 2020 revisions of the sheet (third-party copies) print the same.",
+            "locator": "Other properties, Density (page 3)",
+            "url": "https://cdn.thomasnet.com/ccp/00072207/74788.pdf",
+            "license": null,
+            "declared_by": null,
+            "declared_at": null
+          },
+          "value": 1420.0,
+          "unit": "kg/m^3"
+        },
+        "parameters": [
+          {
+            "name": "diameter",
+            "value": {
+              "badge": "declared",
+              "source": {
+                "ref": "Kinetra schema example: illustrative value, not a measured part",
+                "locator": null,
+                "url": null,
+                "license": null,
+                "declared_by": "kinetra-docs",
+                "declared_at": "2026-11-11T00:00:00Z"
+              },
+              "value": 0.1,
+              "unit": "m"
+            }
+          },
+          {
+            "name": "width",
+            "value": {
+              "badge": "default",
+              "source": {
+                "ref": "B-03a: tread width (the contact width along the axle), chosen by Kinetra for game-scale cars; not a datasheet value and not a standard tire size; the sidewalls, rims and hub bosses are added beside it and are not part of this width",
+                "locator": null,
+                "url": null,
+                "license": null,
+                "declared_by": null,
+                "declared_at": null
+              },
+              "value": 0.04,
+              "unit": "m"
+            }
+          }
+        ],
+        "components": [
+          {
+            "id": "hub_in",
+            "primitive": "cylinder",
+            "operation": "add",
+            "dimensions": [
+              {
+                "name": "radius",
+                "value": 0.010000000000000002
+              },
+              {
+                "name": "length",
+                "value": 0.008
+              }
+            ],
+            "volume": 2.513274122871836e-06,
+            "mass": 0.003568849254478007,
+            "center": [
+              0.0,
+              -0.0304,
+              0.0
+            ],
+            "orientation": {
+              "x": -0.7071067811865476,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 0.7071067811865476
+            }
+          },
+          {
+            "id": "hub_out",
+            "primitive": "cylinder",
+            "operation": "add",
+            "dimensions": [
+              {
+                "name": "radius",
+                "value": 0.010000000000000002
+              },
+              {
+                "name": "length",
+                "value": 0.008
+              }
+            ],
+            "volume": 2.513274122871836e-06,
+            "mass": 0.003568849254478007,
+            "center": [
+              0.0,
+              0.0304,
+              0.0
+            ],
+            "orientation": {
+              "x": -0.7071067811865476,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 0.7071067811865476
+            }
+          },
+          {
+            "id": "rim_in",
+            "primitive": "cylinder",
+            "operation": "add",
+            "dimensions": [
+              {
+                "name": "radius",
+                "value": 0.032
+              },
+              {
+                "name": "length",
+                "value": 0.004
+              }
+            ],
+            "volume": 1.2867963509103793e-05,
+            "mass": 0.018272508182927385,
+            "center": [
+              0.0,
+              -0.0244,
+              0.0
+            ],
+            "orientation": {
+              "x": -0.7071067811865476,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 0.7071067811865476
+            }
+          },
+          {
+            "id": "rim_out",
+            "primitive": "cylinder",
+            "operation": "add",
+            "dimensions": [
+              {
+                "name": "radius",
+                "value": 0.032
+              },
+              {
+                "name": "length",
+                "value": 0.004
+              }
+            ],
+            "volume": 1.2867963509103793e-05,
+            "mass": 0.018272508182927385,
+            "center": [
+              0.0,
+              0.0244,
+              0.0
+            ],
+            "orientation": {
+              "x": -0.7071067811865476,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 0.7071067811865476
+            }
+          },
+          {
+            "id": "sidewall_in",
+            "primitive": "cylinder",
+            "operation": "add",
+            "dimensions": [
+              {
+                "name": "radius",
+                "value": 0.042
+              },
+              {
+                "name": "length",
+                "value": 0.0024
+              }
+            ],
+            "volume": 1.330024665823775e-05,
+            "mass": 0.018886350254697603,
+            "center": [
+              0.0,
+              -0.0212,
+              0.0
+            ],
+            "orientation": {
+              "x": -0.7071067811865476,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 0.7071067811865476
+            }
+          },
+          {
+            "id": "sidewall_out",
+            "primitive": "cylinder",
+            "operation": "add",
+            "dimensions": [
+              {
+                "name": "radius",
+                "value": 0.042
+              },
+              {
+                "name": "length",
+                "value": 0.0024
+              }
+            ],
+            "volume": 1.330024665823775e-05,
+            "mass": 0.018886350254697603,
+            "center": [
+              0.0,
+              0.0212,
+              0.0
+            ],
+            "orientation": {
+              "x": -0.7071067811865476,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 0.7071067811865476
+            }
+          },
+          {
+            "id": "tire",
+            "primitive": "cylinder",
+            "operation": "add",
+            "dimensions": [
+              {
+                "name": "radius",
+                "value": 0.05
+              },
+              {
+                "name": "length",
+                "value": 0.04
+              }
+            ],
+            "volume": 0.00031415926535897936,
+            "mass": 0.4461061568097507,
+            "center": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "orientation": {
+              "x": -0.7071067811865476,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 0.7071067811865476
+            }
+          }
+        ],
+        "input_badges": [
+          "cite",
+          "default",
+          "declared"
+        ],
+        "assumptions": [
+          "Homogeneous rigid body: the material's single density applies to every added component; voids are empty.",
+          "Volumes and inertias are the exact closed forms of box, cylinder and sphere; fillets, chamfers and threads are not modelled.",
+          "Added components have disjoint interiors, voids have disjoint interiors, and each void lies inside one added component. This was tested with a separating-plane and a containment test on the primitives, not by a CAD boolean."
+        ]
+      }
+    },
+    "wheel-fr": {
+      "part_id": "wheel",
+      "volume": {
+        "badge": "sim",
+        "source": {
+          "ref": "kinetra_engine.parts.mass_properties (analytic primitives, parallel-axis composition)",
+          "locator": "part wheel, material pom-delrin-150",
+          "url": null,
+          "license": null,
+          "declared_by": null,
+          "declared_at": null
+        },
+        "value": 0.0003715222339394061,
+        "unit": "m^3"
+      },
+      "mass": {
+        "badge": "sim",
+        "source": {
+          "ref": "kinetra_engine.parts.mass_properties (analytic primitives, parallel-axis composition)",
+          "locator": "part wheel, material pom-delrin-150",
+          "url": null,
+          "license": null,
+          "declared_by": null,
+          "declared_at": null
+        },
+        "value": 0.5275615721939566,
+        "unit": "kg"
+      },
+      "center_of_mass": {
+        "badge": "sim",
+        "source": {
+          "ref": "kinetra_engine.parts.mass_properties (analytic primitives, parallel-axis composition)",
+          "locator": "part wheel, material pom-delrin-150",
+          "url": null,
+          "license": null,
+          "declared_by": null,
+          "declared_at": null
+        },
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "unit": "m"
+      },
+      "inertia": {
+        "badge": "sim",
+        "source": {
+          "ref": "kinetra_engine.parts.mass_properties (analytic primitives, parallel-axis composition)",
+          "locator": "part wheel, material pom-delrin-150",
+          "url": null,
+          "license": null,
+          "declared_by": null,
+          "declared_at": null
+        },
+        "ixx": 0.00040992420071575515,
+        "iyy": 0.0006100161511662408,
+        "izz": 0.00040992420071575526,
+        "ixy": 0.0,
+        "ixz": 0.0,
+        "iyz": -5.449470416364124e-20,
+        "unit": "kg*m^2"
+      },
+      "derivation": {
+        "method": "analytic-primitives",
+        "kernel_version": null,
+        "tolerance": null,
+        "shape": {
+          "badge": "default",
+          "source": {
+            "ref": "B-03a: drawn by Kinetra as a game-scale wheel, axle along part y. The tire (full diameter, the one element that touches flat ground) has on each side a sidewall (0.84 of the diameter, 0.06 of the tread width thick), a rim (0.64, 0.10) and a hub boss (0.2, 0.20); the proportions are Kinetra's choice, not a datasheet or a standard wheel. Solid discs: no spokes, no hollow rim, no tread pattern, no tire deformation",
+            "locator": null,
+            "url": null,
+            "license": null,
+            "declared_by": null,
+            "declared_at": null
+          }
+        },
+        "material_id": "pom-delrin-150",
+        "density": {
+          "badge": "cite",
+          "source": {
+            "ref": "DuPont Delrin 150 NC010 Product Information sheet (c) 2006, as distributed by Boedeker Plastics (cdn.thomasnet.com); accessed 2026-11-11. Density 1420 kg/m3 (1.42 g/cm3), ISO 1183. Chosen 1420 kg/m^3; DuPont's 2018 and 2020 revisions of the sheet (third-party copies) print the same.",
+            "locator": "Other properties, Density (page 3)",
+            "url": "https://cdn.thomasnet.com/ccp/00072207/74788.pdf",
+            "license": null,
+            "declared_by": null,
+            "declared_at": null
+          },
+          "value": 1420.0,
+          "unit": "kg/m^3"
+        },
+        "parameters": [
+          {
+            "name": "diameter",
+            "value": {
+              "badge": "declared",
+              "source": {
+                "ref": "Kinetra schema example: illustrative value, not a measured part",
+                "locator": null,
+                "url": null,
+                "license": null,
+                "declared_by": "kinetra-docs",
+                "declared_at": "2026-11-11T00:00:00Z"
+              },
+              "value": 0.1,
+              "unit": "m"
+            }
+          },
+          {
+            "name": "width",
+            "value": {
+              "badge": "default",
+              "source": {
+                "ref": "B-03a: tread width (the contact width along the axle), chosen by Kinetra for game-scale cars; not a datasheet value and not a standard tire size; the sidewalls, rims and hub bosses are added beside it and are not part of this width",
+                "locator": null,
+                "url": null,
+                "license": null,
+                "declared_by": null,
+                "declared_at": null
+              },
+              "value": 0.04,
+              "unit": "m"
+            }
+          }
+        ],
+        "components": [
+          {
+            "id": "hub_in",
+            "primitive": "cylinder",
+            "operation": "add",
+            "dimensions": [
+              {
+                "name": "radius",
+                "value": 0.010000000000000002
+              },
+              {
+                "name": "length",
+                "value": 0.008
+              }
+            ],
+            "volume": 2.513274122871836e-06,
+            "mass": 0.003568849254478007,
+            "center": [
+              0.0,
+              -0.0304,
+              0.0
+            ],
+            "orientation": {
+              "x": -0.7071067811865476,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 0.7071067811865476
+            }
+          },
+          {
+            "id": "hub_out",
+            "primitive": "cylinder",
+            "operation": "add",
+            "dimensions": [
+              {
+                "name": "radius",
+                "value": 0.010000000000000002
+              },
+              {
+                "name": "length",
+                "value": 0.008
+              }
+            ],
+            "volume": 2.513274122871836e-06,
+            "mass": 0.003568849254478007,
+            "center": [
+              0.0,
+              0.0304,
+              0.0
+            ],
+            "orientation": {
+              "x": -0.7071067811865476,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 0.7071067811865476
+            }
+          },
+          {
+            "id": "rim_in",
+            "primitive": "cylinder",
+            "operation": "add",
+            "dimensions": [
+              {
+                "name": "radius",
+                "value": 0.032
+              },
+              {
+                "name": "length",
+                "value": 0.004
+              }
+            ],
+            "volume": 1.2867963509103793e-05,
+            "mass": 0.018272508182927385,
+            "center": [
+              0.0,
+              -0.0244,
+              0.0
+            ],
+            "orientation": {
+              "x": -0.7071067811865476,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 0.7071067811865476
+            }
+          },
+          {
+            "id": "rim_out",
+            "primitive": "cylinder",
+            "operation": "add",
+            "dimensions": [
+              {
+                "name": "radius",
+                "value": 0.032
+              },
+              {
+                "name": "length",
+                "value": 0.004
+              }
+            ],
+            "volume": 1.2867963509103793e-05,
+            "mass": 0.018272508182927385,
+            "center": [
+              0.0,
+              0.0244,
+              0.0
+            ],
+            "orientation": {
+              "x": -0.7071067811865476,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 0.7071067811865476
+            }
+          },
+          {
+            "id": "sidewall_in",
+            "primitive": "cylinder",
+            "operation": "add",
+            "dimensions": [
+              {
+                "name": "radius",
+                "value": 0.042
+              },
+              {
+                "name": "length",
+                "value": 0.0024
+              }
+            ],
+            "volume": 1.330024665823775e-05,
+            "mass": 0.018886350254697603,
+            "center": [
+              0.0,
+              -0.0212,
+              0.0
+            ],
+            "orientation": {
+              "x": -0.7071067811865476,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 0.7071067811865476
+            }
+          },
+          {
+            "id": "sidewall_out",
+            "primitive": "cylinder",
+            "operation": "add",
+            "dimensions": [
+              {
+                "name": "radius",
+                "value": 0.042
+              },
+              {
+                "name": "length",
+                "value": 0.0024
+              }
+            ],
+            "volume": 1.330024665823775e-05,
+            "mass": 0.018886350254697603,
+            "center": [
+              0.0,
+              0.0212,
+              0.0
+            ],
+            "orientation": {
+              "x": -0.7071067811865476,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 0.7071067811865476
+            }
+          },
+          {
+            "id": "tire",
+            "primitive": "cylinder",
+            "operation": "add",
+            "dimensions": [
+              {
+                "name": "radius",
+                "value": 0.05
+              },
+              {
+                "name": "length",
+                "value": 0.04
+              }
+            ],
+            "volume": 0.00031415926535897936,
+            "mass": 0.4461061568097507,
+            "center": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "orientation": {
+              "x": -0.7071067811865476,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 0.7071067811865476
+            }
+          }
+        ],
+        "input_badges": [
+          "cite",
+          "default",
+          "declared"
+        ],
+        "assumptions": [
+          "Homogeneous rigid body: the material's single density applies to every added component; voids are empty.",
+          "Volumes and inertias are the exact closed forms of box, cylinder and sphere; fillets, chamfers and threads are not modelled.",
+          "Added components have disjoint interiors, voids have disjoint interiors, and each void lies inside one added component. This was tested with a separating-plane and a containment test on the primitives, not by a CAD boolean."
+        ]
+      }
+    },
+    "wheel-rl": {
+      "part_id": "wheel",
+      "volume": {
+        "badge": "sim",
+        "source": {
+          "ref": "kinetra_engine.parts.mass_properties (analytic primitives, parallel-axis composition)",
+          "locator": "part wheel, material pom-delrin-150",
+          "url": null,
+          "license": null,
+          "declared_by": null,
+          "declared_at": null
+        },
+        "value": 0.0003715222339394061,
+        "unit": "m^3"
+      },
+      "mass": {
+        "badge": "sim",
+        "source": {
+          "ref": "kinetra_engine.parts.mass_properties (analytic primitives, parallel-axis composition)",
+          "locator": "part wheel, material pom-delrin-150",
+          "url": null,
+          "license": null,
+          "declared_by": null,
+          "declared_at": null
+        },
+        "value": 0.5275615721939566,
+        "unit": "kg"
+      },
+      "center_of_mass": {
+        "badge": "sim",
+        "source": {
+          "ref": "kinetra_engine.parts.mass_properties (analytic primitives, parallel-axis composition)",
+          "locator": "part wheel, material pom-delrin-150",
+          "url": null,
+          "license": null,
+          "declared_by": null,
+          "declared_at": null
+        },
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "unit": "m"
+      },
+      "inertia": {
+        "badge": "sim",
+        "source": {
+          "ref": "kinetra_engine.parts.mass_properties (analytic primitives, parallel-axis composition)",
+          "locator": "part wheel, material pom-delrin-150",
+          "url": null,
+          "license": null,
+          "declared_by": null,
+          "declared_at": null
+        },
+        "ixx": 0.00040992420071575515,
+        "iyy": 0.0006100161511662408,
+        "izz": 0.00040992420071575526,
+        "ixy": 0.0,
+        "ixz": 0.0,
+        "iyz": -5.449470416364124e-20,
+        "unit": "kg*m^2"
+      },
+      "derivation": {
+        "method": "analytic-primitives",
+        "kernel_version": null,
+        "tolerance": null,
+        "shape": {
+          "badge": "default",
+          "source": {
+            "ref": "B-03a: drawn by Kinetra as a game-scale wheel, axle along part y. The tire (full diameter, the one element that touches flat ground) has on each side a sidewall (0.84 of the diameter, 0.06 of the tread width thick), a rim (0.64, 0.10) and a hub boss (0.2, 0.20); the proportions are Kinetra's choice, not a datasheet or a standard wheel. Solid discs: no spokes, no hollow rim, no tread pattern, no tire deformation",
+            "locator": null,
+            "url": null,
+            "license": null,
+            "declared_by": null,
+            "declared_at": null
+          }
+        },
+        "material_id": "pom-delrin-150",
+        "density": {
+          "badge": "cite",
+          "source": {
+            "ref": "DuPont Delrin 150 NC010 Product Information sheet (c) 2006, as distributed by Boedeker Plastics (cdn.thomasnet.com); accessed 2026-11-11. Density 1420 kg/m3 (1.42 g/cm3), ISO 1183. Chosen 1420 kg/m^3; DuPont's 2018 and 2020 revisions of the sheet (third-party copies) print the same.",
+            "locator": "Other properties, Density (page 3)",
+            "url": "https://cdn.thomasnet.com/ccp/00072207/74788.pdf",
+            "license": null,
+            "declared_by": null,
+            "declared_at": null
+          },
+          "value": 1420.0,
+          "unit": "kg/m^3"
+        },
+        "parameters": [
+          {
+            "name": "diameter",
+            "value": {
+              "badge": "declared",
+              "source": {
+                "ref": "Kinetra schema example: illustrative value, not a measured part",
+                "locator": null,
+                "url": null,
+                "license": null,
+                "declared_by": "kinetra-docs",
+                "declared_at": "2026-11-11T00:00:00Z"
+              },
+              "value": 0.1,
+              "unit": "m"
+            }
+          },
+          {
+            "name": "width",
+            "value": {
+              "badge": "default",
+              "source": {
+                "ref": "B-03a: tread width (the contact width along the axle), chosen by Kinetra for game-scale cars; not a datasheet value and not a standard tire size; the sidewalls, rims and hub bosses are added beside it and are not part of this width",
+                "locator": null,
+                "url": null,
+                "license": null,
+                "declared_by": null,
+                "declared_at": null
+              },
+              "value": 0.04,
+              "unit": "m"
+            }
+          }
+        ],
+        "components": [
+          {
+            "id": "hub_in",
+            "primitive": "cylinder",
+            "operation": "add",
+            "dimensions": [
+              {
+                "name": "radius",
+                "value": 0.010000000000000002
+              },
+              {
+                "name": "length",
+                "value": 0.008
+              }
+            ],
+            "volume": 2.513274122871836e-06,
+            "mass": 0.003568849254478007,
+            "center": [
+              0.0,
+              -0.0304,
+              0.0
+            ],
+            "orientation": {
+              "x": -0.7071067811865476,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 0.7071067811865476
+            }
+          },
+          {
+            "id": "hub_out",
+            "primitive": "cylinder",
+            "operation": "add",
+            "dimensions": [
+              {
+                "name": "radius",
+                "value": 0.010000000000000002
+              },
+              {
+                "name": "length",
+                "value": 0.008
+              }
+            ],
+            "volume": 2.513274122871836e-06,
+            "mass": 0.003568849254478007,
+            "center": [
+              0.0,
+              0.0304,
+              0.0
+            ],
+            "orientation": {
+              "x": -0.7071067811865476,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 0.7071067811865476
+            }
+          },
+          {
+            "id": "rim_in",
+            "primitive": "cylinder",
+            "operation": "add",
+            "dimensions": [
+              {
+                "name": "radius",
+                "value": 0.032
+              },
+              {
+                "name": "length",
+                "value": 0.004
+              }
+            ],
+            "volume": 1.2867963509103793e-05,
+            "mass": 0.018272508182927385,
+            "center": [
+              0.0,
+              -0.0244,
+              0.0
+            ],
+            "orientation": {
+              "x": -0.7071067811865476,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 0.7071067811865476
+            }
+          },
+          {
+            "id": "rim_out",
+            "primitive": "cylinder",
+            "operation": "add",
+            "dimensions": [
+              {
+                "name": "radius",
+                "value": 0.032
+              },
+              {
+                "name": "length",
+                "value": 0.004
+              }
+            ],
+            "volume": 1.2867963509103793e-05,
+            "mass": 0.018272508182927385,
+            "center": [
+              0.0,
+              0.0244,
+              0.0
+            ],
+            "orientation": {
+              "x": -0.7071067811865476,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 0.7071067811865476
+            }
+          },
+          {
+            "id": "sidewall_in",
+            "primitive": "cylinder",
+            "operation": "add",
+            "dimensions": [
+              {
+                "name": "radius",
+                "value": 0.042
+              },
+              {
+                "name": "length",
+                "value": 0.0024
+              }
+            ],
+            "volume": 1.330024665823775e-05,
+            "mass": 0.018886350254697603,
+            "center": [
+              0.0,
+              -0.0212,
+              0.0
+            ],
+            "orientation": {
+              "x": -0.7071067811865476,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 0.7071067811865476
+            }
+          },
+          {
+            "id": "sidewall_out",
+            "primitive": "cylinder",
+            "operation": "add",
+            "dimensions": [
+              {
+                "name": "radius",
+                "value": 0.042
+              },
+              {
+                "name": "length",
+                "value": 0.0024
+              }
+            ],
+            "volume": 1.330024665823775e-05,
+            "mass": 0.018886350254697603,
+            "center": [
+              0.0,
+              0.0212,
+              0.0
+            ],
+            "orientation": {
+              "x": -0.7071067811865476,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 0.7071067811865476
+            }
+          },
+          {
+            "id": "tire",
+            "primitive": "cylinder",
+            "operation": "add",
+            "dimensions": [
+              {
+                "name": "radius",
+                "value": 0.05
+              },
+              {
+                "name": "length",
+                "value": 0.04
+              }
+            ],
+            "volume": 0.00031415926535897936,
+            "mass": 0.4461061568097507,
+            "center": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "orientation": {
+              "x": -0.7071067811865476,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 0.7071067811865476
+            }
+          }
+        ],
+        "input_badges": [
+          "cite",
+          "default",
+          "declared"
+        ],
+        "assumptions": [
+          "Homogeneous rigid body: the material's single density applies to every added component; voids are empty.",
+          "Volumes and inertias are the exact closed forms of box, cylinder and sphere; fillets, chamfers and threads are not modelled.",
+          "Added components have disjoint interiors, voids have disjoint interiors, and each void lies inside one added component. This was tested with a separating-plane and a containment test on the primitives, not by a CAD boolean."
+        ]
+      }
+    },
+    "wheel-rr": {
+      "part_id": "wheel",
+      "volume": {
+        "badge": "sim",
+        "source": {
+          "ref": "kinetra_engine.parts.mass_properties (analytic primitives, parallel-axis composition)",
+          "locator": "part wheel, material pom-delrin-150",
+          "url": null,
+          "license": null,
+          "declared_by": null,
+          "declared_at": null
+        },
+        "value": 0.0003715222339394061,
+        "unit": "m^3"
+      },
+      "mass": {
+        "badge": "sim",
+        "source": {
+          "ref": "kinetra_engine.parts.mass_properties (analytic primitives, parallel-axis composition)",
+          "locator": "part wheel, material pom-delrin-150",
+          "url": null,
+          "license": null,
+          "declared_by": null,
+          "declared_at": null
+        },
+        "value": 0.5275615721939566,
+        "unit": "kg"
+      },
+      "center_of_mass": {
+        "badge": "sim",
+        "source": {
+          "ref": "kinetra_engine.parts.mass_properties (analytic primitives, parallel-axis composition)",
+          "locator": "part wheel, material pom-delrin-150",
+          "url": null,
+          "license": null,
+          "declared_by": null,
+          "declared_at": null
+        },
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "unit": "m"
+      },
+      "inertia": {
+        "badge": "sim",
+        "source": {
+          "ref": "kinetra_engine.parts.mass_properties (analytic primitives, parallel-axis composition)",
+          "locator": "part wheel, material pom-delrin-150",
+          "url": null,
+          "license": null,
+          "declared_by": null,
+          "declared_at": null
+        },
+        "ixx": 0.00040992420071575515,
+        "iyy": 0.0006100161511662408,
+        "izz": 0.00040992420071575526,
+        "ixy": 0.0,
+        "ixz": 0.0,
+        "iyz": -5.449470416364124e-20,
+        "unit": "kg*m^2"
+      },
+      "derivation": {
+        "method": "analytic-primitives",
+        "kernel_version": null,
+        "tolerance": null,
+        "shape": {
+          "badge": "default",
+          "source": {
+            "ref": "B-03a: drawn by Kinetra as a game-scale wheel, axle along part y. The tire (full diameter, the one element that touches flat ground) has on each side a sidewall (0.84 of the diameter, 0.06 of the tread width thick), a rim (0.64, 0.10) and a hub boss (0.2, 0.20); the proportions are Kinetra's choice, not a datasheet or a standard wheel. Solid discs: no spokes, no hollow rim, no tread pattern, no tire deformation",
+            "locator": null,
+            "url": null,
+            "license": null,
+            "declared_by": null,
+            "declared_at": null
+          }
+        },
+        "material_id": "pom-delrin-150",
+        "density": {
+          "badge": "cite",
+          "source": {
+            "ref": "DuPont Delrin 150 NC010 Product Information sheet (c) 2006, as distributed by Boedeker Plastics (cdn.thomasnet.com); accessed 2026-11-11. Density 1420 kg/m3 (1.42 g/cm3), ISO 1183. Chosen 1420 kg/m^3; DuPont's 2018 and 2020 revisions of the sheet (third-party copies) print the same.",
+            "locator": "Other properties, Density (page 3)",
+            "url": "https://cdn.thomasnet.com/ccp/00072207/74788.pdf",
+            "license": null,
+            "declared_by": null,
+            "declared_at": null
+          },
+          "value": 1420.0,
+          "unit": "kg/m^3"
+        },
+        "parameters": [
+          {
+            "name": "diameter",
+            "value": {
+              "badge": "declared",
+              "source": {
+                "ref": "Kinetra schema example: illustrative value, not a measured part",
+                "locator": null,
+                "url": null,
+                "license": null,
+                "declared_by": "kinetra-docs",
+                "declared_at": "2026-11-11T00:00:00Z"
+              },
+              "value": 0.1,
+              "unit": "m"
+            }
+          },
+          {
+            "name": "width",
+            "value": {
+              "badge": "default",
+              "source": {
+                "ref": "B-03a: tread width (the contact width along the axle), chosen by Kinetra for game-scale cars; not a datasheet value and not a standard tire size; the sidewalls, rims and hub bosses are added beside it and are not part of this width",
+                "locator": null,
+                "url": null,
+                "license": null,
+                "declared_by": null,
+                "declared_at": null
+              },
+              "value": 0.04,
+              "unit": "m"
+            }
+          }
+        ],
+        "components": [
+          {
+            "id": "hub_in",
+            "primitive": "cylinder",
+            "operation": "add",
+            "dimensions": [
+              {
+                "name": "radius",
+                "value": 0.010000000000000002
+              },
+              {
+                "name": "length",
+                "value": 0.008
+              }
+            ],
+            "volume": 2.513274122871836e-06,
+            "mass": 0.003568849254478007,
+            "center": [
+              0.0,
+              -0.0304,
+              0.0
+            ],
+            "orientation": {
+              "x": -0.7071067811865476,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 0.7071067811865476
+            }
+          },
+          {
+            "id": "hub_out",
+            "primitive": "cylinder",
+            "operation": "add",
+            "dimensions": [
+              {
+                "name": "radius",
+                "value": 0.010000000000000002
+              },
+              {
+                "name": "length",
+                "value": 0.008
+              }
+            ],
+            "volume": 2.513274122871836e-06,
+            "mass": 0.003568849254478007,
+            "center": [
+              0.0,
+              0.0304,
+              0.0
+            ],
+            "orientation": {
+              "x": -0.7071067811865476,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 0.7071067811865476
+            }
+          },
+          {
+            "id": "rim_in",
+            "primitive": "cylinder",
+            "operation": "add",
+            "dimensions": [
+              {
+                "name": "radius",
+                "value": 0.032
+              },
+              {
+                "name": "length",
+                "value": 0.004
+              }
+            ],
+            "volume": 1.2867963509103793e-05,
+            "mass": 0.018272508182927385,
+            "center": [
+              0.0,
+              -0.0244,
+              0.0
+            ],
+            "orientation": {
+              "x": -0.7071067811865476,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 0.7071067811865476
+            }
+          },
+          {
+            "id": "rim_out",
+            "primitive": "cylinder",
+            "operation": "add",
+            "dimensions": [
+              {
+                "name": "radius",
+                "value": 0.032
+              },
+              {
+                "name": "length",
+                "value": 0.004
+              }
+            ],
+            "volume": 1.2867963509103793e-05,
+            "mass": 0.018272508182927385,
+            "center": [
+              0.0,
+              0.0244,
+              0.0
+            ],
+            "orientation": {
+              "x": -0.7071067811865476,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 0.7071067811865476
+            }
+          },
+          {
+            "id": "sidewall_in",
+            "primitive": "cylinder",
+            "operation": "add",
+            "dimensions": [
+              {
+                "name": "radius",
+                "value": 0.042
+              },
+              {
+                "name": "length",
+                "value": 0.0024
+              }
+            ],
+            "volume": 1.330024665823775e-05,
+            "mass": 0.018886350254697603,
+            "center": [
+              0.0,
+              -0.0212,
+              0.0
+            ],
+            "orientation": {
+              "x": -0.7071067811865476,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 0.7071067811865476
+            }
+          },
+          {
+            "id": "sidewall_out",
+            "primitive": "cylinder",
+            "operation": "add",
+            "dimensions": [
+              {
+                "name": "radius",
+                "value": 0.042
+              },
+              {
+                "name": "length",
+                "value": 0.0024
+              }
+            ],
+            "volume": 1.330024665823775e-05,
+            "mass": 0.018886350254697603,
+            "center": [
+              0.0,
+              0.0212,
+              0.0
+            ],
+            "orientation": {
+              "x": -0.7071067811865476,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 0.7071067811865476
+            }
+          },
+          {
+            "id": "tire",
+            "primitive": "cylinder",
+            "operation": "add",
+            "dimensions": [
+              {
+                "name": "radius",
+                "value": 0.05
+              },
+              {
+                "name": "length",
+                "value": 0.04
+              }
+            ],
+            "volume": 0.00031415926535897936,
+            "mass": 0.4461061568097507,
+            "center": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "orientation": {
+              "x": -0.7071067811865476,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 0.7071067811865476
+            }
+          }
+        ],
+        "input_badges": [
+          "cite",
+          "default",
+          "declared"
+        ],
+        "assumptions": [
+          "Homogeneous rigid body: the material's single density applies to every added component; voids are empty.",
+          "Volumes and inertias are the exact closed forms of box, cylinder and sphere; fillets, chamfers and threads are not modelled.",
+          "Added components have disjoint interiors, voids have disjoint interiors, and each void lies inside one added component. This was tested with a separating-plane and a containment test on the primitives, not by a CAD boolean."
+        ]
+      }
+    }
+  },
+  "at_0": {
+    "time": 0.0,
+    "basis": "schedule",
+    "thrusters": [
+      {
+        "actuator": "thrust-1",
+        "instance": "rocket-1",
+        "command": 1.0,
+        "thrust": 0.0,
+        "point": [
+          -0.30000000000000004,
+          0.0,
+          0.05
+        ],
+        "direction": [
+          1.0000000000000002,
+          0.0,
+          2.220446049250313e-16
+        ],
+        "badge": "declared",
+        "badge_ko": "\uc0ac\uc6a9\uc790 \uc120\uc5b8",
+        "tank_empty": false
+      }
+    ],
+    "mass": 3.666769293437186,
+    "center_of_mass": [
+      -0.0033628380131276924,
+      0.0,
+      0.05
+    ],
+    "propellant": {},
+    "force": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "torque": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "center": null,
+    "direction": null,
+    "moment_arm": null,
+    "axial_torque": null,
+    "input_badges": [
+      "declared"
+    ],
+    "basis_note": "\uae30\uc900: \uc81c\uc5b4 \uc2a4\ucf00\uc904 t = 0 s\uc5d0 \ucf1c\uc9c4 \ucd94\ub825\uae30\ub9cc",
+    "propellant_note": "\ucd94\uc9c4\uc81c: \uc2dc\uc791 \ucc44\uc6c0\uc5d0\uc11c t\uae4c\uc9c0 \uc2a4\ucf00\uc904\ub300\ub85c \uc18c\ubaa8\ud55c \uc591(X-01c \ubc29\uc2dd: \ud0f1\ud06c \uc548\ucabd\uc5d0 \uace0\ub974\uac8c \ud37c\uc9d0)",
+    "grade": "L0",
+    "grade_label": "\ud574\uc11d \uacc4\uc0b0",
+    "assumptions": [
+      "\uac00\uc815: \ubaa8\ub4e0 \uacb0\ud569\uc740 \uc800\uc7a5\ub41c \uc790\uc138(\uc88c\ud45c 0)\uc5d0 \uace0\uc815\ub418\uace0 \ucd94\ub825 \ubc29\ud5a5\uacfc \uc791\uc6a9\uc810\ub3c4 \uadf8 \uc790\uc138\uc758 \uac12\uc774\ub2e4",
+      "\uac00\uc815: \ucd94\uc9c4\uc81c\ub294 \ud0f1\ud06c \uc548\ucabd\uc5d0 \uace0\ub974\uac8c \ud37c\uc838 \uc788\uace0 \ud0f1\ud06c \uc548\uc5d0\uc11c \uc6c0\uc9c1\uc774\uc9c0 \uc54a\ub294\ub2e4(X-01c)",
+      "\uac00\uc815: \ucd94\ub825\uc740 \ud0f1\ud06c \uc555\ub825\uacfc \uc8fc\ubcc0 \uc555\ub825\uc5d0 \ub530\ub77c \uc904\uc9c0 \uc54a\ub294\ub2e4(B-03c)",
+      "\uac00\uc815: \ucd94\ub825\ub9cc \ub354\ud55c\ub2e4. \uc911\ub825, \uc811\ucd09, \ubaa8\ud130 \ud1a0\ud06c, \ud56d\ub825\uc740 \ub4e4\uc5b4 \uc788\uc9c0 \uc54a\ub2e4"
+    ]
+  },
+  "at_0_025": {
+    "time": 0.025,
+    "basis": "schedule",
+    "thrusters": [
+      {
+        "actuator": "thrust-1",
+        "instance": "rocket-1",
+        "command": 1.0,
+        "thrust": 2.5,
+        "point": [
+          -0.30000000000000004,
+          0.0,
+          0.05
+        ],
+        "direction": [
+          1.0000000000000002,
+          0.0,
+          2.220446049250313e-16
+        ],
+        "badge": "declared",
+        "badge_ko": "\uc0ac\uc6a9\uc790 \uc120\uc5b8",
+        "tank_empty": false
+      }
+    ],
+    "mass": 3.666769293437186,
+    "center_of_mass": [
+      -0.0033628380131276924,
+      0.0,
+      0.05
+    ],
+    "propellant": {},
+    "force": [
+      2.5000000000000004,
+      0.0,
+      5.551115123125783e-16
+    ],
+    "torque": [
+      0.0,
+      1.6466670359864397e-16,
+      0.0
+    ],
+    "center": [
+      -0.0033628380131276924,
+      0.0,
+      0.050000000000000065
+    ],
+    "direction": [
+      1.0,
+      0.0,
+      2.2204460492503126e-16
+    ],
+    "moment_arm": 6.245004513516506e-17,
+    "axial_torque": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "input_badges": [
+      "declared"
+    ],
+    "basis_note": "\uae30\uc900: \uc81c\uc5b4 \uc2a4\ucf00\uc904 t = 0.025 s\uc5d0 \ucf1c\uc9c4 \ucd94\ub825\uae30\ub9cc",
+    "propellant_note": "\ucd94\uc9c4\uc81c: \uc2dc\uc791 \ucc44\uc6c0\uc5d0\uc11c t\uae4c\uc9c0 \uc2a4\ucf00\uc904\ub300\ub85c \uc18c\ubaa8\ud55c \uc591(X-01c \ubc29\uc2dd: \ud0f1\ud06c \uc548\ucabd\uc5d0 \uace0\ub974\uac8c \ud37c\uc9d0)",
+    "grade": "L0",
+    "grade_label": "\ud574\uc11d \uacc4\uc0b0",
+    "assumptions": [
+      "\uac00\uc815: \ubaa8\ub4e0 \uacb0\ud569\uc740 \uc800\uc7a5\ub41c \uc790\uc138(\uc88c\ud45c 0)\uc5d0 \uace0\uc815\ub418\uace0 \ucd94\ub825 \ubc29\ud5a5\uacfc \uc791\uc6a9\uc810\ub3c4 \uadf8 \uc790\uc138\uc758 \uac12\uc774\ub2e4",
+      "\uac00\uc815: \ucd94\uc9c4\uc81c\ub294 \ud0f1\ud06c \uc548\ucabd\uc5d0 \uace0\ub974\uac8c \ud37c\uc838 \uc788\uace0 \ud0f1\ud06c \uc548\uc5d0\uc11c \uc6c0\uc9c1\uc774\uc9c0 \uc54a\ub294\ub2e4(X-01c)",
+      "\uac00\uc815: \ucd94\ub825\uc740 \ud0f1\ud06c \uc555\ub825\uacfc \uc8fc\ubcc0 \uc555\ub825\uc5d0 \ub530\ub77c \uc904\uc9c0 \uc54a\ub294\ub2e4(B-03c)",
+      "\uac00\uc815: \ucd94\ub825\ub9cc \ub354\ud55c\ub2e4. \uc911\ub825, \uc811\ucd09, \ubaa8\ud130 \ud1a0\ud06c, \ud56d\ub825\uc740 \ub4e4\uc5b4 \uc788\uc9c0 \uc54a\ub2e4"
+    ]
+  },
+  "at_0_5": {
+    "time": 0.5,
+    "basis": "schedule",
+    "thrusters": [
+      {
+        "actuator": "thrust-1",
+        "instance": "rocket-1",
+        "command": 1.0,
+        "thrust": 5.0,
+        "point": [
+          -0.30000000000000004,
+          0.0,
+          0.05
+        ],
+        "direction": [
+          1.0000000000000002,
+          0.0,
+          2.220446049250313e-16
+        ],
+        "badge": "declared",
+        "badge_ko": "\uc0ac\uc6a9\uc790 \uc120\uc5b8",
+        "tank_empty": false
+      }
+    ],
+    "mass": 3.666769293437186,
+    "center_of_mass": [
+      -0.0033628380131276924,
+      0.0,
+      0.05
+    ],
+    "propellant": {},
+    "force": [
+      5.000000000000001,
+      0.0,
+      1.1102230246251565e-15
+    ],
+    "torque": [
+      0.0,
+      3.2933340719728794e-16,
+      0.0
+    ],
+    "center": [
+      -0.0033628380131276924,
+      0.0,
+      0.050000000000000065
+    ],
+    "direction": [
+      1.0,
+      0.0,
+      2.2204460492503126e-16
+    ],
+    "moment_arm": 6.245004513516506e-17,
+    "axial_torque": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "input_badges": [
+      "declared"
+    ],
+    "basis_note": "\uae30\uc900: \uc81c\uc5b4 \uc2a4\ucf00\uc904 t = 0.5 s\uc5d0 \ucf1c\uc9c4 \ucd94\ub825\uae30\ub9cc",
+    "propellant_note": "\ucd94\uc9c4\uc81c: \uc2dc\uc791 \ucc44\uc6c0\uc5d0\uc11c t\uae4c\uc9c0 \uc2a4\ucf00\uc904\ub300\ub85c \uc18c\ubaa8\ud55c \uc591(X-01c \ubc29\uc2dd: \ud0f1\ud06c \uc548\ucabd\uc5d0 \uace0\ub974\uac8c \ud37c\uc9d0)",
+    "grade": "L0",
+    "grade_label": "\ud574\uc11d \uacc4\uc0b0",
+    "assumptions": [
+      "\uac00\uc815: \ubaa8\ub4e0 \uacb0\ud569\uc740 \uc800\uc7a5\ub41c \uc790\uc138(\uc88c\ud45c 0)\uc5d0 \uace0\uc815\ub418\uace0 \ucd94\ub825 \ubc29\ud5a5\uacfc \uc791\uc6a9\uc810\ub3c4 \uadf8 \uc790\uc138\uc758 \uac12\uc774\ub2e4",
+      "\uac00\uc815: \ucd94\uc9c4\uc81c\ub294 \ud0f1\ud06c \uc548\ucabd\uc5d0 \uace0\ub974\uac8c \ud37c\uc838 \uc788\uace0 \ud0f1\ud06c \uc548\uc5d0\uc11c \uc6c0\uc9c1\uc774\uc9c0 \uc54a\ub294\ub2e4(X-01c)",
+      "\uac00\uc815: \ucd94\ub825\uc740 \ud0f1\ud06c \uc555\ub825\uacfc \uc8fc\ubcc0 \uc555\ub825\uc5d0 \ub530\ub77c \uc904\uc9c0 \uc54a\ub294\ub2e4(B-03c)",
+      "\uac00\uc815: \ucd94\ub825\ub9cc \ub354\ud55c\ub2e4. \uc911\ub825, \uc811\ucd09, \ubaa8\ud130 \ud1a0\ud06c, \ud56d\ub825\uc740 \ub4e4\uc5b4 \uc788\uc9c0 \uc54a\ub2e4"
+    ]
+  },
+  "at_2_0": {
+    "time": 2.0,
+    "basis": "schedule",
+    "thrusters": [],
+    "mass": 3.666769293437186,
+    "center_of_mass": [
+      -0.0033628380131276924,
+      0.0,
+      0.05
+    ],
+    "propellant": {},
+    "force": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "torque": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "center": null,
+    "direction": null,
+    "moment_arm": null,
+    "axial_torque": null,
+    "input_badges": [],
+    "basis_note": "\uae30\uc900: \uc81c\uc5b4 \uc2a4\ucf00\uc904 t = 2 s\uc5d0 \ucf1c\uc9c4 \ucd94\ub825\uae30\ub9cc",
+    "propellant_note": "\ucd94\uc9c4\uc81c: \uc2dc\uc791 \ucc44\uc6c0\uc5d0\uc11c t\uae4c\uc9c0 \uc2a4\ucf00\uc904\ub300\ub85c \uc18c\ubaa8\ud55c \uc591(X-01c \ubc29\uc2dd: \ud0f1\ud06c \uc548\ucabd\uc5d0 \uace0\ub974\uac8c \ud37c\uc9d0)",
+    "grade": "L0",
+    "grade_label": "\ud574\uc11d \uacc4\uc0b0",
+    "assumptions": [
+      "\uac00\uc815: \ubaa8\ub4e0 \uacb0\ud569\uc740 \uc800\uc7a5\ub41c \uc790\uc138(\uc88c\ud45c 0)\uc5d0 \uace0\uc815\ub418\uace0 \ucd94\ub825 \ubc29\ud5a5\uacfc \uc791\uc6a9\uc810\ub3c4 \uadf8 \uc790\uc138\uc758 \uac12\uc774\ub2e4",
+      "\uac00\uc815: \ucd94\uc9c4\uc81c\ub294 \ud0f1\ud06c \uc548\ucabd\uc5d0 \uace0\ub974\uac8c \ud37c\uc838 \uc788\uace0 \ud0f1\ud06c \uc548\uc5d0\uc11c \uc6c0\uc9c1\uc774\uc9c0 \uc54a\ub294\ub2e4(X-01c)",
+      "\uac00\uc815: \ucd94\ub825\uc740 \ud0f1\ud06c \uc555\ub825\uacfc \uc8fc\ubcc0 \uc555\ub825\uc5d0 \ub530\ub77c \uc904\uc9c0 \uc54a\ub294\ub2e4(B-03c)",
+      "\uac00\uc815: \ucd94\ub825\ub9cc \ub354\ud55c\ub2e4. \uc911\ub825, \uc811\ucd09, \ubaa8\ud130 \ud1a0\ud06c, \ud56d\ub825\uc740 \ub4e4\uc5b4 \uc788\uc9c0 \uc54a\ub2e4"
+    ]
+  },
+  "unscheduled": {
+    "time": null,
+    "basis": "max_thrust",
+    "thrusters": [
+      {
+        "actuator": "thrust-1",
+        "instance": "rocket-1",
+        "command": 1.0,
+        "thrust": 5.0,
+        "point": [
+          -0.30000000000000004,
+          0.0,
+          0.05
+        ],
+        "direction": [
+          1.0000000000000002,
+          0.0,
+          2.220446049250313e-16
+        ],
+        "badge": "declared",
+        "badge_ko": "\uc0ac\uc6a9\uc790 \uc120\uc5b8",
+        "tank_empty": false
+      }
+    ],
+    "mass": 3.666769293437186,
+    "center_of_mass": [
+      -0.0033628380131276924,
+      0.0,
+      0.05
+    ],
+    "propellant": {},
+    "force": [
+      5.000000000000001,
+      0.0,
+      1.1102230246251565e-15
+    ],
+    "torque": [
+      0.0,
+      3.2933340719728794e-16,
+      0.0
+    ],
+    "center": [
+      -0.0033628380131276924,
+      0.0,
+      0.050000000000000065
+    ],
+    "direction": [
+      1.0,
+      0.0,
+      2.2204460492503126e-16
+    ],
+    "moment_arm": 6.245004513516506e-17,
+    "axial_torque": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "input_badges": [
+      "declared"
+    ],
+    "basis_note": "\uc2a4\ucf00\uc904 \uc5c6\uc74c: \ubaa8\ub4e0 \ucd94\ub825\uae30 \ucd5c\ub300 \ucd94\ub825 \uae30\uc900",
+    "propellant_note": "\ucd94\uc9c4\uc81c \uac00\ub4dd \uae30\uc900: \ud0f1\ud06c\ub9c8\ub2e4 \uc124\uacc4\uc758 \uc2dc\uc791 \ucc44\uc6c0\ub7c9, \uc18c\ubaa8 \ubc18\uc601 \uc5c6\uc74c",
+    "grade": "L0",
+    "grade_label": "\ud574\uc11d \uacc4\uc0b0",
+    "assumptions": [
+      "\uac00\uc815: \ubaa8\ub4e0 \uacb0\ud569\uc740 \uc800\uc7a5\ub41c \uc790\uc138(\uc88c\ud45c 0)\uc5d0 \uace0\uc815\ub418\uace0 \ucd94\ub825 \ubc29\ud5a5\uacfc \uc791\uc6a9\uc810\ub3c4 \uadf8 \uc790\uc138\uc758 \uac12\uc774\ub2e4",
+      "\uac00\uc815: \ucd94\uc9c4\uc81c\ub294 \ud0f1\ud06c \uc548\ucabd\uc5d0 \uace0\ub974\uac8c \ud37c\uc838 \uc788\uace0 \ud0f1\ud06c \uc548\uc5d0\uc11c \uc6c0\uc9c1\uc774\uc9c0 \uc54a\ub294\ub2e4(X-01c)",
+      "\uac00\uc815: \ucd94\ub825\uc740 \ud0f1\ud06c \uc555\ub825\uacfc \uc8fc\ubcc0 \uc555\ub825\uc5d0 \ub530\ub77c \uc904\uc9c0 \uc54a\ub294\ub2e4(B-03c)",
+      "\uac00\uc815: \ucd94\ub825\ub9cc \ub354\ud55c\ub2e4. \uc911\ub825, \uc811\ucd09, \ubaa8\ud130 \ud1a0\ud06c, \ud56d\ub825\uc740 \ub4e4\uc5b4 \uc788\uc9c0 \uc54a\ub2e4"
+    ]
+  },
+  "offset_y_0_08_at_0_5": {
+    "time": 0.5,
+    "basis": "schedule",
+    "thrusters": [
+      {
+        "actuator": "thrust-1",
+        "instance": "rocket-1",
+        "command": 1.0,
+        "thrust": 5.0,
+        "point": [
+          -0.30000000000000004,
+          0.08,
+          0.05
+        ],
+        "direction": [
+          1.0000000000000002,
+          0.0,
+          2.220446049250313e-16
+        ],
+        "badge": "declared",
+        "badge_ko": "\uc0ac\uc6a9\uc790 \uc120\uc5b8",
+        "tank_empty": false
+      }
+    ],
+    "mass": 3.666769293437186,
+    "center_of_mass": [
+      -0.0033628380131276924,
+      0.0010761081642008616,
+      0.05
+    ],
+    "propellant": {},
+    "force": [
+      5.000000000000001,
+      0.0,
+      1.1102230246251565e-15
+    ],
+    "torque": [
+      8.762312190912961e-17,
+      3.2933340719728794e-16,
+      -0.39461945917899577
+    ],
+    "center": [
+      -0.0033628380131276924,
+      0.08,
+      0.050000000000000065
+    ],
+    "direction": [
+      1.0,
+      0.0,
+      2.2204460492503126e-16
+    ],
+    "moment_arm": 0.07892389183579913,
+    "axial_torque": [
+      -9.860761315262644e-33,
+      -0.0,
+      -2.1895288505075256e-48
+    ],
+    "input_badges": [
+      "declared"
+    ],
+    "basis_note": "\uae30\uc900: \uc81c\uc5b4 \uc2a4\ucf00\uc904 t = 0.5 s\uc5d0 \ucf1c\uc9c4 \ucd94\ub825\uae30\ub9cc",
+    "propellant_note": "\ucd94\uc9c4\uc81c: \uc2dc\uc791 \ucc44\uc6c0\uc5d0\uc11c t\uae4c\uc9c0 \uc2a4\ucf00\uc904\ub300\ub85c \uc18c\ubaa8\ud55c \uc591(X-01c \ubc29\uc2dd: \ud0f1\ud06c \uc548\ucabd\uc5d0 \uace0\ub974\uac8c \ud37c\uc9d0)",
+    "grade": "L0",
+    "grade_label": "\ud574\uc11d \uacc4\uc0b0",
+    "assumptions": [
+      "\uac00\uc815: \ubaa8\ub4e0 \uacb0\ud569\uc740 \uc800\uc7a5\ub41c \uc790\uc138(\uc88c\ud45c 0)\uc5d0 \uace0\uc815\ub418\uace0 \ucd94\ub825 \ubc29\ud5a5\uacfc \uc791\uc6a9\uc810\ub3c4 \uadf8 \uc790\uc138\uc758 \uac12\uc774\ub2e4",
+      "\uac00\uc815: \ucd94\uc9c4\uc81c\ub294 \ud0f1\ud06c \uc548\ucabd\uc5d0 \uace0\ub974\uac8c \ud37c\uc838 \uc788\uace0 \ud0f1\ud06c \uc548\uc5d0\uc11c \uc6c0\uc9c1\uc774\uc9c0 \uc54a\ub294\ub2e4(X-01c)",
+      "\uac00\uc815: \ucd94\ub825\uc740 \ud0f1\ud06c \uc555\ub825\uacfc \uc8fc\ubcc0 \uc555\ub825\uc5d0 \ub530\ub77c \uc904\uc9c0 \uc54a\ub294\ub2e4(B-03c)",
+      "\uac00\uc815: \ucd94\ub825\ub9cc \ub354\ud55c\ub2e4. \uc911\ub825, \uc811\ucd09, \ubaa8\ud130 \ud1a0\ud06c, \ud56d\ub825\uc740 \ub4e4\uc5b4 \uc788\uc9c0 \uc54a\ub2e4"
+    ]
+  }
+}
