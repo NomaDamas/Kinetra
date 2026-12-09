@@ -1,0 +1,243 @@
+/* SC-14 Interactive Hardware Tab styles (HW-06b, issue #361).
+   Every colour, spacing, radius, font, and motion value comes strictly from @kinetra/ui/tokens.css.
+   Zero raw hex or rgb/rgba colour literals. Colour never signals success/failure (design-system 5.2). */
+
+.kin-hw-tab {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kin-space-300);
+  padding: var(--kin-space-400);
+  background: var(--kin-color-bg-app);
+  color: var(--kin-color-text-primary);
+  font: var(--kin-type-body);
+  border: 1px solid var(--kin-color-border-subtle);
+  border-radius: var(--kin-radius-lg);
+}
+
+.kin-hw-tab--compact {
+  padding: var(--kin-space-300);
+  gap: var(--kin-space-200);
+}
+
+.kin-hw-tab__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--kin-space-200);
+}
+
+.kin-hw-tab__title-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--kin-space-200);
+}
+
+.kin-hw-tab__title {
+  margin: 0;
+  font: var(--kin-type-heading);
+  color: var(--kin-color-text-primary);
+}
+
+/* Sub-view navigation bar */
+.kin-hw-tab__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--kin-space-100);
+  padding: var(--kin-space-100);
+  background: var(--kin-color-bg-panel);
+  border: 1px solid var(--kin-color-border-subtle);
+  border-radius: var(--kin-radius-md);
+}
+
+.kin-hw-tab__nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--kin-space-100);
+  min-height: var(--kin-size-control-md);
+  padding: 0 var(--kin-space-300);
+  border: 1px solid transparent;
+  border-radius: var(--kin-radius-sm);
+  background: transparent;
+  color: var(--kin-color-text-secondary);
+  font: var(--kin-type-label);
+  cursor: pointer;
+  transition: background var(--kin-motion-duration-fast) var(--kin-motion-ease-standard);
+}
+
+.kin-hw-tab__nav-btn:hover {
+  background: var(--kin-color-bg-hover);
+  color: var(--kin-color-text-primary);
+}
+
+.kin-hw-tab__nav-btn[aria-selected="true"] {
+  background: var(--kin-color-bg-selected);
+  border-color: var(--kin-color-border-strong);
+  color: var(--kin-color-text-primary);
+}
+
+.kin-hw-tab__nav-count {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 var(--kin-space-100);
+  min-height: var(--kin-size-badge);
+  border-radius: var(--kin-radius-pill);
+  border: 1px solid var(--kin-color-border-default);
+  background: var(--kin-color-bg-raised);
+  color: var(--kin-color-text-secondary);
+  font: var(--kin-type-caption);
+  font-family: var(--kin-font-mono);
+}
+
+.kin-hw-tab__nav-count--warn {
+  border-style: dashed;
+  border-color: var(--kin-color-status-warning);
+  color: var(--kin-color-text-primary);
+}
+
+.kin-hw-tab__nav-count--lock {
+  border-color: var(--kin-color-status-danger);
+  color: var(--kin-color-text-primary);
+}
+
+/* Sub-view surface */
+.kin-hw-tab__panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kin-space-300);
+}
+
+.kin-hw-tab__card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kin-space-300);
+  padding: var(--kin-space-400);
+  background: var(--kin-color-bg-panel);
+  border: 1px solid var(--kin-color-border-subtle);
+  border-radius: var(--kin-radius-lg);
+}
+
+/* Filter chip bar */
+.kin-hw-tab__filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--kin-space-200);
+}
+
+.kin-hw-tab__filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--kin-space-100);
+}
+
+.kin-hw-tab__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--kin-space-100);
+  min-height: var(--kin-size-control-sm);
+  padding: 0 var(--kin-space-200);
+  border-radius: var(--kin-radius-pill);
+  border: 1px solid var(--kin-color-border-default);
+  background: var(--kin-color-bg-card);
+  color: var(--kin-color-text-secondary);
+  font: var(--kin-type-caption);
+  cursor: pointer;
+}
+
+.kin-hw-tab__chip:hover {
+  background: var(--kin-color-bg-hover);
+  color: var(--kin-color-text-primary);
+}
+
+.kin-hw-tab__chip[aria-pressed="true"] {
+  background: var(--kin-color-bg-selected);
+  border-color: var(--kin-color-border-strong);
+  color: var(--kin-color-text-primary);
+}
+
+/* Export targets grid */
+.kin-hw-tab__export-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--kin-space-300);
+}
+
+.kin-hw-tab__export-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--kin-space-200);
+  padding: var(--kin-space-300);
+  background: var(--kin-color-bg-card);
+  border: 1px solid var(--kin-color-border-default);
+  border-radius: var(--kin-radius-md);
+}
+
+.kin-hw-tab__export-card-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kin-space-100);
+}
+
+.kin-hw-tab__export-title {
+  margin: 0;
+  font: var(--kin-type-label);
+  color: var(--kin-color-text-primary);
+}
+
+.kin-hw-tab__export-desc {
+  margin: 0;
+  font: var(--kin-type-body);
+  color: var(--kin-color-text-secondary);
+}
+
+.kin-hw-tab__field-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--kin-space-200);
+}
+
+.kin-hw-tab__label {
+  font: var(--kin-type-caption);
+  color: var(--kin-color-text-secondary);
+}
+
+.kin-hw-tab__select {
+  min-height: var(--kin-size-control-md);
+  padding: 0 var(--kin-space-200);
+  border: 1px solid var(--kin-color-border-default);
+  border-radius: var(--kin-radius-sm);
+  background: var(--kin-color-bg-field);
+  color: var(--kin-color-text-primary);
+  font: var(--kin-type-body);
+}
+
+.kin-hw-tab__actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--kin-space-200);
+}
+
+/* Candidate & mass-gap list cards */
+.kin-hw-tab__candidates {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--kin-space-200);
+}
+
+.kin-hw-tab__candidate-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kin-space-100);
+  padding: var(--kin-space-300);
+  background: var(--kin-color-bg-card);
+  border: 1px solid var(--kin-color-border-subtle);
+  border-radius: var(--kin-radius-md);
+}
