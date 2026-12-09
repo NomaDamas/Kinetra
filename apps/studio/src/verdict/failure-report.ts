@@ -1653,7 +1653,7 @@ function MarkerShapeGlyph({ shape }: { readonly shape: FailureMarkerShape }): Re
           viewBox: "0 0 14 14",
           fill: "none",
           stroke: "currentColor",
-          strokeWidth: 1.6,
+          strokeWidth: 1.5,
           strokeLinejoin: "round",
           "aria-hidden": true,
           "data-marker-glyph": "diamond",
