@@ -72,7 +72,7 @@
 - 저장 writer와 선로 snapshot은 선택 필드도 명시하므로 기존 미바인딩 행에 `binding: null`을 쓴다. `ProjectFile.four-wheel-car.json`과 실제 Hub 기반 conformance fixture를 이 출력에 맞춰 갱신했다. 기본값 생략 정규 해시와 고정 v1 파일 자체는 바꾸지 않는다.
 - 모델 라벨("근사: 균일 중력" 등)은 W-03b, W-06이 더한다.
 
-## 스키마와 TS 타입 (C-01d)
+## 스키마와 TS 타입 (C-01d, C-01e)
 
 모델이 단일 원본이다. `schemas/`는 거기서 생성한 것이라 손으로 고치지 않는다.
 
@@ -84,8 +84,9 @@ uv run python packages/core/scripts/export_schemas.py --check  # 쓰지 않고 �
 - 무엇을 내보내는가는 어디에도 적혀 있지 않다. 스크립트는 `kinetra_core.__all__`의 pydantic 모델, enum, 유니온 별칭(`Distribution`, `TerrainProp`)을 모두 가져온다. 뒤 잎이 `kinetra_core/__init__.py`에 모델을 내보내면 스크립트를 고치지 않아도 스키마와 타입이 생긴다. 상수, 함수, 예외는 스키마가 없어서 건너뛴다. 모델도 enum도 아닌 클래스를 내보내면 내보내기가 실패한다(클라이언트가 볼 수 있는 것이 타입 없이 남지 않게). 같은 이름의 서로 다른 스키마도 실패한다. 판별 유니온(`discriminator`)의 멤버가 태그(`kind`, `type`)를 `required`로 갖지 않거나(태그 필드에 기본값을 둔 경우) 단일 리터럴이 아니어도 실패한다. 태그 없는 문서가 스키마를 통과해 어느 멤버인지 정하지 못하는 일을 막는다.
 - `schemas/<Name>.schema.json`: 이름 하나마다 JSON Schema(draft 2020-12) 한 파일. `$defs`를 포함해 혼자 쓸 수 있다. 입력 검증 모드(코어가 받아들이는 JSON)이고 `const`/`exclusiveMinimum`/`pattern`으로 단위, 범위, ID 형식이 실린다.
 - `schemas/types.ts`: 모든 이름의 TypeScript `interface`/`type`(`packages/core/scripts/schema_to_ts.py`). 기본값이 있는 필드는 선택(`?`)이다. 코어가 빠진 것을 채워 주기 때문이다. 단위는 필드마다 리터럴 타입(`unit: "kg/m^3"`), 배지와 단위 어휘는 닫힌 유니온이다. 변환기가 모르는 스키마 키워드를 만나면 경로와 함께 실패한다(조용히 느슨한 타입을 내지 않는다).
+- `schemas/types.out.ts` (C-01e): 코어가 `model_dump(mode="json")`으로 내보내는 출력 모양의 TypeScript `interface`/`type`. `GenerateJsonSchema.field_is_required`를 덮어쓴 직렬화 모드(`OutputJsonSchema`)로 생성하므로 기본값이 있어도 항상 직렬화되는 필드(`spec.parts`, `world.terrain_props`, `schedule.entries`, `Derivation.method` 등)는 필수(`field: T`)다. 입력 모양 `types.ts`는 그대로 두고, 웹 읽기 코드와 `snapshot`은 `@kinetra/schemas/out`으로 가져온다.
 - 타입은 모양만 안다. 교차 검사(참조가 닫혀 있는가, 쿼터니언이 단위 길이인가, 자리표시 출처인가)는 코어의 검증기가 한다. 클라이언트는 타입으로 읽고 쓰되 판정은 코어에 맡긴다.
-- 웹: `schemas/`는 pnpm 워크스페이스 패키지 `@kinetra/schemas`(`types`는 `types.ts`, `@kinetra/schemas/<Name>.schema.json`으로 스키마도 가져온다)이고 `apps/studio`가 의존한다. `pnpm lint`가 `tsc`로 타입을, `pnpm test`가 `schemas/test/types.test.ts`를 돈다.
+- 웹: `schemas/`는 pnpm 워크스페이스 패키지 `@kinetra/schemas`(`types`는 `types.ts`, 출력 모양은 `@kinetra/schemas/out` → `types.out.ts`, `@kinetra/schemas/<Name>.schema.json`으로 스키마도 가져온다)이고 `apps/studio`가 의존한다. `pnpm lint`가 `tsc`로 타입을, `pnpm test`가 `schemas/test/types.test.ts`와 `schemas/test/types.out.test.ts`를 돈다.
 - `schemas/examples/<Name>.<설명>.json`은 대부분 손으로 쓴 예시다(두 컴파일 통합 프로젝트는 아래 전용 생성기가 갱신한다; `DesignSpec.four-wheel-car`, `Material.example`, `PartDef.block-with-hole`(형상 포함), `World.ramp-and-step`, `AssumptionTable.vehicle-mass`, `CommandBatch.move-and-select-planet`, 실행 스트림 `RunStarted.four-wheel-car`, `Frame.contact-and-condition`, `Frame.break`, `RunEnded.completed`: C-05b). `packages/core/tests/test_schema_export.py`가 예시마다 JSON Schema(`jsonschema`)와 모델 둘 다 통과하는지 보고, 잘못된 입력(출처 없음, 모르는 배지, 틀린 단위, 범위 밖, 배열 쿼터니언, 모르는 필드)을 둘 다 거부하는지 본다. 예시 고유의 수치는 실부품 데이터가 아니라 대부분 `사용자 선언`이고 일부는 `기본값`(`Material.example`과 4륜차 예시의 재료 마찰)과 `추정`(가정표의 퍼짐)이다. 두 컴파일 통합 프로젝트에 포함된 실부품 수치는 아래와 같이 라이브러리 출처를 그대로 둔 `인용` 값이다.
 - 새 모델을 더한 PR은 `export_schemas.py`를 돌려 `schemas/`를 같이 커밋한다. 안 하면 CI의 `--check`와 `test_committed_schemas_match_the_models`가 실패한다.
 

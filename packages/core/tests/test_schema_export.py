@@ -128,7 +128,7 @@ def test_models_enums_and_union_aliases_are_discovered_from_all():
     mod = fake_package(Wheel=Wheel, Skid=Skid, Colour=Colour, Runner=Runner, LIMIT=3, helper=lambda: None)
     rendered = ex.render(mod)
     assert sorted(rendered) == [
-        "Colour.schema.json", "Runner.schema.json", "Skid.schema.json", "Wheel.schema.json", "types.ts",
+        "Colour.schema.json", "Runner.schema.json", "Skid.schema.json", "Wheel.schema.json", "types.out.ts", "types.ts",
     ]
     t = rendered["types.ts"]
     assert 'export type Colour = "red" | "blue";' in t

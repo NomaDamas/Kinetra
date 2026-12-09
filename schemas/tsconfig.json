@@ -15,5 +15,5 @@
     "skipLibCheck": false,
     "types": ["node"]
   },
-  "include": ["types.ts", "test"]
+  "include": ["types.ts", "types.out.ts", "test"]
 }

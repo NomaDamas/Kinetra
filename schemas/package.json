@@ -2,11 +2,13 @@
   "name": "@kinetra/schemas",
   "private": true,
   "version": "0.0.0",
-  "description": "Project JSON Schema and TypeScript types generated from kinetra_core by packages/core/scripts/export_schemas.py (C-01d)",
+  "description": "Project JSON Schema and TypeScript types generated from kinetra_core by packages/core/scripts/export_schemas.py (C-01d, C-01e)",
   "type": "module",
   "types": "./types.ts",
   "exports": {
     ".": "./types.ts",
+    "./out": "./types.out.ts",
+    "./types.out.ts": "./types.out.ts",
     "./*.schema.json": "./*.schema.json"
   },
   "scripts": {
