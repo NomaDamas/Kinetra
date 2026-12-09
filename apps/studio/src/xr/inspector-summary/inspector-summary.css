@@ -1,0 +1,574 @@
+/* XR Spatial Inspector Summary & Evidence Badge (`XR-03b`, Issue #215).
+   Screen brief: `design/briefs/sc-11.md` (S1, S6, S7, S8, S9, S16; §0, §2.1, §4, §6).
+   - Strict token discipline: every colour comes from `@kinetra/ui/tokens.css` (zero raw hex/rgba
+     colour literals, zero new colour tokens, zero green/red verdict coding).
+   - Opaque `var(--kin-color-bg-panel)` surface so 3D scene does not bleed through (SC-11 §2.1).
+   - Info panel width 480px, minimum interactive hit target 48x48 px (`--kin-xr-hit-min: 48px`),
+     recommended 56px (`--kin-xr-hit-rec: 56px`), minimum gap >= 8px (`var(--kin-space-200)`).
+   - XR typography scale: title 24px, body/label 18px, caption 16px, mono 20px, p_success 40px.
+   - ValueBadge visual pill height 32px inside 48px interactive hit target.
+   - Zero `primary` buttons inside the info panel (SC-11 §0 #3).
+   - `prefers-reduced-motion: reduce`: opacity transitions only (SC-11 §6). */
+
+.kin-xr-inspector {
+  --kin-xr-info-width: 480px;
+  --kin-xr-hit-min: 48px;
+  --kin-xr-hit-rec: 56px;
+  --kin-xr-badge-pill-h: 32px;
+  --kin-xr-font-title: 600 24px/32px var(--kin-font-ui);
+  --kin-xr-font-body: 500 18px/24px var(--kin-font-ui);
+  --kin-xr-font-caption: 500 16px/22px var(--kin-font-ui);
+  --kin-xr-font-mono: 500 20px/26px var(--kin-font-mono);
+  --kin-xr-font-prob: 600 40px/48px var(--kin-font-mono);
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--kin-space-300);
+  width: var(--kin-xr-info-width);
+  max-width: 100%;
+  padding: var(--kin-space-400);
+  background: var(--kin-color-bg-panel);
+  border: 1px solid var(--kin-color-border-subtle);
+  border-radius: var(--kin-radius-lg);
+  color: var(--kin-color-text-primary);
+  font: var(--kin-xr-font-body);
+  font-variant-numeric: tabular-nums;
+  box-sizing: border-box;
+}
+
+.kin-xr-inspector * {
+  box-sizing: border-box;
+}
+
+/* Scale @kinetra/ui ValueBadge to SC-11 §2.1 XR dimensions (32px pill inside 48px hit target) */
+.kin-xr-inspector .kin-value-badge {
+  min-width: var(--kin-xr-hit-min);
+  min-height: var(--kin-xr-hit-min);
+  height: var(--kin-xr-hit-min);
+  font: var(--kin-xr-font-caption);
+}
+
+.kin-xr-inspector .kin-value-badge__pill {
+  height: var(--kin-xr-badge-pill-h);
+  padding: 0 var(--kin-space-300);
+  gap: var(--kin-space-200);
+}
+
+/* ---- Evidence Strip (SC-11 S1, S9) ---- */
+.kin-xr-inspector__evidence-block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kin-space-200);
+}
+
+.kin-xr-inspector__evidence-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--kin-space-200);
+  width: 100%;
+  min-width: var(--kin-xr-hit-min);
+  min-height: var(--kin-xr-hit-rec);
+  padding: var(--kin-space-200) var(--kin-space-300);
+  border: 1px solid currentColor;
+  border-radius: var(--kin-radius-md);
+  font: var(--kin-xr-font-body);
+  text-align: left;
+  cursor: pointer;
+  transition: opacity var(--kin-motion-duration-fast) var(--kin-motion-ease-standard);
+}
+
+.kin-xr-inspector__evidence-btn--l0 {
+  color: var(--kin-color-evidence-l0);
+  background: var(--kin-color-evidence-l0-bg);
+  border-color: var(--kin-color-evidence-l0);
+}
+
+.kin-xr-inspector__evidence-btn--l1 {
+  color: var(--kin-color-evidence-l1);
+  background: var(--kin-color-evidence-l1-bg);
+  border-color: var(--kin-color-evidence-l1);
+}
+
+.kin-xr-inspector__evidence-btn--l2 {
+  color: var(--kin-color-evidence-l2);
+  background: var(--kin-color-evidence-l2-bg);
+  border-color: var(--kin-color-evidence-l2);
+}
+
+.kin-xr-inspector__evidence-btn--weak {
+  background: transparent;
+  border-style: dashed;
+}
+
+.kin-xr-inspector__evidence-btn--none {
+  color: var(--kin-color-evidence-none);
+  background: var(--kin-color-evidence-none-bg);
+  border-color: var(--kin-color-evidence-none);
+}
+
+.kin-xr-inspector__evidence-btn--invalid {
+  border-style: dashed;
+}
+
+.kin-xr-inspector__evidence-left {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--kin-space-200);
+  min-width: 0;
+}
+
+.kin-xr-inspector__evidence-code {
+  font-family: var(--kin-font-mono);
+  font-weight: 600;
+}
+
+.kin-xr-inspector__evidence-phrase {
+  word-break: keep-all;
+}
+
+.kin-xr-inspector__planet-tag {
+  flex: 0 0 auto;
+  padding: var(--kin-space-050) var(--kin-space-200);
+  border: 1px solid var(--kin-color-border-default);
+  border-radius: var(--kin-radius-pill);
+  background: var(--kin-color-bg-panel);
+  color: var(--kin-color-text-secondary);
+  font: var(--kin-xr-font-caption);
+}
+
+/* Always-visible L3 honesty line (SC-11 §0 #6 & §4, color.evidence.none while 0 measurements) */
+.kin-xr-inspector__l3-row {
+  display: flex;
+  align-items: center;
+  gap: var(--kin-space-200);
+  padding: var(--kin-space-100) var(--kin-space-200);
+  border-radius: var(--kin-radius-sm);
+  background: var(--kin-color-evidence-none-bg);
+  border: 1px solid var(--kin-color-border-subtle);
+  color: var(--kin-color-evidence-none);
+  font: var(--kin-xr-font-caption);
+}
+
+.kin-xr-inspector__l3-code {
+  font-family: var(--kin-font-mono);
+  font-weight: 600;
+}
+
+/* ---- Offline / Stale strip (SC-11 S8) ---- */
+.kin-xr-inspector__offline-strip {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kin-space-200);
+  padding: var(--kin-space-300);
+  background: var(--kin-color-bg-card);
+  border: 1px solid var(--kin-color-status-warning);
+  border-radius: var(--kin-radius-md);
+}
+
+.kin-xr-inspector__offline-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--kin-space-200);
+}
+
+.kin-xr-inspector__offline-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--kin-space-200);
+  color: var(--kin-color-status-warning);
+  font: var(--kin-xr-font-body);
+  font-weight: 600;
+}
+
+.kin-xr-inspector__offline-meta {
+  color: var(--kin-color-text-secondary);
+  font: var(--kin-xr-font-caption);
+}
+
+/* ---- Selected Part Summary (SC-11 S6) ---- */
+.kin-xr-inspector__section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kin-space-200);
+  padding: var(--kin-space-300);
+  background: var(--kin-color-bg-card);
+  border: 1px solid var(--kin-color-border-subtle);
+  border-radius: var(--kin-radius-md);
+}
+
+.kin-xr-inspector__section--invalid {
+  border-style: dashed;
+  border-color: var(--kin-color-border-strong);
+}
+
+.kin-xr-inspector__section--error {
+  border-color: var(--kin-color-status-danger);
+}
+
+.kin-xr-inspector__part-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--kin-space-200);
+  padding-bottom: var(--kin-space-200);
+  border-bottom: 1px solid var(--kin-color-border-subtle);
+}
+
+.kin-xr-inspector__title {
+  margin: 0;
+  font: var(--kin-xr-font-title);
+  color: var(--kin-color-text-primary);
+  word-break: keep-all;
+}
+
+.kin-xr-inspector__subtitle {
+  margin: 0;
+  font: var(--kin-xr-font-caption);
+  color: var(--kin-color-text-secondary);
+}
+
+.kin-xr-inspector__field-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kin-space-200);
+}
+
+.kin-xr-inspector__field-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--kin-space-200);
+  min-height: var(--kin-xr-hit-min);
+  padding: var(--kin-space-100) var(--kin-space-200);
+  background: var(--kin-color-bg-field);
+  border: 1px solid var(--kin-color-border-subtle);
+  border-radius: var(--kin-radius-sm);
+}
+
+.kin-xr-inspector__field-row--stacked {
+  flex-direction: column;
+  align-items: stretch;
+  padding: var(--kin-space-200);
+}
+
+.kin-xr-inspector__field-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--kin-space-200);
+}
+
+.kin-xr-inspector__field-label {
+  color: var(--kin-color-text-secondary);
+  font: var(--kin-xr-font-caption);
+}
+
+.kin-xr-inspector__field-value-group {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--kin-space-200);
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.kin-xr-inspector__mono {
+  font: var(--kin-xr-font-mono);
+  color: var(--kin-color-text-primary);
+}
+
+.kin-xr-inspector__unit {
+  font: var(--kin-xr-font-caption);
+  color: var(--kin-color-text-secondary);
+}
+
+.kin-xr-inspector__com-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--kin-space-200);
+}
+
+.kin-xr-inspector__com-axis {
+  display: flex;
+  align-items: baseline;
+  gap: var(--kin-space-100);
+  padding: var(--kin-space-100) var(--kin-space-200);
+  background: var(--kin-color-bg-card);
+  border: 1px solid var(--kin-color-border-subtle);
+  border-radius: var(--kin-radius-xs);
+}
+
+.kin-xr-inspector__readonly-note {
+  margin: 0;
+  color: var(--kin-color-text-secondary);
+  font: var(--kin-xr-font-caption);
+}
+
+/* ---- Verdict Block (SC-11 S7, S8) ---- */
+.kin-xr-inspector__verdict-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kin-space-100);
+}
+
+.kin-xr-inspector__verdict-code-row {
+  display: flex;
+  align-items: center;
+  gap: var(--kin-space-200);
+  flex-wrap: wrap;
+}
+
+.kin-xr-inspector__verdict-code {
+  font: var(--kin-xr-font-mono);
+  font-weight: 600;
+  color: var(--kin-color-text-primary);
+}
+
+.kin-xr-inspector__verdict-summary {
+  margin: 0;
+  font: var(--kin-xr-font-body);
+  color: var(--kin-color-text-primary);
+}
+
+.kin-xr-inspector__prob-block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kin-space-200);
+  padding: var(--kin-space-200);
+  background: var(--kin-color-bg-field);
+  border: 1px solid var(--kin-color-border-subtle);
+  border-radius: var(--kin-radius-sm);
+}
+
+.kin-xr-inspector__prob-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--kin-space-200);
+  flex-wrap: wrap;
+}
+
+.kin-xr-inspector__prob-value {
+  font: var(--kin-xr-font-prob);
+  color: var(--kin-color-text-primary);
+}
+
+.kin-xr-inspector__prob-value--stale {
+  color: var(--kin-color-text-secondary);
+}
+
+.kin-xr-inspector__ci-bar {
+  position: relative;
+  height: 16px;
+  border-radius: var(--kin-radius-pill);
+  background: var(--kin-color-bg-raised);
+  border: 1px solid var(--kin-color-border-subtle);
+}
+
+.kin-xr-inspector__ci-range {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  border-radius: var(--kin-radius-pill);
+  background: var(--kin-color-evidence-l2-bg);
+  border: 1px solid var(--kin-color-evidence-l2);
+}
+
+.kin-xr-inspector__ci-point {
+  position: absolute;
+  top: 1px;
+  bottom: 1px;
+  width: 4px;
+  transform: translateX(-2px);
+  border-radius: var(--kin-radius-xs);
+  background: var(--kin-color-evidence-l2);
+}
+
+.kin-xr-inspector__not-computed {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kin-space-100);
+  padding: var(--kin-space-200);
+  border: 1px dashed var(--kin-color-border-strong);
+  border-radius: var(--kin-radius-sm);
+  background: var(--kin-color-bg-field);
+  font: var(--kin-xr-font-caption);
+  color: var(--kin-color-text-secondary);
+}
+
+.kin-xr-inspector__demoted-verdict {
+  margin: 0;
+  color: var(--kin-color-text-tertiary);
+  font: var(--kin-xr-font-caption);
+  text-decoration: line-through;
+}
+
+.kin-xr-inspector__progress-track {
+  position: relative;
+  height: 12px;
+  border-radius: var(--kin-radius-pill);
+  background: var(--kin-color-bg-raised);
+  border: 1px solid var(--kin-color-border-subtle);
+  overflow: hidden;
+}
+
+.kin-xr-inspector__progress-fill {
+  height: 100%;
+  background: var(--kin-color-evidence-l2);
+}
+
+.kin-xr-inspector__error-title {
+  margin: 0;
+  color: var(--kin-color-status-danger);
+  font: var(--kin-xr-font-body);
+  font-weight: 600;
+}
+
+/* ---- Expandable Accordions (SC-11 §0 #5, >=48px hit targets) ---- */
+.kin-xr-inspector__accordion {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--kin-color-border-subtle);
+  border-radius: var(--kin-radius-sm);
+  background: var(--kin-color-bg-field);
+  overflow: hidden;
+}
+
+.kin-xr-inspector__accordion-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--kin-space-200);
+  width: 100%;
+  min-width: var(--kin-xr-hit-min);
+  min-height: var(--kin-xr-hit-min);
+  padding: var(--kin-space-200) var(--kin-space-300);
+  border: 0;
+  background: transparent;
+  color: var(--kin-color-text-primary);
+  font: var(--kin-xr-font-caption);
+  text-align: left;
+  cursor: pointer;
+  transition: opacity var(--kin-motion-duration-fast) var(--kin-motion-ease-standard);
+}
+
+.kin-xr-inspector__accordion-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kin-space-200);
+  padding: var(--kin-space-200) var(--kin-space-300) var(--kin-space-300);
+  border-top: 1px solid var(--kin-color-border-subtle);
+  font: var(--kin-xr-font-caption);
+}
+
+.kin-xr-inspector__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--kin-space-200);
+}
+
+.kin-xr-inspector__list-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--kin-space-200);
+  padding: var(--kin-space-100) var(--kin-space-200);
+  background: var(--kin-color-bg-card);
+  border: 1px solid var(--kin-color-border-subtle);
+  border-radius: var(--kin-radius-xs);
+}
+
+.kin-xr-inspector__inertia-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--kin-space-200);
+}
+
+/* ---- Buttons (Zero primary buttons per SC-11 §0 #3; all >= 48x48 px) ---- */
+.kin-xr-inspector__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--kin-space-200);
+  min-width: var(--kin-xr-hit-min);
+  min-height: var(--kin-xr-hit-min);
+  padding: 0 var(--kin-space-300);
+  border: 1px solid var(--kin-color-border-default);
+  border-radius: var(--kin-radius-md);
+  background: var(--kin-color-bg-raised);
+  color: var(--kin-color-text-primary);
+  font: var(--kin-xr-font-caption);
+  cursor: pointer;
+  transition: opacity var(--kin-motion-duration-fast) var(--kin-motion-ease-standard);
+}
+
+.kin-xr-inspector__btn--ghost {
+  background: transparent;
+  border-color: var(--kin-color-border-subtle);
+  color: var(--kin-color-text-secondary);
+}
+
+.kin-xr-inspector__btn:hover:not(:disabled),
+.kin-xr-inspector__accordion-btn:hover:not(:disabled),
+.kin-xr-inspector__evidence-btn:hover:not(:disabled) {
+  outline: 2px solid var(--kin-color-focus-ring);
+  outline-offset: 2px;
+}
+
+.kin-xr-inspector__btn:focus-visible,
+.kin-xr-inspector__accordion-btn:focus-visible,
+.kin-xr-inspector__evidence-btn:focus-visible {
+  outline: 2px solid var(--kin-color-focus-ring);
+  outline-offset: 2px;
+}
+
+.kin-xr-inspector__btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--kin-space-200);
+}
+
+/* ---- Provenance Popover (SC-11 S3, S6, S9) ---- */
+.kin-xr-inspector__popover {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kin-space-200);
+  padding: var(--kin-space-300);
+  background: var(--kin-color-bg-field);
+  border: 1px solid var(--kin-color-border-strong);
+  border-radius: var(--kin-radius-md);
+  font: var(--kin-xr-font-caption);
+}
+
+.kin-xr-inspector__popover-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--kin-space-200);
+}
+
+.kin-xr-inspector__popover-title {
+  margin: 0;
+  font: var(--kin-xr-font-body);
+  color: var(--kin-color-text-primary);
+}
+
+.kin-xr-inspector__popover-meta {
+  margin: 0;
+  color: var(--kin-color-text-secondary);
+  word-break: break-word;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kin-xr-inspector,
+  .kin-xr-inspector * {
+    transition-property: opacity !important;
+    animation: none !important;
+  }
+}
