@@ -1,0 +1,2155 @@
+{
+  "per_instance": {
+    "chassis-1": {
+      "part_id": "chassis",
+      "volume": {
+        "badge": "sim",
+        "source": {
+          "ref": "kinetra_engine.parts.mass_properties (analytic primitives, parallel-axis composition)",
+          "locator": "part chassis, material al6061-t6",
+          "url": null,
+          "license": null,
+          "declared_by": null,
+          "declared_at": null
+        },
+        "value": 0.00044800000000000005,
+        "unit": "m^3"
+      },
+      "mass": {
+        "badge": "sim",
+        "source": {
+          "ref": "kinetra_engine.parts.mass_properties (analytic primitives, parallel-axis composition)",
+          "locator": "part chassis, material al6061-t6",
+          "url": null,
+          "license": null,
+          "declared_by": null,
+          "declared_at": null
+        },
+        "value": 1.2096000000000002,
+        "unit": "kg"
+      },
+      "center_of_mass": {
+        "badge": "sim",
+        "source": {
+          "ref": "kinetra_engine.parts.mass_properties (analytic primitives, parallel-axis composition)",
+          "locator": "part chassis, material al6061-t6",
+          "url": null,
+          "license": null,
+          "declared_by": null,
+          "declared_at": null
+        },
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "unit": "m"
+      },
+      "inertia": {
+        "badge": "sim",
+        "source": {
+          "ref": "kinetra_engine.parts.mass_properties (analytic primitives, parallel-axis composition)",
+          "locator": "part chassis, material al6061-t6",
+          "url": null,
+          "license": null,
+          "declared_by": null,
+          "declared_at": null
+        },
+        "ixx": 0.0003564288000000001,
+        "iyy": 0.016168320000000007,
+        "izz": 0.016444108800000006,
+        "ixy": 0.0,
+        "ixz": 0.0,
+        "iyz": 0.0,
+        "unit": "kg*m^2"
+      },
+      "derivation": {
+        "method": "analytic-primitives",
+        "kernel_version": null,
+        "tolerance": null,
+        "shape": {
+          "badge": "declared",
+          "source": {
+            "ref": "Kinetra schema example: illustrative 0.056 m wide, 0.02 m thick box chassis; its length remains the existing length parameter, not a measured part",
+            "locator": null,
+            "url": null,
+            "license": null,
+            "declared_by": "kinetra-docs",
+            "declared_at": "2026-11-11T00:00:00Z"
+          }
+        },
+        "material_id": "al6061-t6",
+        "density": {
+          "badge": "cite",
+          "source": {
+            "ref": "Kaiser Aluminum, Rod & Bar Alloy 6061 Technical Data (KA-RBH-6061-8.10), typical values; accessed 2026-11-11. Nominal Density (68 F / 20 C) 0.098 lb/in3 = 2.70 Mg/m3. Chosen 2700 kg/m^3 = the printed SI value; no range given.",
+            "locator": "Typical Physical Properties, Nominal Density (page 2)",
+            "url": "https://online.kaiseraluminum.com/depot/PublicProductInformation/Document/1025/Kaiser_Aluminum_6061_Rod_and_Bar.pdf",
+            "license": null,
+            "declared_by": null,
+            "declared_at": null
+          },
+          "value": 2700.0,
+          "unit": "kg/m^3"
+        },
+        "parameters": [
+          {
+            "name": "length",
+            "value": {
+              "badge": "declared",
+              "source": {
+                "ref": "Kinetra schema example: illustrative value, not a measured part",
+                "locator": null,
+                "url": null,
+                "license": null,
+                "declared_by": "kinetra-docs",
+                "declared_at": "2026-11-11T00:00:00Z"
+              },
+              "value": 0.4,
+              "unit": "m"
+            }
+          }
+        ],
+        "components": [
+          {
+            "id": "deck",
+            "primitive": "box",
+            "operation": "add",
+            "dimensions": [
+              {
+                "name": "size_x",
+                "value": 0.4
+              },
+              {
+                "name": "size_y",
+                "value": 0.056
+              },
+              {
+                "name": "size_z",
+                "value": 0.02
+              }
+            ],
+            "volume": 0.00044800000000000005,
+            "mass": 1.2096000000000002,
+            "center": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "orientation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 1.0
+            }
+          }
+        ],
+        "input_badges": [
+          "cite",
+          "declared"
+        ],
+        "assumptions": [
+          "Homogeneous rigid body: the material's single density applies to every added component; voids are empty.",
+          "Volumes and inertias are the exact closed forms of box, cylinder and sphere; fillets, chamfers and threads are not modelled.",
+          "Added components have disjoint interiors, voids have disjoint interiors, and each void lies inside one added component. This was tested with a separating-plane and a containment test on the primitives, not by a CAD boolean."
+        ]
+      }
+    },
+    "motor-l": {
+      "part_id": "motor",
+      "volume": {
+        "badge": "sim",
+        "source": {
+          "ref": "kinetra_engine.parts.mass_properties (analytic primitives, parallel-axis composition)",
+          "locator": "part motor, declared mass mass",
+          "url": null,
+          "license": null,
+          "declared_by": null,
+          "declared_at": null
+        },
+        "value": 6.984002999882967e-05,
+        "unit": "m^3"
+      },
+      "mass": {
+        "badge": "sim",
+        "source": {
+          "ref": "kinetra_engine.parts.mass_properties (analytic primitives, parallel-axis composition)",
+          "locator": "part motor, declared mass mass",
+          "url": null,
+          "license": null,
+          "declared_by": null,
+          "declared_at": null
+        },
+        "value": 0.205,
+        "unit": "kg"
+      },
+      "center_of_mass": {
+        "badge": "sim",
+        "source": {
+          "ref": "kinetra_engine.parts.mass_properties (analytic primitives, parallel-axis composition)",
+          "locator": "part motor, declared mass mass",
+          "url": null,
+          "license": null,
+          "declared_by": null,
+          "declared_at": null
+        },
+        "x": 0.0,
+        "y": -0.03321101148444148,
+        "z": 0.0,
+        "unit": "m"
+      },
+      "inertia": {
+        "badge": "sim",
+        "source": {
+          "ref": "kinetra_engine.parts.mass_properties (analytic primitives, parallel-axis composition)",
+          "locator": "part motor, declared mass mass",
+          "url": null,
+          "license": null,
+          "declared_by": null,
+          "declared_at": null
+        },
+        "ixx": 0.0001044685753893834,
+        "iyy": 3.1631044402722516e-05,
+        "izz": 0.00010446857538938341,
+        "ixy": 0.0,
+        "ixz": 0.0,
+        "iyz": -1.0306739618128472e-21,
+        "unit": "kg*m^2"
+      },
+      "derivation": {
+        "method": "analytic-primitives",
+        "kernel_version": null,
+        "tolerance": null,
+        "shape": {
+          "badge": "cite",
+          "source": {
+            "ref": "Pololu 37D Metal Gearmotor item #4753 (50:1, 12 V, 64 CPR encoder, helical pinion), Pololu dimension drawing dated 10 January 2020. Simplified: the D-flat on the shaft, six M3 holes, motor terminals, the encoder end cap shape and the leads are not modelled",
+            "locator": "Dimension diagram: shaft 6 mm dia x 16 mm (22.0 mm from face plate, 6.0 mm boss 12.0 mm dia), gearbox 36.8 mm dia x 24.0 mm, motor 34.8 mm dia x 30.7 mm, encoder 34.0 mm dia x 15.4 mm",
+            "url": "https://www.pololu.com/file/0J1735/37d-metal-gearmotors-dimension-diagram.pdf",
+            "license": null,
+            "declared_by": null,
+            "declared_at": null
+          }
+        },
+        "material_id": null,
+        "density": {
+          "badge": "cite",
+          "source": {
+            "ref": "effective density = declared mass parameter 'mass' (0.205 kg; Pololu 37D Metal Gearmotor item #4753 (50:1, 12 V, 64 CPR encoder, helical pinion), Pololu product page) / net recipe volume 6.984002999882967e-05 m^3 of part motor: the declared mass spread uniformly over the shape, not a material",
+            "locator": "Specs table: Weight 205 g",
+            "url": "https://www.pololu.com/product/4753/specs",
+            "license": null,
+            "declared_by": null,
+            "declared_at": null
+          },
+          "value": 2935.279380656555,
+          "unit": "kg/m^3"
+        },
+        "parameters": [
+          {
+            "name": "mass",
+            "value": {
+              "badge": "cite",
+              "source": {
+                "ref": "Pololu 37D Metal Gearmotor item #4753 (50:1, 12 V, 64 CPR encoder, helical pinion), Pololu product page",
+                "locator": "Specs table: Weight 205 g",
+                "url": "https://www.pololu.com/product/4753/specs",
+                "license": null,
+                "declared_by": null,
+                "declared_at": null
+              },
+              "value": 0.205,
+              "unit": "kg"
+            }
+          }
+        ],
+        "components": [
+          {
+            "id": "boss",
+            "primitive": "cylinder",
+            "operation": "add",
+            "dimensions": [
+              {
+                "name": "radius",
+                "value": 0.006
+              },
+              {
+                "name": "length",
+                "value": 0.006
+              }
+            ],
+            "volume": 6.785840131753953e-07,
+            "mass": 0.001991833661916914,
+            "center": [
+              0.0,
+              0.003,
+              0.0
+            ],
+            "orientation": {
+              "x": -0.7071067811865476,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 0.7071067811865476
+            }
+          },
+          {
+            "id": "encoder",
+            "primitive": "cylinder",
+            "operation": "add",
+            "dimensions": [
+              {
+                "name": "radius",
+                "value": 0.017
+              },
+              {
+                "name": "length",
+                "value": 0.0154
+              }
+            ],
+            "volume": 1.3981972264066736e-05,
+            "mass": 0.04104099488762694,
+            "center": [
+              0.0,
+              -0.0624,
+              0.0
+            ],
+            "orientation": {
+              "x": -0.7071067811865476,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 0.7071067811865476
+            }
+          },
+          {
+            "id": "gearbox",
+            "primitive": "cylinder",
+            "operation": "add",
+            "dimensions": [
+              {
+                "name": "radius",
+                "value": 0.0184
+              },
+              {
+                "name": "length",
+                "value": 0.024
+              }
+            ],
+            "volume": 2.5526822611184647e-05,
+            "mass": 0.07492835606428781,
+            "center": [
+              0.0,
+              -0.012,
+              0.0
+            ],
+            "orientation": {
+              "x": -0.7071067811865476,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 0.7071067811865476
+            }
+          },
+          {
+            "id": "motor",
+            "primitive": "cylinder",
+            "operation": "add",
+            "dimensions": [
+              {
+                "name": "radius",
+                "value": 0.0174
+              },
+              {
+                "name": "length",
+                "value": 0.0307
+              }
+            ],
+            "volume": 2.920026176828596e-05,
+            "mass": 0.0857109262782237,
+            "center": [
+              0.0,
+              -0.03935,
+              0.0
+            ],
+            "orientation": {
+              "x": -0.7071067811865476,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 0.7071067811865476
+            }
+          },
+          {
+            "id": "shaft",
+            "primitive": "cylinder",
+            "operation": "add",
+            "dimensions": [
+              {
+                "name": "radius",
+                "value": 0.003
+              },
+              {
+                "name": "length",
+                "value": 0.016
+              }
+            ],
+            "volume": 4.523893421169302e-07,
+            "mass": 0.0013278891079446093,
+            "center": [
+              0.0,
+              0.014,
+              0.0
+            ],
+            "orientation": {
+              "x": -0.7071067811865476,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 0.7071067811865476
+            }
+          }
+        ],
+        "input_badges": [
+          "cite"
+        ],
+        "assumptions": [
+          "The part's mass is declared (mass_parameter), not derived from a material: it is spread uniformly over the recipe's net volume (effective density = mass / volume), so the centre of mass and inertia are those of a homogeneous body of that shape. A real payload is not homogeneous; the shape says where the mass is assumed to sit. Voids are empty.",
+          "Volumes and inertias are the exact closed forms of box, cylinder and sphere; fillets, chamfers and threads are not modelled.",
+          "Added components have disjoint interiors, voids have disjoint interiors, and each void lies inside one added component. This was tested with a separating-plane and a containment test on the primitives, not by a CAD boolean."
+        ]
+      }
+    },
+    "motor-r": {
+      "part_id": "motor",
+      "volume": {
+        "badge": "sim",
+        "source": {
+          "ref": "kinetra_engine.parts.mass_properties (analytic primitives, parallel-axis composition)",
+          "locator": "part motor, declared mass mass",
+          "url": null,
+          "license": null,
+          "declared_by": null,
+          "declared_at": null
+        },
+        "value": 6.984002999882967e-05,
+        "unit": "m^3"
+      },
+      "mass": {
+        "badge": "sim",
+        "source": {
+          "ref": "kinetra_engine.parts.mass_properties (analytic primitives, parallel-axis composition)",
+          "locator": "part motor, declared mass mass",
+          "url": null,
+          "license": null,
+          "declared_by": null,
+          "declared_at": null
+        },
+        "value": 0.205,
+        "unit": "kg"
+      },
+      "center_of_mass": {
+        "badge": "sim",
+        "source": {
+          "ref": "kinetra_engine.parts.mass_properties (analytic primitives, parallel-axis composition)",
+          "locator": "part motor, declared mass mass",
+          "url": null,
+          "license": null,
+          "declared_by": null,
+          "declared_at": null
+        },
+        "x": 0.0,
+        "y": -0.03321101148444148,
+        "z": 0.0,
+        "unit": "m"
+      },
+      "inertia": {
+        "badge": "sim",
+        "source": {
+          "ref": "kinetra_engine.parts.mass_properties (analytic primitives, parallel-axis composition)",
+          "locator": "part motor, declared mass mass",
+          "url": null,
+          "license": null,
+          "declared_by": null,
+          "declared_at": null
+        },
+        "ixx": 0.0001044685753893834,
+        "iyy": 3.1631044402722516e-05,
+        "izz": 0.00010446857538938341,
+        "ixy": 0.0,
+        "ixz": 0.0,
+        "iyz": -1.0306739618128472e-21,
+        "unit": "kg*m^2"
+      },
+      "derivation": {
+        "method": "analytic-primitives",
+        "kernel_version": null,
+        "tolerance": null,
+        "shape": {
+          "badge": "cite",
+          "source": {
+            "ref": "Pololu 37D Metal Gearmotor item #4753 (50:1, 12 V, 64 CPR encoder, helical pinion), Pololu dimension drawing dated 10 January 2020. Simplified: the D-flat on the shaft, six M3 holes, motor terminals, the encoder end cap shape and the leads are not modelled",
+            "locator": "Dimension diagram: shaft 6 mm dia x 16 mm (22.0 mm from face plate, 6.0 mm boss 12.0 mm dia), gearbox 36.8 mm dia x 24.0 mm, motor 34.8 mm dia x 30.7 mm, encoder 34.0 mm dia x 15.4 mm",
+            "url": "https://www.pololu.com/file/0J1735/37d-metal-gearmotors-dimension-diagram.pdf",
+            "license": null,
+            "declared_by": null,
+            "declared_at": null
+          }
+        },
+        "material_id": null,
+        "density": {
+          "badge": "cite",
+          "source": {
+            "ref": "effective density = declared mass parameter 'mass' (0.205 kg; Pololu 37D Metal Gearmotor item #4753 (50:1, 12 V, 64 CPR encoder, helical pinion), Pololu product page) / net recipe volume 6.984002999882967e-05 m^3 of part motor: the declared mass spread uniformly over the shape, not a material",
+            "locator": "Specs table: Weight 205 g",
+            "url": "https://www.pololu.com/product/4753/specs",
+            "license": null,
+            "declared_by": null,
+            "declared_at": null
+          },
+          "value": 2935.279380656555,
+          "unit": "kg/m^3"
+        },
+        "parameters": [
+          {
+            "name": "mass",
+            "value": {
+              "badge": "cite",
+              "source": {
+                "ref": "Pololu 37D Metal Gearmotor item #4753 (50:1, 12 V, 64 CPR encoder, helical pinion), Pololu product page",
+                "locator": "Specs table: Weight 205 g",
+                "url": "https://www.pololu.com/product/4753/specs",
+                "license": null,
+                "declared_by": null,
+                "declared_at": null
+              },
+              "value": 0.205,
+              "unit": "kg"
+            }
+          }
+        ],
+        "components": [
+          {
+            "id": "boss",
+            "primitive": "cylinder",
+            "operation": "add",
+            "dimensions": [
+              {
+                "name": "radius",
+                "value": 0.006
+              },
+              {
+                "name": "length",
+                "value": 0.006
+              }
+            ],
+            "volume": 6.785840131753953e-07,
+            "mass": 0.001991833661916914,
+            "center": [
+              0.0,
+              0.003,
+              0.0
+            ],
+            "orientation": {
+              "x": -0.7071067811865476,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 0.7071067811865476
+            }
+          },
+          {
+            "id": "encoder",
+            "primitive": "cylinder",
+            "operation": "add",
+            "dimensions": [
+              {
+                "name": "radius",
+                "value": 0.017
+              },
+              {
+                "name": "length",
+                "value": 0.0154
+              }
+            ],
+            "volume": 1.3981972264066736e-05,
+            "mass": 0.04104099488762694,
+            "center": [
+              0.0,
+              -0.0624,
+              0.0
+            ],
+            "orientation": {
+              "x": -0.7071067811865476,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 0.7071067811865476
+            }
+          },
+          {
+            "id": "gearbox",
+            "primitive": "cylinder",
+            "operation": "add",
+            "dimensions": [
+              {
+                "name": "radius",
+                "value": 0.0184
+              },
+              {
+                "name": "length",
+                "value": 0.024
+              }
+            ],
+            "volume": 2.5526822611184647e-05,
+            "mass": 0.07492835606428781,
+            "center": [
+              0.0,
+              -0.012,
+              0.0
+            ],
+            "orientation": {
+              "x": -0.7071067811865476,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 0.7071067811865476
+            }
+          },
+          {
+            "id": "motor",
+            "primitive": "cylinder",
+            "operation": "add",
+            "dimensions": [
+              {
+                "name": "radius",
+                "value": 0.0174
+              },
+              {
+                "name": "length",
+                "value": 0.0307
+              }
+            ],
+            "volume": 2.920026176828596e-05,
+            "mass": 0.0857109262782237,
+            "center": [
+              0.0,
+              -0.03935,
+              0.0
+            ],
+            "orientation": {
+              "x": -0.7071067811865476,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 0.7071067811865476
+            }
+          },
+          {
+            "id": "shaft",
+            "primitive": "cylinder",
+            "operation": "add",
+            "dimensions": [
+              {
+                "name": "radius",
+                "value": 0.003
+              },
+              {
+                "name": "length",
+                "value": 0.016
+              }
+            ],
+            "volume": 4.523893421169302e-07,
+            "mass": 0.0013278891079446093,
+            "center": [
+              0.0,
+              0.014,
+              0.0
+            ],
+            "orientation": {
+              "x": -0.7071067811865476,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 0.7071067811865476
+            }
+          }
+        ],
+        "input_badges": [
+          "cite"
+        ],
+        "assumptions": [
+          "The part's mass is declared (mass_parameter), not derived from a material: it is spread uniformly over the recipe's net volume (effective density = mass / volume), so the centre of mass and inertia are those of a homogeneous body of that shape. A real payload is not homogeneous; the shape says where the mass is assumed to sit. Voids are empty.",
+          "Volumes and inertias are the exact closed forms of box, cylinder and sphere; fillets, chamfers and threads are not modelled.",
+          "Added components have disjoint interiors, voids have disjoint interiors, and each void lies inside one added component. This was tested with a separating-plane and a containment test on the primitives, not by a CAD boolean."
+        ]
+      }
+    },
+    "wheel-fl": {
+      "part_id": "wheel",
+      "volume": {
+        "badge": "sim",
+        "source": {
+          "ref": "kinetra_engine.parts.mass_properties (analytic primitives, parallel-axis composition)",
+          "locator": "part wheel, material pom-delrin-150",
+          "url": null,
+          "license": null,
+          "declared_by": null,
+          "declared_at": null
+        },
+        "value": 0.0003715222339394061,
+        "unit": "m^3"
+      },
+      "mass": {
+        "badge": "sim",
+        "source": {
+          "ref": "kinetra_engine.parts.mass_properties (analytic primitives, parallel-axis composition)",
+          "locator": "part wheel, material pom-delrin-150",
+          "url": null,
+          "license": null,
+          "declared_by": null,
+          "declared_at": null
+        },
+        "value": 0.5275615721939566,
+        "unit": "kg"
+      },
+      "center_of_mass": {
+        "badge": "sim",
+        "source": {
+          "ref": "kinetra_engine.parts.mass_properties (analytic primitives, parallel-axis composition)",
+          "locator": "part wheel, material pom-delrin-150",
+          "url": null,
+          "license": null,
+          "declared_by": null,
+          "declared_at": null
+        },
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "unit": "m"
+      },
+      "inertia": {
+        "badge": "sim",
+        "source": {
+          "ref": "kinetra_engine.parts.mass_properties (analytic primitives, parallel-axis composition)",
+          "locator": "part wheel, material pom-delrin-150",
+          "url": null,
+          "license": null,
+          "declared_by": null,
+          "declared_at": null
+        },
+        "ixx": 0.00040992420071575515,
+        "iyy": 0.0006100161511662408,
+        "izz": 0.00040992420071575526,
+        "ixy": 0.0,
+        "ixz": 0.0,
+        "iyz": -5.449470416364124e-20,
+        "unit": "kg*m^2"
+      },
+      "derivation": {
+        "method": "analytic-primitives",
+        "kernel_version": null,
+        "tolerance": null,
+        "shape": {
+          "badge": "default",
+          "source": {
+            "ref": "B-03a: drawn by Kinetra as a game-scale wheel, axle along part y. The tire (full diameter, the one element that touches flat ground) has on each side a sidewall (0.84 of the diameter, 0.06 of the tread width thick), a rim (0.64, 0.10) and a hub boss (0.2, 0.20); the proportions are Kinetra's choice, not a datasheet or a standard wheel. Solid discs: no spokes, no hollow rim, no tread pattern, no tire deformation",
+            "locator": null,
+            "url": null,
+            "license": null,
+            "declared_by": null,
+            "declared_at": null
+          }
+        },
+        "material_id": "pom-delrin-150",
+        "density": {
+          "badge": "cite",
+          "source": {
+            "ref": "DuPont Delrin 150 NC010 Product Information sheet (c) 2006, as distributed by Boedeker Plastics (cdn.thomasnet.com); accessed 2026-11-11. Density 1420 kg/m3 (1.42 g/cm3), ISO 1183. Chosen 1420 kg/m^3; DuPont's 2018 and 2020 revisions of the sheet (third-party copies) print the same.",
+            "locator": "Other properties, Density (page 3)",
+            "url": "https://cdn.thomasnet.com/ccp/00072207/74788.pdf",
+            "license": null,
+            "declared_by": null,
+            "declared_at": null
+          },
+          "value": 1420.0,
+          "unit": "kg/m^3"
+        },
+        "parameters": [
+          {
+            "name": "diameter",
+            "value": {
+              "badge": "declared",
+              "source": {
+                "ref": "Kinetra schema example: illustrative value, not a measured part",
+                "locator": null,
+                "url": null,
+                "license": null,
+                "declared_by": "kinetra-docs",
+                "declared_at": "2026-11-11T00:00:00Z"
+              },
+              "value": 0.1,
+              "unit": "m"
+            }
+          },
+          {
+            "name": "width",
+            "value": {
+              "badge": "default",
+              "source": {
+                "ref": "B-03a: tread width (the contact width along the axle), chosen by Kinetra for game-scale cars; not a datasheet value and not a standard tire size; the sidewalls, rims and hub bosses are added beside it and are not part of this width",
+                "locator": null,
+                "url": null,
+                "license": null,
+                "declared_by": null,
+                "declared_at": null
+              },
+              "value": 0.04,
+              "unit": "m"
+            }
+          }
+        ],
+        "components": [
+          {
+            "id": "hub_in",
+            "primitive": "cylinder",
+            "operation": "add",
+            "dimensions": [
+              {
+                "name": "radius",
+                "value": 0.010000000000000002
+              },
+              {
+                "name": "length",
+                "value": 0.008
+              }
+            ],
+            "volume": 2.513274122871836e-06,
+            "mass": 0.003568849254478007,
+            "center": [
+              0.0,
+              -0.0304,
+              0.0
+            ],
+            "orientation": {
+              "x": -0.7071067811865476,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 0.7071067811865476
+            }
+          },
+          {
+            "id": "hub_out",
+            "primitive": "cylinder",
+            "operation": "add",
+            "dimensions": [
+              {
+                "name": "radius",
+                "value": 0.010000000000000002
+              },
+              {
+                "name": "length",
+                "value": 0.008
+              }
+            ],
+            "volume": 2.513274122871836e-06,
+            "mass": 0.003568849254478007,
+            "center": [
+              0.0,
+              0.0304,
+              0.0
+            ],
+            "orientation": {
+              "x": -0.7071067811865476,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 0.7071067811865476
+            }
+          },
+          {
+            "id": "rim_in",
+            "primitive": "cylinder",
+            "operation": "add",
+            "dimensions": [
+              {
+                "name": "radius",
+                "value": 0.032
+              },
+              {
+                "name": "length",
+                "value": 0.004
+              }
+            ],
+            "volume": 1.2867963509103793e-05,
+            "mass": 0.018272508182927385,
+            "center": [
+              0.0,
+              -0.0244,
+              0.0
+            ],
+            "orientation": {
+              "x": -0.7071067811865476,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 0.7071067811865476
+            }
+          },
+          {
+            "id": "rim_out",
+            "primitive": "cylinder",
+            "operation": "add",
+            "dimensions": [
+              {
+                "name": "radius",
+                "value": 0.032
+              },
+              {
+                "name": "length",
+                "value": 0.004
+              }
+            ],
+            "volume": 1.2867963509103793e-05,
+            "mass": 0.018272508182927385,
+            "center": [
+              0.0,
+              0.0244,
+              0.0
+            ],
+            "orientation": {
+              "x": -0.7071067811865476,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 0.7071067811865476
+            }
+          },
+          {
+            "id": "sidewall_in",
+            "primitive": "cylinder",
+            "operation": "add",
+            "dimensions": [
+              {
+                "name": "radius",
+                "value": 0.042
+              },
+              {
+                "name": "length",
+                "value": 0.0024
+              }
+            ],
+            "volume": 1.330024665823775e-05,
+            "mass": 0.018886350254697603,
+            "center": [
+              0.0,
+              -0.0212,
+              0.0
+            ],
+            "orientation": {
+              "x": -0.7071067811865476,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 0.7071067811865476
+            }
+          },
+          {
+            "id": "sidewall_out",
+            "primitive": "cylinder",
+            "operation": "add",
+            "dimensions": [
+              {
+                "name": "radius",
+                "value": 0.042
+              },
+              {
+                "name": "length",
+                "value": 0.0024
+              }
+            ],
+            "volume": 1.330024665823775e-05,
+            "mass": 0.018886350254697603,
+            "center": [
+              0.0,
+              0.0212,
+              0.0
+            ],
+            "orientation": {
+              "x": -0.7071067811865476,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 0.7071067811865476
+            }
+          },
+          {
+            "id": "tire",
+            "primitive": "cylinder",
+            "operation": "add",
+            "dimensions": [
+              {
+                "name": "radius",
+                "value": 0.05
+              },
+              {
+                "name": "length",
+                "value": 0.04
+              }
+            ],
+            "volume": 0.00031415926535897936,
+            "mass": 0.4461061568097507,
+            "center": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "orientation": {
+              "x": -0.7071067811865476,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 0.7071067811865476
+            }
+          }
+        ],
+        "input_badges": [
+          "cite",
+          "default",
+          "declared"
+        ],
+        "assumptions": [
+          "Homogeneous rigid body: the material's single density applies to every added component; voids are empty.",
+          "Volumes and inertias are the exact closed forms of box, cylinder and sphere; fillets, chamfers and threads are not modelled.",
+          "Added components have disjoint interiors, voids have disjoint interiors, and each void lies inside one added component. This was tested with a separating-plane and a containment test on the primitives, not by a CAD boolean."
+        ]
+      }
+    },
+    "wheel-fr": {
+      "part_id": "wheel",
+      "volume": {
+        "badge": "sim",
+        "source": {
+          "ref": "kinetra_engine.parts.mass_properties (analytic primitives, parallel-axis composition)",
+          "locator": "part wheel, material pom-delrin-150",
+          "url": null,
+          "license": null,
+          "declared_by": null,
+          "declared_at": null
+        },
+        "value": 0.0003715222339394061,
+        "unit": "m^3"
+      },
+      "mass": {
+        "badge": "sim",
+        "source": {
+          "ref": "kinetra_engine.parts.mass_properties (analytic primitives, parallel-axis composition)",
+          "locator": "part wheel, material pom-delrin-150",
+          "url": null,
+          "license": null,
+          "declared_by": null,
+          "declared_at": null
+        },
+        "value": 0.5275615721939566,
+        "unit": "kg"
+      },
+      "center_of_mass": {
+        "badge": "sim",
+        "source": {
+          "ref": "kinetra_engine.parts.mass_properties (analytic primitives, parallel-axis composition)",
+          "locator": "part wheel, material pom-delrin-150",
+          "url": null,
+          "license": null,
+          "declared_by": null,
+          "declared_at": null
+        },
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "unit": "m"
+      },
+      "inertia": {
+        "badge": "sim",
+        "source": {
+          "ref": "kinetra_engine.parts.mass_properties (analytic primitives, parallel-axis composition)",
+          "locator": "part wheel, material pom-delrin-150",
+          "url": null,
+          "license": null,
+          "declared_by": null,
+          "declared_at": null
+        },
+        "ixx": 0.00040992420071575515,
+        "iyy": 0.0006100161511662408,
+        "izz": 0.00040992420071575526,
+        "ixy": 0.0,
+        "ixz": 0.0,
+        "iyz": -5.449470416364124e-20,
+        "unit": "kg*m^2"
+      },
+      "derivation": {
+        "method": "analytic-primitives",
+        "kernel_version": null,
+        "tolerance": null,
+        "shape": {
+          "badge": "default",
+          "source": {
+            "ref": "B-03a: drawn by Kinetra as a game-scale wheel, axle along part y. The tire (full diameter, the one element that touches flat ground) has on each side a sidewall (0.84 of the diameter, 0.06 of the tread width thick), a rim (0.64, 0.10) and a hub boss (0.2, 0.20); the proportions are Kinetra's choice, not a datasheet or a standard wheel. Solid discs: no spokes, no hollow rim, no tread pattern, no tire deformation",
+            "locator": null,
+            "url": null,
+            "license": null,
+            "declared_by": null,
+            "declared_at": null
+          }
+        },
+        "material_id": "pom-delrin-150",
+        "density": {
+          "badge": "cite",
+          "source": {
+            "ref": "DuPont Delrin 150 NC010 Product Information sheet (c) 2006, as distributed by Boedeker Plastics (cdn.thomasnet.com); accessed 2026-11-11. Density 1420 kg/m3 (1.42 g/cm3), ISO 1183. Chosen 1420 kg/m^3; DuPont's 2018 and 2020 revisions of the sheet (third-party copies) print the same.",
+            "locator": "Other properties, Density (page 3)",
+            "url": "https://cdn.thomasnet.com/ccp/00072207/74788.pdf",
+            "license": null,
+            "declared_by": null,
+            "declared_at": null
+          },
+          "value": 1420.0,
+          "unit": "kg/m^3"
+        },
+        "parameters": [
+          {
+            "name": "diameter",
+            "value": {
+              "badge": "declared",
+              "source": {
+                "ref": "Kinetra schema example: illustrative value, not a measured part",
+                "locator": null,
+                "url": null,
+                "license": null,
+                "declared_by": "kinetra-docs",
+                "declared_at": "2026-11-11T00:00:00Z"
+              },
+              "value": 0.1,
+              "unit": "m"
+            }
+          },
+          {
+            "name": "width",
+            "value": {
+              "badge": "default",
+              "source": {
+                "ref": "B-03a: tread width (the contact width along the axle), chosen by Kinetra for game-scale cars; not a datasheet value and not a standard tire size; the sidewalls, rims and hub bosses are added beside it and are not part of this width",
+                "locator": null,
+                "url": null,
+                "license": null,
+                "declared_by": null,
+                "declared_at": null
+              },
+              "value": 0.04,
+              "unit": "m"
+            }
+          }
+        ],
+        "components": [
+          {
+            "id": "hub_in",
+            "primitive": "cylinder",
+            "operation": "add",
+            "dimensions": [
+              {
+                "name": "radius",
+                "value": 0.010000000000000002
+              },
+              {
+                "name": "length",
+                "value": 0.008
+              }
+            ],
+            "volume": 2.513274122871836e-06,
+            "mass": 0.003568849254478007,
+            "center": [
+              0.0,
+              -0.0304,
+              0.0
+            ],
+            "orientation": {
+              "x": -0.7071067811865476,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 0.7071067811865476
+            }
+          },
+          {
+            "id": "hub_out",
+            "primitive": "cylinder",
+            "operation": "add",
+            "dimensions": [
+              {
+                "name": "radius",
+                "value": 0.010000000000000002
+              },
+              {
+                "name": "length",
+                "value": 0.008
+              }
+            ],
+            "volume": 2.513274122871836e-06,
+            "mass": 0.003568849254478007,
+            "center": [
+              0.0,
+              0.0304,
+              0.0
+            ],
+            "orientation": {
+              "x": -0.7071067811865476,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 0.7071067811865476
+            }
+          },
+          {
+            "id": "rim_in",
+            "primitive": "cylinder",
+            "operation": "add",
+            "dimensions": [
+              {
+                "name": "radius",
+                "value": 0.032
+              },
+              {
+                "name": "length",
+                "value": 0.004
+              }
+            ],
+            "volume": 1.2867963509103793e-05,
+            "mass": 0.018272508182927385,
+            "center": [
+              0.0,
+              -0.0244,
+              0.0
+            ],
+            "orientation": {
+              "x": -0.7071067811865476,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 0.7071067811865476
+            }
+          },
+          {
+            "id": "rim_out",
+            "primitive": "cylinder",
+            "operation": "add",
+            "dimensions": [
+              {
+                "name": "radius",
+                "value": 0.032
+              },
+              {
+                "name": "length",
+                "value": 0.004
+              }
+            ],
+            "volume": 1.2867963509103793e-05,
+            "mass": 0.018272508182927385,
+            "center": [
+              0.0,
+              0.0244,
+              0.0
+            ],
+            "orientation": {
+              "x": -0.7071067811865476,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 0.7071067811865476
+            }
+          },
+          {
+            "id": "sidewall_in",
+            "primitive": "cylinder",
+            "operation": "add",
+            "dimensions": [
+              {
+                "name": "radius",
+                "value": 0.042
+              },
+              {
+                "name": "length",
+                "value": 0.0024
+              }
+            ],
+            "volume": 1.330024665823775e-05,
+            "mass": 0.018886350254697603,
+            "center": [
+              0.0,
+              -0.0212,
+              0.0
+            ],
+            "orientation": {
+              "x": -0.7071067811865476,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 0.7071067811865476
+            }
+          },
+          {
+            "id": "sidewall_out",
+            "primitive": "cylinder",
+            "operation": "add",
+            "dimensions": [
+              {
+                "name": "radius",
+                "value": 0.042
+              },
+              {
+                "name": "length",
+                "value": 0.0024
+              }
+            ],
+            "volume": 1.330024665823775e-05,
+            "mass": 0.018886350254697603,
+            "center": [
+              0.0,
+              0.0212,
+              0.0
+            ],
+            "orientation": {
+              "x": -0.7071067811865476,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 0.7071067811865476
+            }
+          },
+          {
+            "id": "tire",
+            "primitive": "cylinder",
+            "operation": "add",
+            "dimensions": [
+              {
+                "name": "radius",
+                "value": 0.05
+              },
+              {
+                "name": "length",
+                "value": 0.04
+              }
+            ],
+            "volume": 0.00031415926535897936,
+            "mass": 0.4461061568097507,
+            "center": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "orientation": {
+              "x": -0.7071067811865476,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 0.7071067811865476
+            }
+          }
+        ],
+        "input_badges": [
+          "cite",
+          "default",
+          "declared"
+        ],
+        "assumptions": [
+          "Homogeneous rigid body: the material's single density applies to every added component; voids are empty.",
+          "Volumes and inertias are the exact closed forms of box, cylinder and sphere; fillets, chamfers and threads are not modelled.",
+          "Added components have disjoint interiors, voids have disjoint interiors, and each void lies inside one added component. This was tested with a separating-plane and a containment test on the primitives, not by a CAD boolean."
+        ]
+      }
+    },
+    "wheel-rl": {
+      "part_id": "wheel",
+      "volume": {
+        "badge": "sim",
+        "source": {
+          "ref": "kinetra_engine.parts.mass_properties (analytic primitives, parallel-axis composition)",
+          "locator": "part wheel, material pom-delrin-150",
+          "url": null,
+          "license": null,
+          "declared_by": null,
+          "declared_at": null
+        },
+        "value": 0.0003715222339394061,
+        "unit": "m^3"
+      },
+      "mass": {
+        "badge": "sim",
+        "source": {
+          "ref": "kinetra_engine.parts.mass_properties (analytic primitives, parallel-axis composition)",
+          "locator": "part wheel, material pom-delrin-150",
+          "url": null,
+          "license": null,
+          "declared_by": null,
+          "declared_at": null
+        },
+        "value": 0.5275615721939566,
+        "unit": "kg"
+      },
+      "center_of_mass": {
+        "badge": "sim",
+        "source": {
+          "ref": "kinetra_engine.parts.mass_properties (analytic primitives, parallel-axis composition)",
+          "locator": "part wheel, material pom-delrin-150",
+          "url": null,
+          "license": null,
+          "declared_by": null,
+          "declared_at": null
+        },
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "unit": "m"
+      },
+      "inertia": {
+        "badge": "sim",
+        "source": {
+          "ref": "kinetra_engine.parts.mass_properties (analytic primitives, parallel-axis composition)",
+          "locator": "part wheel, material pom-delrin-150",
+          "url": null,
+          "license": null,
+          "declared_by": null,
+          "declared_at": null
+        },
+        "ixx": 0.00040992420071575515,
+        "iyy": 0.0006100161511662408,
+        "izz": 0.00040992420071575526,
+        "ixy": 0.0,
+        "ixz": 0.0,
+        "iyz": -5.449470416364124e-20,
+        "unit": "kg*m^2"
+      },
+      "derivation": {
+        "method": "analytic-primitives",
+        "kernel_version": null,
+        "tolerance": null,
+        "shape": {
+          "badge": "default",
+          "source": {
+            "ref": "B-03a: drawn by Kinetra as a game-scale wheel, axle along part y. The tire (full diameter, the one element that touches flat ground) has on each side a sidewall (0.84 of the diameter, 0.06 of the tread width thick), a rim (0.64, 0.10) and a hub boss (0.2, 0.20); the proportions are Kinetra's choice, not a datasheet or a standard wheel. Solid discs: no spokes, no hollow rim, no tread pattern, no tire deformation",
+            "locator": null,
+            "url": null,
+            "license": null,
+            "declared_by": null,
+            "declared_at": null
+          }
+        },
+        "material_id": "pom-delrin-150",
+        "density": {
+          "badge": "cite",
+          "source": {
+            "ref": "DuPont Delrin 150 NC010 Product Information sheet (c) 2006, as distributed by Boedeker Plastics (cdn.thomasnet.com); accessed 2026-11-11. Density 1420 kg/m3 (1.42 g/cm3), ISO 1183. Chosen 1420 kg/m^3; DuPont's 2018 and 2020 revisions of the sheet (third-party copies) print the same.",
+            "locator": "Other properties, Density (page 3)",
+            "url": "https://cdn.thomasnet.com/ccp/00072207/74788.pdf",
+            "license": null,
+            "declared_by": null,
+            "declared_at": null
+          },
+          "value": 1420.0,
+          "unit": "kg/m^3"
+        },
+        "parameters": [
+          {
+            "name": "diameter",
+            "value": {
+              "badge": "declared",
+              "source": {
+                "ref": "Kinetra schema example: illustrative value, not a measured part",
+                "locator": null,
+                "url": null,
+                "license": null,
+                "declared_by": "kinetra-docs",
+                "declared_at": "2026-11-11T00:00:00Z"
+              },
+              "value": 0.1,
+              "unit": "m"
+            }
+          },
+          {
+            "name": "width",
+            "value": {
+              "badge": "default",
+              "source": {
+                "ref": "B-03a: tread width (the contact width along the axle), chosen by Kinetra for game-scale cars; not a datasheet value and not a standard tire size; the sidewalls, rims and hub bosses are added beside it and are not part of this width",
+                "locator": null,
+                "url": null,
+                "license": null,
+                "declared_by": null,
+                "declared_at": null
+              },
+              "value": 0.04,
+              "unit": "m"
+            }
+          }
+        ],
+        "components": [
+          {
+            "id": "hub_in",
+            "primitive": "cylinder",
+            "operation": "add",
+            "dimensions": [
+              {
+                "name": "radius",
+                "value": 0.010000000000000002
+              },
+              {
+                "name": "length",
+                "value": 0.008
+              }
+            ],
+            "volume": 2.513274122871836e-06,
+            "mass": 0.003568849254478007,
+            "center": [
+              0.0,
+              -0.0304,
+              0.0
+            ],
+            "orientation": {
+              "x": -0.7071067811865476,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 0.7071067811865476
+            }
+          },
+          {
+            "id": "hub_out",
+            "primitive": "cylinder",
+            "operation": "add",
+            "dimensions": [
+              {
+                "name": "radius",
+                "value": 0.010000000000000002
+              },
+              {
+                "name": "length",
+                "value": 0.008
+              }
+            ],
+            "volume": 2.513274122871836e-06,
+            "mass": 0.003568849254478007,
+            "center": [
+              0.0,
+              0.0304,
+              0.0
+            ],
+            "orientation": {
+              "x": -0.7071067811865476,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 0.7071067811865476
+            }
+          },
+          {
+            "id": "rim_in",
+            "primitive": "cylinder",
+            "operation": "add",
+            "dimensions": [
+              {
+                "name": "radius",
+                "value": 0.032
+              },
+              {
+                "name": "length",
+                "value": 0.004
+              }
+            ],
+            "volume": 1.2867963509103793e-05,
+            "mass": 0.018272508182927385,
+            "center": [
+              0.0,
+              -0.0244,
+              0.0
+            ],
+            "orientation": {
+              "x": -0.7071067811865476,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 0.7071067811865476
+            }
+          },
+          {
+            "id": "rim_out",
+            "primitive": "cylinder",
+            "operation": "add",
+            "dimensions": [
+              {
+                "name": "radius",
+                "value": 0.032
+              },
+              {
+                "name": "length",
+                "value": 0.004
+              }
+            ],
+            "volume": 1.2867963509103793e-05,
+            "mass": 0.018272508182927385,
+            "center": [
+              0.0,
+              0.0244,
+              0.0
+            ],
+            "orientation": {
+              "x": -0.7071067811865476,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 0.7071067811865476
+            }
+          },
+          {
+            "id": "sidewall_in",
+            "primitive": "cylinder",
+            "operation": "add",
+            "dimensions": [
+              {
+                "name": "radius",
+                "value": 0.042
+              },
+              {
+                "name": "length",
+                "value": 0.0024
+              }
+            ],
+            "volume": 1.330024665823775e-05,
+            "mass": 0.018886350254697603,
+            "center": [
+              0.0,
+              -0.0212,
+              0.0
+            ],
+            "orientation": {
+              "x": -0.7071067811865476,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 0.7071067811865476
+            }
+          },
+          {
+            "id": "sidewall_out",
+            "primitive": "cylinder",
+            "operation": "add",
+            "dimensions": [
+              {
+                "name": "radius",
+                "value": 0.042
+              },
+              {
+                "name": "length",
+                "value": 0.0024
+              }
+            ],
+            "volume": 1.330024665823775e-05,
+            "mass": 0.018886350254697603,
+            "center": [
+              0.0,
+              0.0212,
+              0.0
+            ],
+            "orientation": {
+              "x": -0.7071067811865476,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 0.7071067811865476
+            }
+          },
+          {
+            "id": "tire",
+            "primitive": "cylinder",
+            "operation": "add",
+            "dimensions": [
+              {
+                "name": "radius",
+                "value": 0.05
+              },
+              {
+                "name": "length",
+                "value": 0.04
+              }
+            ],
+            "volume": 0.00031415926535897936,
+            "mass": 0.4461061568097507,
+            "center": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "orientation": {
+              "x": -0.7071067811865476,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 0.7071067811865476
+            }
+          }
+        ],
+        "input_badges": [
+          "cite",
+          "default",
+          "declared"
+        ],
+        "assumptions": [
+          "Homogeneous rigid body: the material's single density applies to every added component; voids are empty.",
+          "Volumes and inertias are the exact closed forms of box, cylinder and sphere; fillets, chamfers and threads are not modelled.",
+          "Added components have disjoint interiors, voids have disjoint interiors, and each void lies inside one added component. This was tested with a separating-plane and a containment test on the primitives, not by a CAD boolean."
+        ]
+      }
+    },
+    "wheel-rr": {
+      "part_id": "wheel",
+      "volume": {
+        "badge": "sim",
+        "source": {
+          "ref": "kinetra_engine.parts.mass_properties (analytic primitives, parallel-axis composition)",
+          "locator": "part wheel, material pom-delrin-150",
+          "url": null,
+          "license": null,
+          "declared_by": null,
+          "declared_at": null
+        },
+        "value": 0.0003715222339394061,
+        "unit": "m^3"
+      },
+      "mass": {
+        "badge": "sim",
+        "source": {
+          "ref": "kinetra_engine.parts.mass_properties (analytic primitives, parallel-axis composition)",
+          "locator": "part wheel, material pom-delrin-150",
+          "url": null,
+          "license": null,
+          "declared_by": null,
+          "declared_at": null
+        },
+        "value": 0.5275615721939566,
+        "unit": "kg"
+      },
+      "center_of_mass": {
+        "badge": "sim",
+        "source": {
+          "ref": "kinetra_engine.parts.mass_properties (analytic primitives, parallel-axis composition)",
+          "locator": "part wheel, material pom-delrin-150",
+          "url": null,
+          "license": null,
+          "declared_by": null,
+          "declared_at": null
+        },
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "unit": "m"
+      },
+      "inertia": {
+        "badge": "sim",
+        "source": {
+          "ref": "kinetra_engine.parts.mass_properties (analytic primitives, parallel-axis composition)",
+          "locator": "part wheel, material pom-delrin-150",
+          "url": null,
+          "license": null,
+          "declared_by": null,
+          "declared_at": null
+        },
+        "ixx": 0.00040992420071575515,
+        "iyy": 0.0006100161511662408,
+        "izz": 0.00040992420071575526,
+        "ixy": 0.0,
+        "ixz": 0.0,
+        "iyz": -5.449470416364124e-20,
+        "unit": "kg*m^2"
+      },
+      "derivation": {
+        "method": "analytic-primitives",
+        "kernel_version": null,
+        "tolerance": null,
+        "shape": {
+          "badge": "default",
+          "source": {
+            "ref": "B-03a: drawn by Kinetra as a game-scale wheel, axle along part y. The tire (full diameter, the one element that touches flat ground) has on each side a sidewall (0.84 of the diameter, 0.06 of the tread width thick), a rim (0.64, 0.10) and a hub boss (0.2, 0.20); the proportions are Kinetra's choice, not a datasheet or a standard wheel. Solid discs: no spokes, no hollow rim, no tread pattern, no tire deformation",
+            "locator": null,
+            "url": null,
+            "license": null,
+            "declared_by": null,
+            "declared_at": null
+          }
+        },
+        "material_id": "pom-delrin-150",
+        "density": {
+          "badge": "cite",
+          "source": {
+            "ref": "DuPont Delrin 150 NC010 Product Information sheet (c) 2006, as distributed by Boedeker Plastics (cdn.thomasnet.com); accessed 2026-11-11. Density 1420 kg/m3 (1.42 g/cm3), ISO 1183. Chosen 1420 kg/m^3; DuPont's 2018 and 2020 revisions of the sheet (third-party copies) print the same.",
+            "locator": "Other properties, Density (page 3)",
+            "url": "https://cdn.thomasnet.com/ccp/00072207/74788.pdf",
+            "license": null,
+            "declared_by": null,
+            "declared_at": null
+          },
+          "value": 1420.0,
+          "unit": "kg/m^3"
+        },
+        "parameters": [
+          {
+            "name": "diameter",
+            "value": {
+              "badge": "declared",
+              "source": {
+                "ref": "Kinetra schema example: illustrative value, not a measured part",
+                "locator": null,
+                "url": null,
+                "license": null,
+                "declared_by": "kinetra-docs",
+                "declared_at": "2026-11-11T00:00:00Z"
+              },
+              "value": 0.1,
+              "unit": "m"
+            }
+          },
+          {
+            "name": "width",
+            "value": {
+              "badge": "default",
+              "source": {
+                "ref": "B-03a: tread width (the contact width along the axle), chosen by Kinetra for game-scale cars; not a datasheet value and not a standard tire size; the sidewalls, rims and hub bosses are added beside it and are not part of this width",
+                "locator": null,
+                "url": null,
+                "license": null,
+                "declared_by": null,
+                "declared_at": null
+              },
+              "value": 0.04,
+              "unit": "m"
+            }
+          }
+        ],
+        "components": [
+          {
+            "id": "hub_in",
+            "primitive": "cylinder",
+            "operation": "add",
+            "dimensions": [
+              {
+                "name": "radius",
+                "value": 0.010000000000000002
+              },
+              {
+                "name": "length",
+                "value": 0.008
+              }
+            ],
+            "volume": 2.513274122871836e-06,
+            "mass": 0.003568849254478007,
+            "center": [
+              0.0,
+              -0.0304,
+              0.0
+            ],
+            "orientation": {
+              "x": -0.7071067811865476,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 0.7071067811865476
+            }
+          },
+          {
+            "id": "hub_out",
+            "primitive": "cylinder",
+            "operation": "add",
+            "dimensions": [
+              {
+                "name": "radius",
+                "value": 0.010000000000000002
+              },
+              {
+                "name": "length",
+                "value": 0.008
+              }
+            ],
+            "volume": 2.513274122871836e-06,
+            "mass": 0.003568849254478007,
+            "center": [
+              0.0,
+              0.0304,
+              0.0
+            ],
+            "orientation": {
+              "x": -0.7071067811865476,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 0.7071067811865476
+            }
+          },
+          {
+            "id": "rim_in",
+            "primitive": "cylinder",
+            "operation": "add",
+            "dimensions": [
+              {
+                "name": "radius",
+                "value": 0.032
+              },
+              {
+                "name": "length",
+                "value": 0.004
+              }
+            ],
+            "volume": 1.2867963509103793e-05,
+            "mass": 0.018272508182927385,
+            "center": [
+              0.0,
+              -0.0244,
+              0.0
+            ],
+            "orientation": {
+              "x": -0.7071067811865476,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 0.7071067811865476
+            }
+          },
+          {
+            "id": "rim_out",
+            "primitive": "cylinder",
+            "operation": "add",
+            "dimensions": [
+              {
+                "name": "radius",
+                "value": 0.032
+              },
+              {
+                "name": "length",
+                "value": 0.004
+              }
+            ],
+            "volume": 1.2867963509103793e-05,
+            "mass": 0.018272508182927385,
+            "center": [
+              0.0,
+              0.0244,
+              0.0
+            ],
+            "orientation": {
+              "x": -0.7071067811865476,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 0.7071067811865476
+            }
+          },
+          {
+            "id": "sidewall_in",
+            "primitive": "cylinder",
+            "operation": "add",
+            "dimensions": [
+              {
+                "name": "radius",
+                "value": 0.042
+              },
+              {
+                "name": "length",
+                "value": 0.0024
+              }
+            ],
+            "volume": 1.330024665823775e-05,
+            "mass": 0.018886350254697603,
+            "center": [
+              0.0,
+              -0.0212,
+              0.0
+            ],
+            "orientation": {
+              "x": -0.7071067811865476,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 0.7071067811865476
+            }
+          },
+          {
+            "id": "sidewall_out",
+            "primitive": "cylinder",
+            "operation": "add",
+            "dimensions": [
+              {
+                "name": "radius",
+                "value": 0.042
+              },
+              {
+                "name": "length",
+                "value": 0.0024
+              }
+            ],
+            "volume": 1.330024665823775e-05,
+            "mass": 0.018886350254697603,
+            "center": [
+              0.0,
+              0.0212,
+              0.0
+            ],
+            "orientation": {
+              "x": -0.7071067811865476,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 0.7071067811865476
+            }
+          },
+          {
+            "id": "tire",
+            "primitive": "cylinder",
+            "operation": "add",
+            "dimensions": [
+              {
+                "name": "radius",
+                "value": 0.05
+              },
+              {
+                "name": "length",
+                "value": 0.04
+              }
+            ],
+            "volume": 0.00031415926535897936,
+            "mass": 0.4461061568097507,
+            "center": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "orientation": {
+              "x": -0.7071067811865476,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 0.7071067811865476
+            }
+          }
+        ],
+        "input_badges": [
+          "cite",
+          "default",
+          "declared"
+        ],
+        "assumptions": [
+          "Homogeneous rigid body: the material's single density applies to every added component; voids are empty.",
+          "Volumes and inertias are the exact closed forms of box, cylinder and sphere; fillets, chamfers and threads are not modelled.",
+          "Added components have disjoint interiors, voids have disjoint interiors, and each void lies inside one added component. This was tested with a separating-plane and a containment test on the primitives, not by a CAD boolean."
+        ]
+      }
+    }
+  },
+  "summary": {
+    "badge": "sim",
+    "computed_by": "kinetra_engine.compiler.compile_thrust (body tree X-01a: per-instance mass_properties B-02 at the stored pose; tank propellant X-01c)",
+    "instances": [
+      {
+        "instance": "chassis-1",
+        "part": "chassis",
+        "material": "al6061-t6",
+        "body": "chassis-1",
+        "mass_kg": 1.2096000000000002,
+        "center_of_mass_m": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.05
+        },
+        "input_badges": [
+          "cite",
+          "declared"
+        ]
+      },
+      {
+        "instance": "motor-l",
+        "part": "motor",
+        "material": null,
+        "body": "chassis-1",
+        "mass_kg": 0.205,
+        "center_of_mass_m": {
+          "x": -0.1,
+          "y": 0.06678898851555853,
+          "z": 0.05
+        },
+        "input_badges": [
+          "cite"
+        ]
+      },
+      {
+        "instance": "motor-r",
+        "part": "motor",
+        "material": null,
+        "body": "chassis-1",
+        "mass_kg": 0.205,
+        "center_of_mass_m": {
+          "x": -0.1,
+          "y": -0.06678898851555853,
+          "z": 0.05
+        },
+        "input_badges": [
+          "cite"
+        ]
+      },
+      {
+        "instance": "wheel-fl",
+        "part": "wheel",
+        "material": "pom-delrin-150",
+        "body": "wheel-fl",
+        "mass_kg": 0.5275615721939566,
+        "center_of_mass_m": {
+          "x": 0.1,
+          "y": 0.1,
+          "z": 0.05
+        },
+        "input_badges": [
+          "cite",
+          "default",
+          "declared"
+        ]
+      },
+      {
+        "instance": "wheel-fr",
+        "part": "wheel",
+        "material": "pom-delrin-150",
+        "body": "wheel-fr",
+        "mass_kg": 0.5275615721939566,
+        "center_of_mass_m": {
+          "x": 0.1,
+          "y": -0.1,
+          "z": 0.05
+        },
+        "input_badges": [
+          "cite",
+          "default",
+          "declared"
+        ]
+      },
+      {
+        "instance": "wheel-rl",
+        "part": "wheel",
+        "material": "pom-delrin-150",
+        "body": "wheel-rl",
+        "mass_kg": 0.5275615721939566,
+        "center_of_mass_m": {
+          "x": -0.1,
+          "y": 0.16,
+          "z": 0.05
+        },
+        "input_badges": [
+          "cite",
+          "default",
+          "declared"
+        ]
+      },
+      {
+        "instance": "wheel-rr",
+        "part": "wheel",
+        "material": "pom-delrin-150",
+        "body": "wheel-rr",
+        "mass_kg": 0.5275615721939566,
+        "center_of_mass_m": {
+          "x": -0.1,
+          "y": -0.16,
+          "z": 0.05
+        },
+        "input_badges": [
+          "cite",
+          "default",
+          "declared"
+        ]
+      }
+    ],
+    "dry": {
+      "mass_kg": 3.7298462887758266,
+      "center_of_mass_m": {
+        "x": -0.010992410095660167,
+        "y": 0.0,
+        "z": 0.05000000000000001
+      }
+    },
+    "propellant": [],
+    "with_propellant": {
+      "mass_kg": 3.7298462887758266,
+      "center_of_mass_m": {
+        "x": -0.010992410095660167,
+        "y": 0.0,
+        "z": 0.05000000000000001
+      }
+    },
+    "input_badges": [
+      "cite",
+      "default",
+      "declared"
+    ]
+  }
+}
