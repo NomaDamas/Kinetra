@@ -1,0 +1,504 @@
+/* SC-13 Interactive Combat Match Setup & Result Screen styles (CB-08b, issue #335).
+   Token-only CSS: every colour, spacing, radius, font, and motion value comes exclusively
+   from @kinetra/ui tokens.css. Zero raw hex or rgb/rgba literals.
+   Zero green/red win-loss colour coding (design-system.md 5.2 / sc-13.md 0절 rule 6). */
+
+.kin-combat-screen {
+  width: 320px;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  background: var(--kin-color-bg-panel);
+  border: 1px solid var(--kin-color-border-subtle);
+  border-radius: var(--kin-radius-lg);
+  color: var(--kin-color-text-primary);
+  font: var(--kin-type-body);
+  font-variant-numeric: tabular-nums;
+}
+
+.kin-combat-screen__header {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--kin-space-200);
+  padding: var(--kin-space-200) var(--kin-space-300);
+  border-bottom: 1px solid var(--kin-color-border-subtle);
+}
+
+.kin-combat-screen__heading-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kin-space-050);
+  min-width: 0;
+}
+
+.kin-combat-screen__title {
+  margin: 0;
+  font: var(--kin-type-title);
+  color: var(--kin-color-text-primary);
+}
+
+.kin-combat-screen__planet {
+  font: var(--kin-type-caption);
+  color: var(--kin-color-text-secondary);
+}
+
+.kin-combat-screen__header-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--kin-space-100);
+}
+
+.kin-combat-screen__icon-btn {
+  min-width: var(--kin-size-control-sm);
+  min-height: var(--kin-size-control-sm);
+  padding: 0 var(--kin-space-100);
+  border: 1px solid var(--kin-color-border-default);
+  border-radius: var(--kin-radius-sm);
+  background: transparent;
+  color: var(--kin-color-text-secondary);
+  font: var(--kin-type-caption);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.kin-combat-screen__icon-btn:hover {
+  background: var(--kin-color-bg-hover);
+  color: var(--kin-color-text-primary);
+}
+
+.kin-combat-screen__icon-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Primary tab bar (설정 / 결과) */
+.kin-combat-screen__tabs {
+  flex: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--kin-space-100);
+  padding: var(--kin-space-200) var(--kin-space-300);
+  border-bottom: 1px solid var(--kin-color-border-subtle);
+  background: var(--kin-color-bg-panel);
+}
+
+.kin-combat-screen__tab {
+  min-height: var(--kin-size-control-md);
+  padding: 0 var(--kin-space-200);
+  border: 1px solid var(--kin-color-border-subtle);
+  border-radius: var(--kin-radius-sm);
+  background: transparent;
+  color: var(--kin-color-text-secondary);
+  font: var(--kin-type-label);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--kin-space-100);
+}
+
+.kin-combat-screen__tab:hover {
+  background: var(--kin-color-bg-hover);
+  color: var(--kin-color-text-primary);
+}
+
+.kin-combat-screen__tab[aria-selected="true"] {
+  background: var(--kin-color-bg-selected);
+  border-color: var(--kin-color-border-strong);
+  color: var(--kin-color-text-primary);
+}
+
+/* Top action bar for launching 1-run preview vs multi-run L2 verdict */
+.kin-combat-screen__launch-bar {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--kin-space-200);
+  padding: var(--kin-space-200) var(--kin-space-300);
+  border-bottom: 1px solid var(--kin-color-border-subtle);
+  background: var(--kin-color-bg-card);
+}
+
+.kin-combat-screen__launch-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--kin-space-200);
+}
+
+.kin-combat-screen__run-btn {
+  min-height: var(--kin-size-control-md);
+  padding: 0 var(--kin-space-200);
+  border-radius: var(--kin-radius-sm);
+  border: 1px solid var(--kin-color-border-strong);
+  background: var(--kin-color-bg-raised);
+  color: var(--kin-color-text-primary);
+  font: var(--kin-type-label);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--kin-space-100);
+}
+
+.kin-combat-screen__run-btn:hover:not([aria-disabled="true"]):not(:disabled) {
+  background: var(--kin-color-bg-hover);
+}
+
+.kin-combat-screen__run-btn[aria-disabled="true"],
+.kin-combat-screen__run-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.kin-combat-screen__run-btn--l1 {
+  border-color: var(--kin-color-evidence-l1);
+}
+
+.kin-combat-screen__run-btn--l2 {
+  border-color: var(--kin-color-evidence-l2);
+}
+
+.kin-combat-screen__launch-hint {
+  margin: 0;
+  font: var(--kin-type-caption);
+  color: var(--kin-color-text-secondary);
+}
+
+.kin-combat-screen__launch-blocker {
+  margin: 0;
+  padding: var(--kin-space-100) var(--kin-space-200);
+  border-radius: var(--kin-radius-sm);
+  border: 1px solid var(--kin-color-status-danger);
+  background: var(--kin-color-bg-panel);
+  color: var(--kin-color-status-danger);
+  font: var(--kin-type-caption);
+  font-weight: 600;
+}
+
+/* Body container */
+.kin-combat-screen__body {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: var(--kin-space-300);
+  display: flex;
+  flex-direction: column;
+  gap: var(--kin-space-300);
+}
+
+/* Embedded result card wrapper removes duplicate outer border/width */
+.kin-combat-screen__result-wrap .kin-combat-panel {
+  width: 100%;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.kin-combat-screen__result-wrap .kin-combat-panel__body {
+  padding: 0;
+}
+
+/* Setup sub-sections (progressive disclosure: one accordion open at a time) */
+.kin-combat-setup-card {
+  background: var(--kin-color-bg-card);
+  border: 1px solid var(--kin-color-border-default);
+  border-radius: var(--kin-radius-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.kin-combat-setup-group {
+  border-bottom: 1px solid var(--kin-color-border-subtle);
+}
+
+.kin-combat-setup-group:last-child {
+  border-bottom: 0;
+}
+
+.kin-combat-setup-group__trigger {
+  width: 100%;
+  min-height: var(--kin-size-control-md);
+  padding: var(--kin-space-200) var(--kin-space-300);
+  border: 0;
+  background: transparent;
+  color: var(--kin-color-text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--kin-space-200);
+  font: var(--kin-type-label);
+  text-align: left;
+  cursor: pointer;
+}
+
+.kin-combat-setup-group__trigger:hover {
+  background: var(--kin-color-bg-hover);
+}
+
+.kin-combat-setup-group__left {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--kin-space-100);
+}
+
+.kin-combat-setup-group__meta {
+  font: var(--kin-type-caption);
+  color: var(--kin-color-text-secondary);
+}
+
+.kin-combat-setup-group__meta--danger {
+  color: var(--kin-color-status-danger);
+  font-weight: 600;
+}
+
+.kin-combat-setup-group__body {
+  padding: var(--kin-space-200) var(--kin-space-300) var(--kin-space-300);
+  display: flex;
+  flex-direction: column;
+  gap: var(--kin-space-200);
+}
+
+/* Faction assignment card */
+.kin-combat-faction-card {
+  padding: var(--kin-space-200);
+  border-radius: var(--kin-radius-sm);
+  border: 1px solid var(--kin-color-border-subtle);
+  background: var(--kin-color-bg-panel);
+  display: flex;
+  flex-direction: column;
+  gap: var(--kin-space-200);
+}
+
+.kin-combat-faction-card--exceeded {
+  border-color: var(--kin-color-status-danger);
+}
+
+.kin-combat-faction-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--kin-space-200);
+}
+
+.kin-combat-faction-card__title {
+  margin: 0;
+  font: var(--kin-type-label);
+  font-weight: 600;
+  color: var(--kin-color-text-primary);
+}
+
+.kin-combat-faction-card__stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--kin-space-100);
+  font: var(--kin-type-caption);
+  color: var(--kin-color-text-secondary);
+}
+
+.kin-combat-faction-card__stat {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--kin-space-100);
+  padding: var(--kin-space-050) var(--kin-space-100);
+  border-radius: var(--kin-radius-xs);
+  background: var(--kin-color-bg-card);
+}
+
+.kin-combat-faction-card__stat--exceeded {
+  border: 1px solid var(--kin-color-status-danger);
+  color: var(--kin-color-status-danger);
+}
+
+/* Export-lock chip (game_only, non-exportable) */
+.kin-combat-export-lock {
+  padding: var(--kin-space-200);
+  border-radius: var(--kin-radius-sm);
+  border: 1px solid var(--kin-color-border-strong);
+  background: var(--kin-color-bg-raised);
+  display: flex;
+  flex-direction: column;
+  gap: var(--kin-space-100);
+}
+
+.kin-combat-export-lock__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--kin-space-100);
+  font: var(--kin-type-label);
+  font-weight: 600;
+  color: var(--kin-color-text-primary);
+}
+
+.kin-combat-export-lock__pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--kin-size-badge);
+  padding: 0 var(--kin-space-100);
+  border-radius: var(--kin-radius-pill);
+  border: 1px solid var(--kin-color-border-strong);
+  background: var(--kin-color-bg-panel);
+  color: var(--kin-color-text-secondary);
+  font: var(--kin-type-caption);
+  font-family: var(--kin-font-mono);
+}
+
+.kin-combat-export-lock__text {
+  margin: 0;
+  font: var(--kin-type-caption);
+  color: var(--kin-color-text-secondary);
+}
+
+/* Form fields */
+.kin-combat-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kin-space-100);
+}
+
+.kin-combat-field__label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--kin-space-100);
+}
+
+.kin-combat-field__label {
+  font: var(--kin-type-caption);
+  color: var(--kin-color-text-secondary);
+}
+
+.kin-combat-field__control-row {
+  display: flex;
+  align-items: center;
+  gap: var(--kin-space-100);
+}
+
+.kin-combat-field__input,
+.kin-combat-field__select {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: var(--kin-size-control-md);
+  padding: 0 var(--kin-space-200);
+  border-radius: var(--kin-radius-sm);
+  border: 1px solid var(--kin-color-border-default);
+  background: var(--kin-color-bg-field);
+  color: var(--kin-color-text-primary);
+  font: var(--kin-type-body);
+  font-family: var(--kin-font-mono);
+}
+
+.kin-combat-field__select {
+  font-family: var(--kin-font-ui);
+}
+
+.kin-combat-field__input:disabled,
+.kin-combat-field__select:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.kin-combat-field__unit {
+  flex: none;
+  font: var(--kin-type-caption);
+  font-family: var(--kin-font-mono);
+  color: var(--kin-color-text-secondary);
+}
+
+.kin-combat-checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: var(--kin-space-200);
+  min-height: var(--kin-size-control-sm);
+  font: var(--kin-type-caption);
+  color: var(--kin-color-text-primary);
+  cursor: pointer;
+}
+
+.kin-combat-checkbox-row input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--kin-color-accent-primary);
+}
+
+/* Inline validation / invalidation notice */
+.kin-combat-screen__invalidation-banner {
+  padding: var(--kin-space-200);
+  border-radius: var(--kin-radius-sm);
+  border: 1px dashed var(--kin-color-border-strong);
+  background: var(--kin-color-evidence-none-bg);
+  color: var(--kin-color-text-primary);
+  display: flex;
+  flex-direction: column;
+  gap: var(--kin-space-100);
+}
+
+.kin-combat-screen__invalidation-title {
+  margin: 0;
+  font: var(--kin-type-label);
+  font-weight: 600;
+  color: var(--kin-color-evidence-none);
+}
+
+.kin-combat-screen__invalidation-text {
+  margin: 0;
+  font: var(--kin-type-caption);
+  color: var(--kin-color-text-secondary);
+}
+
+.kin-combat-screen__export-guard-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--kin-space-100);
+}
+
+.kin-combat-screen__export-blocked-msg {
+  margin: 0;
+  padding: var(--kin-space-100) var(--kin-space-200);
+  border-radius: var(--kin-radius-sm);
+  border: 1px solid var(--kin-color-border-strong);
+  background: var(--kin-color-bg-panel);
+  color: var(--kin-color-text-primary);
+  font: var(--kin-type-caption);
+}
+
+/* Badge inspection drawer */
+.kin-combat-screen__popover {
+  padding: var(--kin-space-200);
+  border-radius: var(--kin-radius-sm);
+  border: 1px solid var(--kin-color-border-strong);
+  background: var(--kin-color-bg-raised);
+  display: flex;
+  flex-direction: column;
+  gap: var(--kin-space-100);
+}
+
+.kin-combat-screen__popover-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--kin-space-100);
+  font: var(--kin-type-label);
+}
+
+.kin-combat-screen__footer-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--kin-space-200);
+  padding: var(--kin-space-200) var(--kin-space-300);
+  border-top: 1px solid var(--kin-color-border-subtle);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kin-combat-screen * {
+    transition-property: opacity;
+  }
+}
