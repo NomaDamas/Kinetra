@@ -1,0 +1,365 @@
+/* X-02b Timeline Playback Controls styles (SC-06 D1-02 & engine.md D6).
+   All colors, spacing, radii, and typography come exclusively from `@kinetra/ui/tokens.css`.
+   Zero raw hex/rgba literals; evidence colors encode evidence strength only (V1). */
+
+.kin-timeline {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  background: var(--kin-color-bg-panel);
+  border-top: 1px solid var(--kin-color-border-subtle);
+  color: var(--kin-color-text-primary);
+  font: var(--kin-type-label);
+  font-variant-numeric: tabular-nums;
+}
+
+.kin-timeline--collapsed {
+  height: var(--kin-size-control-lg);
+}
+
+.kin-timeline--expanded {
+  min-height: 120px;
+}
+
+.kin-timeline__header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--kin-space-200);
+  min-height: var(--kin-size-control-lg);
+  padding: 0 var(--kin-space-300);
+}
+
+.kin-timeline__fold {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--kin-space-100);
+  height: var(--kin-size-control-sm);
+  padding: 0 var(--kin-space-200) 0 var(--kin-space-100);
+  border: 1px solid transparent;
+  border-radius: var(--kin-radius-sm);
+  background: transparent;
+  color: var(--kin-color-text-primary);
+  font: var(--kin-type-label);
+  cursor: pointer;
+}
+
+.kin-timeline__fold:hover {
+  background: var(--kin-color-bg-hover);
+}
+
+.kin-timeline__fold:focus-visible,
+.kin-timeline__icon-btn:focus-visible,
+.kin-timeline__reset-btn:focus-visible,
+.kin-timeline__action-btn:focus-visible,
+.kin-timeline__scrubber:focus-visible {
+  outline: 2px solid var(--kin-color-focus-ring);
+  outline-offset: 2px;
+}
+
+.kin-timeline__l1 {
+  display: inline-flex;
+  align-items: center;
+}
+
+.kin-timeline__l1--invalidated {
+  color: var(--kin-color-evidence-none);
+}
+
+.kin-timeline__status-chip {
+  display: inline-flex;
+  align-items: center;
+  height: var(--kin-size-control-sm);
+  padding: 0 var(--kin-space-200);
+  border: 1px solid var(--kin-color-evidence-l1);
+  border-radius: var(--kin-radius-sm);
+  color: var(--kin-color-evidence-l1);
+  font: var(--kin-type-label);
+  white-space: nowrap;
+}
+
+.kin-timeline__core-ratio {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--kin-space-100);
+  height: var(--kin-size-control-sm);
+  padding: 0 var(--kin-space-200);
+  border: 1px solid var(--kin-color-border-default);
+  border-radius: var(--kin-radius-pill);
+  background: var(--kin-color-bg-card);
+  color: var(--kin-color-text-primary);
+  font: var(--kin-type-caption);
+  white-space: nowrap;
+}
+
+.kin-timeline__core-ratio--slow {
+  border-color: var(--kin-color-evidence-l1);
+  background: var(--kin-color-evidence-l1-bg);
+  color: var(--kin-color-evidence-l1);
+}
+
+.kin-timeline__core-ratio-label {
+  color: var(--kin-color-text-secondary);
+}
+
+.kin-timeline__core-ratio--slow .kin-timeline__core-ratio-label {
+  color: var(--kin-color-evidence-l1);
+}
+
+.kin-timeline__core-slow-tag {
+  padding: 0 var(--kin-space-100);
+  border: 1px solid var(--kin-color-evidence-l1);
+  border-radius: var(--kin-radius-xs);
+  font: var(--kin-type-caption);
+}
+
+.kin-timeline__invalid-band {
+  display: inline-flex;
+  align-items: center;
+  height: var(--kin-size-control-sm);
+  padding: 0 var(--kin-space-200);
+  border: 1px dashed var(--kin-color-evidence-none);
+  border-radius: var(--kin-radius-sm);
+  background: var(--kin-color-evidence-none-bg);
+  color: var(--kin-color-evidence-none);
+  font: var(--kin-type-caption);
+}
+
+.kin-timeline__spacer {
+  flex: 1 1 auto;
+}
+
+.kin-timeline__action-btn,
+.kin-timeline__reset-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--kin-space-100);
+  height: var(--kin-size-control-sm);
+  padding: 0 var(--kin-space-200);
+  border: 1px solid var(--kin-color-border-strong);
+  border-radius: var(--kin-radius-sm);
+  background: transparent;
+  color: var(--kin-color-text-primary);
+  font: var(--kin-type-label);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.kin-timeline__action-btn:hover,
+.kin-timeline__reset-btn:hover {
+  background: var(--kin-color-bg-hover);
+}
+
+.kin-timeline__action-btn[aria-disabled="true"],
+.kin-timeline__reset-btn[aria-disabled="true"] {
+  border-color: var(--kin-color-border-default);
+  color: var(--kin-color-text-tertiary);
+  cursor: not-allowed;
+}
+
+.kin-timeline__l3 {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--kin-space-100);
+  color: var(--kin-color-evidence-none);
+  font: var(--kin-type-caption);
+  white-space: nowrap;
+}
+
+.kin-timeline__mono {
+  font-family: var(--kin-font-mono);
+  font-weight: 500;
+}
+
+.kin-timeline__body {
+  display: flex;
+  align-items: center;
+  gap: var(--kin-space-400);
+  flex: 1 1 auto;
+  padding: var(--kin-space-200) var(--kin-space-300);
+}
+
+.kin-timeline__transport {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--kin-space-100);
+}
+
+.kin-timeline__icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--kin-size-control-sm);
+  height: var(--kin-size-control-sm);
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--kin-radius-sm);
+  background: transparent;
+  color: var(--kin-color-text-primary);
+  cursor: pointer;
+}
+
+.kin-timeline__icon-btn:hover {
+  background: var(--kin-color-bg-hover);
+}
+
+.kin-timeline__icon-btn[aria-disabled="true"] {
+  color: var(--kin-color-text-tertiary);
+  cursor: not-allowed;
+}
+
+.kin-timeline__readout {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--kin-space-100);
+  margin-left: var(--kin-space-200);
+  color: var(--kin-color-text-primary);
+  font: var(--kin-type-label);
+  white-space: nowrap;
+}
+
+.kin-timeline__sep {
+  color: var(--kin-color-text-tertiary);
+}
+
+.kin-timeline__tick-badge {
+  padding: 0 var(--kin-space-100);
+  border: 1px solid var(--kin-color-border-default);
+  border-radius: var(--kin-radius-xs);
+  background: var(--kin-color-bg-field);
+  color: var(--kin-color-text-secondary);
+  font-family: var(--kin-font-mono);
+  font-size: 11px;
+  line-height: 16px;
+}
+
+.kin-timeline__track-area {
+  flex: 1 1 auto;
+  min-width: 160px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--kin-space-100);
+}
+
+.kin-timeline__scrubber {
+  position: relative;
+  height: var(--kin-size-control-sm);
+  cursor: pointer;
+}
+
+.kin-timeline__scrubber[aria-disabled="true"] {
+  cursor: not-allowed;
+}
+
+.kin-timeline__rail {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 11px;
+  height: 2px;
+  background: var(--kin-color-border-default);
+}
+
+.kin-timeline__computed {
+  position: absolute;
+  left: 0;
+  top: 10px;
+  height: 4px;
+  border-radius: var(--kin-radius-xs);
+  background: var(--kin-color-border-strong);
+}
+
+.kin-timeline__pending {
+  position: absolute;
+  top: 10px;
+  height: 4px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--kin-color-border-default) 0 4px,
+    transparent 4px 8px
+  );
+}
+
+.kin-timeline__thumb {
+  position: absolute;
+  top: 0;
+  width: 12px;
+  height: var(--kin-size-control-sm);
+  margin-left: -6px;
+  pointer-events: none;
+}
+
+.kin-timeline__thumb::before {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 0;
+  width: 2px;
+  height: var(--kin-size-control-sm);
+  background: var(--kin-color-text-primary);
+}
+
+.kin-timeline__thumb::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 6px;
+  width: 12px;
+  height: 12px;
+  box-sizing: border-box;
+  border-radius: var(--kin-radius-pill);
+  background: var(--kin-color-text-primary);
+  border: 2px solid var(--kin-color-bg-panel);
+}
+
+.kin-timeline__scrubber[aria-disabled="true"] .kin-timeline__thumb::before,
+.kin-timeline__scrubber[aria-disabled="true"] .kin-timeline__thumb::after {
+  background: var(--kin-color-border-default);
+}
+
+.kin-timeline__range-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.kin-timeline__track-meta {
+  display: flex;
+  align-items: center;
+  min-height: 16px;
+}
+
+.kin-timeline__note {
+  color: var(--kin-color-text-secondary);
+  font: var(--kin-type-caption);
+}
+
+.kin-timeline__provenance {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--kin-space-100);
+}
+
+.kin-timeline__sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kin-timeline * {
+    transition-property: opacity;
+    animation: none;
+  }
+}
