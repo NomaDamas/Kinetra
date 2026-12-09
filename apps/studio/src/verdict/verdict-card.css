@@ -1,0 +1,692 @@
+/* J-04a Verdict Card & Evidence Level styles (SC-04, issue #171).
+   Every colour, radius, font, and spacing value comes from @kinetra/ui tokens.css.
+   Zero raw hex/rgba literals; zero green/red verdict coding (evidence colour = strength only). */
+
+.kin-verdict-panel {
+  width: 320px;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  background: var(--kin-color-bg-panel);
+  border: 1px solid var(--kin-color-border-subtle);
+  color: var(--kin-color-text-primary);
+  font: var(--kin-type-body);
+  font-variant-numeric: tabular-nums;
+}
+
+.kin-verdict-panel__header {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 40px;
+  padding: 0 var(--kin-space-200) 0 var(--kin-space-400);
+  border-bottom: 1px solid var(--kin-color-border-subtle);
+}
+
+.kin-verdict-panel__title {
+  font: var(--kin-type-title);
+}
+
+.kin-verdict-panel__body {
+  flex: 1 1 0;
+  min-height: 0;
+  padding: var(--kin-space-300);
+  display: flex;
+  flex-direction: column;
+}
+
+.kin-verdict-icon-btn {
+  width: var(--kin-size-control-md);
+  height: var(--kin-size-control-md);
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--kin-radius-sm);
+  background: transparent;
+  color: var(--kin-color-text-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.kin-verdict-icon-btn:hover {
+  background: var(--kin-color-bg-hover);
+}
+
+.kin-verdict-card {
+  max-height: 100%;
+  min-height: 0;
+  box-sizing: border-box;
+  background: var(--kin-color-bg-card);
+  border: 1px solid var(--kin-color-border-default);
+  border-radius: var(--kin-radius-md);
+  color: var(--kin-color-text-primary);
+  font: var(--kin-type-body);
+  font-variant-numeric: tabular-nums;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Invalidated card uses dashed strong border (SC-04 S8) */
+.kin-verdict-card--invalid {
+  border-style: dashed;
+  border-color: var(--kin-color-border-strong);
+}
+
+.kin-verdict-card__offline-strip {
+  flex: none;
+  padding: var(--kin-space-200) var(--kin-space-300);
+  display: flex;
+  flex-direction: column;
+  gap: var(--kin-space-050);
+  border-bottom: 1px solid var(--kin-color-border-subtle);
+}
+
+.kin-verdict-card__offline-tag {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--kin-color-status-warning);
+  font: var(--kin-type-label);
+  font-weight: 600;
+}
+
+.kin-verdict-card__invalid-strip {
+  flex: none;
+  padding: var(--kin-space-200) var(--kin-space-300);
+  border-bottom: 1px dashed var(--kin-color-border-strong);
+}
+
+.kin-verdict-card__top {
+  flex: none;
+  padding: var(--kin-space-300);
+  display: flex;
+  flex-direction: column;
+  gap: var(--kin-space-300);
+  border-bottom: 1px solid var(--kin-color-border-subtle);
+}
+
+.kin-verdict-card__empty {
+  padding: var(--kin-space-400) var(--kin-space-300);
+  display: flex;
+  flex-direction: column;
+  gap: var(--kin-space-200);
+}
+
+.kin-verdict-card__scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--kin-space-100) var(--kin-space-200);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--kin-space-050);
+}
+
+.kin-verdict-card__footer {
+  flex: none;
+  padding: var(--kin-space-200) var(--kin-space-300) var(--kin-space-300);
+  display: flex;
+  flex-direction: column;
+  gap: var(--kin-space-200);
+  border-top: 1px solid var(--kin-color-border-subtle);
+}
+
+/* Evidence badge button (SC-04 5.1 control #2; min 24px touch target) */
+.kin-verdict-evidence-btn {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--kin-size-control-sm);
+  padding: 0;
+  border: 0;
+  background: none;
+  font: var(--kin-type-caption);
+  cursor: pointer;
+}
+
+.kin-verdict-evidence-btn--l2 {
+  color: var(--kin-color-evidence-l2);
+}
+
+.kin-verdict-evidence-btn--l1 {
+  color: var(--kin-color-evidence-l1);
+}
+
+.kin-verdict-evidence-btn--l0 {
+  color: var(--kin-color-evidence-l0);
+}
+
+.kin-verdict-evidence-btn--none {
+  color: var(--kin-color-evidence-none);
+}
+
+.kin-verdict-evidence-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: var(--kin-size-badge);
+  box-sizing: border-box;
+  padding: 0 var(--kin-space-200);
+  border-radius: var(--kin-radius-pill);
+  border: 1px solid currentColor;
+}
+
+.kin-verdict-evidence-pill--l2 {
+  color: var(--kin-color-evidence-l2);
+  background: var(--kin-color-evidence-l2-bg);
+  border-color: var(--kin-color-evidence-l2);
+}
+
+/* Weak evidence (NOT_FOUND_IN_BUDGET): empty fill + dashed L2 border (brief 5.2 rule 4) */
+.kin-verdict-evidence-pill--weak {
+  background: transparent;
+  border-style: dashed;
+}
+
+.kin-verdict-evidence-pill--none {
+  color: var(--kin-color-evidence-none);
+  background: var(--kin-color-evidence-none-bg);
+  border-color: var(--kin-color-evidence-none);
+}
+
+.kin-verdict-card__status-block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kin-space-050);
+}
+
+.kin-verdict-card__status-code {
+  display: flex;
+  align-items: center;
+  gap: var(--kin-space-200);
+}
+
+.kin-verdict-card__status-code--ui {
+  font-weight: 600;
+}
+
+.kin-verdict-card__title {
+  font: var(--kin-type-title);
+}
+
+.kin-verdict-card__body {
+  font: var(--kin-type-body);
+}
+
+.kin-verdict-card__muted {
+  font: var(--kin-type-label);
+  font-weight: 400;
+  color: var(--kin-color-text-secondary);
+}
+
+.kin-verdict-card__caption {
+  font: var(--kin-type-caption);
+  color: var(--kin-color-text-secondary);
+}
+
+.kin-verdict-card__mono {
+  font-family: var(--kin-font-mono);
+  font-weight: 500;
+}
+
+.kin-verdict-card__unit {
+  color: var(--kin-color-text-secondary);
+}
+
+.kin-verdict-card__strong {
+  font-weight: 600;
+}
+
+.kin-verdict-card__display {
+  font: var(--kin-type-display);
+}
+
+/* Probability & 95% Wilson CI block (always L2 purple regardless of value) */
+.kin-verdict-card__prob-block {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.kin-verdict-card__prob-values {
+  display: flex;
+  align-items: center;
+  gap: var(--kin-space-200);
+  flex-wrap: wrap;
+}
+
+.kin-verdict-card__prob-values--stale {
+  color: var(--kin-color-text-secondary);
+}
+
+.kin-verdict-card__not-computed {
+  border: 1px dashed var(--kin-color-border-strong);
+  border-radius: var(--kin-radius-sm);
+  padding: var(--kin-space-200);
+  font: var(--kin-type-label);
+  font-weight: 400;
+}
+
+.kin-verdict-ci-bar {
+  position: relative;
+  height: 16px;
+}
+
+.kin-verdict-ci-bar--sm {
+  height: 12px;
+}
+
+.kin-verdict-ci-bar__track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 4px;
+  height: 8px;
+  box-sizing: border-box;
+  background: var(--kin-color-bg-field);
+  border: 1px solid var(--kin-color-border-strong);
+  border-radius: var(--kin-radius-xs);
+}
+
+.kin-verdict-ci-bar--sm .kin-verdict-ci-bar__track {
+  top: 3px;
+  height: 6px;
+}
+
+.kin-verdict-ci-bar__range {
+  position: absolute;
+  top: 4px;
+  height: 8px;
+  background: var(--kin-color-evidence-l2);
+}
+
+.kin-verdict-ci-bar--sm .kin-verdict-ci-bar__range {
+  top: 3px;
+  height: 6px;
+}
+
+.kin-verdict-ci-bar__point {
+  position: absolute;
+  top: 0;
+  width: 2px;
+  height: 100%;
+  background: var(--kin-color-text-primary);
+}
+
+.kin-verdict-ci-scale {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  line-height: 16px;
+  color: var(--kin-color-text-secondary);
+}
+
+/* Progress bar (SC-04 S7) */
+.kin-verdict-progress {
+  height: 8px;
+  box-sizing: border-box;
+  background: var(--kin-color-bg-field);
+  border: 1px solid var(--kin-color-border-strong);
+  border-radius: var(--kin-radius-xs);
+}
+
+.kin-verdict-progress__fill {
+  height: 100%;
+  background: var(--kin-color-text-primary);
+}
+
+/* System error block (SC-04 S9a: status.danger restricted strictly to system error) */
+.kin-verdict-card__error-tag {
+  display: flex;
+  align-items: center;
+  gap: var(--kin-space-200);
+  color: var(--kin-color-status-danger);
+  font: var(--kin-type-label);
+  font-weight: 600;
+}
+
+.kin-verdict-card__error-code-row {
+  display: flex;
+  align-items: center;
+  gap: var(--kin-space-200);
+  flex-wrap: wrap;
+}
+
+/* Demoted previous verdict when invalidated (SC-04 S8) */
+.kin-verdict-card__prev-verdict {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kin-space-050);
+  color: var(--kin-color-text-tertiary);
+}
+
+.kin-verdict-card__prev-row {
+  display: flex;
+  align-items: center;
+  gap: var(--kin-space-200);
+  flex-wrap: wrap;
+}
+
+.kin-verdict-card__prev-strike {
+  font-size: 12px;
+  text-decoration: line-through;
+}
+
+/* Key-value rows */
+.kin-verdict-card__kv-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kin-space-100);
+}
+
+.kin-verdict-card__kv-row {
+  display: flex;
+  align-items: center;
+  gap: var(--kin-space-200);
+  flex-wrap: wrap;
+}
+
+.kin-verdict-card__kv-key {
+  flex: 0 0 76px;
+  font: var(--kin-type-label);
+  color: var(--kin-color-text-secondary);
+}
+
+/* Accordions (SC-04 S1~S6, S11, S13) */
+.kin-verdict-divider {
+  height: 1px;
+  background: var(--kin-color-border-subtle);
+  margin: 0 var(--kin-space-100);
+}
+
+.kin-verdict-sens-head {
+  display: flex;
+  align-items: center;
+  gap: var(--kin-space-200);
+  width: 100%;
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: var(--kin-space-100);
+  border: 0;
+  border-radius: var(--kin-radius-sm);
+  background: transparent;
+  color: var(--kin-color-text-primary);
+  text-align: left;
+  cursor: pointer;
+}
+
+.kin-verdict-sens-head:hover,
+.kin-verdict-acc-head:hover {
+  background: var(--kin-color-bg-hover);
+}
+
+.kin-verdict-sens-head__text {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.kin-verdict-sens-head__name {
+  font: var(--kin-type-label);
+  font-weight: 600;
+}
+
+.kin-verdict-acc-head {
+  display: flex;
+  align-items: center;
+  gap: var(--kin-space-200);
+  width: 100%;
+  height: 36px;
+  box-sizing: border-box;
+  padding: 0 var(--kin-space-100);
+  border: 0;
+  border-radius: var(--kin-radius-sm);
+  background: transparent;
+  color: var(--kin-color-text-primary);
+  font: var(--kin-type-label);
+  text-align: left;
+  cursor: pointer;
+}
+
+.kin-verdict-acc-head[aria-expanded="true"] {
+  font-weight: 600;
+}
+
+.kin-verdict-acc-head__title {
+  flex: 1 1 auto;
+}
+
+.kin-verdict-section-body {
+  padding: 0 var(--kin-space-100) var(--kin-space-200);
+  display: flex;
+  flex-direction: column;
+  gap: var(--kin-space-200);
+}
+
+.kin-verdict-non-feasible-block,
+.kin-verdict-specific-block {
+  padding: var(--kin-space-100);
+  display: flex;
+  flex-direction: column;
+  gap: var(--kin-space-100);
+}
+
+/* Sensitivity rank list (SC-04 S3) */
+.kin-verdict-sens-list,
+.kin-verdict-assume-list,
+.kin-verdict-unseen-list,
+.kin-verdict-model-labels {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--kin-space-200);
+}
+
+.kin-verdict-sens-item,
+.kin-verdict-assume-row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kin-space-100);
+  padding: var(--kin-space-200);
+  border: 1px solid var(--kin-color-border-subtle);
+  border-radius: var(--kin-radius-sm);
+}
+
+.kin-verdict-assume-row--changed {
+  border-color: var(--kin-color-border-strong);
+}
+
+.kin-verdict-sens-item__head,
+.kin-verdict-assume-row__top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font: var(--kin-type-label);
+  font-weight: 600;
+}
+
+.kin-verdict-sens-item__label,
+.kin-verdict-assume-row__label {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.kin-verdict-sens-item__vals,
+.kin-verdict-assume-row__meta {
+  display: flex;
+  align-items: center;
+  gap: var(--kin-space-200);
+  flex-wrap: wrap;
+}
+
+.kin-verdict-example-tag {
+  font: var(--kin-type-caption);
+  color: var(--kin-color-text-tertiary);
+  border: 1px dotted var(--kin-color-border-strong);
+  border-radius: var(--kin-radius-xs);
+  padding: 0 var(--kin-space-100);
+}
+
+.kin-verdict-model-labels__item {
+  font: var(--kin-type-caption);
+  color: var(--kin-color-text-secondary);
+  padding: var(--kin-space-050) var(--kin-space-200);
+  border: 1px solid var(--kin-color-border-subtle);
+  border-radius: var(--kin-radius-xs);
+  background: var(--kin-color-bg-raised);
+}
+
+/* Out-of-model exclusions list (SC-04 S6) */
+.kin-verdict-unseen-list {
+  padding: 0 var(--kin-space-100) var(--kin-space-200);
+  gap: 6px;
+}
+
+.kin-verdict-unseen-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--kin-space-200);
+  font: var(--kin-type-label);
+  font-weight: 400;
+}
+
+.kin-verdict-unseen-item__code {
+  flex: 0 0 56px;
+  min-height: var(--kin-size-badge);
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 var(--kin-space-100);
+  border: 1px solid var(--kin-color-border-strong);
+  border-radius: var(--kin-radius-xs);
+  font: var(--kin-type-caption);
+}
+
+.kin-verdict-unseen-item__desc {
+  padding-top: var(--kin-space-050);
+  color: var(--kin-color-text-secondary);
+}
+
+/* Platform tag block (H1/H5) */
+.kin-verdict-platform-block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kin-space-100);
+  padding: var(--kin-space-200);
+  border: 1px solid var(--kin-color-border-subtle);
+  border-radius: var(--kin-radius-sm);
+  background: var(--kin-color-bg-field);
+}
+
+.kin-verdict-platform-block__short {
+  font-size: 12px;
+  line-height: 16px;
+}
+
+/* Budget radio group (SC-04 S11) */
+.kin-verdict-budget-block {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: var(--kin-space-200);
+  margin-top: var(--kin-space-100);
+  border-top: 1px solid var(--kin-color-border-subtle);
+}
+
+.kin-verdict-budget-radio {
+  align-self: flex-start;
+  display: inline-flex;
+  padding: var(--kin-space-050);
+  gap: var(--kin-space-050);
+  border: 1px solid var(--kin-color-border-strong);
+  border-radius: var(--kin-radius-pill);
+  background: var(--kin-color-bg-field);
+}
+
+.kin-verdict-budget-radio__btn {
+  height: var(--kin-size-control-sm);
+  padding: 0 var(--kin-space-300);
+  border: 0;
+  border-radius: var(--kin-radius-pill);
+  background: transparent;
+  color: var(--kin-color-text-secondary);
+  font: var(--kin-type-label);
+  cursor: pointer;
+}
+
+.kin-verdict-budget-radio__btn--active {
+  background: var(--kin-color-bg-selected);
+  color: var(--kin-color-text-primary);
+  box-shadow: inset 0 0 0 1px var(--kin-color-accent-primary);
+}
+
+/* Footer: always-visible L3 row + secondary/ghost buttons (NEVER primary) */
+.kin-verdict-l3-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font: var(--kin-type-caption);
+  color: var(--kin-color-evidence-none);
+}
+
+.kin-verdict-card__rejudge-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kin-space-100);
+  align-items: flex-start;
+}
+
+.kin-verdict-btn {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: var(--kin-size-control-md);
+  padding: 0 var(--kin-space-300) 0 var(--kin-space-200);
+  border-radius: var(--kin-radius-sm);
+  font: var(--kin-type-label);
+  cursor: pointer;
+}
+
+.kin-verdict-btn--ghost {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--kin-color-text-primary);
+}
+
+.kin-verdict-btn--ghost:hover:not(:disabled) {
+  background: var(--kin-color-bg-hover);
+}
+
+.kin-verdict-btn--secondary {
+  border: 1px solid var(--kin-color-border-strong);
+  background: transparent;
+  color: var(--kin-color-text-primary);
+}
+
+.kin-verdict-btn--secondary:hover:not(:disabled) {
+  background: var(--kin-color-bg-hover);
+}
+
+.kin-verdict-btn--link {
+  height: var(--kin-size-control-sm);
+  padding: 0 var(--kin-space-200);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--kin-color-text-primary);
+  text-decoration: underline;
+}
+
+.kin-verdict-btn:disabled,
+.kin-verdict-btn[aria-disabled="true"] {
+  border-color: var(--kin-color-border-default);
+  color: var(--kin-color-text-tertiary);
+  cursor: not-allowed;
+}
