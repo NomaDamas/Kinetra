@@ -1,0 +1,640 @@
+/* SC-13 Combat Match Setup & Result Card styles (CB-08a, issue #334).
+   Every colour, spacing, radius, font, and motion value comes exclusively from @kinetra/ui/tokens.css.
+   Zero raw hex or rgb/rgba colour literals.
+   Zero green/red win-loss coding: evidence colour encodes evidence strength only (design-system.md 5.2). */
+
+.kin-combat-panel {
+  width: 320px;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  background: var(--kin-color-bg-panel);
+  border: 1px solid var(--kin-color-border-subtle);
+  border-radius: var(--kin-radius-lg);
+  color: var(--kin-color-text-primary);
+  font: var(--kin-type-body);
+  font-variant-numeric: tabular-nums;
+}
+
+.kin-combat-panel__header {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--kin-space-200);
+  padding: var(--kin-space-200) var(--kin-space-300);
+  border-bottom: 1px solid var(--kin-color-border-subtle);
+}
+
+.kin-combat-panel__title {
+  margin: 0;
+  font: var(--kin-type-title);
+  color: var(--kin-color-text-primary);
+}
+
+.kin-combat-panel__planet {
+  font: var(--kin-type-caption);
+  color: var(--kin-color-text-secondary);
+}
+
+/* Non-removable safety-line disclaimer banner (CB-07c / combat-safety-line.md) */
+.kin-combat-safety-banner {
+  flex: none;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--kin-space-200);
+  padding: var(--kin-space-200) var(--kin-space-300);
+  background: var(--kin-color-bg-raised);
+  border-bottom: 1px solid var(--kin-color-border-strong);
+  color: var(--kin-color-text-primary);
+  font: var(--kin-type-label);
+}
+
+.kin-combat-safety-banner__icon {
+  flex: none;
+  color: var(--kin-color-text-secondary);
+  margin-top: var(--kin-space-050);
+}
+
+.kin-combat-safety-banner__text {
+  margin: 0;
+  font-weight: 600;
+  color: var(--kin-color-text-primary);
+}
+
+.kin-combat-panel__body {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: var(--kin-space-300);
+  display: flex;
+  flex-direction: column;
+  gap: var(--kin-space-300);
+}
+
+/* Card container (elevation.2) */
+.kin-combat-card {
+  box-sizing: border-box;
+  background: var(--kin-color-bg-card);
+  border: 1px solid var(--kin-color-border-default);
+  border-radius: var(--kin-radius-md);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.kin-combat-card--l1 {
+  border-left: 3px solid var(--kin-color-evidence-l1);
+}
+
+.kin-combat-card--l2 {
+  border-left: 3px solid var(--kin-color-evidence-l2);
+}
+
+.kin-combat-card--none {
+  border-left: 3px solid var(--kin-color-evidence-none);
+}
+
+.kin-combat-card--invalid {
+  border-style: dashed;
+  border-color: var(--kin-color-border-strong);
+  border-left-width: 3px;
+  border-left-style: solid;
+  border-left-color: var(--kin-color-evidence-none);
+}
+
+.kin-combat-card__top {
+  padding: var(--kin-space-300);
+  display: flex;
+  flex-direction: column;
+  gap: var(--kin-space-200);
+  border-bottom: 1px solid var(--kin-color-border-subtle);
+}
+
+.kin-combat-card__status-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--kin-space-200);
+}
+
+.kin-combat-card__headline {
+  margin: 0;
+  font: var(--kin-type-title);
+  color: var(--kin-color-text-primary);
+}
+
+.kin-combat-card__subcopy {
+  margin: 0;
+  font: var(--kin-type-caption);
+  color: var(--kin-color-text-secondary);
+}
+
+.kin-combat-card__notice-box {
+  padding: var(--kin-space-200);
+  border-radius: var(--kin-radius-sm);
+  border: 1px solid var(--kin-color-border-default);
+  background: var(--kin-color-bg-panel);
+  display: flex;
+  flex-direction: column;
+  gap: var(--kin-space-100);
+}
+
+.kin-combat-card__notice-box--l1 {
+  border-color: var(--kin-color-evidence-l1);
+  background: var(--kin-color-evidence-l1-bg);
+  color: var(--kin-color-evidence-l1);
+}
+
+.kin-combat-card__notice-box--none {
+  border-color: var(--kin-color-evidence-none);
+  background: var(--kin-color-evidence-none-bg);
+  color: var(--kin-color-text-secondary);
+}
+
+.kin-combat-card__notice-box--danger {
+  border-color: var(--kin-color-status-danger);
+  background: var(--kin-color-bg-panel);
+  color: var(--kin-color-text-primary);
+}
+
+.kin-combat-card__notice-title {
+  margin: 0;
+  font: var(--kin-type-label);
+  font-weight: 600;
+}
+
+.kin-combat-card__notice-text {
+  margin: 0;
+  font: var(--kin-type-caption);
+  color: var(--kin-color-text-secondary);
+}
+
+/* Evidence badge trigger */
+.kin-combat-evidence-btn {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--kin-space-100);
+  min-height: var(--kin-size-control-sm);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.kin-combat-evidence-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--kin-space-200);
+  min-height: var(--kin-size-control-sm);
+  padding: 0 var(--kin-space-200);
+  border-radius: var(--kin-radius-pill);
+  border: 1px solid var(--kin-color-evidence-none);
+  background: var(--kin-color-evidence-none-bg);
+  color: var(--kin-color-evidence-none);
+  font: var(--kin-type-label);
+}
+
+.kin-combat-evidence-pill--l1 {
+  border-color: var(--kin-color-evidence-l1);
+  background: var(--kin-color-evidence-l1-bg);
+  color: var(--kin-color-evidence-l1);
+}
+
+.kin-combat-evidence-pill--l2 {
+  border-color: var(--kin-color-evidence-l2);
+  background: var(--kin-color-evidence-l2-bg);
+  color: var(--kin-color-evidence-l2);
+}
+
+.kin-combat-evidence-pill--none {
+  border-color: var(--kin-color-evidence-none);
+  background: var(--kin-color-evidence-none-bg);
+  color: var(--kin-color-evidence-none);
+}
+
+.kin-combat-mono {
+  font-family: var(--kin-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Wilson CI rate rows */
+.kin-combat-rates {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kin-space-200);
+}
+
+.kin-combat-rate-row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kin-space-100);
+  padding: var(--kin-space-200);
+  border-radius: var(--kin-radius-sm);
+  background: var(--kin-color-bg-panel);
+  border: 1px solid var(--kin-color-border-subtle);
+}
+
+.kin-combat-rate-row__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--kin-space-200);
+}
+
+.kin-combat-rate-row__label {
+  font: var(--kin-type-label);
+  color: var(--kin-color-text-secondary);
+}
+
+.kin-combat-rate-row__value {
+  font: var(--kin-type-mono);
+  color: var(--kin-color-text-primary);
+}
+
+.kin-combat-rate-row__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--kin-space-200);
+  font: var(--kin-type-caption);
+  color: var(--kin-color-text-secondary);
+}
+
+/* Neutral L2-coloured CI bar (no green/red win-loss colour) */
+.kin-combat-ci-track {
+  position: relative;
+  height: 8px;
+  border-radius: var(--kin-radius-pill);
+  background: var(--kin-color-bg-field);
+  border: 1px solid var(--kin-color-border-subtle);
+  overflow: hidden;
+}
+
+.kin-combat-ci-interval {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: var(--kin-color-evidence-l2-bg);
+  border-left: 1px solid var(--kin-color-evidence-l2);
+  border-right: 1px solid var(--kin-color-evidence-l2);
+}
+
+.kin-combat-ci-point {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--kin-color-evidence-l2);
+}
+
+.kin-combat-ci-zero {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  background: var(--kin-color-border-strong);
+}
+
+/* Tango difference block */
+.kin-combat-diff-block {
+  padding: var(--kin-space-200);
+  border-radius: var(--kin-radius-sm);
+  border: 1px solid var(--kin-color-evidence-l2);
+  background: var(--kin-color-bg-panel);
+  display: flex;
+  flex-direction: column;
+  gap: var(--kin-space-100);
+}
+
+.kin-combat-diff-block__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--kin-space-200);
+}
+
+.kin-combat-diff-block__advantage {
+  font: var(--kin-type-label);
+  font-weight: 600;
+  color: var(--kin-color-evidence-l2);
+}
+
+.kin-combat-diff-block__value {
+  font: var(--kin-type-mono);
+  color: var(--kin-color-text-primary);
+}
+
+.kin-combat-diff-block__axis {
+  display: flex;
+  justify-content: space-between;
+  font: var(--kin-type-caption);
+  color: var(--kin-color-text-tertiary);
+}
+
+/* Sensitivity summary strip */
+.kin-combat-sensitivity-btn {
+  width: 100%;
+  min-height: var(--kin-size-control-md);
+  padding: var(--kin-space-100) var(--kin-space-200);
+  border: 1px solid var(--kin-color-border-default);
+  border-radius: var(--kin-radius-sm);
+  background: var(--kin-color-bg-panel);
+  color: var(--kin-color-text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--kin-space-200);
+  font: var(--kin-type-caption);
+  text-align: left;
+  cursor: pointer;
+}
+
+.kin-combat-sensitivity-btn:hover {
+  background: var(--kin-color-bg-hover);
+}
+
+/* Accordion sections */
+.kin-combat-accordions {
+  display: flex;
+  flex-direction: column;
+  padding: var(--kin-space-100) var(--kin-space-200);
+  gap: var(--kin-space-050);
+}
+
+.kin-combat-accordion {
+  border-bottom: 1px solid var(--kin-color-border-subtle);
+}
+
+.kin-combat-accordion:last-child {
+  border-bottom: 0;
+}
+
+.kin-combat-accordion__trigger {
+  width: 100%;
+  min-height: var(--kin-size-control-md);
+  padding: var(--kin-space-100) var(--kin-space-100);
+  border: 0;
+  border-radius: var(--kin-radius-sm);
+  background: transparent;
+  color: var(--kin-color-text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--kin-space-200);
+  font: var(--kin-type-label);
+  text-align: left;
+  cursor: pointer;
+}
+
+.kin-combat-accordion__trigger:hover {
+  background: var(--kin-color-bg-hover);
+}
+
+.kin-combat-accordion__left {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--kin-space-100);
+  min-width: 0;
+}
+
+.kin-combat-accordion__count {
+  font: var(--kin-type-caption);
+  color: var(--kin-color-text-secondary);
+  white-space: nowrap;
+}
+
+.kin-combat-accordion__body {
+  padding: var(--kin-space-100) var(--kin-space-100) var(--kin-space-200);
+  display: flex;
+  flex-direction: column;
+  gap: var(--kin-space-200);
+}
+
+/* Lists & rows inside accordions */
+.kin-combat-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--kin-space-100);
+}
+
+.kin-combat-event-btn {
+  width: 100%;
+  min-height: var(--kin-size-control-md);
+  padding: var(--kin-space-100) var(--kin-space-200);
+  border: 1px solid var(--kin-color-border-subtle);
+  border-radius: var(--kin-radius-sm);
+  background: var(--kin-color-bg-panel);
+  color: var(--kin-color-text-primary);
+  display: flex;
+  flex-direction: column;
+  gap: var(--kin-space-050);
+  text-align: left;
+  cursor: pointer;
+}
+
+.kin-combat-event-btn:hover {
+  background: var(--kin-color-bg-hover);
+}
+
+.kin-combat-event-btn__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--kin-space-200);
+  font: var(--kin-type-label);
+}
+
+.kin-combat-event-btn__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--kin-space-100);
+  font: var(--kin-type-caption);
+  color: var(--kin-color-text-secondary);
+}
+
+.kin-combat-kv-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--kin-space-200);
+  padding: var(--kin-space-100) 0;
+  border-bottom: 1px solid var(--kin-color-border-subtle);
+  font: var(--kin-type-caption);
+}
+
+.kin-combat-kv-row:last-child {
+  border-bottom: 0;
+}
+
+.kin-combat-kv-row__label {
+  color: var(--kin-color-text-secondary);
+}
+
+.kin-combat-kv-row__value {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--kin-space-100);
+  color: var(--kin-color-text-primary);
+  font-family: var(--kin-font-mono);
+}
+
+.kin-combat-rule-item {
+  padding: var(--kin-space-100) var(--kin-space-200);
+  border-radius: var(--kin-radius-sm);
+  border: 1px solid var(--kin-color-border-subtle);
+  background: var(--kin-color-bg-panel);
+  display: flex;
+  flex-direction: column;
+  gap: var(--kin-space-050);
+}
+
+.kin-combat-rule-item__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--kin-space-100);
+  font: var(--kin-type-label);
+  color: var(--kin-color-text-primary);
+}
+
+.kin-combat-rule-item__detail {
+  margin: 0;
+  font: var(--kin-type-caption);
+  color: var(--kin-color-text-secondary);
+}
+
+/* Setup / budget excess rows */
+.kin-combat-setup-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kin-space-200);
+}
+
+.kin-combat-budget-row {
+  padding: var(--kin-space-200);
+  border-radius: var(--kin-radius-sm);
+  border: 1px solid var(--kin-color-border-subtle);
+  background: var(--kin-color-bg-panel);
+  display: flex;
+  flex-direction: column;
+  gap: var(--kin-space-050);
+}
+
+.kin-combat-budget-row--exceeded {
+  border-color: var(--kin-color-status-danger);
+}
+
+.kin-combat-budget-row__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--kin-space-200);
+  font: var(--kin-type-label);
+}
+
+.kin-combat-budget-row__blocker {
+  font: var(--kin-type-caption);
+  font-weight: 600;
+  color: var(--kin-color-status-danger);
+}
+
+/* Footer: always-visible L3 + secondary/ghost action only (zero primary buttons) */
+.kin-combat-card__footer {
+  flex: none;
+  padding: var(--kin-space-200) var(--kin-space-300) var(--kin-space-300);
+  border-top: 1px solid var(--kin-color-border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: var(--kin-space-200);
+}
+
+.kin-combat-l3-row {
+  display: flex;
+  align-items: center;
+  gap: var(--kin-space-200);
+  font: var(--kin-type-caption);
+  color: var(--kin-color-evidence-none);
+}
+
+.kin-combat-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--kin-space-200);
+}
+
+.kin-combat-btn {
+  min-height: var(--kin-size-control-md);
+  padding: 0 var(--kin-space-300);
+  border-radius: var(--kin-radius-sm);
+  font: var(--kin-type-label);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--kin-space-100);
+}
+
+.kin-combat-btn--secondary {
+  border: 1px solid var(--kin-color-border-strong);
+  background: var(--kin-color-bg-raised);
+  color: var(--kin-color-text-primary);
+}
+
+.kin-combat-btn--secondary:hover {
+  background: var(--kin-color-bg-hover);
+}
+
+.kin-combat-btn--ghost {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--kin-color-text-secondary);
+}
+
+.kin-combat-btn--ghost:hover {
+  background: var(--kin-color-bg-hover);
+  color: var(--kin-color-text-primary);
+}
+
+.kin-combat-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Invalidated previous probability demotion (SC-04 S8) */
+.kin-combat-previous-demoted {
+  margin: 0;
+  font: var(--kin-type-caption);
+  color: var(--kin-color-text-tertiary);
+  text-decoration: line-through;
+}
+
+/* Progress bar */
+.kin-combat-progress-track {
+  height: 6px;
+  border-radius: var(--kin-radius-pill);
+  background: var(--kin-color-bg-field);
+  border: 1px solid var(--kin-color-border-subtle);
+  overflow: hidden;
+}
+
+.kin-combat-progress-fill {
+  height: 100%;
+  background: var(--kin-color-evidence-l2);
+  transition: width var(--kin-motion-duration-base) var(--kin-motion-ease-standard);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kin-combat-progress-fill {
+    transition: opacity var(--kin-motion-duration-fast) linear;
+  }
+}
