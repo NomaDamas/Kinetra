@@ -1,0 +1,441 @@
+/* WebXR Spatial Run View & Replay (`XR-05`, Issue #220).
+   Screen brief: `design/briefs/sc-11.md` (S10 실행 보기 L1, S9 증거 띠, §0, §2.1, §4, §6).
+   - Strict token discipline: every colour comes from `@kinetra/ui/tokens.css` (zero raw hex/rgb/rgba
+     colour literals, zero new colour tokens, zero green/red verdict traffic lights).
+   - Opaque `var(--kin-color-bg-panel)` surface so 3D scene does not bleed through (SC-11 §2.1).
+   - Minimum interactive hit target 48x48 px (`--kin-xr-hit-min: 48px`), recommended 56px
+     (`--kin-xr-hit-rec: 56px`), minimum gap >= 8px (`var(--kin-space-200)`).
+   - XR typography scale: title 24px, body/label 18px, caption 16px, mono 20px.
+   - Exactly ONE `primary` button (`▶ 1회 실행`) per SC-11 §0 #3.
+   - `prefers-reduced-motion: reduce`: opacity transitions only (SC-11 §6). */
+
+.kin-xr-run {
+  --kin-xr-run-width: 520px;
+  --kin-xr-hit-min: 48px;
+  --kin-xr-hit-rec: 56px;
+  --kin-xr-badge-pill-h: 32px;
+  --kin-xr-font-title: 600 24px/32px var(--kin-font-ui);
+  --kin-xr-font-body: 500 18px/24px var(--kin-font-ui);
+  --kin-xr-font-caption: 500 16px/22px var(--kin-font-ui);
+  --kin-xr-font-mono: 500 20px/26px var(--kin-font-mono);
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--kin-space-300);
+  width: var(--kin-xr-run-width);
+  max-width: 100%;
+  padding: var(--kin-space-400);
+  background: var(--kin-color-bg-panel);
+  border: 1px solid var(--kin-color-border-subtle);
+  border-radius: var(--kin-radius-lg);
+  color: var(--kin-color-text-primary);
+  font: var(--kin-xr-font-body);
+  font-variant-numeric: tabular-nums;
+  box-sizing: border-box;
+}
+
+.kin-xr-run * {
+  box-sizing: border-box;
+}
+
+/* Scale @kinetra/ui ValueBadge to SC-11 §2.1 XR dimensions (32px pill inside 48px hit area) */
+.kin-xr-run .kin-value-badge {
+  min-width: var(--kin-xr-hit-min);
+  min-height: var(--kin-xr-hit-min);
+  height: var(--kin-xr-hit-min);
+  font: var(--kin-xr-font-caption);
+}
+
+.kin-xr-run .kin-value-badge__pill {
+  height: var(--kin-xr-badge-pill-h);
+  padding: 0 var(--kin-space-300);
+  gap: var(--kin-space-200);
+}
+
+/* ---- World-Anchored Spatial L1 Honesty Banner (always visible, non-dismissible) ---- */
+.kin-xr-run__spatial-banner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kin-space-200);
+  padding: var(--kin-space-300);
+  background: var(--kin-color-evidence-l1-bg);
+  border: 1px solid var(--kin-color-evidence-l1);
+  border-radius: var(--kin-radius-md);
+  color: var(--kin-color-evidence-l1);
+}
+
+.kin-xr-run__spatial-banner-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--kin-space-200);
+}
+
+.kin-xr-run__spatial-banner .kin-evidence {
+  font: var(--kin-xr-font-body);
+  color: var(--kin-color-evidence-l1);
+}
+
+.kin-xr-run__run-status-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--kin-xr-badge-pill-h);
+  padding: 0 var(--kin-space-300);
+  border-radius: var(--kin-radius-pill);
+  border: 1px solid var(--kin-color-border-default);
+  background: var(--kin-color-bg-card);
+  color: var(--kin-color-text-primary);
+  font: var(--kin-xr-font-caption);
+}
+
+.kin-xr-run__l3-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--kin-space-200);
+  padding: var(--kin-space-200) var(--kin-space-300);
+  border-radius: var(--kin-radius-sm);
+  border: 1px solid var(--kin-color-evidence-none);
+  background: var(--kin-color-evidence-none-bg);
+  color: var(--kin-color-evidence-none);
+  font: var(--kin-xr-font-caption);
+}
+
+/* ---- Warning / Offline / Invalidated Banners ---- */
+.kin-xr-run__banner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kin-space-100);
+  padding: var(--kin-space-300);
+  border-radius: var(--kin-radius-md);
+  border: 1px solid var(--kin-color-border-default);
+  background: var(--kin-color-bg-card);
+  color: var(--kin-color-text-primary);
+  font: var(--kin-xr-font-caption);
+}
+
+.kin-xr-run__banner--warning {
+  border-color: var(--kin-color-status-warning);
+  color: var(--kin-color-status-warning);
+}
+
+.kin-xr-run__banner--danger {
+  border-color: var(--kin-color-status-danger);
+  color: var(--kin-color-status-danger);
+}
+
+/* ---- Spatial Replay Stage Visualization (Nodes + Trajectory Trails) ---- */
+.kin-xr-run__stage-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kin-space-200);
+  padding: var(--kin-space-300);
+  background: var(--kin-color-bg-card);
+  border: 1px solid var(--kin-color-border-subtle);
+  border-radius: var(--kin-radius-md);
+}
+
+.kin-xr-run__stage-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--kin-space-200);
+}
+
+.kin-xr-run__section-title {
+  margin: 0;
+  font: var(--kin-xr-font-body);
+  color: var(--kin-color-text-primary);
+}
+
+.kin-xr-run__caption {
+  font: var(--kin-xr-font-caption);
+  color: var(--kin-color-text-secondary);
+}
+
+.kin-xr-run__mono {
+  font: var(--kin-xr-font-mono);
+  color: var(--kin-color-text-primary);
+}
+
+.kin-xr-run__stage-svg {
+  width: 100%;
+  height: 180px;
+  display: block;
+  background: var(--kin-color-bg-field);
+  border: 1px solid var(--kin-color-border-subtle);
+  border-radius: var(--kin-radius-sm);
+}
+
+.kin-xr-run__stage-grid {
+  stroke: var(--kin-color-border-subtle);
+  stroke-width: 1;
+}
+
+.kin-xr-run__trail-path {
+  fill: none;
+  stroke: var(--kin-color-accent-primary);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.kin-xr-run__node-dot {
+  fill: var(--kin-color-evidence-l1);
+  stroke: var(--kin-color-text-primary);
+  stroke-width: 1.5;
+}
+
+.kin-xr-run__node-dot--design {
+  fill: var(--kin-color-evidence-l0);
+}
+
+.kin-xr-run__node-label {
+  fill: var(--kin-color-text-primary);
+  font-family: var(--kin-font-ui);
+  font-size: 12px;
+}
+
+/* ---- Trajectory Trail Summary List ---- */
+.kin-xr-run__trail-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kin-space-200);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kin-xr-run__trail-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--kin-space-200);
+  padding: var(--kin-space-200);
+  background: var(--kin-color-bg-field);
+  border: 1px solid var(--kin-color-border-subtle);
+  border-radius: var(--kin-radius-sm);
+}
+
+/* ---- World-Anchored V5 Spatial Badge Overlays ---- */
+.kin-xr-run__v5-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kin-space-200);
+}
+
+.kin-xr-run__v5-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--kin-space-200);
+  padding: var(--kin-space-200) var(--kin-space-300);
+  background: var(--kin-color-bg-card);
+  border: 1px solid var(--kin-color-border-subtle);
+  border-radius: var(--kin-radius-md);
+}
+
+.kin-xr-run__v5-value-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--kin-space-200);
+}
+
+/* ---- Transport & SC-11 S10 Palette Controls ---- */
+.kin-xr-run__controls {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kin-space-300);
+}
+
+.kin-xr-run__btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--kin-space-200);
+}
+
+.kin-xr-run__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--kin-space-200);
+  min-width: var(--kin-xr-hit-min);
+  min-height: var(--kin-xr-hit-rec);
+  padding: 0 var(--kin-space-300);
+  border: 1px solid var(--kin-color-border-default);
+  border-radius: var(--kin-radius-md);
+  background: var(--kin-color-bg-raised);
+  color: var(--kin-color-text-primary);
+  font: var(--kin-xr-font-body);
+  cursor: pointer;
+  transition: opacity var(--kin-motion-duration-fast) var(--kin-motion-ease-standard);
+}
+
+.kin-xr-run__btn:hover:not(:disabled) {
+  background: var(--kin-color-bg-hover);
+  outline: 2px solid var(--kin-color-focus-ring);
+  outline-offset: 2px;
+}
+
+.kin-xr-run__btn:focus-visible {
+  outline: 2px solid var(--kin-color-focus-ring);
+  outline-offset: 2px;
+}
+
+.kin-xr-run__btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.kin-xr-run__btn--primary {
+  background: var(--kin-color-accent-primary);
+  border-color: var(--kin-color-accent-primary);
+  color: var(--kin-color-accent-on);
+  font-weight: 600;
+}
+
+.kin-xr-run__btn--primary:hover:not(:disabled) {
+  background: var(--kin-color-accent-primary);
+  opacity: 0.92;
+}
+
+.kin-xr-run__btn--ghost {
+  background: transparent;
+  border-color: var(--kin-color-border-subtle);
+  color: var(--kin-color-text-secondary);
+}
+
+.kin-xr-run__btn--active {
+  background: var(--kin-color-bg-selected);
+  border-color: var(--kin-color-accent-primary);
+  color: var(--kin-color-text-primary);
+}
+
+/* ---- Scrubber & Time Readout ---- */
+.kin-xr-run__scrubber-box {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kin-space-200);
+  padding: var(--kin-space-300);
+  background: var(--kin-color-bg-card);
+  border: 1px solid var(--kin-color-border-subtle);
+  border-radius: var(--kin-radius-md);
+}
+
+.kin-xr-run__scrubber-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--kin-space-200);
+}
+
+.kin-xr-run__scrubber {
+  width: 100%;
+  min-height: var(--kin-xr-hit-min);
+  accent-color: var(--kin-color-accent-primary);
+  cursor: pointer;
+}
+
+/* ---- Performance Budget Panel ---- */
+.kin-xr-run__perf-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kin-space-200);
+  padding: var(--kin-space-300);
+  background: var(--kin-color-bg-card);
+  border: 1px solid var(--kin-color-border-subtle);
+  border-radius: var(--kin-radius-md);
+}
+
+.kin-xr-run__perf-card--warning {
+  border-color: var(--kin-color-status-warning);
+}
+
+.kin-xr-run__perf-card--over_budget {
+  border-color: var(--kin-color-status-danger);
+}
+
+.kin-xr-run__perf-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--kin-space-200);
+}
+
+.kin-xr-run__perf-metric {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kin-space-100);
+  padding: var(--kin-space-200);
+  background: var(--kin-color-bg-field);
+  border: 1px solid var(--kin-color-border-subtle);
+  border-radius: var(--kin-radius-sm);
+}
+
+.kin-xr-run__perf-bar-track {
+  width: 100%;
+  height: 10px;
+  background: var(--kin-color-bg-field);
+  border: 1px solid var(--kin-color-border-default);
+  border-radius: var(--kin-radius-pill);
+  overflow: hidden;
+}
+
+.kin-xr-run__perf-bar-fill {
+  height: 100%;
+  background: var(--kin-color-status-info);
+}
+
+.kin-xr-run__perf-bar-fill--warning {
+  background: var(--kin-color-status-warning);
+}
+
+.kin-xr-run__perf-bar-fill--over_budget {
+  background: var(--kin-color-status-danger);
+}
+
+/* ---- V5 Provenance Inspection Popover ---- */
+.kin-xr-run__popover {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kin-space-200);
+  padding: var(--kin-space-300);
+  background: var(--kin-color-bg-raised);
+  border: 1px solid var(--kin-color-border-strong);
+  border-radius: var(--kin-radius-md);
+  font: var(--kin-xr-font-caption);
+}
+
+.kin-xr-run__popover-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--kin-space-200);
+}
+
+.kin-xr-run__sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kin-xr-run *,
+  .kin-xr-run *::before,
+  .kin-xr-run *::after {
+    transition-property: opacity !important;
+    animation: none !important;
+  }
+}
