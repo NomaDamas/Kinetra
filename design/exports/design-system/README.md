@@ -50,8 +50,23 @@
 | `source/tools/build_export.py` | `tokens.css`를 `project_dir`에서만 읽음 | `project_dir`에 없으면 바로 위 폴더에서 읽음(저장소와 zip에서는 `tokens.css`가 `source/` 밖에 있다). 높이 `assert`는 그대로다 |
 
 - 확인: `python3 source/tools/build_export.py source /tmp/out`의 `index.html`이 승인본과 `cmp` 결과 같다(sha256 `42184fee52a5c2937d28f5568b15bc2f7ab0a6f2853649e53a63206df0021237`, 277,244자). 이전 PR 발견("`min-height`만 다르다")과 일치한다: 고치기 전에 단언만 느슨하게 한 사본의 출력은 세 `min-height`(1160, 980, 900)만 승인본과 달랐다.
-- 보이는 값이 `index.html`에서 달라지지 않았으므로 `preview.png`는 그대로다. `source/`를 Claude Design 캔버스에서 열면 세 아트보드의 고정 높이가 40~60px 줄어 그 안의 내용이 잘릴 수 있다. 내용이 잘리는지는 캔버스에서 열어 확인하지 않았다 [확인 필요]. 후속 이슈 #427(D0-02f). 내보낸 `index.html`은 `min-height`라서 어느 쪽이든 잘리지 않는다.
+- 보이는 값이 `index.html`에서 달라지지 않았으므로 `preview.png`는 그대로다. 세 아트보드의 자연 높이 측정 결과는 아래 D0-02f(#427) 절에 기록했다. 내보낸 `index.html`은 `min-height`라서 어느 쪽이든 잘리지 않는다.
 - `tools/design/pack_design_system.py`가 `design-system.zip`을 다시 묶는다.
+
+## D0-02f(#427) 캔버스 아트보드 잘림 확인
+
+`uv run python tools/design/check_clipping.py --measure`로 원본 `source/tools/build_export.py --measure`가 만든 `measure.html`을 임시 프로필 헤드리스 Chrome(Google Chrome 145.0.7632.159, Linux, UI 대체 글꼴 `Noto Sans CJK KR`, `Pretendard` 미설치; Google Fonts 온라인·오프라인 모두 동일 수치)으로 측정했다.
+
+| 아트보드 | `canvas.json` 높이 | `measure.html` 자연 높이 | 박스 차이(하단 패딩 48px 포함) | 콘텐츠 최하단(패딩 제외) | 콘텐츠 여유 | 가로 넘침 | 판정 |
+|---|---:|---:|---:|---:|---:|---:|---|
+| `Tokens-Scale.dc.html` | 1100px | 1102px | +2px | 1054px | -46px | 0px | 하단 패딩만 2px 초과(콘텐츠 안 잘림) |
+| `Inspector.dc.html` | 920px | 867px | -53px | 819px | -101px | 0px | 여유 |
+| `AgentBar.dc.html` | 840px | 816px | -24px | 768px | -72px | 0px | 여유 |
+
+- 나머지 8개 아트보드(`Main`, `ValueBadges`, `Evidence`, `Controls`, `ChangeCard`, `VerdictCards`, `States`, `A11y`)도 모두 자연 높이가 `canvas.json` 높이보다 83~247px 작고 가로 넘침은 0px다.
+- `Inspector`(-53px)와 `AgentBar`(-24px)는 자연 박스 높이와 콘텐츠 하단 모두 `canvas.json` 안에 여유 있게 들어간다.
+- `Tokens-Scale`은 루트 `padding: 48px`의 하단 패딩까지 포함한 자연 박스 높이가 1102px로 `canvas.json` 높이(1100px)를 **2px** 넘지만, 마지막 요소(`모션` 섹션) 하단은 1054px로 고정 1100px 캔버스 안에서도 하단 여백이 **46px** 남아 글자·컴포넌트는 잘리지 않는다.
+- `source/`나 `canvas.json` 높이를 늘리면 승인본 `index.html`의 `min-height`가 바뀌므로(범위 밖) 수정하지 않았다. `Tokens-Scale`의 하단 패딩 2px 초과를 그대로 둘지 `canvas.json`/승인본 높이를 조정할지는 창업자 판단 대상이며, `Pretendard`가 설치된 실제 Claude Design 캔버스 환경에서의 실측은 `[확인 필요]`로 남긴다.
 
 ## 알려진 불일치 (고치지 않고 적는다)
 
