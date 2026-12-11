@@ -87,6 +87,55 @@ $$\dot{\mathbf{r}} = \mathbf{v}, \qquad \dot{\mathbf{v}} = \mathbf{a}_{\text{2bo
 
 ---
 
-## SP-03: 물로켓 시뮬레이션 (`space/water_rocket.py`)
+## SP-03: 물로켓 2상 가변질량 모델 (`water_rocket.py`, 이슈 #805)
 
-*(SP-03 PR에서 작성 예정)*
+- 상태: 구현됨 (`packages/engine/src/kinetra_engine/space/water_rocket.py`, 테스트 `packages/engine/tests/test_water_rocket.py`).
+- 근거: 이슈 #805(SP-03), 핵심 가치 **V1 정직한 판정** · **V5 깨끗한 출처**, 교실 반복 실험(YAC) 및 3행성 통합 물리 시뮬레이션.
+- 안전선 (범위 밖): 로켓런처·미사일·유도·표적·탄두·신관·추진제 화학·실물 제작 도면/BOM 금지. 무기 명칭 입력은 기존 CB-03/CB-07a 가드 패턴(`kinetra_core.export_policy.has_real_weapon_designation` + `kinetra_engine.agent.safety.DEFAULT_SAFETY_GUARD` + 비무기 토큰 가드)으로 거부하며, 대결 모듈(`kinetra_engine.pvp`)과 코드를 전혀 공유하지 않는다.
+
+### 1. 입력과 데이터 출처 (V5)
+
+| 입력 | 단위 (SI) | 설명 / 검증 범위 |
+|---|---|---|
+| `bottle_volume_m3` | `m^3` | 병 내부 총 부피 (`> 0`) |
+| `water_volume_m3` | `m^3` | 초기 물 부피 (`0 <= V_w < V_b`) |
+| `gauge_pressure_pa` | `Pa` | 대기압 대비 초기 게이지 압력 (`> 0`) |
+| `nozzle_diameter_m`, `nozzle_cd` | `m`, `1` | 노즐 출구 직경 (`> 0`), 유량계수 (`0 < Cd <= 1`) |
+| `dry_mass_kg` | `kg` | 건조질량(병 + 핀 + 노즈콘 + 탑재체, `> 0`) |
+| `drag_coefficient`, `frontal_area_m2` | `1`, `m^2` | 항력계수 (`>= 0`), 단면적 (`> 0`) |
+| `launch_angle_rad` | `rad` | 수평면 기준 발사각 (`0 < theta <= pi/2`, 기본 `pi/2`) |
+| `launch_tube_length_m`, `launch_tube_diameter_m`, `launcher_volume_m3` | `m`, `m`, `m^3` | 선택적 발사관 피스톤 길이·외경(`<= nozzle_diameter_m`)·발사대 플레넘 부피 |
+| `expansion_mode` | `isothermal` \| `adiabatic` | 기체 팽창 지수 명시 플래그 (`k = 1.0` 또는 `k = gamma = 1.4`) |
+| `planet_id`, `liquid_id` | ID | `data/bodies/{earth,mars,moon}.json` 및 `data/liquids/freshwater.json` 에서만 로드(중력·물 밀도 리터럴 하드코딩 금지) |
+
+### 2. 순차 물리 단계 및 적분
+
+결정론적 고정 타임스텝 RK4(`dt_boost_s = 1e-4 s`, `dt_coast_s = 1e-3 s`)로 네 단계를 순차 적분한다. 단계 경계(발사관 이탈, 물 고갈, 공기 블로다운 종료, 정점 `vz = 0`, 착지 `z = 0`)는 이분법으로 정확히 찾아 재현성과 질량 보존 오차(`< 1e-12 kg`)를 확보한다.
+
+1. **발사관 피스톤 (`launch_tube`, 선택)**: 발사관 길이와 직경이 양수일 때 노즐을 밀봉한 피스톤으로 모델링한다. 가용 기체 부피 $V_{\text{lt},0} = V_{\text{air},0} + V_{\text{launcher}}$ 가 이동거리 $s$ 에 따라 $V(s) = V_{\text{lt},0} + A_{\text{lt}} s$ 로 팽창하며 추력 $F = \max(0, (p - p_{\text{atm}}) A_{\text{lt}})$ 를 낸다.
+2. **물 배출 (`water_expulsion`)**: 비압축성 베르누이 유출 $v_e = \sqrt{2(p - p_{\text{atm}})/\rho_w}$, 유량 $\dot{m}_w = \rho_w C_d A_{\text{noz}} v_e$, 추력 $T = \dot{m}_w v_e = 2 C_d A_{\text{noz}} (p - p_{\text{atm}})$. 병 내부 기체 압력은 명시적 `expansion_mode` 플래그에 따라 등온($k = 1$) 또는 단열($k = \gamma$) 법칙 $p = p_0 (V_{\text{air},0}/V_{\text{air}})^k$ 로 갱신된다.
+3. **공기 블로다운 (`air_blowdown`)**: 물 고갈 후 잔여 압축 공기의 1D 등엔트로피 노즐 방출. 임계압력비 $p^* / p = (2/(\gamma+1))^{\gamma/(\gamma-1)}$ 로 초크(음속 출구, $p_e = p^* \ge p_{\text{atm}}$)와 비초크(아음속, $p_e = p_{\text{atm}}$) 영역을 구분하고, 추력 $T = \dot{m}_g v_e + C_d A_{\text{noz}}(p_e - p_{\text{atm}})$ 를 적분한다.
+4. **탄도 비행 (`ballistic_coast`)**: SP-01 `kinetra_engine.space.dynamics`의 `PlanetModel.from_body`, `atmosphere_density`, `drag_force`를 직접 호출하여 3행성 동일 코드 경로로 중력과 집중 2차 항력을 적용한다 (`disclosure.dynamics_backend == "sp01_dynamics"`).
+
+### 3. 출력 배지 및 FL-04b 방식 근사 등급·한계 고지
+
+모든 수치 출력(`apogee_m`, `burnout_velocity_m_s`, `total_impulse_n_s`, `energy_balance.*` 등)은 `kinetra_core.Quantity`로 `sim`/`cite`/`default`/`declared` 배지와 출처를 가진다.
+
+- **근사 등급 (`approximation_tier`)**: `L1-lumped-1D-bernoulli-isentropic`
+- **자동 부착 근사 라벨 (`approximation_labels`)**:
+  - `근사: 1D 비압축 베르누이 물 배출(노즐 유량계수 Cd 집중)`
+  - `근사: 이상기체 팽창(등온 또는 단열 플래그 명시, 응축·열전달 미포함)`
+  - `근사: 1D 등엔트로피 공기 블로다운(초크/비초크 노즐 유동)`
+  - `근사: 집중 2차 항력 및 균일 중력(SP-01 행성 모델)`
+  - (발사관 사용 시) `근사: 1D 발사관 피스톤(누설·벽면 마찰 미포함)`
+- **이 모델이 보지 않는 것 (`out_of_model_items`)**:
+  1. **노즐 목 내부 비정상 유체 관성**: 병 테이퍼 형상에 따른 내부 물기둥 가속·수두 손실은 단순화했다.
+  2. **수증기 응축·열전달**: 단열 팽창 시 병 내부 수증기 응축 잠열과 병벽 열전달은 계산하지 않는다.
+  3. **슬로싱·2상 기포 혼합**: 배출 말기 공기-물 계면 불안정(테일러 불안정)과 혼합 유동은 모델 밖이다.
+  4. **병 탄성 팽창·수축**: 가압 시 PET 병의 탄성 부피 팽창 및 감압 복원 에너지는 포함하지 않는다.
+  5. **6자유도 공력·바람**: 핀 안정성, 받음각, 측면 바람, 피칭/요잉 자세 흔들림은 모델 밖이다.
+- **행성 액체 출처 고지 (FL-02c)**: 지구 외 행성(화성·달)에서 `freshwater`를 사용하면 `disclosure.non_natural_liquid_notice`에 `"이 행성 표면에 이 액체가 있다는 근거는 없습니다(사용자 선언)"`을 자동 첨부한다.
+
+### 4. 공개 참조 모델 대조 요약
+
+Dean Wheeler의 Sim Water Rocket 공식 JavaScript 포트(Air Command Water Rockets Simulator, `http://www.aircommandrockets.com/sim/simulator.htm`)의 공개 프리셋 3종과 동일 입력으로 대조한 결과 정점 고도와 연소 종료 속도 모두 ±5% 이내로 일치한다(세부 입력 표·방정식 차이·재현 명령은 `docs/research/sp03-water-rocket-reference.md` 참고).
