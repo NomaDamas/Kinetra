@@ -11,13 +11,13 @@
       "value": 6778137.0,
       "unit": "m",
       "badge": "sim",
-      "source": "kinetra_engine.space.cli orbital elements (earth, two-body + secular J2)"
+      "source": "kinetra_engine.space.dynamics orbital elements (earth, two-body + J2)"
     },
     "eccentricity": {
       "value": 0.0,
       "unit": "1",
       "badge": "sim",
-      "source": "kinetra_engine.space.cli orbital elements (earth, two-body + secular J2)"
+      "source": "kinetra_engine.space.dynamics orbital elements (earth, two-body + J2)"
     },
     "inclination_deg": {
       "value": 51.6,
@@ -35,50 +35,50 @@
       "value": 400000.0,
       "unit": "m",
       "badge": "sim",
-      "source": "kinetra_engine.space.cli orbital elements (earth, two-body + secular J2)"
+      "source": "kinetra_engine.space.dynamics orbital elements (earth, two-body + J2)"
     },
     "periapsis_altitude_m": {
       "value": 400000.0,
       "unit": "m",
       "badge": "sim",
-      "source": "kinetra_engine.space.cli orbital elements (earth, two-body + secular J2)"
+      "source": "kinetra_engine.space.dynamics orbital elements (earth, two-body + J2)"
     },
     "period_s": {
       "value": 5553.624271,
       "unit": "s",
       "badge": "sim",
-      "source": "kinetra_engine.space.cli orbital elements (earth, two-body + secular J2)"
+      "source": "kinetra_engine.space.dynamics orbital elements (earth, two-body + J2)"
     },
     "specific_energy_j_kg": {
       "value": -29403392.244801,
       "unit": "J/kg",
       "badge": "sim",
-      "source": "kinetra_engine.space.cli orbital elements (earth, two-body + secular J2)"
+      "source": "space.dynamics.specific_mechanical_energy(earth, include_j2=False)"
     },
     "j2_nodal_precession_deg_day": {
       "value": -5.002322,
       "unit": "deg/day",
       "badge": "sim",
-      "source": "kinetra_engine.space.cli orbital elements (earth, two-body + secular J2)"
+      "source": "analytic secular J2 dOmega/dt for earth"
     },
     "planet_radius_m": {
       "value": 6378137.0,
       "unit": "m",
       "badge": "cite",
-      "source": "NASA NSSDCA Earth Fact Sheet / WGS-84 (EGM96)",
-      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html"
+      "source": "NASA NSSDCA Earth Fact Sheet (updated 15 Nov 2024) / WGS-84, accessed 2026-12-11. Equatorial radius R_eq = 6,378.137 km (6,378,137 m)."
     }
   },
   "approximation_labels": [
-    "근사: 3자유도 점질량 궤도·대기 역학 (2체 중력 + J2 편평도, 고정 시간간격 RK4)",
-    "근사: 등온 지수 대기 밀도 모델 (고도·위도·계절·바람 미포함; 달은 진공)",
-    "근사: 상수 항력계수·기준 단면적 집중 항력 (양력·마하수·천음속 파동항력 미포함)"
+    "근사: 점질량 2체 중력 + J2 편평도 항 (고차 조화항·제3천체 섭동 미포함)",
+    "근사: 등온 지수 대기 밀도 모델 (고도·위도·계절·태양활동 변화 미포함, 화성은 W-03d 표면 밀도 분포 연동)",
+    "근사: 상수 항력계수·단면적 집중 항력 (양력·마하수·희박기체 효과 미포함)",
+    "근사: 선택적 태양복사압 캐논볼 모델 (식/그림자·자세 의존 반사율 미포함)"
   ],
   "out_of_model": [
-    "6자유도 자세·스핀 안정성, 핀 공력 모멘트 및 풍속 전단",
-    "천음속/초음속 마하수 의존 항력, 공력 가열 및 열방호(TPS)",
-    "구조 좌굴·진동·포고(pogo) 및 압력용기 파열 안전계수",
-    "다층 표준대기(NRLMSISE-00/Mars-GRAM)와 제3천체·고차 중력 조화항(J3+)",
-    "실물 제작 도면·BOM·추진제 배합·유도/표적 알고리즘 (비무기 교육 범위 고정)"
+    "고차 중력 조화항 (J3 이상, 비대칭 테서럴·섹터럴 항) 및 태양·달 등 제3천체 섭동",
+    "비등온·다층·계절·시각·태양활동 의존 대기(NRLMSISE-00, Mars-GRAM 등)와 바람",
+    "6자유도 자세 역학, 공력 양력·모멘트, 천음속/극초음속 마하수·누센수 의존 항력",
+    "지구/화성/달 그림자(식)에 따른 태양복사압 차단 및 비구형 표면 반사",
+    "상대론적 보정 및 수치 적분 장기(수천 궤도 이상) 심플렉틱 보존"
   ]
 }
