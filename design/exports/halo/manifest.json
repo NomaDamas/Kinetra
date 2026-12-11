@@ -1,0 +1,1556 @@
+{
+  "schema_version": 1,
+  "issue": "H-07",
+  "generated_at_utc": "2026-12-10T17:28:29Z",
+  "generator": "tools/media/render_halo_demos.py",
+  "storage": {
+    "mode": "github_release",
+    "release_tag": "halo-demos-v1",
+    "release_url": "https://github.com/NomaDamas/Kinetra/releases/tag/halo-demos-v1",
+    "rationale": "저장소에 Git LFS나 .mp4 바이너리 저장 규칙이 없어(.gitattributes 없음) Git 이력 비대화를 막기 위해 5개 실측 H.264 mp4 에셋을 GitHub Release `halo-demos-v1`에 업로드하고, 저장소에는 검증 가능한 매니페스트(sha256·길이·프레임 수·H1 플랫폼 태그·실행 해시·URL)만 커밋한다."
+  },
+  "constraints": {
+    "max_width": 1280,
+    "max_height": 720,
+    "max_duration_s": 30.0,
+    "max_bytes_per_video": 8388608
+  },
+  "platform_tag": {
+    "os": {
+      "kind": "linux",
+      "kernel_release": "7.0.0-31-generic"
+    },
+    "cpu": {
+      "architecture": "x86_64",
+      "model": "Intel(R) Core(TM) i7-7700 CPU @ 3.60GHz"
+    },
+    "image_digest": null,
+    "engine": {
+      "name": "mujoco",
+      "version": "4.0.0",
+      "distribution": "wheel",
+      "artifact_hash": "sha256:1cea4f32972ade944fef7a9b586272a83352bf0c6404455d7ea56d7f9edaa136"
+    },
+    "runtime": {
+      "python": "3.12.3",
+      "numpy": "2.5.4"
+    },
+    "core_build": {
+      "commit": "f1c83c8ff81b18cfb1e9bcfda07c966465e17f88"
+    },
+    "compute": {
+      "integrator": "euler",
+      "timestep_s": 0.002,
+      "substeps_per_tick": 1,
+      "solver": {
+        "solver": "newton",
+        "cone": "elliptic",
+        "jacobian": "auto",
+        "iterations": 100.0,
+        "tolerance": 1e-08,
+        "ls_iterations": 50.0,
+        "ls_tolerance": 0.01,
+        "noslip_iterations": 0.0,
+        "noslip_tolerance": 1e-06,
+        "ccd_iterations": 35.0,
+        "ccd_tolerance": 1e-06,
+        "impratio": 1.0,
+        "disableflags": 0.0,
+        "enableflags": 0.0
+      }
+    },
+    "threads": {
+      "physics": 1,
+      "solver": 1
+    }
+  },
+  "v5_credits_source": {
+    "ledger": "assets/LEDGER.csv",
+    "credits": "CREDITS.md",
+    "pyav_license_decision": "docs/decisions/pyav-license.md",
+    "note": "영상 인코딩에 개발 환경의 PyAV 18.1.0(번들 FFmpeg/libx264)을 오프라인 도구 `tools/media/render_halo_demos.py`에서만 사용했다. 제품 배포물에는 번들하지 않는다(I-01c #490)."
+  },
+  "episodes": [
+    {
+      "key": "v01",
+      "episode_id": "v01-halo-rocket-car",
+      "title_ko": "V-01 로켓 자동차 3행성 비교",
+      "filename": "v01-rocket-car-3planets.mp4",
+      "storage_mode": "github_release",
+      "release_tag": "halo-demos-v1",
+      "asset_url": "https://github.com/NomaDamas/Kinetra/releases/download/halo-demos-v1/v01-rocket-car-3planets.mp4",
+      "committed_path": null,
+      "sha256": "sha256:9c233c6d832e2879016d4517ba75a8bd8644fb0c53b3c8508133b67b3ac3469d",
+      "size_bytes": 817668,
+      "width": 1280,
+      "height": 720,
+      "fps": 24,
+      "codec": "h264",
+      "frame_count": 648,
+      "duration_s": 27.0,
+      "is_combat": false,
+      "safety_disclaimer": null,
+      "seed": 202601,
+      "n_samples": 6,
+      "sim_duration_s": 2.0,
+      "timestep_s": 0.002,
+      "platform_tag": {
+        "os": {
+          "kind": "linux",
+          "kernel_release": "7.0.0-31-generic"
+        },
+        "cpu": {
+          "architecture": "x86_64",
+          "model": "Intel(R) Core(TM) i7-7700 CPU @ 3.60GHz"
+        },
+        "image_digest": null,
+        "engine": {
+          "name": "mujoco",
+          "version": "4.0.0",
+          "distribution": "wheel",
+          "artifact_hash": "sha256:1cea4f32972ade944fef7a9b586272a83352bf0c6404455d7ea56d7f9edaa136"
+        },
+        "runtime": {
+          "python": "3.12.3",
+          "numpy": "2.5.4"
+        },
+        "core_build": {
+          "commit": "f1c83c8ff81b18cfb1e9bcfda07c966465e17f88"
+        },
+        "compute": {
+          "integrator": "euler",
+          "timestep_s": 0.002,
+          "substeps_per_tick": 1,
+          "solver": {
+            "solver": "newton",
+            "cone": "elliptic",
+            "jacobian": "auto",
+            "iterations": 100.0,
+            "tolerance": 1e-08,
+            "ls_iterations": 50.0,
+            "ls_tolerance": 0.01,
+            "noslip_iterations": 0.0,
+            "noslip_tolerance": 1e-06,
+            "ccd_iterations": 35.0,
+            "ccd_tolerance": 1e-06,
+            "impratio": 1.0,
+            "disableflags": 0.0,
+            "enableflags": 0.0
+          }
+        },
+        "threads": {
+          "physics": 1,
+          "solver": 1
+        }
+      },
+      "platform_summary": "linux/x86_64 · mujoco 4.0.0 · euler dt=0.002 s · threads=1/1",
+      "run_hashes": {
+        "trajectory_hashes": {
+          "earth": "sha256:a20ff2c6fdf90300fe0a8b0bd81d14de0620314048590b96c508522194c9cf6c",
+          "mars": "sha256:022ff07375f699561890f990f0ce44974fc52c8488f3f7e070262c2ea862d16b",
+          "moon": "sha256:a8282477efa3657c4fff48f2a9ca791e395720f741fa4d6bcb8b255187e0aa6f"
+        },
+        "frames_digests": {
+          "earth": "sha256:727ec08958fcf5923c5272e43940aceed97af8ee0f47b12029244fba3a98b8b6",
+          "mars": "sha256:661533b595964b85230d840f1ad3b365843ad3c384c4649977b6edefd243e2df",
+          "moon": "sha256:ca5d842c1d0a25094a3974767f84a854ee1be43af376c4b1005386f7362fc785"
+        },
+        "halo_manifest_hash": "sha256:154887ca86ff166926a9fd285dd3770cdcf504243a0201c4eeefd52a25cc8ce7"
+      },
+      "verdict_summary": {
+        "earth": {
+          "category": "FEASIBLE_FOUND",
+          "p_success": 0.5,
+          "ci_low": 0.1876163064826506,
+          "ci_high": 0.8123836935173494,
+          "ci_method": "wilson_95",
+          "n_samples": 6,
+          "n_met": 3,
+          "n_failed": 3,
+          "n_undetermined": 0,
+          "share_web_url": "https://play.kinetra.app/play?v=1&rt=web&mode=recorded_replay&origin=web&planet=earth&project=rocket-car&bundle=v1z.eNrtV1trHMkV_itNP0mg0db9oqeAYeNAlpgleQphqK6Lpu2enqG7Z72OEWjXYkm8IpGDtaskI6MlMuslJiiWbyF-ys-Z6fkPOdUj2bJsSCB5NFierlOnz3du36nq22k2KV3h-6aufdMfmHqQbpSTolhLnQ95mTf5qOzEvk43fnk7XWqk9cAQLjaQQVwEijnFhmhttVPWOamkVj4o5JVz2hHpuLU6IMQIC4gKEqgmmlMX0rU0d2DOhmrcU5yTnqlZb3wT5DfyMu4MTeOr3BTp1tplcDDNrBTcBYGR0dZi6uCHMSKRZdEpHwQPSAhEHcc2s8F4GhRmgbMsyHPw8WjYc76o8rKHOfqvoK2CGASXSGDLiXHWSYslMcRhmjFOMAK3qGFMI-2wUFoGQrCz8M9RdCFuMFvn9RvMsama9-BlCqtMURUMEtIjiYk0YJqTjEgKWSDSCoy9t1QqIuHBYQL_IUsJsV6xc7xqZG_45j_CBWucJFhmNmPSYx2UIRAAzYTnUjsNOIE4iUDoiQyGM4t9yDChxlEm6TnczYH3xWW0X62lYVRBckECG76pTA9wK99btiLoFybzRey3dPbyZP7dYdI-eNzegZ-jnfZPP6x8TD-6qlY3ktnps3Z6lCx-d9AePm2_357fvZ_Mvz5uv54m8Df_2-PF_gGIk3b_7uz0KFnamu9Nk9nz4_boi9npq2Sxu9ce7SeL-7vzB39d_B4Ed6azFy_nD18l8Wd3e_7d9Ax9sT8F4-DdZeVk_uR-O91ZuYo_usrBrfbJo_nz7YiztB5xlojJYv9p9Az8XOw_mv3z4MwnMJ2o2cn0HT_ab_fanWky__KgPXiUzE7-AIHOfzhZO9uenWzHgOcPX0LAx4tvfttBnfyxPdzulKevovvzf-zMnu29yQXALwNpH-y1T55CVqftg3tJe_IIVivtnS8W9yDmb79qD3chmp_2EE2WfdOzpuo8Pn2ZLA72QXNlfrLf3j1O2p1tiOtfL9o_7y2-epYspkfw_Pz-_OghqK9Gr9rn0_bJQXT4TRkgr_O_7K5c-fjTa2vJtZ99sjr_fjdpv3wMNV5885ulj7MXr0ACtX5x1B6CmeN7YHQFQm13_j4_3Uk2IZMHkJ_VFPpqmAObRuX5BBtV-WZe9qtJ2eRDH_vRZ2ByXBjoOlh66MdBFFSj696eT79zEnCuFfDAY0FVJrGjlCAvpc58RjLEpPUY-JdRHiRHhAMJtM4yA9zxAWNKLhi-wL2YQ9ipPHhxqz8cuehX5e2oct71l-Ju_7N8GQpaS4Eh0cyoupVuXKaqISgEYkVwQSOKUPDIqAxlTmGHmfNIEEQxQ0xxjTItLEeKwyzSzGobhF3mo4mMjMbtaDieND4-5mXjNysDsDFVk8JHv-tR8Rk8RE3r-jkMSBNPCOAq5evgapQ2I9A1pQUr2PeQAOmojGH6osjHTR4xXV6brPChMJvwLoqv-vKyJB-OO_Ngp1teQMOo07hu7CjLDaQpNZNmFEdH_ZZXvFMD4QWnQITX0nJUgzdvKXe6Z_J3gzgPPS39zQYqA3V5W0dtgdIkqxs_rvtjX_Uh1BuwBYrQflHcX4IgshVzUvl-NskLd5b3YR57MmCrqFUBjqkMKwtD1Ws4uJxB0mohmOAey6BUGk2MJ_FdU9kBhGGbSRWz_LkSfREnfmyuAgQ_gUIWK5-uJlcAcuXnn6wmuexJiVBy5dovkh8ldF2gH1_9dbToSyCMXxpt8mDeIQW23rBAiYbDznnNWPABjqKMK0FApCgFTgRkBXQc49xJb7hwMmjvjMFULEvfVHk2abr2fn1GlKaj6HByfWRjISHXSwKkbB1yFr3Lh2bT912-Ccl8zfE6envDV6UvgD6FN3U0I-M7PYp7m76EQ9y-OYSKvJx8Hq29Hgu303IyHAO3UrLO12PmxreaQQdN1zFZp1G7GVTeuA5sPLhV57buKnveFHhra6vz2eW26fJX12C0a6xLKczgFDWIKEbhjiS0Q5RxYQMiGq4vKmNwWSLIwXWGScaUwyEIZD1cNjQWmkLl19LMuM0YZZ0PYWXz_iDfHMTWUnAEKwpqHEvKNOs2i9HNuIeVFDDLkGCKCN7RMu8PPUTaHdV5UcNNT_P0nZvf_3UkusmSbpEKJPJtc2SKSzCOGyvgRumYzAw0f4YINL2XlkF2NEwzpjNgBCFGMq_hzuckRRZz6K8Ms67Jyn4weeEhMhoXwzjvu6faDMdFvMuKuIILh4cBMISmd92oBYpOrPV1R1T-vrPiw7D8MCw_DMv_dVjCwkfKEUQEel_RXw_TSzmlGL5wMMxMEYLXHiadM1BwTJRgkG6EqZcC5oWAj1HLaUbhUmTgs4Rr-FqSIku3LmQLb_0bbMVIzg",
+          "share_payload_hash": "sha256:37fad329ce9e40e6605cdcc75404eace2a8a36f671bccf68c2a3e6b8d1cea48e"
+        },
+        "mars": {
+          "category": "FEASIBLE_FOUND",
+          "p_success": 0.6666666666666666,
+          "ci_low": 0.299993315138392,
+          "ci_high": 0.9032285888942195,
+          "ci_method": "wilson_95",
+          "n_samples": 6,
+          "n_met": 4,
+          "n_failed": 2,
+          "n_undetermined": 0,
+          "share_web_url": "https://play.kinetra.app/play?v=1&rt=web&mode=recorded_replay&origin=web&planet=mars&project=rocket-car&bundle=v1z.eNrtV1trHMkV_itNP0mg0da1q1pPAcPGgSwxS_IUwlBddUpqu6dn6O5Zr2ME2rVYEq9I5GDtKsnIaInMeokJiuVbiJ_yc2Z6_kNO9UiyLBkSSB4tNJquU6fPrc73ndLdOBuXroC-qWto-hum3ojXynFRrMQOfF7mTT4sOzHU8dov78YLjbjeMEwma8QQmXhOJaeGpalNnbbOKa1SDV4T0M6ljiknrU09IYIJT3jCPE9ZKrnz8UqcOzRnfTXqaSlZz9SiN7qN8lt5GXYGpoEqN0W8uXLZOZoWViXS-YQSk1pLucMvIZgiVoSgwCfSkyQh3ElqM-sNcK-p8FJkXp05Hw0HPQdFlZc9Ksl_5dpqzCGRiiTUSmacdcpSxQxzlGdCMkowLG6ESEnqaKJT5RmjzuKv4-RC3mi2zuu3Pkemat7jL9NUZ5prb0iigCjKlEHTkmVMcawCUzahFMBypZnCB0cZ_iGWM2ZBizN_1dDeguY_uvPWOMWoymwmFNDUa8MwAZ4lIFXqUvTjmVMEhcCUN1JYCj6jjBvHheJn7m5vABSXvf1qJfbDCouLEtyApjI99FtBb9GKqF-YDIrQb_H09fHsu4OoffS0vYdfh9vtn35Y-ph_dF0vr0XTkxft5DCa_26_PXjefr81u_8wmn191H49ifAz-9vT-d4-iqN27_705DBa2JrtTqLpy6P28IvpyZtovrPbHu5F84c7s0d_nf8eBfcm01evZ4_fROFrZ2v23eTU-3xvgsYxusvK0ezZw3ayvXSdfnRdYljtsyezl1vBz8J68LPwGM33nofIMM753pPpP_dPY0LTkZ4eT67E0X67225PotmX--3-k2h6_AdMdPbD8crp9vR4KyQ8e_waEz6af_PbztXxH9uDrU558iaEP_vH9vTF7ttaoPtFIu2j3fbZc6zqpH30IGqPn-Bqqb33xfwB5vztV-3BDmbz0x7h0aJvetZUXcQnr6P5_h5qLs2O99r7R1G7vYV5_etV--fd-VcvovnkEJ9fPpwdPkb15RBV-3LSPtsPAb89Bqzr7C87S9c-_vTGSnTjZ58sz77fidovn-IZz7_5zSLG6as3KMGzfnXYHqCZowdodAlTbbf_PjvZjtaxkvtYn-UY-2qQI5qG5RmDDat8PS_71bhs8gGEfoQMTY4Kg13XAbwK0BtVw5tgz8jvHANCSrCOZZYkwClSiJFKcOYcBAIhDAlHGfDWC0EUSXUmnQYiM4R-hsC5YPgC9EIJcacCDOJOfzB0IawK7LBy4PoLcbf_Wb7IhKzECJBgZljdideuEDBj3hPFlfRJmsqE6pT4FD_EArKPEh75yWqhtec-MAdhCbMMjE6Qq5LTcjQBkMG4HQ5G4wbCY142sF4ZdIveYFxAiLseFp_hQ9C0rp8jP5owIBCqXK5iqEHaDFHXlBatUOiRBKXDMqQJRZGPmtyiHZfXJivAF2Yd3yXhVSgvS_LBqDOPdrrlBW-UdBo3jR1mucEyxWbcDANz1O9EJTs1FF4ICkV0JS6HNUbzjnKneyq_msRZ6nEJtxs8GTyXd3X0JiqNs7qBUd0fQdXHVG_hFipi9wVxf-GEsM1Qkwr62Tgv3GndB3loSU-t5lZ7nFIZ1RY5FVKcW84QZdMkEYkEqrzWcTAxGod3TWU3MA3bjKtQ5c910k8C4YfmKlDwEzzIYunT5egaulz6-SfLUa56ShESXbvxi-hHEV9NyI-v_zpYhBLxAgujTe7NFVBQC0Z4zlKcdQ5SITx4nESZxHZCkeYcRxL2XiKIQPw4BUYmTvkUnDGUJ4ujb6o8Gzdde5-PiNJ0CB2Mbw5tOEis9QIAsVjFmoXo8oFZh77L17GY5xCvQ7S3oCqhQPgUYOpgRoV3epz21qHEGW7fzqAiL8efB2vnrHA3LseDEWIrZqtyNVRudKfZ6FzzVcpWedBuNiowrnM22rhT57buTvasKejm5mYXs8tt09WvrtFo11iXSsiSjBLgQITVRmfKKWqoddRbJpg0XFLnvMwkDnaPJ49zPGXWWk61MlSzMB4z49ZDlnU-wJXN-xv5-kZorZTgvNdSa50KRlPZbRbD22EPr2dpyvFWRLnG61e3NQBMtBvUeVHjPS-V8ZV73_-VEd14gbaABBbgtj40xSU3Thqb4H3SCZUZrEBGGPY8KCsy4VJOkdYyBARjRglI8cbnFCc25IWVFV2PlX1v8gIwMxYWg8D2IjzVZjAqwk02CSu8bgDif4A97zqmRYSOrYW6w2ly6ec9g-MDc35gzg_M-b8yJy6gwyreTcj7Dv2cWS9TKbEkXH7wdK2GhFErGJeOIruC9pIT77hPkRikx_-LjKPCCE4E5QSo88bEmxeqRTf_DbFKTHQ",
+          "share_payload_hash": "sha256:b1782910f0a266d3524d25d12f5007b564a9fead135b9744780b8013c43826ca"
+        },
+        "moon": {
+          "category": "FEASIBLE_FOUND",
+          "p_success": 0.6666666666666666,
+          "ci_low": 0.299993315138392,
+          "ci_high": 0.9032285888942195,
+          "ci_method": "wilson_95",
+          "n_samples": 6,
+          "n_met": 4,
+          "n_failed": 2,
+          "n_undetermined": 0,
+          "share_web_url": "https://play.kinetra.app/play?v=1&rt=web&mode=recorded_replay&origin=web&planet=moon&project=rocket-car&bundle=v1z.eNrtV21v3MYR_isEP0mATtn3XepTAQOpCzSoEbSfguKw3Jc72jzyQPLiuIYAJRaC1BFaubAStT0ZCiojDmoUquW3ov7Un3PH-w-d5Um2cjbQAu1HC5JIzg7nmZmdZ2Z5O04nhc1dX9e1a_pDXQ_jrWKS5xuxdT4rsiYri07s6njrk9vxUiOuh5pwsYU04sJTzCnWJElMYpWxViqZKOcVcsraxBJpuTGJR4gR5hEVxNOEJJxaH2_EmQVzxlfjnuKc9HTNeuObIL-RFWFlpBtXZTqPtzdWwcE0M1Jw6wVGOjEGUwsXxohEhgWnnBfcIyEQtRyb1HjtqFeYec5SLy_Ax-WoZ11eZUUPc_RfQRsFMQgukcCGE22NlQZLoonFNGWcYARuUc1YghKLhUqkJwRbA7-Woktxg9k6q99gjnXVvAMvVViliiqvkZAOSUykBtOcpERSyAKRRmDsnKFSEQk3FhP4hwwlxDjFLvCq0txwzX-E80ZbSbBMTcqkw4lXmkAANBWOy8QmgOOJlQiEjkivOTPY-RQTqi1lkl7A3Rw6l6-i_Xoj9mUFyQUJLLim0j3ArVxvWYqgn-vU5aHe4tnL0_l3R1H74HF7By7Hu-2fflj7kH5wVa1vRbOzZ-30OFr87rA9etp-vzO_ez-af33Sfj2N4G_-t8eLg0MQR-3B3dnZcbS0Nd-fRrPnJ-3x57OzV9Fib789PogW9_fmD_66-D0I7kxnL17OH76KwmVvZ_7d9Bx9cTAF4-DdqnI0f3K_ne6uXcUfXOXgVvvk0fz5TsBZWg84S8RocfA0eAZ-Lg4ezf55eO4TmI7U7HT6lh_tt_vt7jSaf3HYHj6KZqd_gEDnP5xunC_PTndCwPOHLyHgk8U3v-2gTv_YHu10ytNXwf35P3Znz_bf5ALgl4G0D_bbJ08hq9P2wb2oPX0ET2vtnc8X9yDmb79sj_Ygmp_3EI2WddMzuuo8PnsZLQ4PQHNtfnrQ3j2J2t0diOtfL9o_7y--fBYtpsdw__z-_PghqK8Hr9rn0_bJYXD4zTZAXud_2Vu78uHH1zaia7_4aH3-_V7UfvEY9njxzVdLH2cvXoEE9vrFcXsEZk7ugdE1CLXd_fv8bDcaQCYPIT_rMdTVKAM2lcVFByurbJAV_WpSNNnIhXp0KZgc5xqqLhC8BF14rsrrzlw0v9etLcFWpRQYngqNiUFMhDaXYMG54UZrnmDJvBc2oZ6migstiXI8tDWkJLtk-BL1QgphpXLgxK3-qLTBrcqZsrLO9pfibv3TbBkJ2oiBIMFMWd2Kt1aZqhVRhEnpvA79yIBDnilPoA9qmWBHEy4J8pJhr5kVQGiVEs6xgi6itfDLdDSBkMG4KUfjSePCbVY0blBpgAU0N8ld8Lsu80_hJmga28-gP-owIICqlG-Cq0HalKCrCwNWsOshAdKyCGG6PM_GTWbAjs1qnebO53oA76LwqitWJdlo3JkHO93jJTSMOo3r2pRppiFNsZ40Zegc9Y-84p0aCC85BSK8ERdlDd78SLnTPZe_HcRF6HHhbjZd3azoqG1QmqR148Z1f-yqPoR6A5ZAEaoviPtLEES2Q04q108nWW7P8z7KQkl6bBQ1ysOUSrEy0FNdAnPLaiRNIgQT3GHplYqDifEkvKsrM4QwTDOpQpY_U6IvQvWF4spB8DPYyHzt4_XoCkCu_fKj9SiTPSkRiq5c-1X0k4huCvTTq78JFl0BfHFLo03m9VukwMZp5ilJYNZZlzDmnYdJlHIlCIgUpTCSPDKCIcY4t9JpLqz0ibNaYyqWW99UWTppuvJ-PSIK3TF0NLlemrCRkOslAWK2CTkL3mUjPXB9mw0gma8pXgdvb7iqcDnQJ3e6DmZkeKdHcW_gCpjh5s0MyrNi8lmw9ror3I6LyWgM3IrJJt_seHurGXbQdBOTTRq0m2HltO3AxsNbdWbqbmcvigJvb293PtvMNF3-6hqMdoW1ksKEoZRrrgWFjCUJddo5hoHChFoMgxwzYUmapNBGrFXC0IRKYg0hKlHSIAX-pdoOQpR1NoInk_WH2WAYSitBMO8VV0oljOCEd4t5eTOsARagwakIUwXHr25p5CDQblBneQ3nvITHb537_q8d0U6WbAtMIIFug1LnKzCWayPgPGmZTDXUfooI1LyD3pYysIzhUJUCIQjRkrkETnxWUmRCXCLFrKuxou91ljuIjISHUej2LNzVejTOw0lWhCc4bjjg_whq3nadFhg6McbVHU_Fys87Bsf7zvm-c77vnP9r54QH13EVEYHetemvO-tKTuELkzmpZepdIjWCjBIJH3heaKYZdKaUoPCh6S18pKDUQjuVBLqrUEgYDx9P8falbOHtfwOnUkn9",
+          "share_payload_hash": "sha256:48827278f262839f6c696e6b3305d2e16d15c454f92d06049d22567744d62888"
+        }
+      },
+      "segments": [
+        {
+          "id": "question",
+          "label_ko": "질문",
+          "start_s": 0.0,
+          "end_s": 5.0,
+          "duration_s": 5.0,
+          "caption_count": 2,
+          "captions": [
+            {
+              "role": "question",
+              "text": "같은 로켓 자동차(자체 제작 4륜 섀시, 5 N 후방 추력기)는 지구·화성·달에서 얼마나 다르게 달릴까?"
+            },
+            {
+              "role": "provenance_notice",
+              "text": "자체 제작 차체(상표 없음): L-03 rocket-car 기본 형상(박스 섀시·원통 휠·추력기)과 출처가 기록된 재료(CFRP, POM)만 사용했다"
+            }
+          ]
+        },
+        {
+          "id": "attempt",
+          "label_ko": "시도",
+          "start_s": 5.0,
+          "end_s": 17.0,
+          "duration_s": 12.0,
+          "caption_count": 5,
+          "captions": [
+            {
+              "role": "sample_label",
+              "text": "표본 중 하나 · 1회 실행. 판정이 아닙니다"
+            },
+            {
+              "role": "planet_metric",
+              "text": "지구: 이동 2.089 m, 최고속도 2.10 m/s, 중력 9.80665 m/s^2 (인용), 명목 실행 실패 [표본 중 하나]"
+            },
+            {
+              "role": "failure_cause",
+              "text": "지구 명목 실패: 목표 영역 미도달 (t=2.000 s, 시뮬)"
+            },
+            {
+              "role": "planet_metric",
+              "text": "화성: 이동 2.102 m, 최고속도 2.13 m/s, 중력 3.73 m/s^2 (인용), 명목 실행 충족 [표본 중 하나]"
+            },
+            {
+              "role": "planet_metric",
+              "text": "달: 이동 2.102 m, 최고속도 2.13 m/s, 중력 1.62 m/s^2 (인용), 명목 실행 충족 [표본 중 하나]"
+            }
+          ]
+        },
+        {
+          "id": "verdict_reveal",
+          "label_ko": "판정 공개",
+          "start_s": 17.0,
+          "end_s": 23.0,
+          "duration_s": 6.0,
+          "caption_count": 8,
+          "captions": [
+            {
+              "role": "verdict_probability",
+              "text": "지구 (FEASIBLE_FOUND): p_success = 50.0% [95% Wilson CI 18.8%, 81.2%] (n = 6, 성공 3/6, 시뮬)"
+            },
+            {
+              "role": "verdict_probability",
+              "text": "화성 (FEASIBLE_FOUND): p_success = 66.7% [95% Wilson CI 30.0%, 90.3%] (n = 6, 성공 4/6, 시뮬)"
+            },
+            {
+              "role": "verdict_probability",
+              "text": "달 (FEASIBLE_FOUND): p_success = 66.7% [95% Wilson CI 30.0%, 90.3%] (n = 6, 성공 4/6, 시뮬)"
+            },
+            {
+              "role": "assumption",
+              "text": "핵심 가정 · Ground friction (regolith): 0.5126 (U(0.3249, 0.7002), 추정)"
+            },
+            {
+              "role": "assumption",
+              "text": "핵심 가정 · Thruster rated thrust: 5 N (U(4.75, 5.25) N, 사용자 선언)"
+            },
+            {
+              "role": "model_label",
+              "text": "근사: 균일 중력(행성별 g 하나) · 모델 밖: 높이에 따른 중력 변화, 중력 구배"
+            },
+            {
+              "role": "platform_tag",
+              "text": "플랫폼 태그(H1): linux/x86_64 · mujoco 4.0.0 · euler dt=0.002 s · threads=1/1"
+            },
+            {
+              "role": "l3_notice",
+              "text": "L3 실물 검증 없음"
+            }
+          ]
+        },
+        {
+          "id": "end_card",
+          "label_ko": "엔드카드",
+          "start_s": 23.0,
+          "end_s": 27.0,
+          "duration_s": 4.0,
+          "caption_count": 4,
+          "captions": [
+            {
+              "role": "verdict_code",
+              "text": "3행성 판정 요약: 지구 FEASIBLE_FOUND / 화성 FEASIBLE_FOUND / 달 FEASIBLE_FOUND"
+            },
+            {
+              "role": "attempt_count",
+              "text": "총 몬테카를로 표본 18건 (성공 11건 · 실패 7건, 시뮬)"
+            },
+            {
+              "role": "l3_notice",
+              "text": "L3 실물 검증 없음"
+            },
+            {
+              "role": "project_meta",
+              "text": "로켓 자동차 (Rocket Car) · 지구·화성·달 3행성 비교 · 자체 제작 차체(상표 없음): L-03 rocket-car 기본 형상(박스 섀시·원통 휠·추력기)과 출처가 기록된 재료(CFRP, POM)만 사용했다"
+            }
+          ]
+        }
+      ],
+      "credits": [
+        "물리 엔진: MuJoCo 4.0.0 (Google DeepMind, Apache-2.0)",
+        "행성 상수: data/bodies/{earth,mars,moon}.json (CODATA/NASA 인용)",
+        "설계·재료: L-03 rocket-car 자체 제작 형상(상표 없음), CFRP·POM 출처 기록 재료"
+      ],
+      "honesty_labels": [
+        "몬테카를로 판정: 가정표의 분포에서 뽑은 표본마다 시뮬을 한 번씩 돌려 성공 조건을 평가했다",
+        "95% 신뢰구간은 Wilson 점수 구간이다. 표본 수에서 오는 불확실성만 담고 모델의 근사에서 오는 오차는 담지 않는다",
+        "이 p_success는 함께 기록한 플랫폼 태그에서 낸 값이다. 태그가 다른 실행의 p_success와 같은 값이라고 보지 않는다",
+        "근사: 균일 중력(행성별 g 하나)",
+        "1회 실행. 판정이 아닙니다",
+        "L3 실물 검증 없음",
+        "자체 제작 차체(상표 없음): L-03 rocket-car 기본 형상(박스 섀시·원통 휠·추력기)과 출처가 기록된 재료(CFRP, POM)만 사용했다",
+        "궤적 해시 같음 · 연출은 시뮬 궤적을 바꾸지 않았습니다"
+      ],
+      "verification": {
+        "passed": true,
+        "notice": "V-01 Halo 1편 검증 통과: 세 행성 실측 MuJoCo 궤적·정직한 판정·H1 플랫폼 태그·V4 궤적 불변·V5 자체 제작 차체 확인"
+      },
+      "share_urls": {
+        "earth": "https://play.kinetra.app/play?v=1&rt=web&mode=recorded_replay&origin=web&planet=earth&project=rocket-car&bundle=v1z.eNrtV1trHMkV_itNP0mg0db9oqeAYeNAlpgleQphqK6Lpu2enqG7Z72OEWjXYkm8IpGDtaskI6MlMuslJiiWbyF-ys-Z6fkPOdUj2bJsSCB5NFierlOnz3du36nq22k2KV3h-6aufdMfmHqQbpSTolhLnQ95mTf5qOzEvk43fnk7XWqk9cAQLjaQQVwEijnFhmhttVPWOamkVj4o5JVz2hHpuLU6IMQIC4gKEqgmmlMX0rU0d2DOhmrcU5yTnqlZb3wT5DfyMu4MTeOr3BTp1tplcDDNrBTcBYGR0dZi6uCHMSKRZdEpHwQPSAhEHcc2s8F4GhRmgbMsyHPw8WjYc76o8rKHOfqvoK2CGASXSGDLiXHWSYslMcRhmjFOMAK3qGFMI-2wUFoGQrCz8M9RdCFuMFvn9RvMsama9-BlCqtMURUMEtIjiYk0YJqTjEgKWSDSCoy9t1QqIuHBYQL_IUsJsV6xc7xqZG_45j_CBWucJFhmNmPSYx2UIRAAzYTnUjsNOIE4iUDoiQyGM4t9yDChxlEm6TnczYH3xWW0X62lYVRBckECG76pTA9wK99btiLoFybzRey3dPbyZP7dYdI-eNzegZ-jnfZPP6x8TD-6qlY3ktnps3Z6lCx-d9AePm2_357fvZ_Mvz5uv54m8Df_2-PF_gGIk3b_7uz0KFnamu9Nk9nz4_boi9npq2Sxu9ce7SeL-7vzB39d_B4Ed6azFy_nD18l8Wd3e_7d9Ax9sT8F4-DdZeVk_uR-O91ZuYo_usrBrfbJo_nz7YiztB5xlojJYv9p9Az8XOw_mv3z4MwnMJ2o2cn0HT_ab_fanWky__KgPXiUzE7-AIHOfzhZO9uenWzHgOcPX0LAx4tvfttBnfyxPdzulKevovvzf-zMnu29yQXALwNpH-y1T55CVqftg3tJe_IIVivtnS8W9yDmb79qD3chmp_2EE2WfdOzpuo8Pn2ZLA72QXNlfrLf3j1O2p1tiOtfL9o_7y2-epYspkfw_Pz-_OghqK9Gr9rn0_bJQXT4TRkgr_O_7K5c-fjTa2vJtZ99sjr_fjdpv3wMNV5885ulj7MXr0ACtX5x1B6CmeN7YHQFQm13_j4_3Uk2IZMHkJ_VFPpqmAObRuX5BBtV-WZe9qtJ2eRDH_vRZ2ByXBjoOlh66MdBFFSj696eT79zEnCuFfDAY0FVJrGjlCAvpc58RjLEpPUY-JdRHiRHhAMJtM4yA9zxAWNKLhi-wL2YQ9ipPHhxqz8cuehX5e2oct71l-Ju_7N8GQpaS4Eh0cyoupVuXKaqISgEYkVwQSOKUPDIqAxlTmGHmfNIEEQxQ0xxjTItLEeKwyzSzGobhF3mo4mMjMbtaDieND4-5mXjNysDsDFVk8JHv-tR8Rk8RE3r-jkMSBNPCOAq5evgapQ2I9A1pQUr2PeQAOmojGH6osjHTR4xXV6brPChMJvwLoqv-vKyJB-OO_Ngp1teQMOo07hu7CjLDaQpNZNmFEdH_ZZXvFMD4QWnQITX0nJUgzdvKXe6Z_J3gzgPPS39zQYqA3V5W0dtgdIkqxs_rvtjX_Uh1BuwBYrQflHcX4IgshVzUvl-NskLd5b3YR57MmCrqFUBjqkMKwtD1Ws4uJxB0mohmOAey6BUGk2MJ_FdU9kBhGGbSRWz_LkSfREnfmyuAgQ_gUIWK5-uJlcAcuXnn6wmuexJiVBy5dovkh8ldF2gH1_9dbToSyCMXxpt8mDeIQW23rBAiYbDznnNWPABjqKMK0FApCgFTgRkBXQc49xJb7hwMmjvjMFULEvfVHk2abr2fn1GlKaj6HByfWRjISHXSwKkbB1yFr3Lh2bT912-Ccl8zfE6envDV6UvgD6FN3U0I-M7PYp7m76EQ9y-OYSKvJx8Hq29Hgu303IyHAO3UrLO12PmxreaQQdN1zFZp1G7GVTeuA5sPLhV57buKnveFHhra6vz2eW26fJX12C0a6xLKczgFDWIKEbhjiS0Q5RxYQMiGq4vKmNwWSLIwXWGScaUwyEIZD1cNjQWmkLl19LMuM0YZZ0PYWXz_iDfHMTWUnAEKwpqHEvKNOs2i9HNuIeVFDDLkGCKCN7RMu8PPUTaHdV5UcNNT_P0nZvf_3UkusmSbpEKJPJtc2SKSzCOGyvgRumYzAw0f4YINL2XlkF2NEwzpjNgBCFGMq_hzuckRRZz6K8Ms67Jyn4weeEhMhoXwzjvu6faDMdFvMuKuIILh4cBMISmd92oBYpOrPV1R1T-vrPiw7D8MCw_DMv_dVjCwkfKEUQEel_RXw_TSzmlGL5wMMxMEYLXHiadM1BwTJRgkG6EqZcC5oWAj1HLaUbhUmTgs4Rr-FqSIku3LmQLb_0bbMVIzg",
+        "mars": "https://play.kinetra.app/play?v=1&rt=web&mode=recorded_replay&origin=web&planet=mars&project=rocket-car&bundle=v1z.eNrtV1trHMkV_itNP0mg0da1q1pPAcPGgSwxS_IUwlBddUpqu6dn6O5Zr2ME2rVYEq9I5GDtKsnIaInMeokJiuVbiJ_yc2Z6_kNO9UiyLBkSSB4tNJquU6fPrc73ndLdOBuXroC-qWto-hum3ojXynFRrMQOfF7mTT4sOzHU8dov78YLjbjeMEwma8QQmXhOJaeGpalNnbbOKa1SDV4T0M6ljiknrU09IYIJT3jCPE9ZKrnz8UqcOzRnfTXqaSlZz9SiN7qN8lt5GXYGpoEqN0W8uXLZOZoWViXS-YQSk1pLucMvIZgiVoSgwCfSkyQh3ElqM-sNcK-p8FJkXp05Hw0HPQdFlZc9Ksl_5dpqzCGRiiTUSmacdcpSxQxzlGdCMkowLG6ESEnqaKJT5RmjzuKv4-RC3mi2zuu3Pkemat7jL9NUZ5prb0iigCjKlEHTkmVMcawCUzahFMBypZnCB0cZ_iGWM2ZBizN_1dDeguY_uvPWOMWoymwmFNDUa8MwAZ4lIFXqUvTjmVMEhcCUN1JYCj6jjBvHheJn7m5vABSXvf1qJfbDCouLEtyApjI99FtBb9GKqF-YDIrQb_H09fHsu4OoffS0vYdfh9vtn35Y-ph_dF0vr0XTkxft5DCa_26_PXjefr81u_8wmn191H49ifAz-9vT-d4-iqN27_705DBa2JrtTqLpy6P28IvpyZtovrPbHu5F84c7s0d_nf8eBfcm01evZ4_fROFrZ2v23eTU-3xvgsYxusvK0ezZw3ayvXSdfnRdYljtsyezl1vBz8J68LPwGM33nofIMM753pPpP_dPY0LTkZ4eT67E0X67225PotmX--3-k2h6_AdMdPbD8crp9vR4KyQ8e_waEz6af_PbztXxH9uDrU558iaEP_vH9vTF7ttaoPtFIu2j3fbZc6zqpH30IGqPn-Bqqb33xfwB5vztV-3BDmbz0x7h0aJvetZUXcQnr6P5_h5qLs2O99r7R1G7vYV5_etV--fd-VcvovnkEJ9fPpwdPkb15RBV-3LSPtsPAb89Bqzr7C87S9c-_vTGSnTjZ58sz77fidovn-IZz7_5zSLG6as3KMGzfnXYHqCZowdodAlTbbf_PjvZjtaxkvtYn-UY-2qQI5qG5RmDDat8PS_71bhs8gGEfoQMTY4Kg13XAbwK0BtVw5tgz8jvHANCSrCOZZYkwClSiJFKcOYcBAIhDAlHGfDWC0EUSXUmnQYiM4R-hsC5YPgC9EIJcacCDOJOfzB0IawK7LBy4PoLcbf_Wb7IhKzECJBgZljdideuEDBj3hPFlfRJmsqE6pT4FD_EArKPEh75yWqhtec-MAdhCbMMjE6Qq5LTcjQBkMG4HQ5G4wbCY142sF4ZdIveYFxAiLseFp_hQ9C0rp8jP5owIBCqXK5iqEHaDFHXlBatUOiRBKXDMqQJRZGPmtyiHZfXJivAF2Yd3yXhVSgvS_LBqDOPdrrlBW-UdBo3jR1mucEyxWbcDANz1O9EJTs1FF4ICkV0JS6HNUbzjnKneyq_msRZ6nEJtxs8GTyXd3X0JiqNs7qBUd0fQdXHVG_hFipi9wVxf-GEsM1Qkwr62Tgv3GndB3loSU-t5lZ7nFIZ1RY5FVKcW84QZdMkEYkEqrzWcTAxGod3TWU3MA3bjKtQ5c910k8C4YfmKlDwEzzIYunT5egaulz6-SfLUa56ShESXbvxi-hHEV9NyI-v_zpYhBLxAgujTe7NFVBQC0Z4zlKcdQ5SITx4nESZxHZCkeYcRxL2XiKIQPw4BUYmTvkUnDGUJ4ujb6o8Gzdde5-PiNJ0CB2Mbw5tOEis9QIAsVjFmoXo8oFZh77L17GY5xCvQ7S3oCqhQPgUYOpgRoV3epz21qHEGW7fzqAiL8efB2vnrHA3LseDEWIrZqtyNVRudKfZ6FzzVcpWedBuNiowrnM22rhT57buTvasKejm5mYXs8tt09WvrtFo11iXSsiSjBLgQITVRmfKKWqoddRbJpg0XFLnvMwkDnaPJ49zPGXWWk61MlSzMB4z49ZDlnU-wJXN-xv5-kZorZTgvNdSa50KRlPZbRbD22EPr2dpyvFWRLnG61e3NQBMtBvUeVHjPS-V8ZV73_-VEd14gbaABBbgtj40xSU3Thqb4H3SCZUZrEBGGPY8KCsy4VJOkdYyBARjRglI8cbnFCc25IWVFV2PlX1v8gIwMxYWg8D2IjzVZjAqwk02CSu8bgDif4A97zqmRYSOrYW6w2ly6ec9g-MDc35gzg_M-b8yJy6gwyreTcj7Dv2cWS9TKbEkXH7wdK2GhFErGJeOIruC9pIT77hPkRikx_-LjKPCCE4E5QSo88bEmxeqRTf_DbFKTHQ",
+        "moon": "https://play.kinetra.app/play?v=1&rt=web&mode=recorded_replay&origin=web&planet=moon&project=rocket-car&bundle=v1z.eNrtV21v3MYR_isEP0mATtn3XepTAQOpCzSoEbSfguKw3Jc72jzyQPLiuIYAJRaC1BFaubAStT0ZCiojDmoUquW3ov7Un3PH-w-d5Um2cjbQAu1HC5JIzg7nmZmdZ2Z5O04nhc1dX9e1a_pDXQ_jrWKS5xuxdT4rsiYri07s6njrk9vxUiOuh5pwsYU04sJTzCnWJElMYpWxViqZKOcVcsraxBJpuTGJR4gR5hEVxNOEJJxaH2_EmQVzxlfjnuKc9HTNeuObIL-RFWFlpBtXZTqPtzdWwcE0M1Jw6wVGOjEGUwsXxohEhgWnnBfcIyEQtRyb1HjtqFeYec5SLy_Ax-WoZ11eZUUPc_RfQRsFMQgukcCGE22NlQZLoonFNGWcYARuUc1YghKLhUqkJwRbA7-Woktxg9k6q99gjnXVvAMvVViliiqvkZAOSUykBtOcpERSyAKRRmDsnKFSEQk3FhP4hwwlxDjFLvCq0txwzX-E80ZbSbBMTcqkw4lXmkAANBWOy8QmgOOJlQiEjkivOTPY-RQTqi1lkl7A3Rw6l6-i_Xoj9mUFyQUJLLim0j3ArVxvWYqgn-vU5aHe4tnL0_l3R1H74HF7By7Hu-2fflj7kH5wVa1vRbOzZ-30OFr87rA9etp-vzO_ez-af33Sfj2N4G_-t8eLg0MQR-3B3dnZcbS0Nd-fRrPnJ-3x57OzV9Fib789PogW9_fmD_66-D0I7kxnL17OH76KwmVvZ_7d9Bx9cTAF4-DdqnI0f3K_ne6uXcUfXOXgVvvk0fz5TsBZWg84S8RocfA0eAZ-Lg4ezf55eO4TmI7U7HT6lh_tt_vt7jSaf3HYHj6KZqd_gEDnP5xunC_PTndCwPOHLyHgk8U3v-2gTv_YHu10ytNXwf35P3Znz_bf5ALgl4G0D_bbJ08hq9P2wb2oPX0ET2vtnc8X9yDmb79sj_Ygmp_3EI2WddMzuuo8PnsZLQ4PQHNtfnrQ3j2J2t0diOtfL9o_7y--fBYtpsdw__z-_PghqK8Hr9rn0_bJYXD4zTZAXud_2Vu78uHH1zaia7_4aH3-_V7UfvEY9njxzVdLH2cvXoEE9vrFcXsEZk7ugdE1CLXd_fv8bDcaQCYPIT_rMdTVKAM2lcVFByurbJAV_WpSNNnIhXp0KZgc5xqqLhC8BF14rsrrzlw0v9etLcFWpRQYngqNiUFMhDaXYMG54UZrnmDJvBc2oZ6migstiXI8tDWkJLtk-BL1QgphpXLgxK3-qLTBrcqZsrLO9pfibv3TbBkJ2oiBIMFMWd2Kt1aZqhVRhEnpvA79yIBDnilPoA9qmWBHEy4J8pJhr5kVQGiVEs6xgi6itfDLdDSBkMG4KUfjSePCbVY0blBpgAU0N8ld8Lsu80_hJmga28-gP-owIICqlG-Cq0HalKCrCwNWsOshAdKyCGG6PM_GTWbAjs1qnebO53oA76LwqitWJdlo3JkHO93jJTSMOo3r2pRppiFNsZ40Zegc9Y-84p0aCC85BSK8ERdlDd78SLnTPZe_HcRF6HHhbjZd3azoqG1QmqR148Z1f-yqPoR6A5ZAEaoviPtLEES2Q04q108nWW7P8z7KQkl6bBQ1ysOUSrEy0FNdAnPLaiRNIgQT3GHplYqDifEkvKsrM4QwTDOpQpY_U6IvQvWF4spB8DPYyHzt4_XoCkCu_fKj9SiTPSkRiq5c-1X0k4huCvTTq78JFl0BfHFLo03m9VukwMZp5ilJYNZZlzDmnYdJlHIlCIgUpTCSPDKCIcY4t9JpLqz0ibNaYyqWW99UWTppuvJ-PSIK3TF0NLlemrCRkOslAWK2CTkL3mUjPXB9mw0gma8pXgdvb7iqcDnQJ3e6DmZkeKdHcW_gCpjh5s0MyrNi8lmw9ror3I6LyWgM3IrJJt_seHurGXbQdBOTTRq0m2HltO3AxsNbdWbqbmcvigJvb293PtvMNF3-6hqMdoW1ksKEoZRrrgWFjCUJddo5hoHChFoMgxwzYUmapNBGrFXC0IRKYg0hKlHSIAX-pdoOQpR1NoInk_WH2WAYSitBMO8VV0oljOCEd4t5eTOsARagwakIUwXHr25p5CDQblBneQ3nvITHb537_q8d0U6WbAtMIIFug1LnKzCWayPgPGmZTDXUfooI1LyD3pYysIzhUJUCIQjRkrkETnxWUmRCXCLFrKuxou91ljuIjISHUej2LNzVejTOw0lWhCc4bjjg_whq3nadFhg6McbVHU_Fys87Bsf7zvm-c77vnP9r54QH13EVEYHetemvO-tKTuELkzmpZepdIjWCjBIJH3heaKYZdKaUoPCh6S18pKDUQjuVBLqrUEgYDx9P8falbOHtfwOnUkn9"
+      },
+      "timings_s": {
+        "bundle_build_wall_s": 13.409,
+        "encode_wall_s": 11.987
+      }
+    },
+    {
+      "key": "v02",
+      "episode_id": "v02-halo-rover",
+      "title_ko": "V-02 4륜 로버 경사로 등판 3행성 비교",
+      "filename": "v02-rover-3planets.mp4",
+      "storage_mode": "github_release",
+      "release_tag": "halo-demos-v1",
+      "asset_url": "https://github.com/NomaDamas/Kinetra/releases/download/halo-demos-v1/v02-rover-3planets.mp4",
+      "committed_path": null,
+      "sha256": "sha256:5ed122f2ac7b435fea194e5ac07bf890c277f564518ca54078be5e2ded12e6c6",
+      "size_bytes": 938297,
+      "width": 1280,
+      "height": 720,
+      "fps": 24,
+      "codec": "h264",
+      "frame_count": 648,
+      "duration_s": 27.0,
+      "is_combat": false,
+      "safety_disclaimer": null,
+      "seed": 202602,
+      "n_samples": 6,
+      "sim_duration_s": 3.0,
+      "timestep_s": 0.002,
+      "platform_tag": {
+        "os": {
+          "kind": "linux",
+          "kernel_release": "7.0.0-31-generic"
+        },
+        "cpu": {
+          "architecture": "x86_64",
+          "model": "Intel(R) Core(TM) i7-7700 CPU @ 3.60GHz"
+        },
+        "image_digest": null,
+        "engine": {
+          "name": "mujoco",
+          "version": "4.0.0",
+          "distribution": "wheel",
+          "artifact_hash": "sha256:1cea4f32972ade944fef7a9b586272a83352bf0c6404455d7ea56d7f9edaa136"
+        },
+        "runtime": {
+          "python": "3.12.3",
+          "numpy": "2.5.4"
+        },
+        "core_build": {
+          "commit": "f1c83c8ff81b18cfb1e9bcfda07c966465e17f88"
+        },
+        "compute": {
+          "integrator": "euler",
+          "timestep_s": 0.002,
+          "substeps_per_tick": 1,
+          "solver": {
+            "solver": "newton",
+            "cone": "elliptic",
+            "jacobian": "auto",
+            "iterations": 100.0,
+            "tolerance": 1e-08,
+            "ls_iterations": 50.0,
+            "ls_tolerance": 0.01,
+            "noslip_iterations": 0.0,
+            "noslip_tolerance": 1e-06,
+            "ccd_iterations": 35.0,
+            "ccd_tolerance": 1e-06,
+            "impratio": 1.0,
+            "disableflags": 0.0,
+            "enableflags": 0.0
+          }
+        },
+        "threads": {
+          "physics": 1,
+          "solver": 1
+        }
+      },
+      "platform_summary": "linux/x86_64 · mujoco 4.0.0 · euler dt=0.002 s · threads=1/1",
+      "run_hashes": {
+        "trajectory_hashes": {
+          "earth": "sha256:a36b45fabcff0c62702933d01b3aaa1b886dd002720dc42c5795c814b12d1bb7",
+          "mars": "sha256:a209ef845852fb0732b2fad80a42ce8cf80d0c4e25a336fda53f3166ed797fda",
+          "moon": "sha256:30733b490a206efc7835722d0aca866c87cc03e132818830673d2254d63f1982"
+        },
+        "frames_digests": {
+          "earth": "sha256:b390aaf5c98dfa1d16b50889aaa0c218f55b22ef0072c6530e7bbbf61a04e3ec",
+          "mars": "sha256:7802de46cc9c0e5f422698fc42ca36214ad26f87118ee8812e8d14a5909f5781",
+          "moon": "sha256:2ce204c9976def0b6d5209b490ebde1a33df20662c5d33d727cda8ad6df3e56f"
+        },
+        "halo_manifest_hash": "sha256:b94c0324f29b0daf1b11a184ce6ae541ff495736b6dfc6748369504384657bc8"
+      },
+      "verdict_summary": {
+        "earth": {
+          "category": "FEASIBLE_FOUND",
+          "p_success": 1.0,
+          "ci_low": 0.6096657120978346,
+          "ci_high": 1.0,
+          "ci_method": "wilson_95",
+          "n_samples": 6,
+          "n_met": 6,
+          "n_failed": 0,
+          "n_undetermined": 0,
+          "elevation_gain_m": 0.4454627528070881,
+          "final_x_m": 2.6932655235217138,
+          "share_web_url": "https://play.kinetra.app/play?v=1&rt=web&mode=recorded_replay&origin=web&planet=earth&project=four-wheel-car&bundle=v1z.eNrtV1tv3MYV_isEnyRAq8x9SD21SNG6QIMGRfpUFIu5amlzyQXJjeMaApRYKNpEaOXCctRiZSiojTitUaiSY7mo--Kfs-T-h57hSr5IAVqgffTDYjmHZ853rt8Mb8d6WtjcDVVdu2Y4UvUo3iimeb4WW-ezImuysujFro43fnE7XmrE9UgRLja8YExaSx1KWGIs1kJYb7iHvalRRDnJU4wMdZgaZShPpWIOeUWMx4kSSbwWZxbMqVwggQeNAMGNrAiisWpclak83lq7jGpTy4wU3HqBkUqNwdTCH2NEIsMo5tR5wT0SAlHLsdHGK0d9gpnnTHt5gTopxwPr8iorBpij_wpaJwIzobVj1mMvCCXYpZJrn1qjKEEMIc0tRdxLpjAzVFBOPfKJYIpi7S6gDZits_o15kRVzXfgGQ6WDJhNFbECUDXAuQSyzVJqCQQkNFXepqnglCVaIi8SI60iDlsr7QXeuGzK6j-ieaOsJFhqo5l0OPWJIp4QqoXjMrWpM9QTKxEIHZFecWaw8xoTqixlkl6g3Rw5l19G--Va7MsKcgsSeOGaSg0At3KDZQuCfq60y0OfxfPnx-1Xh1H34El3B_6Odro_fbPyQ_retWR1I5qfftvNjqLF7w66w6fd19vt5_ei9ouH3RezCH7t354s9g9AHHX7n89Pj6KlrXZvFs2fPeyOPp2fvogWu3vd0X60uLfbPvjr4vcguDObnz1vH72Iwt_udvvV7Bx9sT8D4-DdZeWoPbnXzXZWruH3rnFwqzt53D7bDjhL6wFniRgt9p8Gz8DPxf7j-T8Pzn0C01EyP55d8aP7cq_bmUXtZwfdweNofvwHCLT95njt_PX8eDsE3D56DgE_XNz_bQ91_MfucLtXnr0I7rf_2Jl_u_c6FwC_DKR7sNedPIWszroHdyNQbU92Vro7ny7uQsxf_ro73IVofjJANPLltBr01RwYVfVenz6PFgf7oL3y_Tzqp_YjEXU72xDfy7MPf_pBtJgdvTyj8gdBu7v_tP3L48XO8cuz-cm_us-eANhqcLZ7NutODkIcr6sD6W7_vNt-vRuBItR7cf83S3_nZy9AAnU_O-oOYe_Du-3RoxUIu9v5e3u6E21CVg8gV6sx9Ng4g8EqiwsWK6tsMyuG1bRosrELvek0mJzkCjoQlg56cxQEVXndmQsGvBgIzrzUCcwEEAl2JuVUw_B5KxnCVDNKE-A6miqapswTblGKMNMqVUlqnPXoDcP9YLydT3hbOfDk1nBc2uBb5UxZWWeHS3H__uNsGQ5ai2FigqmyuhVvXB5dRYVm3CvgOo-MACYkKaUWYaAHpbBOEmEtQgRCsYYRA_PMDTAiDC_QtpbLnDRhQoNxU44n08aFx6xo3GalAn9Auqa5C37XZf4xPARNY4cZ8KUKJwXMLuXr4GqQNiXoqsKAFewGSIC0LEKYLs-zSZMZsGOzWunc-Vxtwl4UtrrisiQbT3rzYKdfvoGGUa9xXZlSZ6oIR8m0KQOV1G95xXs1EL7hFIjwWlyUNXjzlnKvey6_GsRF6HHhbjZQGajL2zrJFihNdd24ST2cuGoIod6AV6AILRjEwyUIIlshJ5Ub6mmW2_O8j7PQlx6bhJrEw6mlcWKAZF0KtbUKSZMKwQR3WPokiYOJyTTsVZUZQRimmVYhy58kYigYuBeaKwfBj6GQ-crPVqP3AXLlow9Wo0wOpEQoev_Dn0ffi-i6QD-69qtg0RUwNG5ptMm8ujIY2DjFPCWpJMq6lDHvvFSp5gm0HlEJpZzo0IgMMca5lU5xYaVPnYVupGJZ-qbK9LTp2_vVmVGofkzH0-ulCYWEXC8HIGbrkLPgXTZWm25os01I5qs5r4O3N1xVuBzGJ3eqDmZk2DOgeLDpCjjTzetDKc-K6SfB2itquB0X0_EEZism63w9ZG5yqxn10HQdk3UatJtR5ZTtwSajW3Vm6r6yF02Bt7a2ep9tZpo-f3UNRvvGuswtniTcKWkTThFhcFPxiUZWpwmixlq4WDAmjJPUGSWMTSijHu4vkkMzOIZCKFrZzRBlnY1hZbLhKNscnU8JrPLyZugzgaBhuMQEpRKsiP7d2EFo_Vmd5TVc8VIeX7ny_V950E6X8xV6nwYHN0uVX4IxLtEQOTVCQnN7IR0nmEHXJI5QuPAwqeDJwCXSGEKccikRhCRepXAzYpyE9hl6leXO9oRZhDDjDRGeajWe5OES26_gxuFg4sfQ5UtVmMmpMa6uz9N39YB4x47v2PEdO_6v7AgLF0aOICIQ-Y6iv2LPSzmFD0ihMHzseS0TTJigghvkhCSO05QhoY018HkmMVADfBZhDPccJTR8dplAF_HWG9nCW_8Gq5lMBg",
+          "share_payload_hash": "sha256:3838fd1e33a9fcd8b07146cbbc87b727c66315d57cd9548e2ebb18d5ac942d56"
+        },
+        "mars": {
+          "category": "FEASIBLE_FOUND",
+          "p_success": 0.6666666666666666,
+          "ci_low": 0.299993315138392,
+          "ci_high": 0.9032285888942195,
+          "ci_method": "wilson_95",
+          "n_samples": 6,
+          "n_met": 4,
+          "n_failed": 2,
+          "n_undetermined": 0,
+          "elevation_gain_m": 0.4097372227634684,
+          "final_x_m": 2.5165154926501194,
+          "share_web_url": "https://play.kinetra.app/play?v=1&rt=web&mode=recorded_replay&origin=web&planet=mars&project=four-wheel-car&bundle=v1z.eNrtV19rHMkR_yrDPMmg1fX_7tFTwoXEgRw5wt1TCEv_lcaenVlmZs_nGIHuLI7kTiR2sHxKWBkdsTlfYoIi-SyHOC_-OLuz3yHVs5Zsy4YEkkevEDtTXV2_qur6VfXeSM2kdIUf6qbx7XBTN5vpejkpitXU-ZCXeZtXZS_2Tbr-yxvpUiNtNjXhYj0IxqRz1CPFlHXYCOGC5QH2ZlYT7SXPMLLUY2q1pTyTmnkUNLEBKy1UuprmDszpQiCBB60AwdW8jKKRbn2d6yLdWr2I6jLHrBTcBYGRzqzF1MEXY0Qiyyjm1AfBAxICUcexNTZoT4PCLHBmgjxDHVejgfNFnZcDzNF_BW2UwEwY45kLOAhCCfaZ5CZkzmpKEEPIcEcRD5JpzCwVlNOAghJMU2z8GbQFs03evMQc67p9C57lYMmC2UwTJwDVAJxXkG2WUUcgIGGoDi7LBKdMGYmCUFY6TTx2TrozvFHVVvV_RAtWO0mwNNYw6XEWlCaBEGqE5zJzmbc0ECcRCD2RQXNmsQ8GE6odZZKeoV3b9L64iPar1TRUNeQWJLDg21oPALf2g2UJgn6hjS9inaWzp0fzbw6S7t6j7iZ8He50f_pu5cf0vcvq0noyO_m-mx4mi9_tdwePu2-351_eSeZf3e--mibwP__bo8XePoiTbu_L2clhsrQ1vzVNZk_ud4efzU6eJYvdW93hXrK4szu_99fF70Fwczo7fTp_8CyJX7vb82-mL9AXe1MwDt5dVE7mx3e66c7KZfzeZQ5udccP50-2I87SesRZIiaLvcfRM_Bzsfdw9s_9Fz6B6UTNjqZv-NF9favbmSbzz_e7_YfJ7OgPEOj8u6PVF8uzo-0Y8PzBUwj4_uLub3uooz92B9u98vRZdH_-j53Z97de5gLgl4F09251x48hq9Pu3u0EVOfHOyvdzc8WtyHmr7_oDnYhmp8NEE1CNakH_WkOrK57r0-eJov9PdBe-WGR9Kz9SCTdzjbE9_z0w59_kCymh89PqfxR1O7uPp7_5eFi5-j56ez4X93njwDsUnS2ezLtjvdjHC9PB9I9__Pu_NvdBBThvBd3f7P0d3b6DCRw7qeH3QHsvX97fvhgBcLudv4-P9lJNiCr-5CrSynU2CgHYlXlWRer6nwjL4f1pGzzkY-16Q2YHBcaKrDneh1ZOK6rK96eNcBz9ilggbfBqEAyIL7CBmiHPaFMqCCk1EYDM4FqXCBHMmZMhrkNAnFKjCavGO558Xo6YbX24Mj14ahy0bXa26p23g2X4n79k3wZDVpNgTDRVFVfT9cvMlcTlPmgGFecBIMkwJOgnUKaEeuVDQo56I2ecE2pCE5DV6JYCO9kJuF1mZI2EjQat9VoPGl9fMzL1m_UOraP9dRPCh_9bqriE3iImtYNc2iXOg4KoC7la-BqlLYV6OrSghXsB0iAtCpjmL4o8nGbW7Dj8kabwodCb8BeFLf68qIkH41782Cnf30FDaNe44q2lcl1GSfJpK1iJ2le84r3aiB8xSkQ4dW0rBrw5jXlXveF_M0gzkJPS3-thZOBc3ldR22B0sQ0rR83w7GvhxDqVVgCRajAKB4uQRDZijmp_dBM8sK9yPsoj2UZsFXUqgBDy2A4PgNjBsaY00jaTAgmuMcyKJVGE-NJ3Ktruwlh2HZSxyx_qsRQMHAvFlcBgp_CQRYrv7iUvA-QKx99cCnJ5UBKhJL3P_w4-UFC1wT6yeVfR4u-BM74pdE2D_oNYmDrNQuUZJJo5zPGgg9SZ4YrQUCkKOXEBGQFQ4xx7qTXXDgZMu-0xlQsj76tczNp-_I-Hxml7lk6mlypbDxIyPWSAClbg5xF7_KR3vBDl29AMs9p3kRvr_q69AXQp_C6iWZk3DOgeLDhSxjp9uVMKvJy8mm0dt4ZbqTlZDQGbqVkja_FzI2vt5s9NF3DZI1G7Xaz9tr1YOPN601um_5kz4oCb21t9T673LZ9_poGjPaFdSGFREpOtRGOCp7B8MyQiTcEqmiQUsDk9SporAz8eWcloiGIjGSwhzkGAx_8M9ptxCibfARvNh9u5hubsbQyRAlRXCmVMYIz3i8W1bW4RjL4ULgkYYDKSL808hBoP7jzooH7XsbTN-5__9eu6CZLtkUm0Ei3jUoXF2G8Ms4RaoWEUge7nhPMoIZURIop0_Bk4UZpLSFe-4wIiDroDK5JjEeYchh0XniIjMSXUez4LD41ejQu4o1WxDe4fnjg_whq3vWdFhg6sdY3PU_Fhc9bhse7zvmuc77rnP9r54QX33MVEYHIWw79vLNeyKlBhhihFBUZ_CJR2BlHOQqIaOSZh98qzGSMB0adUJJrq6UGoaEcG4s0DunWK9nCW_8GYLVRiw",
+          "share_payload_hash": "sha256:13baa9c6d86ecf1c27f348da0d106ef739a37ff4e390de63e5e0a44d0c445e97"
+        },
+        "moon": {
+          "category": "NOT_FOUND_IN_BUDGET",
+          "p_success": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.3903342879021653,
+          "ci_method": "wilson_95",
+          "n_samples": 6,
+          "n_met": 0,
+          "n_failed": 6,
+          "n_undetermined": 0,
+          "elevation_gain_m": 0.3130320610822154,
+          "final_x_m": 2.039758199315757,
+          "share_web_url": "https://play.kinetra.app/play?v=1&rt=web&mode=recorded_replay&origin=web&planet=moon&project=four-wheel-car&bundle=v1z.eNrtV1tv3MYV_isEnyRAq8x9hnpqkaJ1gQYNivSpKBZzlWhzyQXJjeMaApRYKNpEaOXCctRiZSiojTitUaiyY7mo--Kfs8v9Dz3DlXyRA7RA--iHBZeHh-c758z5vhneTM2kdIUf6qbx7XBLN1vpRjkpirXU-ZCXeZtXZW_2Tbrxi5vp0iNttjThYiMIxqRz1CPFlHXYCOGC5QHezawm2kueYWSpx9RqS3kmNfMoaGIDVlqodC3NHYTThUACD1oBhmt5GU0j3fo610W6vXYZ1WWOWSm4CwIjnVmLqYMLY0Qiyyjm1AfBAxICUcexNTZoT4PCLHBmgrxAHVejgfNFnZcDzNF_BW2UwEwY45kLOAhCCfaZ5CZkzmpKEEPIcEcRD5JpzCwVlNOAghJMU2z8BbSFsE3evMIc67r9DjzLIZKFsJkmTgCqATivoNsso45AQcJQHVyWCU6ZMhIFoax0mnjsnHQXeKOqrer_iBasdpJgaaxh0uMsKE0CIdQIz2XmMm9pIE4iMHoig-bMYh8MJlQ7yiS9QLu-5X1xGe2Xa2moaugtWOCBb2s9ANzaD5YjCP6FNr6Ic5bOnp3MvzpKunuPultwOd7t_vTNyg_pe1fU6kYye_xtNz1OFr877I6edF_vzD-_k8y_uN99MU3gN__bo8XBIZiT7uDz2ePjZBlrvj9NZk_vd8efzh4_TxZ7-93xQbK4sze_99fF78Fwazo7ezZ_8DyJl72d-VfTc_TFwRSCQ3aXnZP56Z1uurtyBb93hUNa3enD-dOdiLOMHnGWiMni4EnMDPJcHDyc_fPwPCcInajZyfStPLov97vdaTL_7LA7fJjMTv4Ahc6_OVk7fzw72YkFzx88g4LvL-7-toc6-WN3tNM7T5_H9Of_2J19u_-qFwC_LKS7t9-dPoGuTrt7txNwnZ_urnS3Pl3chpq__HV3tAfV_GSAaBKqST3oV3Ngdd1n_fhZsjg8AO-V7xdJz9qPRNLt7kB9L84-_OkHyWJ6_OKMyh9E7-7uk_lfHi52T16czU7_1X32CMBWY7Ld02l3ehjreLU60O75n_fmX-8l4Ajrvbj7m2W-s7PnYIF1PzvujuDd-7fnxw9WoOxu9-_zx7vJJnT1EHq1msKMjXIgVlVeqFhV55t5OawnZZuPfJxNbyDkuNAwgT0xwBfu6-qqtxcCeMEHIaKQoExpIKGwHglqHOWEMG68wi4Qqqg0jsNzyi3oATFBcQnS4xzL7GuBe1682U54WntI5MZwVLmYWu1tVTvvhktz__zjfFkNWkuBMDFUVd9INy4zlyJJqWEZ0gRB0lYqyiUhDmmrlRBWSWtRlGGisFIUCQnqQThzggacKbJsSRsJGoPbajSetD7-zcvWb9Y6ysdG6ieFj3k3VfEx_Ime1g1zkEsdNwqgLuXrkGq0thX46tJCFOwHSIC1KmOZvijycZvH7ri80abwodCb8C6Kr_rysiUfjfvwEKe_fQ0No97jqraVyXUZd5JJW0Ulad7IivduYHwtKTDhtbSsGsjmDefe99z-dhEXpaelv972s3PJR22D08Q0rR83w7Gvh1DqNXgEjjCB0TxcgiCyHXtS-6GZ5IU77_soj2MZsFXUqgCblsHKgsb6DLYxp5G0mRBMcI9lUCqNIcaT-K6u7RaUYdtJHbv8iRJDwSC9OFwFGH4MC1ms_Gw1eR8gVz76YDXJ5UBKhJL3P_x58r2Ergv0oyu_ihF9CZzxy6BtHvRbxMDWaxYoySTRzmeMBR-kzgxXgoBJUSCJCcgKhhjj3EmvuXAyZN5pjalYLn1b52bS9uP9cssodc_S0eRqZeNCQq-XBEjZOvQsZpeP9KYfunwTmvmS5k3M9pqvS18AfQqvmxhGxncGFA82fQlbun21JxV5OfkkRnupDDfTcjIaA7dSss7XY-fGN9qtHpquY7JOo3e7VXvterDx1o0mt02_shdDgbe3t_ucXW7bvn9NA0H7wbrUQoU0x5xnlGKaMYMd5iaDdQa1UVx5Y6mTkhg4TSBhwKaEYpYLZYLNLIgM5Ge024xVNvkI7mw-3Mo3t-Jo0QxRyoiSGSIYDgb9w6K6fj7bcDPyUFq_VedFAye8LMa7dOL7v-qgmyz5FWefxiQ2K11cgrFeGecItULCcAchPSeYwdQoTyicd5jU8M_CGdJaQrz2GQEkFXQGByPGo4iVw6DzwkNlIt6MosZHNg8bPRoX8Qzb2-HA4YHxI5hy1zsAJyfW-uaC_m_tD-_E8Z04vhPH_1Uc4cZHxhFEBCLfsegvxfOyWlL4dPQKRJIyw6wTVoIUKe2J4Eoq-LQDEYJPURO0Il5xrzJoqncqjgp8jqXbr3ULb_8bfWdJMw",
+          "share_payload_hash": "sha256:fa2a0372ab58fd8485ccfcfb44a81e1ccfc5a69406f89318ff56463073872640"
+        }
+      },
+      "segments": [
+        {
+          "id": "question",
+          "label_ko": "질문",
+          "start_s": 0.0,
+          "end_s": 5.0,
+          "duration_s": 5.0,
+          "caption_count": 2,
+          "captions": [
+            {
+              "role": "question",
+              "text": "같은 4륜 로버(Al 6061-T6 섀시, 후륜 기어모터)가 0.2 rad 경사로를 지구·화성·달에서 오를 수 있을까?"
+            },
+            {
+              "role": "provenance_notice",
+              "text": "자체 제작 로버(상표 없음): L-03 four-wheel-car 기본 형상(Al 6061-T6 섀시·POM 휠·37D 기어모터·경사로)과 출처가 기록된 재료만 사용했다 · 경사로 0.2 rad (11.5 deg, 길이 3 m, 선언)"
+            }
+          ]
+        },
+        {
+          "id": "attempt",
+          "label_ko": "시도",
+          "start_s": 5.0,
+          "end_s": 17.0,
+          "duration_s": 12.0,
+          "caption_count": 5,
+          "captions": [
+            {
+              "role": "sample_label",
+              "text": "표본 중 하나 · 1회 실행. 판정이 아닙니다"
+            },
+            {
+              "role": "planet_metric",
+              "text": "지구: 등판 도달 x=2.693 m, 상승고도 +0.445 m (최고 z=0.495 m), 중력 9.80665 m/s^2 (인용), 명목 실행 충족 [표본 중 하나]"
+            },
+            {
+              "role": "planet_metric",
+              "text": "화성: 등판 도달 x=2.517 m, 상승고도 +0.410 m (최고 z=0.460 m), 중력 3.73 m/s^2 (인용), 명목 실행 충족 [표본 중 하나]"
+            },
+            {
+              "role": "planet_metric",
+              "text": "달: 등판 도달 x=2.040 m, 상승고도 +0.313 m (최고 z=0.363 m), 중력 1.62 m/s^2 (인용), 명목 실행 실패 [표본 중 하나]"
+            },
+            {
+              "role": "failure_cause",
+              "text": "달 명목 등판 실패 관측: overturn (t=0.002 s, 여유비 -0.247, 시뮬)"
+            }
+          ]
+        },
+        {
+          "id": "verdict_reveal",
+          "label_ko": "판정 공개",
+          "start_s": 17.0,
+          "end_s": 23.0,
+          "duration_s": 6.0,
+          "caption_count": 8,
+          "captions": [
+            {
+              "role": "verdict_probability",
+              "text": "지구 (FEASIBLE_FOUND): p_success = 100.0% [95% Wilson CI 61.0%, 100.0%] (n = 6, 성공 6/6, 시뮬)"
+            },
+            {
+              "role": "verdict_probability",
+              "text": "화성 (FEASIBLE_FOUND): p_success = 66.7% [95% Wilson CI 30.0%, 90.3%] (n = 6, 성공 4/6, 시뮬)"
+            },
+            {
+              "role": "verdict_probability",
+              "text": "달 (NOT_FOUND_IN_BUDGET): p_success = 0.0% [95% Wilson CI 0.0%, 39.0%] (n = 6, 성공 0/6, 시뮬)"
+            },
+            {
+              "role": "assumption",
+              "text": "핵심 가정 · Ground friction (soil): 0.5628 (U(0.3443, 0.7813), 추정)"
+            },
+            {
+              "role": "assumption",
+              "text": "핵심 가정 · Chassis length: 0.4 m (U(0.38, 0.42) m, 사용자 선언)"
+            },
+            {
+              "role": "model_label",
+              "text": "근사: 균일 중력(행성별 g 하나) · 모델 밖: 높이에 따른 중력 변화, 중력 구배"
+            },
+            {
+              "role": "platform_tag",
+              "text": "플랫폼 태그(H1): linux/x86_64 · mujoco 4.0.0 · euler dt=0.002 s · threads=1/1"
+            },
+            {
+              "role": "l3_notice",
+              "text": "L3 실물 검증 없음"
+            }
+          ]
+        },
+        {
+          "id": "end_card",
+          "label_ko": "엔드카드",
+          "start_s": 23.0,
+          "end_s": 27.0,
+          "duration_s": 4.0,
+          "caption_count": 4,
+          "captions": [
+            {
+              "role": "verdict_code",
+              "text": "3행성 등판 판정 요약: 지구 FEASIBLE_FOUND / 화성 FEASIBLE_FOUND / 달 NOT_FOUND_IN_BUDGET"
+            },
+            {
+              "role": "attempt_count",
+              "text": "총 몬테카를로 표본 18건 (성공 10건 · 실패 8건, 시뮬)"
+            },
+            {
+              "role": "l3_notice",
+              "text": "L3 실물 검증 없음"
+            },
+            {
+              "role": "project_meta",
+              "text": "4륜차 (Four-Wheel Car) · 지구·화성·달 등판 비교 · 자체 제작 로버(상표 없음): L-03 four-wheel-car 기본 형상(Al 6061-T6 섀시·POM 휠·37D 기어모터·경사로)과 출처가 기록된 재료만 사용했다"
+            }
+          ]
+        }
+      ],
+      "credits": [
+        "물리 엔진: MuJoCo 4.0.0 (Google DeepMind, Apache-2.0)",
+        "행성 상수: data/bodies/{earth,mars,moon}.json (CODATA/NASA 인용)",
+        "설계·재료: L-03 four-wheel-car 자체 제작 로버(상표 없음), Al 6061-T6·POM·37D 기어모터"
+      ],
+      "honesty_labels": [
+        "몬테카를로 판정: 가정표의 분포에서 뽑은 표본마다 시뮬을 한 번씩 돌려 성공 조건을 평가했다",
+        "95% 신뢰구간은 Wilson 점수 구간이다. 표본 수에서 오는 불확실성만 담고 모델의 근사에서 오는 오차는 담지 않는다",
+        "이 p_success는 함께 기록한 플랫폼 태그에서 낸 값이다. 태그가 다른 실행의 p_success와 같은 값이라고 보지 않는다",
+        "근사: 균일 중력(행성별 g 하나)",
+        "1회 실행. 판정이 아닙니다",
+        "L3 실물 검증 없음",
+        "자체 제작 로버(상표 없음): L-03 four-wheel-car 기본 형상(Al 6061-T6 섀시·POM 휠·37D 기어모터·경사로)과 출처가 기록된 재료만 사용했다",
+        "궤적 해시 같음 · 연출은 시뮬 궤적을 바꾸지 않았습니다"
+      ],
+      "verification": {
+        "passed": true,
+        "notice": "V-02 Halo 2편 검증 통과: 세 행성 로버 등판 실측 MuJoCo 궤적·정직한 판정·H1 플랫폼 태그·V4 궤적 불변·V5 자체 제작 로버 확인"
+      },
+      "share_urls": {
+        "earth": "https://play.kinetra.app/play?v=1&rt=web&mode=recorded_replay&origin=web&planet=earth&project=four-wheel-car&bundle=v1z.eNrtV1tv3MYV_isEnyRAq8x9SD21SNG6QIMGRfpUFIu5amlzyQXJjeMaApRYKNpEaOXCctRiZSiojTitUaiSY7mo--Kfs-T-h57hSr5IAVqgffTDYjmHZ853rt8Mb8d6WtjcDVVdu2Y4UvUo3iimeb4WW-ezImuysujFro43fnE7XmrE9UgRLja8YExaSx1KWGIs1kJYb7iHvalRRDnJU4wMdZgaZShPpWIOeUWMx4kSSbwWZxbMqVwggQeNAMGNrAiisWpclak83lq7jGpTy4wU3HqBkUqNwdTCH2NEIsMo5tR5wT0SAlHLsdHGK0d9gpnnTHt5gTopxwPr8iorBpij_wpaJwIzobVj1mMvCCXYpZJrn1qjKEEMIc0tRdxLpjAzVFBOPfKJYIpi7S6gDZits_o15kRVzXfgGQ6WDJhNFbECUDXAuQSyzVJqCQQkNFXepqnglCVaIi8SI60iDlsr7QXeuGzK6j-ieaOsJFhqo5l0OPWJIp4QqoXjMrWpM9QTKxEIHZFecWaw8xoTqixlkl6g3Rw5l19G--Va7MsKcgsSeOGaSg0At3KDZQuCfq60y0OfxfPnx-1Xh1H34El3B_6Odro_fbPyQ_retWR1I5qfftvNjqLF7w66w6fd19vt5_ei9ouH3RezCH7t354s9g9AHHX7n89Pj6KlrXZvFs2fPeyOPp2fvogWu3vd0X60uLfbPvjr4vcguDObnz1vH72Iwt_udvvV7Bx9sT8D4-DdZeWoPbnXzXZWruH3rnFwqzt53D7bDjhL6wFniRgt9p8Gz8DPxf7j-T8Pzn0C01EyP55d8aP7cq_bmUXtZwfdweNofvwHCLT95njt_PX8eDsE3D56DgE_XNz_bQ91_MfucLtXnr0I7rf_2Jl_u_c6FwC_DKR7sNedPIWszroHdyNQbU92Vro7ny7uQsxf_ro73IVofjJANPLltBr01RwYVfVenz6PFgf7oL3y_Tzqp_YjEXU72xDfy7MPf_pBtJgdvTyj8gdBu7v_tP3L48XO8cuz-cm_us-eANhqcLZ7NutODkIcr6sD6W7_vNt-vRuBItR7cf83S3_nZy9AAnU_O-oOYe_Du-3RoxUIu9v5e3u6E21CVg8gV6sx9Ng4g8EqiwsWK6tsMyuG1bRosrELvek0mJzkCjoQlg56cxQEVXndmQsGvBgIzrzUCcwEEAl2JuVUw_B5KxnCVDNKE-A6miqapswTblGKMNMqVUlqnPXoDcP9YLydT3hbOfDk1nBc2uBb5UxZWWeHS3H__uNsGQ5ai2FigqmyuhVvXB5dRYVm3CvgOo-MACYkKaUWYaAHpbBOEmEtQgRCsYYRA_PMDTAiDC_QtpbLnDRhQoNxU44n08aFx6xo3GalAn9Auqa5C37XZf4xPARNY4cZ8KUKJwXMLuXr4GqQNiXoqsKAFewGSIC0LEKYLs-zSZMZsGOzWunc-Vxtwl4UtrrisiQbT3rzYKdfvoGGUa9xXZlSZ6oIR8m0KQOV1G95xXs1EL7hFIjwWlyUNXjzlnKvey6_GsRF6HHhbjZQGajL2zrJFihNdd24ST2cuGoIod6AV6AILRjEwyUIIlshJ5Ub6mmW2_O8j7PQlx6bhJrEw6mlcWKAZF0KtbUKSZMKwQR3WPokiYOJyTTsVZUZQRimmVYhy58kYigYuBeaKwfBj6GQ-crPVqP3AXLlow9Wo0wOpEQoev_Dn0ffi-i6QD-69qtg0RUwNG5ptMm8ujIY2DjFPCWpJMq6lDHvvFSp5gm0HlEJpZzo0IgMMca5lU5xYaVPnYVupGJZ-qbK9LTp2_vVmVGofkzH0-ulCYWEXC8HIGbrkLPgXTZWm25os01I5qs5r4O3N1xVuBzGJ3eqDmZk2DOgeLDpCjjTzetDKc-K6SfB2itquB0X0_EEZism63w9ZG5yqxn10HQdk3UatJtR5ZTtwSajW3Vm6r6yF02Bt7a2ep9tZpo-f3UNRvvGuswtniTcKWkTThFhcFPxiUZWpwmixlq4WDAmjJPUGSWMTSijHu4vkkMzOIZCKFrZzRBlnY1hZbLhKNscnU8JrPLyZugzgaBhuMQEpRKsiP7d2EFo_Vmd5TVc8VIeX7ny_V950E6X8xV6nwYHN0uVX4IxLtEQOTVCQnN7IR0nmEHXJI5QuPAwqeDJwCXSGEKccikRhCRepXAzYpyE9hl6leXO9oRZhDDjDRGeajWe5OES26_gxuFg4sfQ5UtVmMmpMa6uz9N39YB4x47v2PEdO_6v7AgLF0aOICIQ-Y6iv2LPSzmFD0ihMHzseS0TTJigghvkhCSO05QhoY018HkmMVADfBZhDPccJTR8dplAF_HWG9nCW_8Gq5lMBg",
+        "mars": "https://play.kinetra.app/play?v=1&rt=web&mode=recorded_replay&origin=web&planet=mars&project=four-wheel-car&bundle=v1z.eNrtV19rHMkR_yrDPMmg1fX_7tFTwoXEgRw5wt1TCEv_lcaenVlmZs_nGIHuLI7kTiR2sHxKWBkdsTlfYoIi-SyHOC_-OLuz3yHVs5Zsy4YEkkevEDtTXV2_qur6VfXeSM2kdIUf6qbx7XBTN5vpejkpitXU-ZCXeZtXZS_2Tbr-yxvpUiNtNjXhYj0IxqRz1CPFlHXYCOGC5QH2ZlYT7SXPMLLUY2q1pTyTmnkUNLEBKy1UuprmDszpQiCBB60AwdW8jKKRbn2d6yLdWr2I6jLHrBTcBYGRzqzF1MEXY0Qiyyjm1AfBAxICUcexNTZoT4PCLHBmgjxDHVejgfNFnZcDzNF_BW2UwEwY45kLOAhCCfaZ5CZkzmpKEEPIcEcRD5JpzCwVlNOAghJMU2z8GbQFs03evMQc67p9C57lYMmC2UwTJwDVAJxXkG2WUUcgIGGoDi7LBKdMGYmCUFY6TTx2TrozvFHVVvV_RAtWO0mwNNYw6XEWlCaBEGqE5zJzmbc0ECcRCD2RQXNmsQ8GE6odZZKeoV3b9L64iPar1TRUNeQWJLDg21oPALf2g2UJgn6hjS9inaWzp0fzbw6S7t6j7iZ8He50f_pu5cf0vcvq0noyO_m-mx4mi9_tdwePu2-351_eSeZf3e--mibwP__bo8XePoiTbu_L2clhsrQ1vzVNZk_ud4efzU6eJYvdW93hXrK4szu_99fF70Fwczo7fTp_8CyJX7vb82-mL9AXe1MwDt5dVE7mx3e66c7KZfzeZQ5udccP50-2I87SesRZIiaLvcfRM_Bzsfdw9s_9Fz6B6UTNjqZv-NF9favbmSbzz_e7_YfJ7OgPEOj8u6PVF8uzo-0Y8PzBUwj4_uLub3uooz92B9u98vRZdH_-j53Z97de5gLgl4F09251x48hq9Pu3u0EVOfHOyvdzc8WtyHmr7_oDnYhmp8NEE1CNakH_WkOrK57r0-eJov9PdBe-WGR9Kz9SCTdzjbE9_z0w59_kCymh89PqfxR1O7uPp7_5eFi5-j56ez4X93njwDsUnS2ezLtjvdjHC9PB9I9__Pu_NvdBBThvBd3f7P0d3b6DCRw7qeH3QHsvX97fvhgBcLudv4-P9lJNiCr-5CrSynU2CgHYlXlWRer6nwjL4f1pGzzkY-16Q2YHBcaKrDneh1ZOK6rK96eNcBz9ilggbfBqEAyIL7CBmiHPaFMqCCk1EYDM4FqXCBHMmZMhrkNAnFKjCavGO558Xo6YbX24Mj14ahy0bXa26p23g2X4n79k3wZDVpNgTDRVFVfT9cvMlcTlPmgGFecBIMkwJOgnUKaEeuVDQo56I2ecE2pCE5DV6JYCO9kJuF1mZI2EjQat9VoPGl9fMzL1m_UOraP9dRPCh_9bqriE3iImtYNc2iXOg4KoC7la-BqlLYV6OrSghXsB0iAtCpjmL4o8nGbW7Dj8kabwodCb8BeFLf68qIkH41782Cnf30FDaNe44q2lcl1GSfJpK1iJ2le84r3aiB8xSkQ4dW0rBrw5jXlXveF_M0gzkJPS3-thZOBc3ldR22B0sQ0rR83w7GvhxDqVVgCRajAKB4uQRDZijmp_dBM8sK9yPsoj2UZsFXUqgBDy2A4PgNjBsaY00jaTAgmuMcyKJVGE-NJ3Ktruwlh2HZSxyx_qsRQMHAvFlcBgp_CQRYrv7iUvA-QKx99cCnJ5UBKhJL3P_w4-UFC1wT6yeVfR4u-BM74pdE2D_oNYmDrNQuUZJJo5zPGgg9SZ4YrQUCkKOXEBGQFQ4xx7qTXXDgZMu-0xlQsj76tczNp-_I-Hxml7lk6mlypbDxIyPWSAClbg5xF7_KR3vBDl29AMs9p3kRvr_q69AXQp_C6iWZk3DOgeLDhSxjp9uVMKvJy8mm0dt4ZbqTlZDQGbqVkja_FzI2vt5s9NF3DZI1G7Xaz9tr1YOPN601um_5kz4oCb21t9T673LZ9_poGjPaFdSGFREpOtRGOCp7B8MyQiTcEqmiQUsDk9SporAz8eWcloiGIjGSwhzkGAx_8M9ptxCibfARvNh9u5hubsbQyRAlRXCmVMYIz3i8W1bW4RjL4ULgkYYDKSL808hBoP7jzooH7XsbTN-5__9eu6CZLtkUm0Ei3jUoXF2G8Ms4RaoWEUge7nhPMoIZURIop0_Bk4UZpLSFe-4wIiDroDK5JjEeYchh0XniIjMSXUez4LD41ejQu4o1WxDe4fnjg_whq3vWdFhg6sdY3PU_Fhc9bhse7zvmuc77rnP9r54QX33MVEYHIWw79vLNeyKlBhhihFBUZ_CJR2BlHOQqIaOSZh98qzGSMB0adUJJrq6UGoaEcG4s0DunWK9nCW_8GYLVRiw",
+        "moon": "https://play.kinetra.app/play?v=1&rt=web&mode=recorded_replay&origin=web&planet=moon&project=four-wheel-car&bundle=v1z.eNrtV1tv3MYV_isEnyRAq8x9hnpqkaJ1gQYNivSpKBZzlWhzyQXJjeMaApRYKNpEaOXCctRiZSiojTitUaiyY7mo--Kfs8v9Dz3DlXyRA7RA--iHBZeHh-c758z5vhneTM2kdIUf6qbx7XBLN1vpRjkpirXU-ZCXeZtXZW_2Tbrxi5vp0iNttjThYiMIxqRz1CPFlHXYCOGC5QHezawm2kueYWSpx9RqS3kmNfMoaGIDVlqodC3NHYTThUACD1oBhmt5GU0j3fo610W6vXYZ1WWOWSm4CwIjnVmLqYMLY0Qiyyjm1AfBAxICUcexNTZoT4PCLHBmgrxAHVejgfNFnZcDzNF_BW2UwEwY45kLOAhCCfaZ5CZkzmpKEEPIcEcRD5JpzCwVlNOAghJMU2z8BbSFsE3evMIc67r9DjzLIZKFsJkmTgCqATivoNsso45AQcJQHVyWCU6ZMhIFoax0mnjsnHQXeKOqrer_iBasdpJgaaxh0uMsKE0CIdQIz2XmMm9pIE4iMHoig-bMYh8MJlQ7yiS9QLu-5X1xGe2Xa2moaugtWOCBb2s9ANzaD5YjCP6FNr6Ic5bOnp3MvzpKunuPultwOd7t_vTNyg_pe1fU6kYye_xtNz1OFr877I6edF_vzD-_k8y_uN99MU3gN__bo8XBIZiT7uDz2ePjZBlrvj9NZk_vd8efzh4_TxZ7-93xQbK4sze_99fF78Fwazo7ezZ_8DyJl72d-VfTc_TFwRSCQ3aXnZP56Z1uurtyBb93hUNa3enD-dOdiLOMHnGWiMni4EnMDPJcHDyc_fPwPCcInajZyfStPLov97vdaTL_7LA7fJjMTv4Ahc6_OVk7fzw72YkFzx88g4LvL-7-toc6-WN3tNM7T5_H9Of_2J19u_-qFwC_LKS7t9-dPoGuTrt7txNwnZ_urnS3Pl3chpq__HV3tAfV_GSAaBKqST3oV3Ngdd1n_fhZsjg8AO-V7xdJz9qPRNLt7kB9L84-_OkHyWJ6_OKMyh9E7-7uk_lfHi52T16czU7_1X32CMBWY7Ld02l3ehjreLU60O75n_fmX-8l4Ajrvbj7m2W-s7PnYIF1PzvujuDd-7fnxw9WoOxu9-_zx7vJJnT1EHq1msKMjXIgVlVeqFhV55t5OawnZZuPfJxNbyDkuNAwgT0xwBfu6-qqtxcCeMEHIaKQoExpIKGwHglqHOWEMG68wi4Qqqg0jsNzyi3oATFBcQnS4xzL7GuBe1682U54WntI5MZwVLmYWu1tVTvvhktz__zjfFkNWkuBMDFUVd9INy4zlyJJqWEZ0gRB0lYqyiUhDmmrlRBWSWtRlGGisFIUCQnqQThzggacKbJsSRsJGoPbajSetD7-zcvWb9Y6ysdG6ieFj3k3VfEx_Ime1g1zkEsdNwqgLuXrkGq0thX46tJCFOwHSIC1KmOZvijycZvH7ri80abwodCb8C6Kr_rysiUfjfvwEKe_fQ0No97jqraVyXUZd5JJW0Ulad7IivduYHwtKTDhtbSsGsjmDefe99z-dhEXpaelv972s3PJR22D08Q0rR83w7Gvh1DqNXgEjjCB0TxcgiCyHXtS-6GZ5IU77_soj2MZsFXUqgCblsHKgsb6DLYxp5G0mRBMcI9lUCqNIcaT-K6u7RaUYdtJHbv8iRJDwSC9OFwFGH4MC1ms_Gw1eR8gVz76YDXJ5UBKhJL3P_x58r2Ergv0oyu_ihF9CZzxy6BtHvRbxMDWaxYoySTRzmeMBR-kzgxXgoBJUSCJCcgKhhjj3EmvuXAyZN5pjalYLn1b52bS9uP9cssodc_S0eRqZeNCQq-XBEjZOvQsZpeP9KYfunwTmvmS5k3M9pqvS18AfQqvmxhGxncGFA82fQlbun21JxV5OfkkRnupDDfTcjIaA7dSss7XY-fGN9qtHpquY7JOo3e7VXvterDx1o0mt02_shdDgbe3t_ucXW7bvn9NA0H7wbrUQoU0x5xnlGKaMYMd5iaDdQa1UVx5Y6mTkhg4TSBhwKaEYpYLZYLNLIgM5Ge024xVNvkI7mw-3Mo3t-Jo0QxRyoiSGSIYDgb9w6K6fj7bcDPyUFq_VedFAye8LMa7dOL7v-qgmyz5FWefxiQ2K11cgrFeGecItULCcAchPSeYwdQoTyicd5jU8M_CGdJaQrz2GQEkFXQGByPGo4iVw6DzwkNlIt6MosZHNg8bPRoX8Qzb2-HA4YHxI5hy1zsAJyfW-uaC_m_tD-_E8Z04vhPH_1Uc4cZHxhFEBCLfsegvxfOyWlL4dPQKRJIyw6wTVoIUKe2J4Eoq-LQDEYJPURO0Il5xrzJoqncqjgp8jqXbr3ULb_8bfWdJMw"
+      },
+      "timings_s": {
+        "bundle_build_wall_s": 17.475,
+        "encode_wall_s": 14.96
+      }
+    },
+    {
+      "key": "fl05c",
+      "episode_id": "fl05c-halo-ocean-boat",
+      "title_ko": "FL-05c 지구 바다 보트 항해 (화성 선언 수역 비교)",
+      "filename": "fl05c-ocean-boat.mp4",
+      "storage_mode": "github_release",
+      "release_tag": "halo-demos-v1",
+      "asset_url": "https://github.com/NomaDamas/Kinetra/releases/download/halo-demos-v1/fl05c-ocean-boat.mp4",
+      "committed_path": null,
+      "sha256": "sha256:effff982bdc21a0b75aa39e83f20a69248e645118ed8ddb0c9d92d6f87a23f7a",
+      "size_bytes": 1766783,
+      "width": 1280,
+      "height": 720,
+      "fps": 24,
+      "codec": "h264",
+      "frame_count": 672,
+      "duration_s": 28.0,
+      "is_combat": false,
+      "safety_disclaimer": null,
+      "seed": 202604,
+      "n_samples": 4,
+      "sim_duration_s": 2.5,
+      "timestep_s": 0.002,
+      "platform_tag": {
+        "os": {
+          "kind": "linux",
+          "kernel_release": "7.0.0-31-generic"
+        },
+        "cpu": {
+          "architecture": "x86_64",
+          "model": "Intel(R) Core(TM) i7-7700 CPU @ 3.60GHz"
+        },
+        "image_digest": null,
+        "engine": {
+          "name": "mujoco",
+          "version": "4.0.0",
+          "distribution": "wheel",
+          "artifact_hash": "sha256:1cea4f32972ade944fef7a9b586272a83352bf0c6404455d7ea56d7f9edaa136"
+        },
+        "runtime": {
+          "python": "3.12.3",
+          "numpy": "2.5.4"
+        },
+        "core_build": {
+          "commit": "f1c83c8ff81b18cfb1e9bcfda07c966465e17f88"
+        },
+        "compute": {
+          "integrator": "euler",
+          "timestep_s": 0.002,
+          "substeps_per_tick": 1,
+          "solver": {
+            "solver": "newton",
+            "cone": "elliptic",
+            "jacobian": "auto",
+            "iterations": 100.0,
+            "tolerance": 1e-08,
+            "ls_iterations": 50.0,
+            "ls_tolerance": 0.01,
+            "noslip_iterations": 0.0,
+            "noslip_tolerance": 1e-06,
+            "ccd_iterations": 35.0,
+            "ccd_tolerance": 1e-06,
+            "impratio": 1.0,
+            "disableflags": 0.0,
+            "enableflags": 0.0
+          }
+        },
+        "threads": {
+          "physics": 1,
+          "solver": 1
+        }
+      },
+      "platform_summary": "linux/x86_64 · mujoco 4.0.0 · euler dt=0.002 s · threads=1/1",
+      "run_hashes": {
+        "trajectory_hashes": {
+          "earth": "sha256:53abce71bdc6de0db18d3643c075f58773a4a084be5bfbfe16f30fd22feab429",
+          "mars": "sha256:b30a75e8361ac9f74df0ea9f17a2c432fff60d62a2bc4657bd95a5ae212aadc1"
+        },
+        "frames_digests": {
+          "earth": "sha256:e4d385898578bad6b2db18b33a9a7a8ced7959457ed9d12231fd2f51a6fe18fc",
+          "mars": "sha256:6cfe52cabc1bb2835de6a5d09623ab58a1d7ef165af868e35a80a992d1f75795"
+        },
+        "halo_manifest_hash": "sha256:4ed1da526a0cb1d843b68ec29b1099f6f9e195315be618f74ba955493fd27851"
+      },
+      "verdict_summary": {
+        "earth": {
+          "planet": "earth",
+          "liquid_id": "seawater",
+          "is_natural_surface_liquid": true,
+          "liquid_badge": "cite",
+          "category": "FEASIBLE_FOUND",
+          "p_success": 1.0,
+          "ci_low": 0.5101091635454027,
+          "ci_high": 1.0,
+          "ci_method": "wilson_95",
+          "n_samples": 4,
+          "n_met": 4,
+          "n_failed": 0,
+          "n_undetermined": 0,
+          "final_x_m": 0.9631650195091301,
+          "share_web_url": "https://play.kinetra.app/play?v=1&rt=web&mode=recorded_replay&origin=web&planet=earth&project=floating-boat&bundle=v1z.eNrtV1tv28gV_isEn2RA8nLIuZB-KhCgzQItUBTpU1EIw7lITChSIKn1poEBZyMUiePWdmEnSiGnCuA0SettvbaTeFE_9eeI1H_oGUpOfOlb-5gHgZwzZ875zncuHD2ww0EiY9Xmea6KdpfnXXslGcRx05ZKR0lURGlSi1Vur_zmgT3XsPMudwldCbBLUYgZItjBPlF-IH1KSIhCgVTIAklwgGTgMcKpqx3KtSRKIebLAHElld20IwnmejyLEtUSaa-f5lGhWl2AAJv3omS-Xags4rG91ryOwOecMEJcxpHyXZ-EihLMBXG0I0PqERcejicR0kGgPEqQS7WDKfYQoswN6AWCMOXFNa99nhX22m-btk4zQAAS2FBFxlvgO1OtOXOgH_NQxYYee3p2VL7at6qXh9UjeEyG1Z_fNX7qfXXbX1qxpifvq_HEmv1xVO2fVm_Wy41dq3x6UD0dW_Ar_3E42xuB2Kr2NqYnE2tuq9weW9MPB9Xk4fTk3JptbleTPWu2u1m-_PtsCwSPxtOPZ-Xrc8s8NtfLV-OF99neGIwDuuvKVnm8W42Hjdvoq9sEYFXHb8sP68bP3LrxM_dozfZODTLAOdt7O_3XaIEJTFv-9Gh8A0f1fLsajq3yu1E1emtNj_4EgZbvjpqL7enRugm4fH0GAR_Mnj2pXR29qPbXa-XxuYFf_jicvt_-zAW4nwdSvdyujk-B1XH1cscqT05nG2eN6tHD2Q7E_Pz31f4mRPPzluNZOoZsRkmnZbJagz45s2ajPVBuQKwmC9VwYoyVR3vVxsG_P8Ky_CfA-rBbTl7DgSUDrfowro5HBvXnXACo6fvDmpnHo8bXd-7cWgIjW9bsxW41_MGqvjuElAPS2sEzsPh4VD3_vnyzudiaPXs8j2b68RwkUBUfJ9U--DrYAc8NIAXMlCdDqwM-RsDk0iVdkyejtDsENJCZan8E2Z5Mz07N1mz3_LKy8XywA1a-N2eqNztmNT0ZgvyaTYiwevO4_MuTxpyjhVbTql4MoYZrFz_WJFQH6-YsuJ4ePVzU9wrUzWa5NTTyfQDyt7flH87qt5PTzym0psePGkA8kL50ccJECKDAz6sjkIC9dUALy41DKITq6Q9N0zPl1gtTxfWJFeuK60Z5eF7-9dCEWr47NWU023oCb0s2dG0vynMYXhfjLM2iTpS0s0FSRD0FzbyqQrDbjzn0NCwVdHvXCLL0rhIXo_BizAjBpMsYkkK7xOGeyyViiigM8ydgzBOhizxEYBdTSannU5huSlMsPcyRYJcM1-PmSoXCZqYAyP12L5UGWqZEmkkl23Nxvf9NNI_GadowgoylNLtvr1yfh8TjoVAMhVJQqWD4IV96MO6Ew4gmPkDlmDs-DhUJdagVotpztHRdrXiI3WBOSWFGnjFuJvKgUOY1SgrVyTi4NWwNYpWBbp7G38CL0RSyDZMbFAAmDEOPLANUIy1S0OWJACtItRwK0jQxYao4jvpFJMCOjHIexkrHvANnHXNUJdclUa9fmwc79fKSN-TUGne5SMOIA002HxSpmc35FVSkVgPhJVAgQk07SXNAc0W51l3IbwZxEbqdqNUCMgN5uarjr4HSIMwL1c_bfZW1IdR7sAWKUIFG3J47cdw1w0mm2uEgiuWC915kylIj4XvC19pHkEqhQ6SCUGjJHSYCSjEl8DnVvm8bE_2BOcsz0YUwRDHIDMvf-rRNMcAzxRWD4GtIZNz41ZJ1C1w27vxiyYpYizHHsW798tfWTyxvmTo_u_07Y1El0DNqbrSINL_RF0gojrXnBgw6QgUYa6UZD0LiUxdEvgdf4FA7gsL9ABMimeKESqYDJTlHHp2nvsiicFDU5W2vdpUyH-GE113aG9xNhUkkcD1vABsvA2cGXdTjHdWWUQfI_NTmuUF7T2WJiqF9YsVzY4aZMy0PtToqgauE-PyVj6Nk8K2x9mkyPLCTQa8PvWW7y2TZMNe_X3Rr194ycpc9o110M8Vl7azfvZ9HIq8ze1EUaG1trcYsI1HU_OU5GK0L6xqFbuAzhLUrNXJICDcZQbSUCBPhu0IJjzCMfK0IDbjjSBVS4UNbM-TAlYeAFuALueyYKPOoBysRtbtRp7voEljF6aqpM4Ic5AQILkUYrmsuq_d6CkIzPKxGcQ5XvYDYN65-_9cxKAfz_jK1D_w27U7K42tuKIdAoXqkqUpBGNcErm-YQOiUOr4LNUUQ4cjFiHgYO5xp5CMMRPqEwD3UlE9b8yhWsh6YiQnTXsHmLee9fmwus_UKrnAKOr4HVT5XhZ4cCKHyfEHfze_Dl-n4ZTp-mY7_63SEhTIt5zoudfB_Sfqn6XmNUzNMMBhnXDCYk9r1Gdahp7wA_oH6oZIOc30qdODDHzxCkVYOdUmAFZKKYabttUtsobX_ALr0ud4",
+          "share_payload_hash": "sha256:294fbd42150dc5bd00aae25f8b6483544d78994fbc3fcce2f9f41cd775de9b0f"
+        },
+        "mars": {
+          "planet": "mars",
+          "liquid_id": "mars-declared-ocean",
+          "is_natural_surface_liquid": false,
+          "liquid_badge": "declared",
+          "category": "FEASIBLE_FOUND",
+          "p_success": 1.0,
+          "ci_low": 0.5101091635454027,
+          "ci_high": 1.0,
+          "ci_method": "wilson_95",
+          "n_samples": 4,
+          "n_met": 4,
+          "n_failed": 0,
+          "n_undetermined": 0,
+          "final_x_m": 1.0685870349068294,
+          "share_web_url": "https://play.kinetra.app/play?v=1&rt=web&mode=recorded_replay&origin=web&planet=mars&project=floating-boat&bundle=v1z.eNrtV09v28gV_yoETzIgeWdIznDoU4EAbRZogaJIT0UhDGeGEhOKFEhqvWlgwNkIReJ4a7uwE6WQXQdwmqT1tortxF7Up34ckfoOfUPKia301j3mYGjmzZv3fu_fj-MHpj-IZaTaPMtU3u7yrGuuxIMoappSBWEc5mESV2KVmSu_e2DWGmbW5RahK55jUew7LiYOchhRzJOMEuJjX2Dlu54kjoelZ7uEUytAlAeSKIVdJj3MlVRm0wwlmOvxNIxVSyS9fpKFuWp1AQIc3gvj-jhXacgjc625iIBxTlxCLJdjxSxGfEWJwwVBAZI-tYkFP8iWGAeep2xKsEUD5FDHxpi6lkevEPgJzxe89nmam2u_b5pBkgICkMCBylPeAt-patWZA_2I-yrS6TGnF5Pi5b5RHhyXj-DncFj-5W3j5_ZXt9nSijE9fV-OD43Zn0bl_ln5er3Y2DWKp0fl07EBf8U_j2d7IxAb5d7G9PTQqG0V22Nj-uGoPHw4Pb00Zpvb5eGeMdvdLA7-MdsCwaPx9PyieHVp6J_N9eLleO59tjcG44BuUdkoTnbL8bBxG391mwCs8uRN8WFd-6mtaz-1R2O2d6aRAc7Z3pvpv0dzTGDaYNPJ-DMc5fPtcjg2iu9G5eiNMZ38GQIt3k6a8-PpZF0HXLy6gICPZs-eVK4mL8r99Up5fKnhFz8Op--3P-UC3NeBlAfb5ckZZHVcHuwYxenZbOOiUT56ONuBmJ__sdzfhGh-2UK2EURQzTDutHRVK9CnF8ZstAfKDYhVV6EcHmpjxWSv3Dj6zzlsi38BrA-7xeEruLCkoZUfxuXJSKP-VAsANX1_XGXm8ajx9Z07t5bAyJYxe7FbDt8Z5XfHUHJAWjl4BhYfj8rnPxSvN-dHs2eP62im55cgga44Pyz3wdfRDnhuQFLATHE6NDrgYwSZXLqmq-uklXaHgAYqU-6PoNqH04szfTTbvbyurD0f7YCVH_Sd8vWO3k1PhyBfsAkRlq8fF3990qhzNNdqGuWLIfRw5eLHKgnl0bq-C66nk4fz_l6BvtkstoZavg9A_v6m-P6iWp2efSqhMT151IDEQ9KXrm7oCAEU-Hk5AQnYWwe0sN04hkYon75r6pkptl7oLq5urBg3XDeK48vib8c61OLtmW6j2dYTWC3NsdTZNKBB9PFzKAoIy72XAEJXtTzQtajAnV9O3030SjfSxvviqT5pLFZzyQQ26IVZBqR4RZNJGnbCuJ0O4jzsKSCJVeWD-37EgStqasv0Pk3uKnHFsFfshWngOk7AFOeuFQjGXOJbLvCl5ysCbIYtDzme62BgVC64hHNuAZUhTjh2KblmuGKxG40Ph6kCHPfbvURqZKkSSSqVbNfi6vybsA4GNU1gNm0pSe-bK4s069uIu8DvNsVceABaBkhxL8Aut4RjW0EQUCSpxS1fOJS4vvQIYFQWtjiXAtcZyTWTauOa6Ae50sswzlUn5eAWvKlBpFLQzZLoG1hoTSHb8EEABYAJHGuTZYCqpXkCujwWYAWrFqIgTWIdpoqisJ-HAuzIMON-pIKId-Au0ldVvCgJe_3KPNiptte8YVRp3OUi8UMOaTL5IE805Wc3UJFKDYTXQIEIN804yQDNDeVKdy7_PIir0M1YreZQGajLTR22BkoDP8tVP2v3VdqGUO_BEShCA2pxu3aCrDWdk1S1_UEYyXnee6HuygALZgsWBAxai4nAx8rzRSA5coVHKZQQvtIBY6Y20R_ouzwVXQhD5INUZ_lbRtvUAXi6uSIQfA2FjBq_WTJugcvGnV8tGaHbcl2EjFu__q3xM8NepugXt_-gLaoYRkbVRvMw4J_PhVDcCWzLcy0ulQcjogKXez5h1AIRs-HD7gdIUHh2OIRIV3FCpRt4SnKObVqXPk9Df5BX7W2udpXS3_aYV0PaG9xNhC4k5LoeANNZhpxpdGGPd1Rbhh1I5scpzzTaeyqNVQTjEymeaTOuvtOycaujYnihiE-PhyiMB99qax-J4YEZD3p9mC3TWibLOnP9-3m3cm0vY2vZ1tp5N1VcVs763ftZKLKqsldNgdfW1irMMhR5lb8sA6NVYy2k0MU8cBjyPIxd4UjGmY9cCzHkuxajTAjOuIMdiX2klO17HlXMwcLjTNkK2gPw-Vx2dJRZ2IOdCNvdsNOdTwnsomRV9xnBCCMPw1vLgVeg5VZnPQWh6TyshlEGL0hPU9XCi_InpUE5qOdL9z7kt2l2Eh4tuKEcSQXdI3VXCuLygMCr0CFUMEoRs6CnCAaLloOJ7TjAeAFm2PGYywiB561un3bAw0jJijBjHaa54uhVxnv9SL-Rqx28DBVMfA-6vFaFmRwIobJsnr7PPg9fyPELOX4hx_-XHGGj9MRZyKLI-R9F_0iei9TAHOoh7KEABy61pS-khzzpYhvoQlleYAubctehiMO_vLCRTLmQVAtogTkIm2vXsoXX_gs66Oy7",
+          "share_payload_hash": "sha256:c4f626a88cb0c5c7224badbed3e9877e35d0e789871e6df61f5cb400bfdc303c"
+        }
+      },
+      "segments": [
+        {
+          "id": "question",
+          "label_ko": "질문",
+          "start_s": 0.0,
+          "end_s": 5.0,
+          "duration_s": 5.0,
+          "caption_count": 3,
+          "captions": [
+            {
+              "role": "question",
+              "text": "부유 보트(선미 추력기 240 N)가 지구 바다에서 목표 지점까지 갈 수 있을까? (화성 사용자 선언 수역 비교 포함)"
+            },
+            {
+              "role": "provenance_notice",
+              "text": "자체 제작 보트(상표 없음): L-03 floating-boat 기본 형상(부유 선체 박스·선미 추력기)과 출처가 기록된 지구 해수(ITTC) 및 화성 사용자 선언 수역만 사용했다"
+            },
+            {
+              "role": "declared_water_notice",
+              "text": "화성 비교 수역(사용자 선언): 이 행성 표면에 이 액체가 있다는 근거는 없습니다(사용자 선언)"
+            }
+          ]
+        },
+        {
+          "id": "attempt",
+          "label_ko": "시도",
+          "start_s": 5.0,
+          "end_s": 17.0,
+          "duration_s": 12.0,
+          "caption_count": 7,
+          "captions": [
+            {
+              "role": "sample_label",
+              "text": "표본 중 하나 · 1회 실행. 판정이 아닙니다"
+            },
+            {
+              "role": "scene_metric",
+              "text": "지구 바다(해수): 이동 x=0.963 m (최대 0.963 m), 최고속도 2.11 m/s, 중력 9.80665 m/s^2 (인용), 액체 밀도 1026.02 kg/m^3 (인용), 명목 실행 충족 [표본 중 하나]"
+            },
+            {
+              "role": "hydrostatics_l0",
+              "text": "지구 바다(해수) L0 정역학 사전 점검(판정 아님): 부양=가능, 평형 흘수 0.180 m, 최소 경심높이 GM=0.265 m"
+            },
+            {
+              "role": "scene_metric",
+              "text": "화성 선언 수역(비교): 이동 x=1.069 m (최대 1.069 m), 최고속도 1.55 m/s, 중력 3.73 m/s^2 (인용), 액체 밀도 1026.02 kg/m^3 (사용자 선언), 명목 실행 충족 [표본 중 하나]"
+            },
+            {
+              "role": "hydrostatics_l0",
+              "text": "화성 선언 수역(비교) L0 정역학 사전 점검(판정 아님): 부양=가능, 평형 흘수 0.180 m, 최소 경심높이 GM=0.265 m"
+            },
+            {
+              "role": "declared_water_notice",
+              "text": "화성 선언 수역(비교): 이 행성 표면에 이 액체가 있다는 근거는 없습니다(사용자 선언)"
+            },
+            {
+              "role": "visual_wave_notice",
+              "text": "시각 전용: 파도 · 파도: 시각 전용(물리 수면은 평면)"
+            }
+          ]
+        },
+        {
+          "id": "verdict_reveal",
+          "label_ko": "판정 공개",
+          "start_s": 17.0,
+          "end_s": 24.0,
+          "duration_s": 7.0,
+          "caption_count": 14,
+          "captions": [
+            {
+              "role": "verdict_probability",
+              "text": "지구 바다(해수) (FEASIBLE_FOUND): p_success = 100.0% [95% Wilson CI 51.0%, 100.0%] (n = 4, 성공 4/4, 시뮬)"
+            },
+            {
+              "role": "verdict_probability",
+              "text": "화성 선언 수역(비교) (FEASIBLE_FOUND): p_success = 100.0% [95% Wilson CI 51.0%, 100.0%] (n = 4, 성공 4/4, 시뮬)"
+            },
+            {
+              "role": "fluid_model_label",
+              "text": "근사: 부력(프록시의 잠긴 부피) · 근사: 수중 항력(집중 계수) · 근사: 부가질량(형상 계수, 완전 잠김 기준) · 시각 전용: 파도"
+            },
+            {
+              "role": "fluid_out_of_model",
+              "text": "이 모델이 보지 않는 것(유체): 파도 하중, 조파 저항, 슬로싱, 공동"
+            },
+            {
+              "role": "visual_wave_notice",
+              "text": "파도: 시각 전용(물리 수면은 평면)"
+            },
+            {
+              "role": "declared_water_notice",
+              "text": "화성 비교 수역(사용자 선언): 이 행성 표면에 이 액체가 있다는 근거는 없습니다(사용자 선언)"
+            },
+            {
+              "role": "assumption",
+              "text": "핵심 가정 · Ground friction (soil): 0.5628 (U(0.3443, 0.7813), 추정)"
+            },
+            {
+              "role": "assumption",
+              "text": "핵심 가정 · Marine composite hull density: 461.709 kg/m^3 (U(438.624, 484.795) kg/m^3, 사용자 선언)"
+            },
+            {
+              "role": "assumption",
+              "text": "핵심 가정 · 액체 밀도(seawater): 1026.02 kg/m^3 (U(1005.5, 1046.54) kg/m^3, 인용)"
+            },
+            {
+              "role": "assumption",
+              "text": "핵심 가정 · 수중 항력 계수 배율(집중 근사): 1 (U(0.75, 1.25), 추정)"
+            },
+            {
+              "role": "assumption",
+              "text": "핵심 가정 · 부가질량 계수 배율(형상 근사): 1 (U(0.75, 1.25), 추정)"
+            },
+            {
+              "role": "gravity_model_label",
+              "text": "근사: 균일 중력(행성별 g 하나) · 모델 밖: 높이에 따른 중력 변화, 중력 구배"
+            },
+            {
+              "role": "platform_tag",
+              "text": "플랫폼 태그(H1): linux/x86_64 · mujoco 4.0.0 · euler dt=0.002 s · threads=1/1"
+            },
+            {
+              "role": "l3_notice",
+              "text": "L3 실물 검증 없음"
+            }
+          ]
+        },
+        {
+          "id": "end_card",
+          "label_ko": "엔드카드",
+          "start_s": 24.0,
+          "end_s": 28.0,
+          "duration_s": 4.0,
+          "caption_count": 5,
+          "captions": [
+            {
+              "role": "verdict_code",
+              "text": "해양 보트 판정 요약: 지구 바다(해수) FEASIBLE_FOUND / 화성 선언 수역(비교) FEASIBLE_FOUND"
+            },
+            {
+              "role": "attempt_count",
+              "text": "총 몬테카를로 표본 8건 (성공 8건 · 실패 0건, 시뮬)"
+            },
+            {
+              "role": "fluid_model_label",
+              "text": "근사: 수중 힘은 평면 수면 가정 아래 프록시 부력·집중 수중 항력·형상 부가질량으로 계산하며 CFD·입자 유체와 다르다 · 이 모델이 보지 않는 것(유체): 파도 하중, 조파 저항, 슬로싱, 공동"
+            },
+            {
+              "role": "l3_notice",
+              "text": "L3 실물 검증 없음"
+            },
+            {
+              "role": "project_meta",
+              "text": "부유 보트 (Floating Boat) · 지구 해수 + 화성 사용자 선언 수역 비교 · 자체 제작 보트(상표 없음): L-03 floating-boat 기본 형상(부유 선체 박스·선미 추력기)과 출처가 기록된 지구 해수(ITTC) 및 화성 사용자 선언 수역만 사용했다"
+            }
+          ]
+        }
+      ],
+      "credits": [
+        "물리 엔진: MuJoCo 4.0.0 (Apache-2.0) + FL-03a/b/c 부력·수중 항력·부가질량 근사",
+        "액체 상수: data/liquids/seawater.json (ITTC 인용) / 화성 수역은 사용자 선언(근거 없음)",
+        "시각 파도: FL-04b 시각 전용 오버레이(물리 궤적 영향 0) · L-03 floating-boat 자체 제작"
+      ],
+      "honesty_labels": [
+        "몬테카를로 판정: 가정표의 분포에서 뽑은 표본마다 시뮬을 한 번씩 돌려 성공 조건을 평가했다",
+        "95% 신뢰구간은 Wilson 점수 구간이다. 표본 수에서 오는 불확실성만 담고 모델의 근사에서 오는 오차는 담지 않는다",
+        "이 p_success는 함께 기록한 플랫폼 태그에서 낸 값이다. 태그가 다른 실행의 p_success와 같은 값이라고 보지 않는다",
+        "근사: 균일 중력(행성별 g 하나)",
+        "근사: 부력(프록시의 잠긴 부피)",
+        "근사: 수중 항력(집중 계수)",
+        "근사: 부가질량(형상 계수, 완전 잠김 기준)",
+        "시각 전용: 파도",
+        "파도: 시각 전용(물리 수면은 평면)",
+        "근사: 수중 힘은 평면 수면 가정 아래 프록시 부력·집중 수중 항력·형상 부가질량으로 계산하며 CFD·입자 유체와 다르다",
+        "근사: 부유 정역학(L0 해석 계산, 판정 아님): 실행 전 참고치이며 시뮬레이션 판정(p_success)을 대체하지 않는다",
+        "이 모델이 보지 않는 것(유체): 파도 하중, 조파 저항, 양력(수중익), 슬로싱, 공동, 표면장력",
+        "이 모델이 보지 않는 것(유체): 파도 하중, 조파 저항, 슬로싱, 공동",
+        "1회 실행. 판정이 아닙니다",
+        "L3 실물 검증 없음",
+        "자체 제작 보트(상표 없음): L-03 floating-boat 기본 형상(부유 선체 박스·선미 추력기)과 출처가 기록된 지구 해수(ITTC) 및 화성 사용자 선언 수역만 사용했다",
+        "궤적 해시 같음 · 연출(시각 파도 포함)은 시뮬 궤적을 바꾸지 않았습니다",
+        "이 행성 표면에 이 액체가 있다는 근거는 없습니다(사용자 선언)"
+      ],
+      "verification": {
+        "passed": true,
+        "notice": "FL-05c 지구 바다 보트 Halo 검증 통과: 실측 MuJoCo 유체 궤적·FL-04b 유체 근사/모델 밖 공시·화성 사용자 선언 수역 고지·H1 플랫폼 태그·V4 궤적 불변 확인"
+      },
+      "share_urls": {
+        "earth": "https://play.kinetra.app/play?v=1&rt=web&mode=recorded_replay&origin=web&planet=earth&project=floating-boat&bundle=v1z.eNrtV1tv28gV_isEn2RA8nLIuZB-KhCgzQItUBTpU1EIw7lITChSIKn1poEBZyMUiePWdmEnSiGnCuA0SettvbaTeFE_9eeI1H_oGUpOfOlb-5gHgZwzZ875zncuHD2ww0EiY9Xmea6KdpfnXXslGcRx05ZKR0lURGlSi1Vur_zmgT3XsPMudwldCbBLUYgZItjBPlF-IH1KSIhCgVTIAklwgGTgMcKpqx3KtSRKIebLAHElld20IwnmejyLEtUSaa-f5lGhWl2AAJv3omS-Xags4rG91ryOwOecMEJcxpHyXZ-EihLMBXG0I0PqERcejicR0kGgPEqQS7WDKfYQoswN6AWCMOXFNa99nhX22m-btk4zQAAS2FBFxlvgO1OtOXOgH_NQxYYee3p2VL7at6qXh9UjeEyG1Z_fNX7qfXXbX1qxpifvq_HEmv1xVO2fVm_Wy41dq3x6UD0dW_Ar_3E42xuB2Kr2NqYnE2tuq9weW9MPB9Xk4fTk3JptbleTPWu2u1m-_PtsCwSPxtOPZ-Xrc8s8NtfLV-OF99neGIwDuuvKVnm8W42Hjdvoq9sEYFXHb8sP68bP3LrxM_dozfZODTLAOdt7O_3XaIEJTFv-9Gh8A0f1fLsajq3yu1E1emtNj_4EgZbvjpqL7enRugm4fH0GAR_Mnj2pXR29qPbXa-XxuYFf_jicvt_-zAW4nwdSvdyujk-B1XH1cscqT05nG2eN6tHD2Q7E_Pz31f4mRPPzluNZOoZsRkmnZbJagz45s2ajPVBuQKwmC9VwYoyVR3vVxsG_P8Ky_CfA-rBbTl7DgSUDrfowro5HBvXnXACo6fvDmpnHo8bXd-7cWgIjW9bsxW41_MGqvjuElAPS2sEzsPh4VD3_vnyzudiaPXs8j2b68RwkUBUfJ9U--DrYAc8NIAXMlCdDqwM-RsDk0iVdkyejtDsENJCZan8E2Z5Mz07N1mz3_LKy8XywA1a-N2eqNztmNT0ZgvyaTYiwevO4_MuTxpyjhVbTql4MoYZrFz_WJFQH6-YsuJ4ePVzU9wrUzWa5NTTyfQDyt7flH87qt5PTzym0psePGkA8kL50ccJECKDAz6sjkIC9dUALy41DKITq6Q9N0zPl1gtTxfWJFeuK60Z5eF7-9dCEWr47NWU023oCb0s2dG0vynMYXhfjLM2iTpS0s0FSRD0FzbyqQrDbjzn0NCwVdHvXCLL0rhIXo_BizAjBpMsYkkK7xOGeyyViiigM8ydgzBOhizxEYBdTSannU5huSlMsPcyRYJcM1-PmSoXCZqYAyP12L5UGWqZEmkkl23Nxvf9NNI_GadowgoylNLtvr1yfh8TjoVAMhVJQqWD4IV96MO6Ew4gmPkDlmDs-DhUJdagVotpztHRdrXiI3WBOSWFGnjFuJvKgUOY1SgrVyTi4NWwNYpWBbp7G38CL0RSyDZMbFAAmDEOPLANUIy1S0OWJACtItRwK0jQxYao4jvpFJMCOjHIexkrHvANnHXNUJdclUa9fmwc79fKSN-TUGne5SMOIA002HxSpmc35FVSkVgPhJVAgQk07SXNAc0W51l3IbwZxEbqdqNUCMgN5uarjr4HSIMwL1c_bfZW1IdR7sAWKUIFG3J47cdw1w0mm2uEgiuWC915kylIj4XvC19pHkEqhQ6SCUGjJHSYCSjEl8DnVvm8bE_2BOcsz0YUwRDHIDMvf-rRNMcAzxRWD4GtIZNz41ZJ1C1w27vxiyYpYizHHsW798tfWTyxvmTo_u_07Y1El0DNqbrSINL_RF0gojrXnBgw6QgUYa6UZD0LiUxdEvgdf4FA7gsL9ABMimeKESqYDJTlHHp2nvsiicFDU5W2vdpUyH-GE113aG9xNhUkkcD1vABsvA2cGXdTjHdWWUQfI_NTmuUF7T2WJiqF9YsVzY4aZMy0PtToqgauE-PyVj6Nk8K2x9mkyPLCTQa8PvWW7y2TZMNe_X3Rr194ycpc9o110M8Vl7azfvZ9HIq8ze1EUaG1trcYsI1HU_OU5GK0L6xqFbuAzhLUrNXJICDcZQbSUCBPhu0IJjzCMfK0IDbjjSBVS4UNbM-TAlYeAFuALueyYKPOoBysRtbtRp7voEljF6aqpM4Ic5AQILkUYrmsuq_d6CkIzPKxGcQ5XvYDYN65-_9cxKAfz_jK1D_w27U7K42tuKIdAoXqkqUpBGNcErm-YQOiUOr4LNUUQ4cjFiHgYO5xp5CMMRPqEwD3UlE9b8yhWsh6YiQnTXsHmLee9fmwus_UKrnAKOr4HVT5XhZ4cCKHyfEHfze_Dl-n4ZTp-mY7_63SEhTIt5zoudfB_Sfqn6XmNUzNMMBhnXDCYk9r1Gdahp7wA_oH6oZIOc30qdODDHzxCkVYOdUmAFZKKYabttUtsobX_ALr0ud4",
+        "mars": "https://play.kinetra.app/play?v=1&rt=web&mode=recorded_replay&origin=web&planet=mars&project=floating-boat&bundle=v1z.eNrtV09v28gV_yoETzIgeWdIznDoU4EAbRZogaJIT0UhDGeGEhOKFEhqvWlgwNkIReJ4a7uwE6WQXQdwmqT1tortxF7Up34ckfoOfUPKia301j3mYGjmzZv3fu_fj-MHpj-IZaTaPMtU3u7yrGuuxIMoappSBWEc5mESV2KVmSu_e2DWGmbW5RahK55jUew7LiYOchhRzJOMEuJjX2Dlu54kjoelZ7uEUytAlAeSKIVdJj3MlVRm0wwlmOvxNIxVSyS9fpKFuWp1AQIc3gvj-jhXacgjc625iIBxTlxCLJdjxSxGfEWJwwVBAZI-tYkFP8iWGAeep2xKsEUD5FDHxpi6lkevEPgJzxe89nmam2u_b5pBkgICkMCBylPeAt-patWZA_2I-yrS6TGnF5Pi5b5RHhyXj-DncFj-5W3j5_ZXt9nSijE9fV-OD43Zn0bl_ln5er3Y2DWKp0fl07EBf8U_j2d7IxAb5d7G9PTQqG0V22Nj-uGoPHw4Pb00Zpvb5eGeMdvdLA7-MdsCwaPx9PyieHVp6J_N9eLleO59tjcG44BuUdkoTnbL8bBxG391mwCs8uRN8WFd-6mtaz-1R2O2d6aRAc7Z3pvpv0dzTGDaYNPJ-DMc5fPtcjg2iu9G5eiNMZ38GQIt3k6a8-PpZF0HXLy6gICPZs-eVK4mL8r99Up5fKnhFz8Op--3P-UC3NeBlAfb5ckZZHVcHuwYxenZbOOiUT56ONuBmJ__sdzfhGh-2UK2EURQzTDutHRVK9CnF8ZstAfKDYhVV6EcHmpjxWSv3Dj6zzlsi38BrA-7xeEruLCkoZUfxuXJSKP-VAsANX1_XGXm8ajx9Z07t5bAyJYxe7FbDt8Z5XfHUHJAWjl4BhYfj8rnPxSvN-dHs2eP62im55cgga44Pyz3wdfRDnhuQFLATHE6NDrgYwSZXLqmq-uklXaHgAYqU-6PoNqH04szfTTbvbyurD0f7YCVH_Sd8vWO3k1PhyBfsAkRlq8fF3990qhzNNdqGuWLIfRw5eLHKgnl0bq-C66nk4fz_l6BvtkstoZavg9A_v6m-P6iWp2efSqhMT151IDEQ9KXrm7oCAEU-Hk5AQnYWwe0sN04hkYon75r6pkptl7oLq5urBg3XDeK48vib8c61OLtmW6j2dYTWC3NsdTZNKBB9PFzKAoIy72XAEJXtTzQtajAnV9O3030SjfSxvviqT5pLFZzyQQ26IVZBqR4RZNJGnbCuJ0O4jzsKSCJVeWD-37EgStqasv0Pk3uKnHFsFfshWngOk7AFOeuFQjGXOJbLvCl5ysCbIYtDzme62BgVC64hHNuAZUhTjh2KblmuGKxG40Ph6kCHPfbvURqZKkSSSqVbNfi6vybsA4GNU1gNm0pSe-bK4s069uIu8DvNsVceABaBkhxL8Aut4RjW0EQUCSpxS1fOJS4vvQIYFQWtjiXAtcZyTWTauOa6Ae50sswzlUn5eAWvKlBpFLQzZLoG1hoTSHb8EEABYAJHGuTZYCqpXkCujwWYAWrFqIgTWIdpoqisJ-HAuzIMON-pIKId-Au0ldVvCgJe_3KPNiptte8YVRp3OUi8UMOaTL5IE805Wc3UJFKDYTXQIEIN804yQDNDeVKdy7_PIir0M1YreZQGajLTR22BkoDP8tVP2v3VdqGUO_BEShCA2pxu3aCrDWdk1S1_UEYyXnee6HuygALZgsWBAxai4nAx8rzRSA5coVHKZQQvtIBY6Y20R_ouzwVXQhD5INUZ_lbRtvUAXi6uSIQfA2FjBq_WTJugcvGnV8tGaHbcl2EjFu__q3xM8NepugXt_-gLaoYRkbVRvMw4J_PhVDcCWzLcy0ulQcjogKXez5h1AIRs-HD7gdIUHh2OIRIV3FCpRt4SnKObVqXPk9Df5BX7W2udpXS3_aYV0PaG9xNhC4k5LoeANNZhpxpdGGPd1Rbhh1I5scpzzTaeyqNVQTjEymeaTOuvtOycaujYnihiE-PhyiMB99qax-J4YEZD3p9mC3TWibLOnP9-3m3cm0vY2vZ1tp5N1VcVs763ftZKLKqsldNgdfW1irMMhR5lb8sA6NVYy2k0MU8cBjyPIxd4UjGmY9cCzHkuxajTAjOuIMdiX2klO17HlXMwcLjTNkK2gPw-Vx2dJRZ2IOdCNvdsNOdTwnsomRV9xnBCCMPw1vLgVeg5VZnPQWh6TyshlEGL0hPU9XCi_InpUE5qOdL9z7kt2l2Eh4tuKEcSQXdI3VXCuLygMCr0CFUMEoRs6CnCAaLloOJ7TjAeAFm2PGYywiB561un3bAw0jJijBjHaa54uhVxnv9SL-Rqx28DBVMfA-6vFaFmRwIobJsnr7PPg9fyPELOX4hx_-XHGGj9MRZyKLI-R9F_0iei9TAHOoh7KEABy61pS-khzzpYhvoQlleYAubctehiMO_vLCRTLmQVAtogTkIm2vXsoXX_gs66Oy7"
+      },
+      "timings_s": {
+        "bundle_build_wall_s": 6.862,
+        "encode_wall_s": 13.688
+      }
+    },
+    {
+      "key": "cb09a",
+      "episode_id": "cb09a-ground-duel-halo",
+      "title_ko": "CB-09a 지상 대결 (가상 차량 2대 충돌)",
+      "filename": "cb09a-ground-duel.mp4",
+      "storage_mode": "github_release",
+      "release_tag": "halo-demos-v1",
+      "asset_url": "https://github.com/NomaDamas/Kinetra/releases/download/halo-demos-v1/cb09a-ground-duel.mp4",
+      "committed_path": null,
+      "sha256": "sha256:6c1ef3cd6710a222be50a7302cb22224720b83017a1d99172c9502f2720148c9",
+      "size_bytes": 541848,
+      "width": 1280,
+      "height": 720,
+      "fps": 24,
+      "codec": "h264",
+      "frame_count": 576,
+      "duration_s": 24.0,
+      "is_combat": true,
+      "safety_disclaimer": "게임 물리입니다. 실제 무기의 성능이 아닙니다",
+      "seed": 202609,
+      "n_samples": 4,
+      "sim_duration_s": 1.2,
+      "timestep_s": 0.002,
+      "platform_tag": {
+        "os": {
+          "kind": "linux",
+          "kernel_release": "7.0.0-31-generic"
+        },
+        "cpu": {
+          "architecture": "x86_64",
+          "model": "Intel(R) Core(TM) i7-7700 CPU @ 3.60GHz"
+        },
+        "image_digest": null,
+        "engine": {
+          "name": "mujoco",
+          "version": "4.0.0",
+          "distribution": "wheel",
+          "artifact_hash": "sha256:1cea4f32972ade944fef7a9b586272a83352bf0c6404455d7ea56d7f9edaa136"
+        },
+        "runtime": {
+          "python": "3.12.3",
+          "numpy": "2.5.4"
+        },
+        "core_build": {
+          "commit": "f1c83c8ff81b18cfb1e9bcfda07c966465e17f88"
+        },
+        "compute": {
+          "integrator": "euler",
+          "timestep_s": 0.000125,
+          "substeps_per_tick": 16,
+          "solver": {
+            "solver": "newton",
+            "cone": "elliptic",
+            "jacobian": "auto",
+            "iterations": 100.0,
+            "tolerance": 1e-08,
+            "ls_iterations": 50.0,
+            "ls_tolerance": 0.01,
+            "noslip_iterations": 0.0,
+            "noslip_tolerance": 1e-06,
+            "ccd_iterations": 35.0,
+            "ccd_tolerance": 1e-06,
+            "impratio": 1.0,
+            "disableflags": 0.0,
+            "enableflags": 0.0
+          }
+        },
+        "threads": {
+          "physics": 1,
+          "solver": 1
+        }
+      },
+      "platform_summary": "linux/x86_64 · mujoco 4.0.0 · euler dt=0.000125 s · threads=1/1",
+      "run_hashes": {
+        "trajectory_hashes": {
+          "preview": "sha256:7c697bb4f85fbd930c9ce32df7c38157cd0938294d3a4a232400e3eecc8b06ff"
+        },
+        "frames_digests": {
+          "preview": "sha256:e9dbfde4e89244077c43614ffcff4a0a07a0e75d4db6e0911635d37320b0616c"
+        },
+        "halo_manifest_hash": "sha256:2c2571da3f97b5770eb9574a9cabd3cd096d37420b75a37ae30bc1b8e23de50e"
+      },
+      "verdict_summary": {
+        "verdict_id": "cb09a-ground-duel-halo-verdict-202609",
+        "status": "determined",
+        "advantage": "p1",
+        "advantage_label": "A 진영(p1) 우세",
+        "n_runs": 4,
+        "valid_runs": 4,
+        "invalid_runs": 0,
+        "p1_wins": 4,
+        "p2_wins": 0,
+        "draws": 0,
+        "p1_rate": {
+          "count": 4,
+          "valid_runs": 4,
+          "rate": 1.0,
+          "ci_low": 0.5101091635454027,
+          "ci_high": 1.0
+        },
+        "p2_rate": {
+          "count": 0,
+          "valid_runs": 4,
+          "rate": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.4898908364545973
+        },
+        "draw_rate": {
+          "count": 0,
+          "valid_runs": 4,
+          "rate": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.4898908364545973
+        },
+        "difference": {
+          "diff": 1.0,
+          "ci_low": 0.02021832709080524,
+          "ci_high": 1.0,
+          "ci_method": "tango_trinomial_95",
+          "includes_zero": false
+        },
+        "ci_method": "wilson_95",
+        "sampled": [
+          "ground_friction",
+          "p1:thruster_rated_thrust",
+          "p2:thruster_rated_thrust"
+        ],
+        "not_applied": []
+      },
+      "segments": [
+        {
+          "id": "question",
+          "label_ko": "질문",
+          "start_s": 0.0,
+          "end_s": 4.0,
+          "duration_s": 4.0,
+          "caption_count": 3,
+          "captions": [
+            {
+              "role": "question",
+              "text": "같은 지구 평지에서 진영 A(중장갑 충각차)와 진영 B(경량 기동차)가 정면 충돌하면 결합부 파단 규칙 아래 어느 설계가 더 자주 버틸까?"
+            },
+            {
+              "role": "provenance_notice",
+              "text": "자체 조립 가상 차량 2대(상표·표장 없음): 운동에너지 충돌과 결합부 파단만 다룬다 · 단순화 모델"
+            },
+            {
+              "role": "safety_disclaimer",
+              "text": "게임 물리입니다. 실제 무기의 성능이 아닙니다"
+            }
+          ]
+        },
+        {
+          "id": "attempt",
+          "label_ko": "시도",
+          "start_s": 4.0,
+          "end_s": 14.0,
+          "duration_s": 10.0,
+          "caption_count": 4,
+          "captions": [
+            {
+              "role": "sample_label",
+              "text": "1회 실행. 판정이 아닙니다 · 플레이 물리. 판정이 아닙니다"
+            },
+            {
+              "role": "duel_metric",
+              "text": "지구 중력 9.80665 m/s^2 (인용) · 1회 미리보기 0.514 s · 접촉 4틱 · 파단 1건 [시뮬]"
+            },
+            {
+              "role": "simplified_model",
+              "text": "단순화 모델 · 단순화 모델: 결합부 하중 임계 파단 및 충돌 접촉 표식"
+            },
+            {
+              "role": "safety_disclaimer",
+              "text": "게임 물리입니다. 실제 무기의 성능이 아닙니다"
+            }
+          ]
+        },
+        {
+          "id": "verdict_reveal",
+          "label_ko": "판정 공개",
+          "start_s": 14.0,
+          "end_s": 20.0,
+          "duration_s": 6.0,
+          "caption_count": 12,
+          "captions": [
+            {
+              "role": "verdict_headline",
+              "text": "대결 판정(A 진영(p1) 우세) · 진영 A · 중장갑 충각차 100.0% vs 진영 B · 경량 기동차 0.0% (n=4, 유효 4, 시뮬)"
+            },
+            {
+              "role": "wilson_ci",
+              "text": "A 승률 100.0% [95% Wilson CI 51.0%–100.0%] · B 승률 0.0% [95% Wilson CI 0.0%–49.0%] · 무승부 0.0% [시뮬]"
+            },
+            {
+              "role": "difference_ci",
+              "text": "승률 차이(A-B) +100.0%p [95% Tango CI +2.0%p ~ +100.0%p] → A 진영(p1) 우세"
+            },
+            {
+              "role": "assumption",
+              "text": "핵심 가정 · Ground friction (soil): 0.5628 (U(0.3443, 0.7813), 추정)"
+            },
+            {
+              "role": "assumption",
+              "text": "핵심 가정 · P1 파단 하중 평균 창: 0.02 s (fixed(0.02) s, 기본값)"
+            },
+            {
+              "role": "assumption",
+              "text": "핵심 가정 · P1 Thruster rated thrust: 22 N (U(19, 25) N, 사용자 선언)"
+            },
+            {
+              "role": "assumption",
+              "text": "핵심 가정 · P2 파단 하중 평균 창: 0.02 s (fixed(0.02) s, 기본값)"
+            },
+            {
+              "role": "assumption",
+              "text": "핵심 가정 · P2 Thruster rated thrust: 18 N (U(15, 21) N, 사용자 선언)"
+            },
+            {
+              "role": "model_label",
+              "text": "단순화 모델 · 근사: 균일 중력(행성별 g 하나) · 모델 밖: 높이에 따른 중력 변화, 중력 구배"
+            },
+            {
+              "role": "platform_tag",
+              "text": "플랫폼 태그(H1): linux/x86_64 · mujoco 4.0.0 · euler dt=0.000125 s · threads=1/1"
+            },
+            {
+              "role": "l3_notice",
+              "text": "L3 실물 검증 없음"
+            },
+            {
+              "role": "safety_disclaimer",
+              "text": "게임 물리입니다. 실제 무기의 성능이 아닙니다"
+            }
+          ]
+        },
+        {
+          "id": "end_card",
+          "label_ko": "엔드카드",
+          "start_s": 20.0,
+          "end_s": 24.0,
+          "duration_s": 4.0,
+          "caption_count": 4,
+          "captions": [
+            {
+              "role": "verdict_headline",
+              "text": "진영 A · 중장갑 충각차 vs 진영 B · 경량 기동차 (지구) · 판정: A 진영(p1) 우세 (A 4승 · B 0승 · 무승부 0 / n=4, 시뮬)"
+            },
+            {
+              "role": "export_block_notice",
+              "text": "단순화 모델 · 대결 전용 부품은 하드웨어 파일로 변환하지 않습니다(안전선)"
+            },
+            {
+              "role": "l3_notice",
+              "text": "L3 실물 검증 없음 · 플랫폼 태그(H1): linux/x86_64 · mujoco 4.0.0 · euler dt=0.000125 s · threads=1/1"
+            },
+            {
+              "role": "safety_disclaimer",
+              "text": "게임 물리입니다. 실제 무기의 성능이 아닙니다"
+            }
+          ]
+        }
+      ],
+      "credits": [
+        "물리 엔진: MuJoCo 4.0.0 (Apache-2.0) + CB-06 PvpArenaSession / CB-07c CombatHaloRenderer",
+        "행성·재료: data/bodies/earth.json (CODATA 인용), Al 6061-T6·Steel A36·CFRP·POM 출처 기록 재료",
+        "안전선: 게임 레벨 운동에너지·파단 전용, 실존 무기·표장 없음, game_only 부품 하드웨어 내보내기 차단"
+      ],
+      "honesty_labels": [
+        "게임 물리입니다. 실제 무기의 성능이 아닙니다",
+        "단순화 모델",
+        "1회 실행. 판정이 아닙니다",
+        "플레이 물리. 판정이 아닙니다",
+        "1회 대전 실행: 통계적 승률 판정이 아닙니다 (승률 산출에는 n >= 2 다회 서버 실행과 95% Wilson 신뢰구간이 필요합니다)",
+        "대결 몬테카를로 판정: 두 진영이 모두 저장된 제어 스케줄로 움직일 때 가정표의 분포에서 표본을 뽑아 다회 시뮬을 돌리고 A 승률·B 승률·무승부율과 95% Wilson 신뢰구간을 산출했다",
+        "95% 신뢰구간은 Wilson 점수 구간이다. 다회 실행 표본 수에서 오는 불확실성만 담고 모델의 근사 오차나 조종자 변량은 담지 않는다",
+        "우세 판정은 두 승률 차이(p1 - p2)의 95% Tango 삼항 점수 신뢰구간이 0을 포함하지 않을 때만 표시한다. 0을 포함하면 '우세 없음'이다",
+        "승률 분모: 무승부를 포함한 유효한 모든 판 (시뮬 오류 판은 무효로 분리해 분모에서 제외; 유효 판 0이면 '판정 불가')",
+        "이 승률은 함께 기록한 서버 플랫폼 태그에서 낸 값이다. 태그가 다른 실행의 승률과 같은 값이라고 보지 않는다",
+        "근사: 균일 중력(행성별 g 하나)",
+        "L3 실물 검증 없음",
+        "V4 기록 궤적 보존: 대결 Halo 연출은 카메라·자막·표식만 얹고 기록된 시뮬 궤적을 바꾸지 않습니다",
+        "대결 부품은 내보내지 않습니다(안전선)",
+        "자체 조립 가상 차량 2대(상표·표장 없음): 운동에너지 충돌과 결합부 파단만 다룬다"
+      ],
+      "verification": {
+        "passed": true,
+        "notice": "CB-09a 지상 대결 Halo 검증 통과: 실측 MuJoCo 지구 대결·Wilson/Tango CI·잠금 안전선 문구·단순화 모델·H1 플랫폼 태그·V4 궤적 무결성·CB-07b 대결 부품 내보내기 차단 확인"
+      },
+      "share_urls": {
+        "p1": "https://play.kinetra.app/play?v=1&rt=web&mode=recorded_replay&origin=web&planet=earth&project=cb09a-vehicle-a&bundle=v1z.eNqNVl1v3MYV_SsEn2RAq8wHh8PRU4EArftQoCjavgTFYj4l2lxyweXacQ0BSqwUjr2tldZqZGOlyqiUyK3QqpJiO6j60p-z5P6H3uFqJVsuED9IXF7eOefce-fOnfuhGuYms105GNiquyoHq-FyPsyyxdBYl-ZplRZ5a7aDcPmT--HMIxysSsLiZRdHETeGWpREiTZYxbFxmjlYK7Qk0nImMNLUYqqlpkxwGVnkJNEOJzJOwsUwNQAnsxjFuFPFYLid5t7Uk5UtU5mFa4vXWZFELHYUM4olEUILA9yGJ1wk1iXIJsYIQ7hhWguHUEQih2hMHBVEMGrcnFW7st9JGCMdOYg6_bsfRA7QkeYxMy7GSAqtMTXwiCLCkY68KOti5lAcI2oY1ko7aalLcORYpByfk_eLXsfYrEzzDmbow6ijJI45wYIJa2icYAxEsWU2ARakGI-MoJGKlJGRiZnmDHsXRRTmViRqTj2orM06kn5gtl0SY6d1ElNFOIEyOoIZc1gzxlmMIDooLFBC9iXFXEICsKM2ihSDYlyyaoAdpIMrzr4sq__Dx2JFaKypoJoowxw8qYLqRo5IQIwNIAMJ0UogqCdXAjRBCiRyghhxyefKIq86suwVZaefQXw_yKw4AtFAQIjlkUSwfy1sNM0jyLOQXEurYilFpLESCmMIWuNYE0cUpyrGc-ay0Ldt9YN0TksD1eRKq4hbLFwiAYoAkmVcGGF9pg1HYLSEO8mA1zqFCZWGRpzO6e6uQjmvs_1mMXRFCWUFC3ywVSk7wFvazqzhwT-Tyma-q8PJm-P6xU7Q7B41D-Cxt9E8f7nwY_rRzeTGcjA5_a4Z7wXTP2w3O2fNt-v1o6dB_Xi_eTwO4K_-x9F0axvMQbP1aHK6F8yw6s1xMHm13-x9Njk9D6ajzWZvK5g-HdW7f58-AcOD8eT1m_rgPPCP0Xr9YnzBPt0aAziou-4c1CdPm_HGwk380U0GspqTw_rVuueZoXueGWMw3TrzykDndOtw8u_tC00AHSST4_F7OpqvN5uNcVB_vt1sHwaT4z9CoPXL48WLz5PjdR9wffAGAt6f_vnLlur4WbOz3jqPz738-vuNyXebV7kA-otAZsE3X_-u2Rkt_Bp77Ttn87TWJw_rP-2DgjatfzuafjFqvj-DzHjM2VLvPY92jt5sbQP6UoCnz0dB_c839TdH9ekZxHkh0Wt7a_XWRv344UzO5GTU7G4E9dE5rGl2v5h9WPLrmj0I48ijNDvbQbPxr_rRweXyZ5cI9ePD5uF4-szrPax__wZMze5mcwKOL47rb_4DSVlvHnwWNMeH9V--DAjUdwHep1-N__sa_jW7BxfJ8Jl4flY_eebD33jYhvbqZf1k1Cb45Hi69RKChjhGQFl_O2qr8NejizhenzefH8H2fL3X7JwHzf5X9d7Bgg8ddJ9uBCtQ_G0o6Y0QWqGXwtFT5PPRVpTpSpp3y2FepT3rW6g9puCUgEaBVwsttOoNZXHL6vlYvDomuNDUEGoNszShyEWRIAih2MF0SWAUSqfgiIigZaGLCQwppuAzpdRx4ehbwLODUSEhO3fsaqoz25HwubQg5V63VxgvrrS6KI013Zm5_X4nncWDFkPobI9VlPfC5etHDNex4AqUJMwpGA5IC20pMY5rmmDGtUGCJkREhspIEkoihCy1Fk57BeG4WVIqf5J4cF30-kM4SOFnmld2pZRA6_M1zGwJvoMiuwM_vKc23RRGivT3BzhjKFsCqd5aFeArcw0o2HZQDNYi92HaLEv7VaoBx6QDqTLrMrkCa5FfavPrlrTXb-EBp319iw2j1uOW1IVKZe4vGMOq8Efe4B1VrHUD41uiwIQXw7wYgJp3nFvfC_v7QcxDD3N7t4LKQF3e9UnWwGmoYPb2B92-LbsQ6m34BGv9JvT27owFIUzYms9LabtqmGbmIve91G9OGLwJ1YmDK4XCiYaBYAVcMoxEXIs4hlllMXdJEnqI_tCvlaVehVB0NSx9pj9N4m4cgUS_wTIw_BSKmS384kbwMVAu_PJnN4KUdzhHKPj4578KfhTQpRj95OZvPaLNoXPsDLRKnXyvO7C2MnKUCLgqGCuiyFnHpfCT298eErgsEOWQjiMYtowZbiWLDXdwpZESt3cSKH9VpmpYtVv8cr7lsu3V3vBWoX0xId-zJgijJUibV5f25IrtmnQF8nnZ7AOv9rYtc5tBC2VWDjwM92s6FHdWbA5XH301QLM0H37q0S7Ph_thPuz1ob9CssSWfOb696rVlpouYbJEvXe1WlppWrL-6r1Bqv1GvNoYeG1trdVsUn2p7TIEvPY_3Mdzuw",
+        "p2": "https://play.kinetra.app/play?v=1&rt=web&mode=recorded_replay&origin=web&planet=earth&project=cb09a-vehicle-b&bundle=v1z.eNqNVltv3MYV_isEn2RAq8yFM-ToqUCA1n0oUBRtX4JiMZyLljaXXHC5dlxDgBIrhWNvYyX1NrKxUmVUSuRWaFVJsRVUfenPWXL_Q89wL7blAsmDxOWZM9_3nTNzzuF9Px5kOjVt2e-bst2R_Y6_ng3SdNXXxiZZUiZ51phN31__6L4_8_D7HUkYX7c8CEKtqUFRECmNY861VczCXqEkkSZkAiNFDaZKKspEKAODrCTK4kjyyF_1Ew1wMuWI41bJwXA7yZypK0tTJDL1N1evsyKJGLcUM4olEUIJDdw6jEIRGRshE2ktNAk1U0pYhAISWEQ5sVQQwai2C1Zli14rYoy0ZD9o9e7-KHKADlTImbYcIymUwlTDIwhIiFTgRBnLmUWcI6oZVrGy0lAb4cCyILbhgryXd1vapEWStTBDPy5uG3FslYo4jUlIIKGWYMYsVoyFjCPggRRrGUAeJMWhBCnYUhMEMYO0xMu4Abaf9N9w9mRR_h8-xmNCuaKCKhJrZuFJY8hzYIkERK4BGUiIigWCzIaxAE0mUhJZQbRY8tkiz8qWLLp50eqlEN8PMgNtzHXI4lABB5VYMmWYjGIhbUQQUspqArcArkFkNaIShErMSBRKYxlCC-YiV7dN-YN0VkkdEhzGKg5Cg4WNJLGE0JgbFgotjMu0DhEYDQmtZIHCxsYYSDUNQrqgu9sxJr3O9rtV3-YFHCtYYMGUhWwBb2Fas9ID_1TGJnX15U8uT6sXe169f1I_gMfBdv385cpP6Qc3oxvr3uT8u3p84E2_2K33Lupvt6pHT73q8WH9eOzBX_WPk-loF8xePXo0OT_wZljVztibvDqsDz6ZnF950-FOfTDypk-H1f7fp0_A8GA8eX1ZHV157jHcql6M5-zT0RjAQd11Z686e1qPt1du4g9uMpBVnx1Xr7Yczwzd8cwYvenowikDndPR8eTfu3NNAO1Fk9Pxezrqr3fq7bFXfbpb7x57k9OvINDq5enqfHlyuuUCro4uIeDD6Z8_b6hOn9V7W43z-MrJr77fnny38yYXQD8PZBZ8_fUf6r3hym-x0753sUhrdfaw-tMhKGjS-reT6WfD-vsLyIzDnG113otoF-j1aBfQ1zw8fT70qn9eVt-cVOcXEOdcotP21u7RdvX44UzO5GxY72971ckV7Kn3P5strLl99QGEceJQ6r1dr97-V_XoaLn92RKhenxcPxxPnzm9x9UfL8FU7-_UZ-D44rT65j-QlK36wSdefXpc_eVzj8D5rsD79Mvxf1_Dv3r_aJ4Ml4nnF9WTZy787YdNaK9eVk-GTYLPTqejlxA0xDEEyurbYXMKfz2Zx_H6qv70BK7n64N678qrD7-sDo5WXOig-3zb24DD34UjveFDKXQTaD15thgyeZFsJFm7GGRl0jWuhJo2BV0CCgVeDZRQxxmK_JZRiwG1qFtoxTGlPIoioqERWxNDB9ZCRtRwmEcC8UCQQBqCpRACSywoiXgAYyrkFAf0LeBZY4yRkK07ppOoFMoTlgsDUu61u7l24gqj8kIb3Z6Zm_U7ySwetOpDZTusvLjnr19vMaHiIozjwEbMxlpQpIQylGgbKhphFiqNBI2ICDSVgSSUBAgZagx0-xhxa2dJKV0nceAq7_YG0EjhZ5KVZqOQQOvyNUhNAb79PL0DP5yn0u0ERop0kxx6DGVrINVZyxx8ZaYABZsW4mDNMxemSdOkVyYKcHTSl3FqbCo3YC9yW0123ZJ0ew084DSvb7Fh1HjckiqPE5m5UT8oc9fy-u-oYo0bGN8SBSa86md5H9S849z4zu3vB7EI3c_M3RJOBs7lXZ9oE5wGcb80vX67Z4o2hHoblmCvu4TO3p6xIIQJ23R5KUw7HiSpnue-m7jLCYM3oiqyMNxjHCkYCEbAuNcShUpwHnBmcGijyHcQvYHbKwvVgVBUOShcpj-OeJsHINFdsBQMP4fDTFd-dcP7EChXfv2LG14StsIQIe_DX_7G-4lH1zj62c3fO0STQeWYGWiZWPledWBlZGApEfCpoI0IAmtsKIWb3O7rIYKPBRJbpHiAgoAxHRrJYOhaYbSUmPLZ8ZdFEg_K5oov51smm1rtDm7lyh0m5HtWBH6wBmlz6pKu3DBtnWxAPpfF3ndqb5siMymUUGpk38GEbk-L4taGyeDTR70ZoGmSDT52aMv-cN_PBt0e1JdP1tiay1zvXtlpqOkaJmvUeZedwkjdkPU69_qJchfxzcXAm5ubjWadqKW2ZQh483_ovVFg"
+      },
+      "timings_s": {
+        "bundle_build_wall_s": 10.361,
+        "encode_wall_s": 8.584
+      }
+    },
+    {
+      "key": "cb09b",
+      "episode_id": "cb09b-halo-naval-duel",
+      "title_ko": "CB-09b 해상 대결 (지구 바다 보트 2척)",
+      "filename": "cb09b-naval-duel.mp4",
+      "storage_mode": "github_release",
+      "release_tag": "halo-demos-v1",
+      "asset_url": "https://github.com/NomaDamas/Kinetra/releases/download/halo-demos-v1/cb09b-naval-duel.mp4",
+      "committed_path": null,
+      "sha256": "sha256:b7b0780b18dff2d292c726ec13b3831b9702c559634addc496794af84689ab01",
+      "size_bytes": 1515372,
+      "width": 1280,
+      "height": 720,
+      "fps": 24,
+      "codec": "h264",
+      "frame_count": 720,
+      "duration_s": 30.0,
+      "is_combat": true,
+      "safety_disclaimer": "게임 물리입니다. 실제 무기의 성능이 아닙니다",
+      "seed": 20261209,
+      "n_samples": 4,
+      "sim_duration_s": 2.0,
+      "timestep_s": 0.002,
+      "platform_tag": {
+        "os": {
+          "kind": "linux",
+          "kernel_release": "7.0.0-31-generic"
+        },
+        "cpu": {
+          "architecture": "x86_64",
+          "model": "Intel(R) Core(TM) i7-7700 CPU @ 3.60GHz"
+        },
+        "image_digest": null,
+        "engine": {
+          "name": "mujoco",
+          "version": "4.0.0",
+          "distribution": "wheel",
+          "artifact_hash": "sha256:1cea4f32972ade944fef7a9b586272a83352bf0c6404455d7ea56d7f9edaa136"
+        },
+        "runtime": {
+          "python": "3.12.3",
+          "numpy": "2.5.4"
+        },
+        "core_build": {
+          "commit": "f1c83c8ff81b18cfb1e9bcfda07c966465e17f88"
+        },
+        "compute": {
+          "integrator": "euler",
+          "timestep_s": 0.000125,
+          "substeps_per_tick": 16,
+          "solver": {
+            "solver": "newton",
+            "cone": "elliptic",
+            "jacobian": "auto",
+            "iterations": 100.0,
+            "tolerance": 1e-08,
+            "ls_iterations": 50.0,
+            "ls_tolerance": 0.01,
+            "noslip_iterations": 0.0,
+            "noslip_tolerance": 1e-06,
+            "ccd_iterations": 35.0,
+            "ccd_tolerance": 1e-06,
+            "impratio": 1.0,
+            "disableflags": 0.0,
+            "enableflags": 0.0
+          }
+        },
+        "threads": {
+          "physics": 1,
+          "solver": 1
+        }
+      },
+      "platform_summary": "플랫폼 태그(H1): linux/x86_64 · mujoco 4.0.0 · py3.12.3/np2.5.4 · euler dt=0.000125s · threads=1/1",
+      "run_hashes": {
+        "trajectory_hashes": {
+          "preview": "sha256:35d01ee64c610ae7db6f6b15819a0ec9556f50970b876bcb3b5bca1265a73c28"
+        },
+        "frames_digests": {
+          "preview": "sha256:30346017162ba24f116c5003aacbb190765ffa3071548623046812ffc378bd90"
+        },
+        "halo_manifest_hash": "sha256:fb5a6679d92c71bb1a4cc147c84130518f50d6be2353e6f710276dede83e1930"
+      },
+      "verdict_summary": {
+        "n_runs": 4,
+        "valid_runs": 4,
+        "invalid_runs": 0,
+        "p1_wins": 4,
+        "p2_wins": 0,
+        "draws": 0,
+        "p1_rate": {
+          "count": 4,
+          "valid_runs": 4,
+          "rate": 1.0,
+          "ci_low": 0.5101091635454027,
+          "ci_high": 1.0
+        },
+        "p2_rate": {
+          "count": 0,
+          "valid_runs": 4,
+          "rate": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.4898908364545973
+        },
+        "draw_rate": {
+          "count": 0,
+          "valid_runs": 4,
+          "rate": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.4898908364545973
+        },
+        "difference": {
+          "diff": 1.0,
+          "ci_low": 0.02021832709080524,
+          "ci_high": 1.0,
+          "ci_method": "tango_trinomial_95",
+          "includes_zero": false
+        },
+        "advantage_label": "A 진영(p1) 우세",
+        "ci_method": "wilson_95"
+      },
+      "segments": [
+        {
+          "id": "question",
+          "label_ko": "질문",
+          "start_s": 0.0,
+          "end_s": 5.0,
+          "duration_s": 5.0,
+          "caption_count": 5,
+          "captions": [
+            {
+              "role": "question",
+              "text": "지구 바다에서 배 두 척이 정면으로 들이받으면 어느 쪽 뱃머리 결합부가 먼저 풀릴까?"
+            },
+            {
+              "role": "honesty_notice",
+              "text": "대결 판정(A 진영(p1) 우세) · A 100.0% vs B 0.0% (n=4, 유효 4)"
+            },
+            {
+              "role": "honesty_notice",
+              "text": "지구 바다(해수) 수역 · 중력 9.80665 m/s^2 (인용) · 해수 밀도 1026.02 kg/m^3 (인용)"
+            },
+            {
+              "role": "honesty_notice",
+              "text": "자체 제작 보트 두 척(상표·군 표장·실존 무기 명칭 없음): 부유 선체 박스, 선미 추력기, 뱃머리 완충 블록만 쓴다"
+            },
+            {
+              "role": "safety_disclaimer",
+              "text": "게임 물리입니다. 실제 무기의 성능이 아닙니다"
+            }
+          ]
+        },
+        {
+          "id": "attempt",
+          "label_ko": "시도",
+          "start_s": 5.0,
+          "end_s": 17.0,
+          "duration_s": 12.0,
+          "caption_count": 7,
+          "captions": [
+            {
+              "role": "replay_status",
+              "text": "대결 리플레이 (지구(Earth), 0.71 s) · 단순화 모델: 결합부 하중 임계 파단 및 충돌 접촉 표식"
+            },
+            {
+              "role": "hit_summary",
+              "text": "충돌 접촉 3틱 · 결합부 파단 1건 (A 잔존 1/1, B 잔존 0/1) [시뮬]"
+            },
+            {
+              "role": "honesty_notice",
+              "text": "표본 중 하나 · 1회 실행. 판정이 아닙니다"
+            },
+            {
+              "role": "honesty_notice",
+              "text": "진영 A (p1) L0 정역학 사전 점검(판정 아님): 부양=가능, 평형 흘수 0.188 m, 최소 경심높이 GM=0.251 m · 뱃머리 결합 임계 4500 N (사용자 선언)"
+            },
+            {
+              "role": "honesty_notice",
+              "text": "진영 B (p2) L0 정역학 사전 점검(판정 아님): 부양=가능, 평형 흘수 0.166 m, 최소 경심높이 GM=0.288 m · 뱃머리 결합 임계 1400 N (사용자 선언)"
+            },
+            {
+              "role": "honesty_notice",
+              "text": "근사: 유체 힘(부력·수중 항력)은 공개 시간 간격마다 계산해 결합부 파단 세분 단계 동안 유지"
+            },
+            {
+              "role": "safety_disclaimer",
+              "text": "게임 물리입니다. 실제 무기의 성능이 아닙니다"
+            }
+          ]
+        },
+        {
+          "id": "verdict_reveal",
+          "label_ko": "판정 공개",
+          "start_s": 17.0,
+          "end_s": 25.0,
+          "duration_s": 8.0,
+          "caption_count": 14,
+          "captions": [
+            {
+              "role": "verdict_headline",
+              "text": "대결 판정(A 진영(p1) 우세) · A 100.0% vs B 0.0% (n=4, 유효 4)"
+            },
+            {
+              "role": "wilson_ci",
+              "text": "진영 A (p1) 승률 100.0% [95% Wilson CI 51.0%–100.0%] (4/4, 시뮬) / 진영 B (p2) 승률 0.0% [95% Wilson CI 0.0%–49.0%] (0/4, 시뮬)"
+            },
+            {
+              "role": "difference_ci",
+              "text": "승률 차이(A-B) +100.0%p [95% Tango CI +2.0%p ~ +100.0%p] → A 진영(p1) 우세"
+            },
+            {
+              "role": "assumption",
+              "text": "가정 A 선체 복합재 밀도: 492.49 kg/m^3 [사용자 선언]"
+            },
+            {
+              "role": "assumption",
+              "text": "가정 B 선체 복합재 밀도: 430.929 kg/m^3 [사용자 선언]"
+            },
+            {
+              "role": "l3_notice",
+              "text": "L3 실물 검증 없음 · 플랫폼 태그(H1): linux/x86_64 · mujoco 4.0.0 · py3.12.3/np2.5.4 · euler dt=0.000125s · threads=1/1"
+            },
+            {
+              "role": "honesty_notice",
+              "text": "근사: 부력(프록시의 잠긴 부피) · 근사: 수중 항력(집중 계수) · 근사: 부가질량(형상 계수, 완전 잠김 기준) · 근사: 유체 힘(부력·수중 항력)은 공개 시간 간격마다 계산해 결합부 파단 세분 단계 동안 유지"
+            },
+            {
+              "role": "honesty_notice",
+              "text": "이 모델이 보지 않는 것(유체): 파도 하중, 조파 저항, 슬로싱, 공동"
+            },
+            {
+              "role": "honesty_notice",
+              "text": "근사: 균일 중력(행성별 g 하나) · 모델 밖: 높이에 따른 중력 변화, 중력 구배"
+            },
+            {
+              "role": "assumption",
+              "text": "유체 가정 · 액체 밀도(seawater): 1026.02 kg/m^3 (U(1005.5, 1046.54), 인용)"
+            },
+            {
+              "role": "assumption",
+              "text": "유체 가정 · 수중 항력 계수 배율(집중 근사): 1 (U(0.75, 1.25), 추정)"
+            },
+            {
+              "role": "assumption",
+              "text": "유체 가정 · 부가질량 계수 배율(형상 근사): 1 (U(0.75, 1.25), 추정)"
+            },
+            {
+              "role": "platform_scope",
+              "text": "플랫폼 태그(H1): linux/x86_64 · mujoco 4.0.0 · py3.12.3/np2.5.4 · euler dt=0.000125s · threads=1/1"
+            },
+            {
+              "role": "safety_disclaimer",
+              "text": "게임 물리입니다. 실제 무기의 성능이 아닙니다"
+            }
+          ]
+        },
+        {
+          "id": "end_card",
+          "label_ko": "엔드카드",
+          "start_s": 25.0,
+          "end_s": 30.0,
+          "duration_s": 5.0,
+          "caption_count": 5,
+          "captions": [
+            {
+              "role": "verdict_headline",
+              "text": "대결 판정(A 진영(p1) 우세) · A 100.0% vs B 0.0% (n=4, 유효 4)"
+            },
+            {
+              "role": "l3_notice",
+              "text": "L3 실물 검증 없음 · 플랫폼 태그(H1): linux/x86_64 · mujoco 4.0.0 · py3.12.3/np2.5.4 · euler dt=0.000125s · threads=1/1"
+            },
+            {
+              "role": "honesty_notice",
+              "text": "근사: 수중 힘은 평면 수면 가정 아래 프록시 부력·집중 수중 항력·형상 부가질량으로 계산하며 CFD·입자 유체와 다르다 · 이 모델이 보지 않는 것(유체): 파도 하중, 조파 저항, 슬로싱, 공동"
+            },
+            {
+              "role": "honesty_notice",
+              "text": "자체 제작 보트 두 척(상표·군 표장·실존 무기 명칭 없음): 부유 선체 박스, 선미 추력기, 뱃머리 완충 블록만 쓴다"
+            },
+            {
+              "role": "safety_disclaimer",
+              "text": "게임 물리입니다. 실제 무기의 성능이 아닙니다"
+            }
+          ]
+        }
+      ],
+      "credits": [
+        "물리 엔진: MuJoCo 4.0.0 (Apache-2.0) + FL-03a/b/c 유체 근사 + CB-07c CombatHaloRenderer",
+        "환경 상수: data/bodies/earth.json (CODATA 인용) · data/liquids/seawater.json (ITTC 인용)",
+        "안전선: 자체 제작 부유 보트 2척, 실존 무기·군 표장 없음, 게임 레벨 충돌·결합부 파단 전용"
+      ],
+      "honesty_labels": [
+        "1회 실행. 판정이 아닙니다",
+        "게임 물리입니다. 실제 무기의 성능이 아닙니다",
+        "근사: 부력(프록시의 잠긴 부피)",
+        "근사: 수중 항력(집중 계수)",
+        "근사: 부가질량(형상 계수, 완전 잠김 기준)",
+        "근사: 유체 힘(부력·수중 항력)은 공개 시간 간격마다 계산해 결합부 파단 세분 단계 동안 유지"
+      ],
+      "verification": {
+        "passed": true,
+        "notice": "CB-09b 해상 대결 Halo 검증 통과: 지구 해수 실측 MuJoCo 유체 대결·Wilson/Tango CI·FL-04b 유체 라벨·잠긴 게임 물리 문구·H1 플랫폼 태그·V4 궤적 불변 확인"
+      },
+      "share_urls": {
+        "duel": "https://play.kinetra.app/play?v=1&rt=web&mode=recorded_replay&origin=web&planet=earth&project=cb09b-naval-duel&bundle=v1z.eNrtV1tv28gV_isEn2zA8s4MOZwZAwXaLtCmDwWKon1aLIS50WJCUQIpxZsGBpxEBRLbbZLC3ioLxXUAp3Zat_DaTuKg7kt_jkj9h56h5MSXPvRhHwPDIHnmzPm-c53RfV_1M5PapiwK22u2ZNHyl7J-mi74xsZJlvSSTlaLbeEvfXXfn2r4RUsSGi0ZobjURDNhFRUaEyJjgSURKAgptxhxJXDEidIR1TrEGsNXiJmJWcx4ZP0FPzFgTnVWGrHNjM0bcUe2QXwnydxCW_ZsnsjUX124jm1FHCPADSODACrAIqSBVExEhmobY6YUYATMah5TZomhKIw1Y9hwEWKjL7BN36aNFrjc0J12t1MkPft_4XPEeBgTFRqtEYmt4JJDEOIgwFSoQGEjKI4Rw1QjiqmFIOHIaBwIJSKu1E3fP8F2Zd77H5BEijBWURCDESEIRzZgIjCYgffwx4SJKLKCYUUkR4hSEkIkmAi5IYRpe8Pl64hfL_hxJwenQQILtpfLBmDntjEtE9BPpbKpqwV_fHZUvnrpVTuH1SN47A6q797M_Sz44hafX_LGJ2-r0a43-eOwenla7a-V61teubFXbYw8-C__eTjZHoLYq7bXxye73tRW-Wzkjd_tVbsPxifn3mTzWbW77U22Nsudv0-eguDRaPz-rHx97rnH5lr5ajRDn2yPwDiwu67slcdb1Wgwdwt_cYsCrer4oHy35nCm1h3OFNGbbJ86ZsBzsn0w_tdwxglMe3x8NLrBo_rzs2ow8sqHw2p44I2P_gSOlm-OFmbL46M153D5-gwc3pt8-6SGOnpRvVyrlUfnjn75YTB---xTLAB-6sj4eLPaGXjl4Xn518Nq5_flxmNYWHS2ql3Yd3gK9KqXQ68afF-uvwZs2D4oN15MFZ2FaQbK_QeTB4cXway-26q2_73kdsG69yPvJ161P6iGD-a6eN6r1j8A2kJNePMAVn86E3nl8FmdwcNTJ3i3BvarRw8gB2Bpb3wymOuS-VkEl7xZtTIUY6wZYYFWDHoDuo8oQRAjnBMsYxaJCBuCsNCKWKmUUTKU0LIqFCySyPnw_rx6eLjkuZztvp6bbA0gI4BRO76zOz47dUuTrfP5S8rV42G19xzY_MPtqfafuy_gCPL5qzYhR9X-4_IvT-Ymw23wZ6YFAXgxgHquIT6suUKo9tauQIx2q-NTb7IznJtS-8_7K6jzdZZP3rq6AbrjowHkfDA-flPuu-zUOA-PIF7e-Bgeb8AIZGiz3DiAeJ6V7yDxGweg5JVPX1Tbj2u8_TrokOfybwflH87qt5PTT3UDph7NTYlBoTtrTweeq6y95-DQqyOQQJOuAUH4XD-E6qs2vl9wLAHkkm_j97vVy3MPttUh__aJqzCgsuyMQbXP-zAl2klRwMlwcVZ08mQ5yZp5P-slbQvDY8W6-dZNJcwQ-LQwXVpOkHduW31xzlyMNQYjSxkmdEBiODIiGmKYp7GEAlKWWxFoSmlkuIHhzqjSIJFMKh1yrGKk8CXD9XjTCgnVyORdmTbcqIP13AKXe812xzh2udWd3FjTnIrr9bvJ1CG04MPUc8Y6-T1_6foIDqhB2Noo1BFG0jKjojhSmHIsJLJaANGYIsGQ4ixSGs4BICwxiaiEPiB8GpWem7LOuDty-nDgwGuS9exyLgHWBayf1udB0UnvwovT1KYJRxMoAE2YvwFdBKpO2uuArsxgvC9h20ARSDuZc9OmadLtJe6kM0khVWrjVC7DXuS22uy6JGl3a_Ngp_68hIZRrXFb6o5KJITJl_1exx0HxRVWtFYD4SVSIMILftYpgM0V5Vp3Jr_pxIXrfmZXepAZyMtVHb4KSn1V9Gy3aHZt3gRX78AS7HVV6OTNKQpCmNBVF5fcNlU_Sc0s9u3EVWeMNQ_glhBDPWGuY4WtUDo2EjEtoiiMqMUs5tx3Jrp9t1fmugWu6F4_d5H-hkfNKASKrsBSEPwCkpnO_Xre-xIg537zy3kvYQ3GEPK-_NVvvR97wWKEfn7rd86izaB17NRoL4nljfbA2sowDohgRBorwhB6g0mhKI8IiHgQUAJ9oKMQhSGlhlkJ3cJiYY2UOIim6e_lier36hL3V1q27opM1s3a7t_uaJdMiPe0CfxwEcLm2CVtuWybJlmGeH7s9sKxvWPzzKbQQqmVhTPD3J5GgBvLNoNLk_50uUiTrP-Ns_ZxQNz3s367C_3lk0W66CLXvddr1dDBIiaLgdPutXIrTQ3Wbd0rEu0K8VNh4NXV1ZqzSXSvjl9RgNG6uK6FkMMdLdSYQxNauJUGJBAwPxTcx7DBcBcUUhuYLxC3SMIEspowxWkoieEyCDgBfkqaZedlkbjrqU6arWS5NesU-Eo7K67UKEYYwT0voCENEWH1WtuCay4OK0lawHVaUP_G9foHnYamP-0xV_7EEVzuyPQaTBBrY-GSbjClcFXmGi7PcJNHMYqs1eA9Q2AVySgkjEoSCS0jwXFA4L4bU-JcyJqxTFJr6qGZOTf9pdC9FbLdTd0PhvoLbo4Wur4NVT5Vhbbsa22LYha-m8fE5wn5eUJ-npA_xISED-vajiASYYLEzcyTjzP0-iDihAQmkhKGY0TgBz2L4YekGzImMFwhIklo4RHAsDChEFooHMJCwELOuLD-6qV44dX_AkJ8MNk"
+      },
+      "timings_s": {
+        "bundle_build_wall_s": 15.886,
+        "encode_wall_s": 12.439
+      }
+    }
+  ]
+}
