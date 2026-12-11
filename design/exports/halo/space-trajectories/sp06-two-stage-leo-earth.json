@@ -34,7 +34,7 @@
       "numpy": "2.5.4"
     },
     "core_build": {
-      "commit": "af156c5b262731d5226ae4bd176d1f7269b35d1e"
+      "commit": "0d35a71bf178f2c5b20d163cfa8a367064fb2bfd"
     },
     "compute": {
       "integrator": "rk4",
@@ -171,6 +171,7 @@
   "sources": [
     "물리 엔진: Kinetra SP-01 dynamics.py (2체+J2+항력 RK4) + SP-02 vehicle.py (2단·페어링 분리)",
     "행성 상수: data/bodies/earth.json (CODATA/NASA NSSDCA) · JPL SSD GM/WGS-84 R_eq/EGM2008 J2 인용",
+    "3D 시각 에셋(V5): NASA Saturn V (Public Domain) · Solar System Scope 2K 지구 텍스처 (CC-BY-4.0)",
     "교육·비무기 범위(CB-03): 민간 교육용 궤도 발사체 모델 전용, 무기·유도·추진제 화학 없음"
   ],
   "samples": [

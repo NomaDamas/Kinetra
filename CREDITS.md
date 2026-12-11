@@ -56,6 +56,71 @@
 - 원본 해시: `sha256:a5a400dda19a17f0ceb0c4a2542387ae376e3f0518ba0f9769564402df55affd`
 - 확인자: omp
 
+### asset-khronos-toy_car-glb
+
+- 표기: ToyCar glTF 2.0 Sample Model, Khronos Group (glTF-Sample-Assets). CC0 1.0.
+- 저작자: Khronos Group / Eric Chadwick (glTF Sample Assets)
+- 라이선스: CC0-1.0
+- 원본: https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/ToyCar/glTF-Binary/ToyCar.glb https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/ToyCar
+- 경로: `assets/models/vehicles/toy_car.glb`
+- 용도: 시각(차량 3D 모델): 상표 없는 4륜 차량 GLB 메시. V-01 로켓 자동차, CB-09a 지상 대결 Halo 영상 및 Studio 3D 쇼케이스에서 사용
+- 변경 내역: 없음(Khronos glTF-Sample-Assets 원본 glb 를 수정 없이 사용)
+- 받은 날짜: 2026-12-11
+- 원본 해시: `sha256:01a60862de55cd4b9f3acfab0b0def86451800f9c42467fcd61052c16cb9838c`
+- 확인자: omp
+
+### asset-nasa-apollo_lunar_module-glb
+
+- 표기: Apollo Lunar Module 3D Model, NASA 3D Resources. Public Domain (NASA Media Usage Guidelines).
+- 저작자: NASA (National Aeronautics and Space Administration)
+- 라이선스: LicenseRef-NASA-PublicDomain
+- 원본: https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Apollo%20Lunar%20Module/Apollo%20Lunar%20Module.glb https://github.com/nasa/NASA-3D-Resources https://www.nasa.gov/nasa-brand-center/images-and-media/
+- 경로: `assets/models/space/apollo_lunar_module.glb`
+- 용도: 시각(달 착륙선 3D 모델): Apollo Lunar Module GLB 메시. 달 착륙 장면 및 Studio 3D 쇼케이스에서 사용
+- 변경 내역: 없음(NASA 3D Resources 원본 glb 를 수정 없이 사용). LicenseRef 사유: 미국 연방정부 저작물(17 U.S.C. § 105) 퍼블릭 도메인, NASA Media Usage Guidelines 준수
+- 받은 날짜: 2026-12-11
+- 원본 해시: `sha256:379101dfcee399267addf771709107c35e826b0b9e5233272f123e4c8a585c4e`
+- 확인자: omp
+
+### asset-nasa-iss-glb
+
+- 표기: International Space Station (ISS) 3D Model, NASA 3D Resources. Public Domain (NASA Media Usage Guidelines).
+- 저작자: NASA (National Aeronautics and Space Administration)
+- 라이선스: LicenseRef-NASA-PublicDomain
+- 원본: https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/International%20Space%20Station%20(ISS)%20(B)/International%20Space%20Station%20(ISS)%20(B).glb https://github.com/nasa/NASA-3D-Resources https://www.nasa.gov/nasa-brand-center/images-and-media/
+- 경로: `assets/models/space/iss.glb`
+- 용도: 시각(우주 정거장 3D 모델): International Space Station (ISS) GLB 메시. LEO 궤도 장면 및 Studio 3D 에셋 카탈로그에서 사용
+- 변경 내역: 없음(NASA 3D Resources 원본 glb 를 수정 없이 사용). LicenseRef 사유: 미국 연방정부 저작물(17 U.S.C. § 105) 퍼블릭 도메인, NASA Media Usage Guidelines 준수
+- 받은 날짜: 2026-12-11
+- 원본 해시: `sha256:2ba4427413b0dd89a33d2acaf962dea8a96a3b1d8dceda05cc7aad547ffd3d16`
+- 확인자: omp
+
+### asset-nasa-perseverance_rover-glb
+
+- 표기: Mars 2020 Perseverance Rover 3D Model, NASA/JPL-Caltech, NASA 3D Resources. Public Domain (NASA Media Usage Guidelines).
+- 저작자: NASA/JPL-Caltech
+- 라이선스: LicenseRef-NASA-PublicDomain
+- 원본: https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Mars%202020%20Perseverance%20Rover/Mars%202020%20Perseverance%20Rover.glb https://github.com/nasa/NASA-3D-Resources https://www.nasa.gov/nasa-brand-center/images-and-media/
+- 경로: `assets/models/space/perseverance_rover.glb`
+- 용도: 시각(행성 로버 3D 모델): Mars 2020 Perseverance 로버 GLB 메시. V-02 3행성 로버 등판 Halo 영상 및 Studio 3D 쇼케이스에서 사용
+- 변경 내역: 없음(NASA 3D Resources 원본 glb 를 수정 없이 사용). LicenseRef 사유: 미국 연방정부 저작물(17 U.S.C. § 105) 퍼블릭 도메인, NASA Media Usage Guidelines 준수
+- 받은 날짜: 2026-12-11
+- 원본 해시: `sha256:10db7c03a5e63a5a3b3e7baa6243aa4918ba045fa8ff0a731d0217491adc727f`
+- 확인자: omp
+
+### asset-nasa-saturn_v-glb
+
+- 표기: Saturn V 3D Model, NASA 3D Resources. Public Domain (NASA Media Usage Guidelines).
+- 저작자: NASA (National Aeronautics and Space Administration)
+- 라이선스: LicenseRef-NASA-PublicDomain
+- 원본: https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Saturn%20V/Saturn%20V.glb https://github.com/nasa/NASA-3D-Resources https://www.nasa.gov/nasa-brand-center/images-and-media/
+- 경로: `assets/models/space/saturn_v.glb`
+- 용도: 시각(우주 발사체 3D 모델): Saturn V 다단 발사체 GLB 메시. SP-06 LEO 궤도 Halo 영상 및 Studio 3D 쇼케이스에서 사용
+- 변경 내역: 없음(NASA 3D Resources 원본 glb 를 수정 없이 사용). LicenseRef 사유: 미국 연방정부 저작물(17 U.S.C. § 105) 퍼블릭 도메인, NASA Media Usage Guidelines 준수
+- 받은 날짜: 2026-12-11
+- 원본 해시: `sha256:6c44497bce54ee0b09d0edb8e33a6f484762a320dab1c54b383e434f5bba06b5`
+- 확인자: omp
+
 ### asset-ph-grass_ground-diff-1k
 
 - 표기: grass_ground (albedo(색)), Charlotte Baglioni, Poly Haven. CC0 1.0.
@@ -197,6 +262,45 @@
 - 변경 내역: 없음(Poly Haven 1k jpg 를 수정 없이 사용). Poly Haven 은 모든 에셋을 CC0 로 배포한다(https://polyhaven.com/license). 받은 파일의 md5 는 Poly Haven files API 가 알려 준 값과 일치
 - 받은 날짜: 2026-11-11
 - 원본 해시: `sha256:d28d3cb3cb1cff885eff978ebab96e2e887aad9c82294978554bc09ae00b2832`
+- 확인자: omp
+
+### asset-sss-earth-2k
+
+- 표기: 2k Earth Daymap Texture, Solar System Scope (INOVE), CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+- 저작자: Solar System Scope (INOVE)
+- 라이선스: CC-BY-4.0
+- 원본: https://upload.wikimedia.org/wikipedia/commons/c/c3/Solarsystemscope_texture_2k_earth_daymap.jpg https://www.solarsystemscope.com/textures/ https://creativecommons.org/licenses/by/4.0/
+- 경로: `assets/textures/planets/earth_2k.jpg`
+- 용도: 시각(행성 구면 텍스처): 지구 주간 2K 정방형 도법 텍스처(2048x1024). SP-06 지구 저궤도 Halo 지구본 렌더 및 Studio 3D 쇼케이스에서 사용
+- 변경 내역: 없음(Solar System Scope 2K equirectangular jpg 를 수정 없이 사용)
+- 받은 날짜: 2026-12-11
+- 원본 해시: `sha256:767ee1dc6eb3802699bfccf6f264880f8acd0b80de3191cd24984fe279b07b7c`
+- 확인자: omp
+
+### asset-sss-mars-2k
+
+- 표기: 2k Mars Texture, Solar System Scope (INOVE), CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+- 저작자: Solar System Scope (INOVE)
+- 라이선스: CC-BY-4.0
+- 원본: https://upload.wikimedia.org/wikipedia/commons/4/46/Solarsystemscope_texture_2k_mars.jpg https://www.solarsystemscope.com/textures/ https://creativecommons.org/licenses/by/4.0/
+- 경로: `assets/textures/planets/mars_2k.jpg`
+- 용도: 시각(행성 구면 텍스처): 화성 2K 정방형 도법 텍스처(2048x1024). 행성 구면 렌더 및 Studio 3D 쇼케이스에서 사용
+- 변경 내역: 없음(Solar System Scope 2K equirectangular jpg 를 수정 없이 사용)
+- 받은 날짜: 2026-12-11
+- 원본 해시: `sha256:2d187f3e77a98eaa8cea5f4cc722f633c122ef170b9e94ace6b5fb6cbc3f8e01`
+- 확인자: omp
+
+### asset-sss-moon-2k
+
+- 표기: 2k Moon Texture, Solar System Scope (INOVE), CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+- 저작자: Solar System Scope (INOVE)
+- 라이선스: CC-BY-4.0
+- 원본: https://upload.wikimedia.org/wikipedia/commons/2/26/Solarsystemscope_texture_2k_moon.jpg https://www.solarsystemscope.com/textures/ https://creativecommons.org/licenses/by/4.0/
+- 경로: `assets/textures/planets/moon_2k.jpg`
+- 용도: 시각(행성 구면 텍스처): 달 2K 정방형 도법 텍스처(2048x1024). 행성 구면 렌더 및 Studio 3D 쇼케이스에서 사용
+- 변경 내역: 없음(Solar System Scope 2K equirectangular jpg 를 수정 없이 사용)
+- 받은 날짜: 2026-12-11
+- 원본 해시: `sha256:2764ba6535ea0481a062846ee033cc7a909dae05b31a8fd13f3e98f3a7fd92bd`
 - 확인자: omp
 
 ## 의존성 (dependency)
