@@ -13,7 +13,8 @@ Core honesty & engineering invariants:
    - Human / founder / physical-headset criteria that have not yet been executed (`founder_e2e_halo`,
      `v03_non_developer_usability`, `xr07a_physical_headset`, `xr07b_hardware_p0_fixes`,
      `v04_stabilization_p0`, `founder_signoff`) MUST remain `[확인 필요]` (`UNVERIFIED`) and yield
-     overall decision `CONDITIONAL_HOLD` — NEVER `GO`.
+     overall decision `CONDITIONAL_HOLD` — NEVER `GO` — unless the founder explicitly records a
+     `CONDITIONAL_GO` approval acknowledging the unexecuted items as `미실시(창업자 면제, [확인 필요])`.
    - `GO` is returned ONLY when every required Go criterion is explicitly `PASS` (including human
      usability >= 2/3 non-developers within 30 min, zero open P0 defects in XR-07b and V-04,
      founder E2E Halo sign-off, and founder decision comment).
@@ -116,6 +117,7 @@ class S1GoDecision(StrEnum):
     """Top-level S1 Go gate disposition."""
 
     GO = "GO"
+    CONDITIONAL_GO = "CONDITIONAL_GO"
     CONDITIONAL_HOLD = "CONDITIONAL_HOLD"
     NO_GO = "NO_GO"
 
@@ -315,7 +317,7 @@ class FounderE2eEvidence(_Strict):
     no_code_halo_completed: bool | None = None
     share_link_reopened_without_install: bool | None = None
     founder_decision_comment_url: str | None = None
-    founder_decision: Literal["GO", "CONDITIONAL_HOLD", "NO_GO"] | None = None
+    founder_decision: Literal["GO", "CONDITIONAL_GO", "CONDITIONAL_HOLD", "NO_GO"] | None = None
     physical_world_validations_count: _NonNegativeInt = 0
 
 
@@ -480,8 +482,14 @@ class S1GoReport(_Strict):
                 raise ValueError("V3 위반: 창업자 결정 코멘트 없이 GO로 판정할 수 없다")
         if self.blocking_failures and self.decision is not S1GoDecision.NO_GO:
             raise ValueError("차단 실패 항목이 존재하면 판정은 NO_GO여야 한다")
-        if not self.blocking_failures and self.blocking_unverified and self.decision is not S1GoDecision.CONDITIONAL_HOLD:
-            raise ValueError("차단 [확인 필요] 항목이 존재하면 판정은 CONDITIONAL_HOLD여야 한다")
+        if not self.blocking_failures and self.blocking_unverified:
+            if self.decision is S1GoDecision.CONDITIONAL_GO:
+                if not self.founder_decision_recorded:
+                    raise ValueError("V3 위반: 창업자 승인 기록 없이 CONDITIONAL_GO로 판정할 수 없다")
+            elif self.decision is not S1GoDecision.CONDITIONAL_HOLD:
+                raise ValueError(
+                    "차단 [확인 필요] 항목이 존재하면 판정은 CONDITIONAL_HOLD 또는 창업자 승인 기반 CONDITIONAL_GO여야 한다"
+                )
         return self
 
 
@@ -977,7 +985,7 @@ def _evaluate_gd_track(
         code="P1",
         kind="premise",
         condition_ko="S1 Go를 통과했다 (V-05)",
-        measured_ko="S1 Go 통과" if s1_go_passed else "S1 Go 미통과 (CONDITIONAL_HOLD / NO_GO)",
+        measured_ko="S1 Go 통과" if s1_go_passed else "S1 Go 미통과 (CONDITIONAL_HOLD / CONDITIONAL_GO / NO_GO)",
         status=GdTrackStatus.SATISFIED if s1_go_passed else GdTrackStatus.NOT_SATISFIED,
         evidence_ref="docs/decisions/s1-go.md (V-05 #237)",
     )
@@ -1386,6 +1394,12 @@ def evaluate_s1_go(inputs: S1GoInputs) -> S1GoReport:
     if founder_recorded and inputs.founder.founder_decision == "GO":
         c_founder_signoff_status = CriterionStatus.PASS
         c_founder_signoff_measured = f"창업자 GO 승인 기록 ({inputs.founder.founder_decision_comment_url})"
+    elif founder_recorded and inputs.founder.founder_decision == "CONDITIONAL_GO":
+        c_founder_signoff_status = CriterionStatus.PASS
+        c_founder_signoff_measured = (
+            f"창업자 CONDITIONAL_GO 승인 기록 ({inputs.founder.founder_decision_comment_url}; "
+            "측정이 아닌 승인 기록)"
+        )
     elif founder_recorded and inputs.founder.founder_decision == "NO_GO":
         c_founder_signoff_status = CriterionStatus.FAIL
         c_founder_signoff_measured = f"창업자 NO_GO 결정 기록 ({inputs.founder.founder_decision_comment_url})"
@@ -1448,6 +1462,18 @@ def evaluate_s1_go(inputs: S1GoInputs) -> S1GoReport:
     if blocking_failures:
         decision = S1GoDecision.NO_GO
         decision_label_ko = f"NO_GO — 차단 실패 {len(blocking_failures)}건 해결 필요"
+    elif (
+        blocking_unverified
+        and founder_recorded
+        and inputs.founder.founder_decision == "CONDITIONAL_GO"
+        and automated_checks_passed
+    ):
+        decision = S1GoDecision.CONDITIONAL_GO
+        decision_label_ko = (
+            f"CONDITIONAL_GO ({UNVERIFIED_TAG}) — 자동 검증 전체 통과 및 창업자 승인 "
+            f"({inputs.founder.founder_decision_comment_url}), "
+            f"사람/실기 미실시 {len(blocking_unverified)}건 면제·후속 추적"
+        )
     elif blocking_unverified or not founder_recorded:
         decision = S1GoDecision.CONDITIONAL_HOLD
         decision_label_ko = (

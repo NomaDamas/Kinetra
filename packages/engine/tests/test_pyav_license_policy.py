@@ -18,8 +18,9 @@ Verifies:
    - `assets/LEDGER.csv` records `dep-av-18.1.0` with an honest compound SPDX expression naming
      both `LGPL-2.1-or-later` and `GPL-2.0-or-later` (not BSD-3-Clause alone).
    - `docs/decisions/pyav-license.md` exists, documents all three distribution paths, records
-     exact `av.library_versions` and FFmpeg build flags, disclaims legal advice, and marks
-     founder final sign-off `[확인 필요]`.
+     the founder-approved server-only internal service decision (GPL wheel never shipped to clients),
+     exact `av.library_versions` and FFmpeg build flags, disclaims legal advice, and retains
+     `[확인 필요]` for external legal review.
    - Static AST guard: no product source file under `packages/*/src/` outside the allowlisted
      STT decoder (`packages/engine/src/kinetra_engine/stt/transcriber.py`) may import `av`.
    - Runtime isolation guard: importing `kinetra_core`, `kinetra_engine`, and `kinetra_engine.stt`
@@ -45,7 +46,7 @@ LEDGER_PATH = REPO_ROOT / "assets" / "LEDGER.csv"
 DECISION_DOC = REPO_ROOT / "docs" / "decisions" / "pyav-license.md"
 ENGINE_PYPROJECT = REPO_ROOT / "packages" / "engine" / "pyproject.toml"
 
-# Product source files allowed to import `av` while I-01c awaits founder distribution sign-off.
+# Product source files allowed to import `av` under the founder-approved server-only internal service policy.
 ALLOWED_AV_IMPORT_FILES = frozenset(
     {
         "packages/engine/src/kinetra_engine/stt/transcriber.py",
@@ -397,10 +398,12 @@ def test_ledger_honestly_records_pyav_gpl_components():
     assert "I-01c" in row["변경 내역"] or "I-01c" in row["표기 문구"]
 
 
-def test_pyav_decision_doc_is_complete_and_marks_founder_signoff_pending():
-    """docs/decisions/pyav-license.md must document actual wheel flags, all options, and `[확인 필요]` sign-off."""
+def test_pyav_decision_doc_is_complete_and_records_server_only_approval():
+    """docs/decisions/pyav-license.md must record the server-only approval, wheel flags, all options, and `[확인 필요]` legal review."""
     assert DECISION_DOC.is_file(), f"Missing decision document: {DECISION_DOC}"
     text = DECISION_DOC.read_text(encoding="utf-8")
+    assert "창업자 승인(채팅, 2026-12-11)" in text
+    assert "서버 전용 내부 서비스" in text
     assert "[확인 필요]" in text
     assert "법률 자문" in text
     assert "av.library_versions" in text

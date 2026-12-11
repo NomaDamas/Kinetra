@@ -1,13 +1,13 @@
 # 결정: 기준 플랫폼 고정 사양 — CI 컨테이너 이미지 다이제스트 및 MuJoCo 4.0.0 정확 버전 고정 (A0-05d)
 
-- **상태:** **사양·자동 드리프트 검증 고정 완료, 레지스트리·이미지 다이제스트 최종 선택은 창업자 승인 대기 (`[확인 필요]`)**
-- **작성일:** 2026-12-10 · **이슈:** `#478` (`[A0-05d] 기준 플랫폼을 세우는 잎이 계획에 없다: CI 이미지 고정과 MuJoCo 정확 버전 고정`)
+- **상태:** **확정 — 기준 플랫폼 고정 컨테이너 다이제스트(`ghcr.io/astral-sh/uv@sha256:531f855bda2c73cd6ef67d56b733b357cea384185b3022bd09f05e002cd144ca`) 및 `mujoco-core==4.0.0` 권위 플랫폼 승인 완료** (`창업자 승인(채팅, 2026-12-11)`)
+- **작성일:** 2026-12-10 · **승인 반영일:** 2026-12-11 · **이슈:** `#478` (`[A0-05d]`), `#798` (`[P0-09] 창업자 승인 기록 반영`)
 - **대목표:** G1 — 창업자가 세 행성 어디서든 상상한 물건을 만들어 정직한 판정이 붙은 Halo로 내보낸다. (`docs/plan/studio-plan.md` 5절, 17절)
 - **핵심 가치:**
   > **V1 정직한 판정** — 판정은 시뮬과 몬테카를로만 한다. 확률, 가정, 한계를 숨기지 않는다. 1회 미리보기 실행을 판정이라 부르지 않는다.
   > **V3 한 번에 100%** — 작은 단위를 증거와 함께 완전히 끝낸다. 부분 완성은 미완성이다.
   > **V5 깨끗한 출처** — 수치, 부품, 에셋은 출처와 라이선스가 기록된 것만 쓴다. 사용자가 선언한 값과 가져온 에셋은 배지로 구분한다.
-- **결정권자:** 창업자 (2026-11-11 `#54` 코멘트에서 `docs/decisions/engine.md` 8.2절 질문 1·4 승인 완료; 아래 6절의 레지스트리·다이제스트·워크플로 적용 시점은 `[확인 필요]`).
+- **결정권자 및 승인 기록:** 창업자 (2026-11-11 `#54` 코멘트에서 `docs/decisions/engine.md` 8.2절 질문 1·4 승인 완료; **2026-12-11 채팅에서 고정 `uv` 컨테이너 다이제스트 + `mujoco-core==4.0.0` 권위 플랫폼 확정 — `창업자 승인(채팅, 2026-12-11)`**; 승인 기록이며 미측정 교차 CPU 모델 재현 완료를 뜻하지 않음).
 - **선행·연관:** `#54` (A0-05), `#433` (A0-05b), `#432` (A0-05a 교차 러너 해시 재현 검증), `#131` (X-02d), `#162` (J-01a), `#176` (J-05), `#237` (V-05), `#261` (N-01), `#338` (CB-11), `#246` (M-08).
 
 ---
@@ -30,7 +30,7 @@
 | 의존성 원장 (`assets/LEDGER.csv`) | `dep-mujoco-4.0.0`만 존재 | `dep-mujoco-core-4.0.0` (Apache-2.0, sdist SHA-256 일치), `dep-mujoco-4.0.0`, `dep-mujoco-wasm-4.0.0`, `dep-numpy-2.5.4` 모두 기록 | **기록됨 (자동 검증 추가)** |
 | 브라우저 WASM / 스파이크 핀 | 스파이크 PEP 723 `mujoco==4.0.0` | `apps/studio/package.json` 및 `spikes/mujoco-wasm/package.json` `@mujoco/mujoco: "4.0.0"`, 스파이크 PEP 723 스크립트 12개 전부 `mujoco==4.0.0` | **고정됨 (자동 검증 추가)** |
 | H1/H3 런타임 코드 | 스키마·태그 미구현 | `kinetra_core.frames.PlatformTag` (8구성요소), `kinetra_engine.run.platform_tag` (`KINETRA_IMAGE_DIGEST`), `ReferencePlatformSpec.strict_h3`, `PinnedPlatformVerifier` 구현 완료 | **구현됨 (계약 검증 추가)** |
-| CI 워크플로 이미지 다이제스트 | 6개 워크플로 모두 `runs-on: ubuntu-latest` | `.github/workflows/engine.yml` 포함 6개 워크플로가 아직 `runs-on: ubuntu-latest`이며 `container:` 다이제스트 미지정. `rocket_car_fixture.py`의 기준 태그도 `image_digest: null` | **`[확인 필요]` (아래 3·6절 정책·전환 절차 참조)** |
+| CI 워크플로 이미지 다이제스트 | 6개 워크플로 모두 `runs-on: ubuntu-latest` | `.github/workflows/engine.yml` `pytest` 잡이 불변 컨테이너 `ghcr.io/astral-sh/uv@sha256:531f855bda2c73cd6ef67d56b733b357cea384185b3022bd09f05e002cd144ca`와 동일 `KINETRA_IMAGE_DIGEST`로 고정됨 (`#798`, `창업자 승인(채팅, 2026-12-11)`). `rocket_car_fixture.py`의 `image_digest` H7 재생성은 후속 작업(`[확인 필요]`) | **확정·CI 고정 완료 (fixture H7 재생성 후속)** |
 
 ### 1.2 점검 환경 실측 기록 (날조 없음)
 
@@ -38,6 +38,10 @@
 - **부하(점검 시점 실측):** `load average: 6.10, 7.26, 6.88` (8코어 머신, 비유휴 상태 — 본 작업은 벤치마크/속도 측정을 수행하지 않으며 파일·락파일·런타임 버전 정합성만 검증한다)
 - **런타임:** Python `3.12.3`, `uv 0.13.13`, `mujoco.__version__ == "4.0.0"` (`mujoco-core 4.0.0`), `numpy == 2.5.4`
 - **설치된 Linux x86-64 cp312 휠 해시 (`uv.lock` 일치):** `sha256:1cea4f32972ade944fef7a9b586272a83352bf0c6404455d7ea56d7f9edaa136` (`mujoco_core-4.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl`)
+- **확정된 기준 플랫폼 컨테이너 이미지 (`linux/amd64`, A0-05a `#432` 실측 + `창업자 승인(채팅, 2026-12-11)`):**
+  - 이미지 참조: `ghcr.io/astral-sh/uv@sha256:531f855bda2c73cd6ef67d56b733b357cea384185b3022bd09f05e002cd144ca`
+  - 컨테이너 내부 구성(실측): Debian GNU/Linux 12 (`bookworm`, `glibc 2.36`), Python `3.13.11`, `uv 0.9.30`, `mujoco-core==4.0.0` (`cp313` Linux x86-64 manylinux 휠 해시 `sha256:d26949cc65f0b88b0a4fe7ac4c83b2e2f1f90453ea24bfa3da17b1d0f7fc0cee`), `numpy==2.5.4`
+  - A0-05a(`docs/research/platform-hash-repro.md`) 실측: 해당 고정 컨테이너 3회 독립 실행 3/3 비트 일치 및 `tacticall-rt05` 호스트(`Ubuntu 24.04`, Python `3.12.3`, `cp312` 휠)와 23개 시나리오 전체 해시(`d7925822982ba8bb...`) 완전 일치 확인
 
 ---
 
@@ -81,34 +85,36 @@ MuJoCo 버전(`4.0.0` → 새 버전)을 올리는 것은 **단순 의존성 업
    ```
    - `PlatformTag.image_digest`와 환경 변수 `KINETRA_IMAGE_DIGEST`에는 다이제스트 부분인 `sha256:<64-hex-lowercase>`를 기록한다(`packages/core/src/kinetra_core/frames.py`의 `_Hash` 정규식 `^sha256:[0-9a-f]{64}$` 준수).
 3. **아키텍처 단일화:** 매니페스트 또는 플랫폼 지정은 반드시 `linux/amd64` (`x86_64`) 단일 아키텍처로 고정한다.
-4. **이미지 내부 고정 구성요소:**
-   - 베이스 OS: Ubuntu 24.04 LTS (`linux/amd64`, glibc 2.39+ / `manylinux_2_28_x86_64` 호환) `[확인 필요: 창업자 최종 베이스 이미지 선택]`
-   - Python: 단일 패치 버전 고정 (예: CPython `3.12.x` 단일 패치 — `uv.lock`의 `python_full_version >= '3.12'` 분기에서 `numpy 2.5.4`와 `mujoco_core-4.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl` 선택 보장)
-   - `uv`: 정확 버전 고정, 동기화는 항상 `uv sync --locked --frozen`
-   - 기본 환경 변수:
-     - `KINETRA_IMAGE_DIGEST=sha256:<64-hex>` (컨테이너 실행 시 워크플로 또는 OCI 이미지 `ENV`로 주입)
+4. **확정된 기준 플랫폼 컨테이너 이미지 구성요소 (`창업자 승인(채팅, 2026-12-11)`):**
+   - **고정 이미지 참조:** `ghcr.io/astral-sh/uv@sha256:531f855bda2c73cd6ef67d56b733b357cea384185b3022bd09f05e002cd144ca` (`linux/amd64`)
+   - **베이스 OS:** Debian GNU/Linux 12 (`bookworm-slim`, `linux/amd64`, `glibc 2.36` / `manylinux_2_27_x86_64`·`manylinux_2_28_x86_64` 호환)
+   - **Python 및 `uv`:** CPython `3.13.11` + `uv 0.9.30` (단일 불변 이미지 레이어 고정; `uv.lock`의 `python_full_version >= '3.12'` 분기에서 `numpy==2.5.4`와 `mujoco-core==4.0.0` `cp313` manylinux 휠 `sha256:d26949cc65f0b88b0a4fe7ac4c83b2e2f1f90453ea24bfa3da17b1d0f7fc0cee` 선택 보장)
+   - **동기화 명령:** 항상 `uv sync --locked`
+   - **기본 환경 변수:**
+     - `KINETRA_IMAGE_DIGEST=sha256:531f855bda2c73cd6ef67d56b733b357cea384185b3022bd09f05e002cd144ca`
+     - `KINETRA_CORE_COMMIT=${{ github.sha }}`
      - `OMP_NUM_THREADS=1`, `OPENBLAS_NUM_THREADS=1`, `MKL_NUM_THREADS=1` (H1 구성요소 ⑧ 단일 스레드 일관성 보조)
 
-### 3.2 GitHub Actions 워크플로 적용 사양 (`.github/workflows/engine.yml`)
+### 3.2 GitHub Actions 워크플로 적용 현황 (`.github/workflows/engine.yml`)
 
-현재 `.github/workflows/engine.yml`은 `runs-on: ubuntu-latest`에서 `uv sync --locked`로 실행되며 컨테이너 다이제스트는 아직 고정되지 않았다. 창업자가 6절의 레지스트리·이미지를 승인하면, 기준 플랫폼 검증 잡은 아래 계약을 만족해야 한다.
+`창업자 승인(채팅, 2026-12-11)`에 따라 `.github/workflows/engine.yml`의 `pytest` 잡은 아래 고정 컨테이너 다이제스트와 동일한 `KINETRA_IMAGE_DIGEST`를 직접 참조한다(`#798`).
 
 ```yaml
-# [사양 예시 — 실제 다이제스트는 창업자 승인 및 레지스트리 게시 후 교체, 확인 필요]
 jobs:
   pytest:
-    runs-on: ubuntu-24.04   # 호스트 커널은 러너 제공; 아래 3.3절 A0-05a(#432) 결과에 따라 러너 유형 확정
+    runs-on: ubuntu-24.04
     container:
-      image: ghcr.io/nomadamas/kinetra-ref-linux-x86_64@sha256:<64-hex-digest>
+      image: ghcr.io/astral-sh/uv@sha256:531f855bda2c73cd6ef67d56b733b357cea384185b3022bd09f05e002cd144ca
     env:
-      KINETRA_IMAGE_DIGEST: sha256:<64-hex-digest>
+      KINETRA_IMAGE_DIGEST: sha256:531f855bda2c73cd6ef67d56b733b357cea384185b3022bd09f05e002cd144ca
       KINETRA_CORE_COMMIT: ${{ github.sha }}
       OMP_NUM_THREADS: "1"
       OPENBLAS_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
 ```
 
-- **단일 원본 원칙:** `container.image`의 `@sha256:...` 다이제스트와 `env.KINETRA_IMAGE_DIGEST` 값은 반드시 문자 단위로 동일해야 한다.
-- **이 PR의 비파괴 원칙:** 실제 OCI 이미지가 레지스트리에 게시되고 창업자 승인이 나기 전에 `.github/workflows/engine.yml`에 존재하지 않는 이미지 다이제스트를 넣으면 CI가 즉시 실패하므로, 이 문서와 자동 테스트에서는 **현재 `engine.yml`의 `uv sync --locked` 준수와 H1/H3 계약을 검증**하고, 실제 컨테이너 전환은 6절 승인 후 후속 적용한다.
+- **단일 원본 원칙:** `container.image`의 `@sha256:...` 다이제스트와 `env.KINETRA_IMAGE_DIGEST` 값은 반드시 문자 단위로 동일해야 하며, `packages/engine/tests/test_reference_platform_pin.py`가 CI에서 이를 자동 검증한다.
+- **런타임 의존 도구:** `ghcr.io/astral-sh/uv@sha256:531f855b...` 슬림 이미지에는 `git`이 기본 포함되지 않으므로 워크플로 첫 단계에서 `git`만 설치한 뒤 `actions/checkout@v4`와 `uv sync --locked`를 실행한다.
 
 ### 3.3 커널 릴리스·CPU 모델과 A0-05a(`#432`)의 연계
 
@@ -167,20 +173,26 @@ uv run pytest packages/engine/tests/test_reference_platform_pin.py -q
 
 ---
 
-## 6. 창업자 결정 필요 항목 (`[확인 필요]`) 및 후속 전환 체크리스트
+## 6. 창업자 결정 기록 (`#478`, `#798`) 및 후속 전환 체크리스트
 
-아래 항목은 외부 인프라(컨테이너 레지스트리 계정·권한·러너 비용)와 계획 거버넌스에 걸려 있어 코드·테스트만으로 확정할 수 없다.
+| 항목 | 값 |
+|---|---|
+| 확정된 권위 기준 플랫폼 | `ghcr.io/astral-sh/uv@sha256:531f855bda2c73cd6ef67d56b733b357cea384185b3022bd09f05e002cd144ca` (`linux/amd64`, Debian 12 Bookworm, Python `3.13.11`, `uv 0.9.30`) + `mujoco-core==4.0.0` + `numpy==2.5.4` (`uv.lock`) |
+| 결정자 | 창업자 |
+| 결정 일자 | `2026-12-11` |
+| 결정 출처 | `창업자 승인(채팅, 2026-12-11)` (`#798`) — 승인 기록이며 미실시 교차 CPU 실측의 대체가 아니다 |
+| CI 적용 | `.github/workflows/engine.yml` `pytest` 잡에 불변 `container.image` 및 동일 `KINETRA_IMAGE_DIGEST` 고정 완료 |
 
-| # | 결정 항목 | 권고안 `[제안]` | 상태 |
+| # | 결정 항목 | 확정 결과 / 현재 상태 | 상태 |
 |---|---|---|---|
-| 1 | **컨테이너 레지스트리 및 이미지 이름** | `ghcr.io/nomadamas/kinetra-ref-linux-x86_64` (GitHub Packages, 저장소 동일 권한) | `[확인 필요]` 창업자 승인 대기 |
-| 2 | **기준 베이스 이미지와 Python 패치 버전** | Ubuntu 24.04 LTS + CPython 3.12.x 단일 패치(`3.12.3` 또는 공식 고정 이미지) + `uv` 고정 버전으로 `Dockerfile.ref-platform` 빌드 후 `@sha256:...` 게시 | `[확인 필요]` 창업자 승인 및 최초 게시 대기 |
-| 3 | **러너 유형 (CPU 모델 고정 여부)** | `#432` (A0-05a) 교차 러너 측정 결과 확인 후 결정: CPU 무관 시 `ubuntu-24.04` + 고정 컨테이너, CPU 의존 시 단일 하드웨어 전용 러너 | `[확인 필요]` `#432` 결과 대기 |
-| 4 | **계획서·`issues.yaml` 추적 위치 (`#478` DoD)** | 이미 X-01a/X-02d/J-01a/J-05가 머지됐으므로, 실제 이미지 빌드·게시·`engine.yml` 전환·`rocket_car_fixture.py` H7 재고정은 단일 운영 잎(S 크기)으로 분리하거나 P0-04a 후속으로 묶는다 | `[확인 필요]` 창업자 결정 대기 |
+| 1 | **컨테이너 레지스트리 및 이미지 다이제스트** | `ghcr.io/astral-sh/uv@sha256:531f855bda2c73cd6ef67d56b733b357cea384185b3022bd09f05e002cd144ca` (공식 불변 OCI 다이제스트, A0-05a 3/3 비트 일치 실측) | **확정 (`창업자 승인(채팅, 2026-12-11)`)** |
+| 2 | **기준 엔진·런타임 버전** | `mujoco-core==4.0.0`, `numpy==2.5.4`, 컨테이너 Python `3.13.11` / `uv 0.9.30`, `uv sync --locked` | **확정 (`창업자 승인(채팅, 2026-12-11)`)** |
+| 3 | **러너 유형 (서로 다른 x86-64 CPU 모델 간 재현)** | `#432` (A0-05a)에서 동일 CPU(`i7-7700`) 3/3 일치는 확인됐으나 서로 다른 물리 x86-64 CPU 모델 간 비트 일치는 미측정이므로 `ReferencePlatformSpec.strict_h3(pin_cpu_model=True)` 보수적 기본값 유지 | **`[확인 필요]` (교차 CPU 실측 후 재검토)** |
+| 4 | **`rocket_car_fixture.py` 기준 태그 `image_digest` H7 재생성** | `.github/workflows/engine.yml` 고정은 완료; `rocket_car_fixture.py`의 `image_digest: null`을 고정 컨테이너 해시로 채우는 H7 재생성은 별도 측정 PR에서 전후 수치 비교와 함께 수행 | **`[확인 필요]` (후속 H7 작업)** |
 
-### 6.1 승인 후 전환 절차 (H7 체크리스트)
+### 6.1 전환 완료 현황 및 남은 H7 체크리스트
 
-1. 승인된 레지스트리에 `linux/amd64` 기준 플랫폼 이미지를 빌드·푸시하고 불변 다이제스트 `sha256:<64-hex>`를 확보한다.
-2. `.github/workflows/engine.yml`의 `pytest` 잡에 `container.image: <registry>/<image>@sha256:<64-hex>`와 동일한 `env.KINETRA_IMAGE_DIGEST`를 설정한다(`test_reference_platform_pin.py`가 형식과 일치를 자동 검증한다).
-3. 해당 컨테이너 안에서 `rocket_car_fixture.py` 기준 해시·판정을 재생성해 `image_digest`를 채우고, 전후 수치 차이를 PR 본문에 기록한다(H7).
-4. 본 문서 상단 상태와 1.1절·6절 표를 갱신한다.
+1. [x] 불변 `linux/amd64` 기준 플랫폼 컨테이너 다이제스트 `sha256:531f855bda2c73cd6ef67d56b733b357cea384185b3022bd09f05e002cd144ca` 확정 (`창업자 승인(채팅, 2026-12-11)`).
+2. [x] `.github/workflows/engine.yml`의 `pytest` 잡에 `container.image`와 동일한 `env.KINETRA_IMAGE_DIGEST`를 고정 (`test_reference_platform_pin.py` 자동 검증).
+3. [ ] `[확인 필요]` 해당 컨테이너 안에서 `rocket_car_fixture.py` 기준 해시·판정을 1회 재생성해 `image_digest`를 채우고 전후 수치 차이를 기록한다(H7).
+4. [ ] `[확인 필요]` 서로 다른 물리 x86-64 CPU 모델 러너에서 `/proc/cpuinfo`와 `blob_sha256`을 기록해 `pin_cpu_model` 완화 여부를 재판정한다.

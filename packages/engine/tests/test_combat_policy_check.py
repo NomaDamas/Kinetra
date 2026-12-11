@@ -70,6 +70,7 @@ def test_combat_legal_policy_document_is_honest_and_complete():
     assert "법률 자문이 아니" in text or "법률 자문 아님" in text
     assert LEGAL_SIGNOFF_PENDING_MARKER in text
     assert "법률 자문 서명 상태:" in text and LEGAL_SIGNOFF_PENDING_MARKER in text
+    assert "창업자 승인(채팅, 2026-12-11)" in text
     # Required primary-source coverage & access date
     for token in ("총포", "제8조의2", "대외무역법", "전략물자", "ITAR", "22 CFR", "EAR", "15 CFR", "734.7"):
         assert token in text, f"Missing legal/export-control reference: {token}"

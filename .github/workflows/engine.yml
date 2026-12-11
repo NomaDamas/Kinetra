@@ -15,14 +15,23 @@ concurrency:
 
 jobs:
   pytest:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
+    container:
+      image: ghcr.io/astral-sh/uv@sha256:531f855bda2c73cd6ef67d56b733b357cea384185b3022bd09f05e002cd144ca
+    env:
+      KINETRA_IMAGE_DIGEST: sha256:531f855bda2c73cd6ef67d56b733b357cea384185b3022bd09f05e002cd144ca
+      KINETRA_CORE_COMMIT: ${{ github.sha }}
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
     steps:
+      - name: Install git (required by checkout and git-based repository tests)
+        run: |
+          apt-get update -qq
+          apt-get install -y --no-install-recommends git
+          rm -rf /var/lib/apt/lists/*
       - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v5
-        with:
-          enable-cache: true
-          cache-dependency-glob: uv.lock
       - name: uv sync
         run: uv sync --locked
       - name: seed_issues offline tests (fake gh)
