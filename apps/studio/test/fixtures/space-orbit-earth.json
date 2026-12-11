@@ -1,0 +1,84 @@
+{
+  "schema_version": "kinetra-space-cli/1",
+  "planet": "earth",
+  "is_verdict": false,
+  "evidence_level": "L1",
+  "evidence_label": "1회 실행. 판정이 아닙니다",
+  "orbit": {
+    "orbit_achieved": true,
+    "escape_trajectory": false,
+    "semi_major_axis_m": {
+      "value": 6778137.0,
+      "unit": "m",
+      "badge": "sim",
+      "source": "kinetra_engine.space.cli orbital elements (earth, two-body + secular J2)"
+    },
+    "eccentricity": {
+      "value": 0.0,
+      "unit": "1",
+      "badge": "sim",
+      "source": "kinetra_engine.space.cli orbital elements (earth, two-body + secular J2)"
+    },
+    "inclination_deg": {
+      "value": 51.6,
+      "unit": "deg",
+      "badge": "declared",
+      "source": "launch site / user-declared inclination"
+    },
+    "raan_deg": {
+      "value": 0.0,
+      "unit": "deg",
+      "badge": "declared",
+      "source": "initial ascending node reference"
+    },
+    "apoapsis_altitude_m": {
+      "value": 400000.0,
+      "unit": "m",
+      "badge": "sim",
+      "source": "kinetra_engine.space.cli orbital elements (earth, two-body + secular J2)"
+    },
+    "periapsis_altitude_m": {
+      "value": 400000.0,
+      "unit": "m",
+      "badge": "sim",
+      "source": "kinetra_engine.space.cli orbital elements (earth, two-body + secular J2)"
+    },
+    "period_s": {
+      "value": 5553.624271,
+      "unit": "s",
+      "badge": "sim",
+      "source": "kinetra_engine.space.cli orbital elements (earth, two-body + secular J2)"
+    },
+    "specific_energy_j_kg": {
+      "value": -29403392.244801,
+      "unit": "J/kg",
+      "badge": "sim",
+      "source": "kinetra_engine.space.cli orbital elements (earth, two-body + secular J2)"
+    },
+    "j2_nodal_precession_deg_day": {
+      "value": -5.002322,
+      "unit": "deg/day",
+      "badge": "sim",
+      "source": "kinetra_engine.space.cli orbital elements (earth, two-body + secular J2)"
+    },
+    "planet_radius_m": {
+      "value": 6378137.0,
+      "unit": "m",
+      "badge": "cite",
+      "source": "NASA NSSDCA Earth Fact Sheet / WGS-84 (EGM96)",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html"
+    }
+  },
+  "approximation_labels": [
+    "근사: 3자유도 점질량 궤도·대기 역학 (2체 중력 + J2 편평도, 고정 시간간격 RK4)",
+    "근사: 등온 지수 대기 밀도 모델 (고도·위도·계절·바람 미포함; 달은 진공)",
+    "근사: 상수 항력계수·기준 단면적 집중 항력 (양력·마하수·천음속 파동항력 미포함)"
+  ],
+  "out_of_model": [
+    "6자유도 자세·스핀 안정성, 핀 공력 모멘트 및 풍속 전단",
+    "천음속/초음속 마하수 의존 항력, 공력 가열 및 열방호(TPS)",
+    "구조 좌굴·진동·포고(pogo) 및 압력용기 파열 안전계수",
+    "다층 표준대기(NRLMSISE-00/Mars-GRAM)와 제3천체·고차 중력 조화항(J3+)",
+    "실물 제작 도면·BOM·추진제 배합·유도/표적 알고리즘 (비무기 교육 범위 고정)"
+  ]
+}
