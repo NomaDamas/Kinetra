@@ -43,6 +43,12 @@ from typing import Any
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
+import sys as _sys
+
+_MEDIA_DIR_STR = str(Path(__file__).resolve().parent)
+if _MEDIA_DIR_STR not in _sys.path:
+    _sys.path.insert(0, _MEDIA_DIR_STR)
+import glb_mesh as _glb_mesh
 
 from kinetra_core import (
     Frame,
@@ -324,6 +330,20 @@ class StaticBox:
 
 
 @dataclass(frozen=True)
+class BodyMeshOverride:
+    """Visual-only 3D GLB mesh replacement bound to a recorded MuJoCo body pose (V4)."""
+
+    model_key: str
+    scale: float
+    z_offset_m: float = 0.0
+    align_mode: str = "vehicle_x"
+    tint_rgb: tuple[int, int, int] | None = None
+    tint_strength: float = 0.0
+    hide_body_prefixes: tuple[str, ...] = ()
+    max_triangles: int = 1100
+
+
+@dataclass(frozen=True)
 class ViewportScene:
     """One recorded simulation panel rendered inside a viewport rectangle."""
 
@@ -342,6 +362,7 @@ class ViewportScene:
     cam_distance: float = 2.4
     cam_height: float = 1.05
     cam_azimuth_deg: float = -48.0
+    mesh_overrides: Mapping[str, BodyMeshOverride] | None = None
 
 
 def _quat_wxyz_to_rot(w: float, x: float, y: float, z: float) -> np.ndarray:
@@ -561,14 +582,6 @@ def _render_viewport_3d(
     draw = ImageDraw.Draw(panel)
     theme = PLANET_THEMES.get(scene.planet, PLANET_THEMES["earth"])
 
-    horizon_y = int(h * 0.42)
-    sky_t, sky_b = theme["sky_top"], theme["sky_bot"]
-    for row in range(0, horizon_y, 2):
-        frac = row / max(1, horizon_y)
-        col = tuple(int(sky_t[c] + (sky_b[c] - sky_t[c]) * frac) for c in range(3))
-        draw.rectangle([0, row, w, min(horizon_y, row + 2)], fill=col)
-    draw.rectangle([0, horizon_y, w, h], fill=theme["ground"])
-
     frame = _sample_frame_at_time(scene.frames, sim_time_s)
     pose_map = {p.body: p for p in frame.poses}
 
@@ -595,6 +608,30 @@ def _render_viewport_3d(
     right, up, fwd = _camera_basis(cam_pos, target)
     local_rect = (0, 0, w, h)
     focal = 0.95 * min(w, h)
+
+    # Full-height sky gradient, then perspective-projected Poly Haven textured ground
+    sky_t, sky_b = theme["sky_top"], theme["sky_bot"]
+    for row in range(0, h, 2):
+        frac = min(1.0, row / max(1.0, h * 0.52))
+        col = tuple(int(sky_t[c] + (sky_b[c] - sky_t[c]) * frac) for c in range(3))
+        draw.rectangle([0, row, w, min(h, row + 2)], fill=col)
+
+    textured_ok = _glb_mesh.render_textured_ground(
+        panel,
+        planet=scene.planet,
+        cam_pos=cam_pos,
+        right=right,
+        up=up,
+        fwd=fwd,
+        focal=focal,
+        fog_color=sky_b,
+        tile_size_m=1.8,
+        fog_distance_m=14.0,
+        ground_z=0.0,
+    )
+    if not textured_ok:
+        horizon_y = int(h * 0.42)
+        draw.rectangle([0, horizon_y, w, h], fill=theme["ground"])
 
     gx_center = math.floor(target[0])
     grid_col = theme["grid"]
@@ -671,12 +708,25 @@ def _render_viewport_3d(
     for sb in scene.static_boxes:
         add_box(sb.center, sb.rot, sb.half_extents, sb.color)
 
+    mesh_overrides = scene.mesh_overrides or {}
+    hidden_prefixes: tuple[str, ...] = tuple(
+        pref for ov in mesh_overrides.values() for pref in ov.hide_body_prefixes
+    )
+    mesh_draws: list[tuple[float, BodyMeshOverride, np.ndarray, np.ndarray]] = []
+
     for pose in frame.poses:
+        b_pos = np.array([pose.position.x, pose.position.y, pose.position.z], dtype=np.float64)
+        b_rot = _quat_wxyz_to_rot(pose.orientation.w, pose.orientation.x, pose.orientation.y, pose.orientation.z)
+        ov = mesh_overrides.get(pose.body)
+        if ov is not None:
+            depth = float(np.dot(b_pos - cam_pos, fwd))
+            mesh_draws.append((depth, ov, b_pos, b_rot))
+            continue
+        if hidden_prefixes and any(pose.body.startswith(pref) for pref in hidden_prefixes):
+            continue
         geoms = scene.body_geoms.get(pose.body)
         if not geoms:
             continue
-        b_pos = np.array([pose.position.x, pose.position.y, pose.position.z], dtype=np.float64)
-        b_rot = _quat_wxyz_to_rot(pose.orientation.w, pose.orientation.x, pose.orientation.y, pose.orientation.z)
         for g in geoms:
             g_pos = b_pos + b_rot @ g.local_pos
             g_rot = b_rot @ g.local_rot
@@ -691,6 +741,32 @@ def _render_viewport_3d(
     polygons.sort(key=lambda item: item[0], reverse=True)
     for _depth, poly, fill, outline in polygons:
         draw.polygon(poly, fill=fill, outline=outline)
+
+    # Render realistic GLB meshes back-to-front at exact recorded MuJoCo poses (V4)
+    mesh_draws.sort(key=lambda item: item[0], reverse=True)
+    for _depth, ov, b_pos, b_rot in mesh_draws:
+        mesh_obj = _glb_mesh.load_named_model(
+            ov.model_key,
+            max_triangles=ov.max_triangles,
+            align_mode=ov.align_mode,
+        )
+        m_pos = b_pos + b_rot @ np.array([0.0, 0.0, ov.z_offset_m], dtype=np.float64)
+        _glb_mesh.rasterize_glb_mesh(
+            draw,
+            mesh_obj,
+            position=m_pos,
+            rotation=b_rot,
+            scale=ov.scale,
+            cam_pos=cam_pos,
+            right=right,
+            up=up,
+            fwd=fwd,
+            rect=local_rect,
+            focal=focal,
+            tint_rgb=ov.tint_rgb,
+            tint_strength=ov.tint_strength,
+            light_dir=_LIGHT_DIR,
+        )
 
     draw.rectangle([0, 0, w, 34], fill=(12, 16, 23))
     draw.text((10, 6), scene.label, font=fonts.get(16, bold=True), fill=TEXT_PRIMARY)
@@ -1017,6 +1093,21 @@ def _encode_episode_mp4(
                 arr = np.asarray(img, dtype=np.uint8)
                 if active_seg_id in ("verdict_reveal", "end_card"):
                     static_cache[active_seg_id] = arr
+            if i == int(round(11.0 * fps)) and os.environ.get("KINETRA_SAVE_PREVIEWS_DIR"):
+                pdir = Path(os.environ["KINETRA_SAVE_PREVIEWS_DIR"])
+                pdir.mkdir(parents=True, exist_ok=True)
+                preview_names = {
+                    "v01": "real-v01.png",
+                    "v02": "real-v02-rover.png",
+                    "cb09a": "real-cb09a.png",
+                }
+                if plan.key in preview_names:
+                    Image.fromarray(arr, mode="RGB").save(pdir / preview_names[plan.key])
+            if i == int(round(8.5 * fps)) and os.environ.get("KINETRA_SAVE_PREVIEWS_DIR"):
+                if plan.key == "sp06_two_stage_leo":
+                    pdir = Path(os.environ["KINETRA_SAVE_PREVIEWS_DIR"])
+                    pdir.mkdir(parents=True, exist_ok=True)
+                    Image.fromarray(arr, mode="RGB").save(pdir / "real-sp06-leo.png")
             vframe = av.VideoFrame.from_ndarray(arr, format="rgb24")
             for pkt in stream.encode(vframe):
                 container.mux(pkt)
@@ -1118,6 +1209,16 @@ def _build_plan_v01(cache: PartCache, *, n_samples: int) -> EpisodeRenderPlan:
                 cam_distance=1.55,
                 cam_height=0.65,
                 cam_azimuth_deg=-55.0,
+                mesh_overrides={
+                    "chassis-1": BodyMeshOverride(
+                        model_key="toy_car",
+                        scale=0.62,
+                        z_offset_m=0.04,
+                        align_mode="vehicle_x",
+                        hide_body_prefixes=("wheel-",),
+                        max_triangles=1100,
+                    )
+                },
             )
         )
 
@@ -1147,7 +1248,7 @@ def _build_plan_v01(cache: PartCache, *, n_samples: int) -> EpisodeRenderPlan:
         credits_lines=(
             "물리 엔진: MuJoCo 4.0.0 (Google DeepMind, Apache-2.0)",
             "행성 상수: data/bodies/{earth,mars,moon}.json (CODATA/NASA 인용)",
-            "설계·재료: L-03 rocket-car 자체 제작 형상(상표 없음), CFRP·POM 출처 기록 재료",
+            "3D 시각 에셋(V5): Khronos ToyCar (CC0-1.0) · Poly Haven 지면 텍스처 (CC0-1.0, assets/LEDGER.csv)",
         ),
         trajectory_hashes=dict(bundle.manifest.trajectory_hashes),
         frames_digests=dict(bundle.manifest.frames_digests),
@@ -1218,6 +1319,16 @@ def _build_plan_v02(cache: PartCache, *, n_samples: int) -> EpisodeRenderPlan:
                 cam_distance=2.1,
                 cam_height=0.85,
                 cam_azimuth_deg=-62.0,
+                mesh_overrides={
+                    "chassis-1": BodyMeshOverride(
+                        model_key="perseverance_rover",
+                        scale=0.72,
+                        z_offset_m=0.14,
+                        align_mode="vehicle_x",
+                        hide_body_prefixes=("wheel-",),
+                        max_triangles=1100,
+                    )
+                },
             )
         )
 
@@ -1247,7 +1358,7 @@ def _build_plan_v02(cache: PartCache, *, n_samples: int) -> EpisodeRenderPlan:
         credits_lines=(
             "물리 엔진: MuJoCo 4.0.0 (Google DeepMind, Apache-2.0)",
             "행성 상수: data/bodies/{earth,mars,moon}.json (CODATA/NASA 인용)",
-            "설계·재료: L-03 four-wheel-car 자체 제작 로버(상표 없음), Al 6061-T6·POM·37D 기어모터",
+            "3D 시각 에셋(V5): NASA/JPL Mars 2020 Perseverance Rover (Public Domain) · Poly Haven 지면 (CC0-1.0)",
         ),
         trajectory_hashes=dict(bundle.manifest.trajectory_hashes),
         frames_digests=dict(bundle.manifest.frames_digests),
@@ -1388,7 +1499,7 @@ def _build_plan_fl05c(cache: PartCache, *, n_samples: int) -> EpisodeRenderPlan:
         credits_lines=(
             "물리 엔진: MuJoCo 4.0.0 (Apache-2.0) + FL-03a/b/c 부력·수중 항력·부가질량 근사",
             "액체 상수: data/liquids/seawater.json (ITTC 인용) / 화성 수역은 사용자 선언(근거 없음)",
-            "시각 파도: FL-04b 시각 전용 오버레이(물리 궤적 영향 0) · L-03 floating-boat 자체 제작",
+            "시각 에셋(V5): Poly Haven 지구·화성 지면 텍스처 (CC0-1.0) · FL-04b 시각 파도 · L-03 floating-boat",
         ),
         trajectory_hashes=dict(bundle.manifest.trajectory_hashes),
         frames_digests=dict(bundle.manifest.frames_digests),
@@ -1463,6 +1574,28 @@ def _build_plan_cb09a(cache: PartCache, *, n_runs: int) -> EpisodeRenderPlan:
         cam_distance=1.75,
         cam_height=0.72,
         cam_azimuth_deg=-78.0,
+        mesh_overrides={
+            "p1-chassis-1": BodyMeshOverride(
+                model_key="toy_car",
+                scale=0.62,
+                z_offset_m=0.04,
+                align_mode="vehicle_x",
+                tint_rgb=(68, 156, 245),
+                tint_strength=0.48,
+                hide_body_prefixes=("p1-wheel-",),
+                max_triangles=1000,
+            ),
+            "p2-chassis-1": BodyMeshOverride(
+                model_key="toy_car",
+                scale=0.62,
+                z_offset_m=0.04,
+                align_mode="vehicle_x",
+                tint_rgb=(242, 86, 98),
+                tint_strength=0.48,
+                hide_body_prefixes=("p2-wheel-",),
+                max_triangles=1000,
+            ),
+        },
     )
 
     segments = tuple(
@@ -1490,7 +1623,7 @@ def _build_plan_cb09a(cache: PartCache, *, n_runs: int) -> EpisodeRenderPlan:
         platform_summary=bundle.manifest.platform_summary,
         credits_lines=(
             "물리 엔진: MuJoCo 4.0.0 (Apache-2.0) + CB-06 PvpArenaSession / CB-07c CombatHaloRenderer",
-            "행성·재료: data/bodies/earth.json (CODATA 인용), Al 6061-T6·Steel A36·CFRP·POM 출처 기록 재료",
+            "3D 시각 에셋(V5): Khronos ToyCar (CC0-1.0, 팀 색상 틴트) · Poly Haven 지구 지면 (CC0-1.0)",
             "안전선: 게임 레벨 운동에너지·파단 전용, 실존 무기·표장 없음, game_only 부품 하드웨어 내보내기 차단",
         ),
         trajectory_hashes={"preview": bundle.manifest.preview_trajectory_hash},

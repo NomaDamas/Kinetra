@@ -34,7 +34,7 @@
       "numpy": "2.5.4"
     },
     "core_build": {
-      "commit": "af156c5b262731d5226ae4bd176d1f7269b35d1e"
+      "commit": "0d35a71bf178f2c5b20d163cfa8a367064fb2bfd"
     },
     "compute": {
       "integrator": "rk4",
@@ -121,6 +121,7 @@
   "sources": [
     "물리 엔진: Kinetra SP-01 dynamics.py (RK4) + SP-02 vehicle.py (가변질량·추력곡선)",
     "행성 상수: data/bodies/{earth,mars,moon}.json (CODATA/NASA NSSDCA 인용)",
+    "3D 시각 에셋(V5): NASA 3D Resources Saturn V (Public Domain) · Poly Haven 지구·화성·달 지면 (CC0-1.0)",
     "추력곡선: data/space/thrust_curves/synthetic_c_class.json (교육용 합성 선언 예시)"
   ],
   "samples": [

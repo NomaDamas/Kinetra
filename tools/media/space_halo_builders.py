@@ -71,6 +71,8 @@ from kinetra_engine.space.water_rocket import (
 )
 from kinetra_judge.halo_v01 import L3_EMPTY_LABEL, format_platform_tag_summary
 
+import glb_mesh as _glb_mesh
+
 from space_cameras import (
     ORBIT_OVERVIEW_LOCAL_PRESET,
     ORBIT_OVERVIEW_PCI_PRESET,
@@ -519,6 +521,7 @@ def build_plan_sp06_water_rocket() -> SpaceEpisodePlan:
     credits_lines = (
         "물리 엔진: Kinetra SP-03 water_rocket.py + SP-01 dynamics.py (결정론 RK4)",
         "행성·액체 상수: data/bodies/earth.json (CODATA/NASA 인용) · data/liquids/freshwater.json (ITTC 인용)",
+        "3D 시각 에셋(V5): NASA 3D Resources Saturn V (Public Domain) · Poly Haven 지구 지면 텍스처 (CC0-1.0)",
         "교육·비무기 범위(CB-03): 교실 물로켓 모델 전용, 무기·유도·추진제 화학 없음",
     )
 
@@ -871,6 +874,7 @@ def build_plan_sp06_model_rocket() -> SpaceEpisodePlan:
     credits_lines = (
         "물리 엔진: Kinetra SP-01 dynamics.py (RK4) + SP-02 vehicle.py (가변질량·추력곡선)",
         "행성 상수: data/bodies/{earth,mars,moon}.json (CODATA/NASA NSSDCA 인용)",
+        "3D 시각 에셋(V5): NASA 3D Resources Saturn V (Public Domain) · Poly Haven 지구·화성·달 지면 (CC0-1.0)",
         "추력곡선: data/space/thrust_curves/synthetic_c_class.json (교육용 합성 선언 예시)",
     )
 
@@ -1248,6 +1252,7 @@ def build_plan_sp06_two_stage_leo() -> SpaceEpisodePlan:
     credits_lines = (
         "물리 엔진: Kinetra SP-01 dynamics.py (2체+J2+항력 RK4) + SP-02 vehicle.py (2단·페어링 분리)",
         "행성 상수: data/bodies/earth.json (CODATA/NASA NSSDCA) · JPL SSD GM/WGS-84 R_eq/EGM2008 J2 인용",
+        "3D 시각 에셋(V5): NASA Saturn V (Public Domain) · Solar System Scope 2K 지구 텍스처 (CC-BY-4.0)",
         "교육·비무기 범위(CB-03): 민간 교육용 궤도 발사체 모델 전용, 무기·유도·추진제 화학 없음",
     )
 
@@ -1480,23 +1485,56 @@ def render_space_viewport(
         planet_radius_m=scene.planet_radius_m,
     )
 
+    cam_pos_arr = np.array(pose.position, dtype=np.float64)
+    cam_right_arr = np.array(pose.right, dtype=np.float64)
+    cam_up_arr = np.array(pose.up, dtype=np.float64)
+    cam_fwd_arr = np.array(pose.forward, dtype=np.float64)
+    focal = (0.5 * h) / math.tan(math.radians(0.5 * pose.fov_deg))
+
     if scene.coordinate_frame == "pci_3d":
-        # Deep-space background + starfield + 3D planet globe
+        # Deep-space background + starfield + 2K Solar System Scope textured planet globe
         draw.rectangle([0, 0, w, h], fill=(8, 12, 22))
         _draw_starfield(draw, w, h, seed_offset=42)
-        _draw_planet_globe_wireframe(draw, pose, local_rect, scene.planet, scene.planet_radius_m)
+        globe_ok = _glb_mesh.render_textured_planet_globe(
+            panel,
+            planet=scene.planet,
+            cam_pos=cam_pos_arr,
+            right=cam_right_arr,
+            up=cam_up_arr,
+            fwd=cam_fwd_arr,
+            fov_deg=pose.fov_deg,
+            radius_m=scene.planet_radius_m,
+            spin_rad=0.45 + 0.12 * progress_fraction,
+        )
+        if not globe_ok:
+            _draw_planet_globe_wireframe(draw, pose, local_rect, scene.planet, scene.planet_radius_m)
     else:
-        # Local launchpad sky-to-ground gradient
-        horizon_y = int(h * 0.72)
+        # Local launchpad sky gradient + perspective-projected Poly Haven textured ground
         sky_t = theme["sky_top"]
         sky_b = theme["sky_bot"]
-        for row in range(0, horizon_y, 2):
-            f = row / max(1, horizon_y)
+        for row in range(0, h, 2):
+            f = min(1.0, row / max(1.0, h * 0.72))
             col = tuple(int(sky_t[c] + (sky_b[c] - sky_t[c]) * f) for c in range(3))
-            draw.rectangle([0, row, w, min(horizon_y, row + 2)], fill=col)
+            draw.rectangle([0, row, w, min(h, row + 2)], fill=col)
         if scene.planet == "moon":
-            _draw_starfield(draw, w, horizon_y, seed_offset=11)
-        draw.rectangle([0, horizon_y, w, h], fill=theme["ground"])
+            _draw_starfield(draw, w, int(h * 0.72), seed_offset=11)
+        pts_span = max(20.0, float(pose.distance_m))
+        g_ok = _glb_mesh.render_textured_ground(
+            panel,
+            planet=scene.planet,
+            cam_pos=cam_pos_arr,
+            right=cam_right_arr,
+            up=cam_up_arr,
+            fwd=cam_fwd_arr,
+            focal=focal,
+            fog_color=sky_b,
+            tile_size_m=max(2.5, pts_span * 0.14),
+            fog_distance_m=max(40.0, pts_span * 3.0),
+            ground_z=0.0,
+        )
+        if not g_ok:
+            horizon_y = int(h * 0.72)
+            draw.rectangle([0, horizon_y, w, h], fill=theme["ground"])
 
         # Local ground grid & launch pad reference lines
         pts_all = np.array([s.position_m for s in scene.samples], dtype=np.float64)
@@ -1558,31 +1596,103 @@ def render_space_viewport(
             ux2, uy2 = 0.0, -1.0
         px2, py2 = -uy2, ux2
 
-        # Rocket body triangle
-        nose = (cx + ux2 * 13.0, cy + uy2 * 13.0)
-        tail_l = (cx - ux2 * 8.0 + px2 * 5.0, cy - uy2 * 8.0 + py2 * 5.0)
-        tail_r = (cx - ux2 * 8.0 - px2 * 5.0, cy - uy2 * 8.0 - py2 * 5.0)
+        # Build 3D rocket orientation matrix with +Z aligned to velocity/ascent tangent
+        z_axis = dir_3d / max(1e-9, float(np.linalg.norm(dir_3d)))
+        ref_vec = np.array([1.0, 0.0, 0.0], dtype=np.float64) if abs(z_axis[0]) < 0.9 else np.array([0.0, 1.0, 0.0], dtype=np.float64)
+        x_axis = np.cross(ref_vec, z_axis)
+        x_axis /= max(1e-9, float(np.linalg.norm(x_axis)))
+        y_axis = np.cross(z_axis, x_axis)
+        rocket_rot = np.column_stack([x_axis, y_axis, z_axis])
+
+        # Compute visual mesh scale so Saturn V reads crisply (~16% of viewport height in tracking, ~11% in overview)
+        dist_to_rocket = max(1e-3, float(cur_z[0]))
+        target_px = h * (0.28 if preset.kind == "tracking" else 0.16)
+        rocket_scale = (target_px * dist_to_rocket) / max(1.0, focal)
 
         if cur.thrust_n > 0.0:
-            plume_tip = (cx - ux2 * 22.0, cy - uy2 * 22.0)
-            plume_l = (cx - ux2 * 8.0 + px2 * 4.0, cy - uy2 * 8.0 + py2 * 4.0)
-            plume_r = (cx - ux2 * 8.0 - px2 * 4.0, cy - uy2 * 8.0 - py2 * 4.0)
+            plume_len = target_px * 0.58
+            plume_w = max(3.5, target_px * 0.09)
+            tail_cx = cx - ux2 * (target_px * 0.48)
+            tail_cy = cy - uy2 * (target_px * 0.48)
+            plume_tip = (tail_cx - ux2 * plume_len, tail_cy - uy2 * plume_len)
+            plume_l = (tail_cx + px2 * plume_w, tail_cy + py2 * plume_w)
+            plume_r = (tail_cx - px2 * plume_w, tail_cy - py2 * plume_w)
             draw.polygon([plume_tip, plume_l, plume_r], fill=FLAME_OUTER)
-            inner_tip = (cx - ux2 * 15.0, cy - uy2 * 15.0)
+            inner_tip = (tail_cx - ux2 * (plume_len * 0.62), tail_cy - uy2 * (plume_len * 0.62))
             draw.polygon([inner_tip, plume_l, plume_r], fill=FLAME_INNER)
 
-        draw.polygon([nose, tail_l, tail_r], fill=(240, 246, 255), outline=(40, 96, 168))
-        draw.ellipse([cx - 3, cy - 3, cx + 3, cy + 3], fill=TEXT_ACCENT)
+        saturn_full = _glb_mesh.load_named_model("saturn_v", max_triangles=950, align_mode="rocket_z")
+        cur_pos_arr = np.array(cur.position_m, dtype=np.float64)
+
+        # Check for stage separation event in SP-06 2-stage LEO demo (visual-only stage split)
+        sep_t = next((et for (et, lbl) in scene.event_markers if "1단 분리" in lbl), None)
+        if sep_t is not None and sim_time_s >= sep_t:
+            dt_sep = sim_time_s - sep_t
+            upper_mesh = _glb_mesh.slice_mesh_by_z(saturn_full, -0.08, 0.51)
+            booster_mesh = _glb_mesh.slice_mesh_by_z(saturn_full, -0.51, -0.08)
+            # Draw separating first-stage booster trailing behind for the first 35s after staging
+            if dt_sep <= 35.0:
+                drift = rocket_scale * (0.28 + 0.045 * dt_sep)
+                booster_pos = cur_pos_arr - z_axis * drift
+                # Subtle tumble on spent booster (visual only; trajectory unchanged)
+                tumble = min(0.65, dt_sep * 0.025)
+                ct, st_a = math.cos(tumble), math.sin(tumble)
+                tumble_r = np.array([[ct, 0.0, st_a], [0.0, 1.0, 0.0], [-st_a, 0.0, ct]], dtype=np.float64)
+                _glb_mesh.rasterize_glb_mesh(
+                    draw,
+                    booster_mesh,
+                    position=booster_pos,
+                    rotation=rocket_rot @ tumble_r,
+                    scale=rocket_scale,
+                    cam_pos=cam_pos_arr,
+                    right=cam_right_arr,
+                    up=cam_up_arr,
+                    fwd=cam_fwd_arr,
+                    rect=local_rect,
+                    focal=focal,
+                    tint_rgb=(176, 184, 198),
+                    tint_strength=0.18,
+                    min_z_cam=max(1e-3, pose.distance_m * 1e-4),
+                )
+            active_mesh = upper_mesh
+        else:
+            active_mesh = saturn_full
+
+        n_drawn = _glb_mesh.rasterize_glb_mesh(
+            draw,
+            active_mesh,
+            position=cur_pos_arr,
+            rotation=rocket_rot,
+            scale=rocket_scale,
+            cam_pos=cam_pos_arr,
+            right=cam_right_arr,
+            up=cam_up_arr,
+            fwd=cam_fwd_arr,
+            rect=local_rect,
+            focal=focal,
+            min_z_cam=max(1e-3, pose.distance_m * 1e-4),
+        )
+        if n_drawn == 0:
+            nose = (cx + ux2 * 13.0, cy + uy2 * 13.0)
+            tail_l = (cx - ux2 * 8.0 + px2 * 5.0, cy - uy2 * 8.0 + py2 * 5.0)
+            tail_r = (cx - ux2 * 8.0 - px2 * 5.0, cy - uy2 * 8.0 - py2 * 5.0)
+            draw.polygon([nose, tail_l, tail_r], fill=(240, 246, 255), outline=(40, 96, 168))
 
     # Event markers reached so far
     active_events = [lbl for (et, lbl) in scene.event_markers if sim_time_s >= et]
 
-    # Top bar: scene label + camera preset badge + sim time
+    # Top bar: scene label + camera preset badge + sim time (truncate label to prevent overlap)
     draw.rectangle([0, 0, w, 34], fill=(12, 16, 23))
-    draw.text((10, 7), scene.label, font=fonts.get(15, bold=True), fill=TEXT_PRIMARY)
     cam_tag = f"[{preset.label_ko}]  t = {cur.t_s:.1f} s"
-    tb = draw.textbbox((0, 0), cam_tag, font=fonts.get(13))
-    draw.text((w - (tb[2] - tb[0]) - 10, 9), cam_tag, font=fonts.get(13), fill=theme["accent"])
+    tb = draw.textbbox((0, 0), cam_tag, font=fonts.get(12))
+    tag_w = tb[2] - tb[0]
+    max_lbl_w = max(80, w - tag_w - 28)
+    lbl_font = fonts.get(14, bold=True)
+    lbl_txt = scene.label
+    while len(lbl_txt) > 6 and (draw.textbbox((0, 0), lbl_txt, font=lbl_font)[2] > max_lbl_w):
+        lbl_txt = lbl_txt[:-2].rstrip() + "…"
+    draw.text((10, 8), lbl_txt, font=lbl_font, fill=TEXT_PRIMARY)
+    draw.text((w - tag_w - 10, 9), cam_tag, font=fonts.get(12), fill=theme["accent"])
 
     # Live telemetry chip (top-left)
     alt_str = f"{cur.altitude_m / 1000.0:.1f} km" if cur.altitude_m >= 2000.0 else f"{cur.altitude_m:.1f} m"
