@@ -3,3 +3,4 @@
  */
 
 export * from "./editor/index.ts";
+export * from "./space-orbit-replay.ts";

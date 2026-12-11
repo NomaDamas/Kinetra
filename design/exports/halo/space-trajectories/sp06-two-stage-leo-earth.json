@@ -1,0 +1,6820 @@
+{
+  "schema_version": "kinetra-space-replay/1",
+  "episode_id": "sp06-two-stage-leo-earth",
+  "title_ko": "SP-06 2단 발사체 LEO 진입 궤도 리플레이 (지구)",
+  "planet": "earth",
+  "planet_label_ko": "지구",
+  "coordinate_frame": "pci_3d",
+  "planet_radius_m": 6378137.0,
+  "replay_mode": "recorded_replay",
+  "is_verdict": false,
+  "evidence_level": "L1",
+  "evidence_label": "1회 실행. 판정이 아닙니다",
+  "l3_notice": "실물 검증 없음",
+  "trajectory_hash": "sha256:451bc14c12dfc747994b7458b126045174e4507b5ffe04ffec35e74a7b30c5a1",
+  "frames_digest": "sha256:151eecd54ed5ec920394d556dd50793d47e59e43cbac1005c4392f1fd03bd9cb",
+  "platform_tag": {
+    "os": {
+      "kind": "linux",
+      "kernel_release": "7.0.0-31-generic"
+    },
+    "cpu": {
+      "architecture": "x86_64",
+      "model": "Intel(R) Core(TM) i7-7700 CPU @ 3.60GHz"
+    },
+    "image_digest": null,
+    "engine": {
+      "name": "mujoco",
+      "version": "4.0.0",
+      "distribution": "wheel",
+      "artifact_hash": "sha256:1cea4f32972ade944fef7a9b586272a83352bf0c6404455d7ea56d7f9edaa136"
+    },
+    "runtime": {
+      "python": "3.12.3",
+      "numpy": "2.5.4"
+    },
+    "core_build": {
+      "commit": "af156c5b262731d5226ae4bd176d1f7269b35d1e"
+    },
+    "compute": {
+      "integrator": "rk4",
+      "timestep_s": 0.5,
+      "substeps_per_tick": 1,
+      "solver": {
+        "dynamics_backend": "sp01_sp02_direct_propagate_rk4",
+        "j2_enabled": true
+      }
+    },
+    "threads": {
+      "physics": 1,
+      "solver": 1
+    }
+  },
+  "camera_presets": [
+    {
+      "preset_id": "space-tracking-orbital",
+      "kind": "tracking",
+      "label_ko": "추적 카메라 (우주선 근접)",
+      "coordinate_frame": "pci_3d",
+      "fov_deg": 46.0,
+      "badge": "default",
+      "source_ref": "Kinetra SP-06 built-in spacecraft tracking camera preset in PCI inertial coordinates (V4 read-only)",
+      "v4_notice": "카메라는 궤적을 바꾸지 않습니다"
+    },
+    {
+      "preset_id": "space-orbit-overview",
+      "kind": "orbit_overview",
+      "label_ko": "궤도 전경 카메라 (행성·궤도 전체)",
+      "coordinate_frame": "pci_3d",
+      "fov_deg": 44.0,
+      "badge": "default",
+      "source_ref": "Kinetra SP-06 built-in planet + full orbit overview camera preset (V4 read-only)",
+      "v4_notice": "카메라는 궤적을 바꾸지 않습니다"
+    }
+  ],
+  "v4_notice": "카메라는 궤적을 바꾸지 않습니다",
+  "metrics": {
+    "tsiolkovsky_delta_v_m_s": {
+      "value": 9056.3,
+      "unit": "m/s",
+      "badge": "declared"
+    },
+    "liftoff_twr": {
+      "value": 1.601,
+      "unit": "1",
+      "badge": "declared"
+    },
+    "seco_altitude_m": {
+      "value": 205317.24,
+      "unit": "m",
+      "badge": "sim"
+    },
+    "seco_speed_m_s": {
+      "value": 7924.38,
+      "unit": "m/s",
+      "badge": "sim"
+    },
+    "flight_time_s": {
+      "value": 6190.0,
+      "unit": "s",
+      "badge": "sim"
+    }
+  },
+  "orbital_elements": {
+    "orbit_achieved": true,
+    "semi_major_axis_m": {
+      "value": 6837554.84,
+      "unit": "m",
+      "badge": "sim"
+    },
+    "eccentricity": {
+      "value": 0.037166,
+      "unit": "1",
+      "badge": "sim"
+    },
+    "inclination_deg": {
+      "value": 28.347,
+      "unit": "deg",
+      "badge": "sim"
+    },
+    "apoapsis_altitude_m": {
+      "value": 713543.4,
+      "unit": "m",
+      "badge": "sim"
+    },
+    "periapsis_altitude_m": {
+      "value": 205292.29,
+      "unit": "m",
+      "badge": "sim"
+    },
+    "period_s": {
+      "value": 5626.81,
+      "unit": "s",
+      "badge": "sim"
+    },
+    "specific_energy_j_kg": {
+      "value": -29147878.95,
+      "unit": "J/kg",
+      "badge": "sim"
+    }
+  },
+  "events": [
+    {
+      "t_s": 147.25,
+      "kind": "stage_separation",
+      "label_ko": "1단 분리",
+      "dropped_mass_kg": 24000.0
+    },
+    {
+      "t_s": 170.0,
+      "kind": "fairing_separation",
+      "label_ko": "페어링 분리",
+      "dropped_mass_kg": 1800.0
+    },
+    {
+      "t_s": 277.72,
+      "kind": "seco_orbit_insertion",
+      "label_ko": "SECO LEO 진입 (205×714 km)"
+    }
+  ],
+  "honesty_labels": [
+    "1회 실행. 판정이 아닙니다",
+    "미리보기(L1) · 정식 판정은 몬테카를로 실행이 필요합니다",
+    "실물 검증 없음",
+    "카메라는 궤적을 바꾸지 않습니다",
+    "근사: 점질량 2체 중력 + J2 편평도 항 (고차 조화항·제3천체 섭동 미포함)",
+    "근사: 등온 지수 대기 밀도 모델 (고도·위도·계절·태양활동 변화 미포함, 화성은 W-03d 표면 밀도 분포 연동)",
+    "근사: 상수 항력계수·단면적 집중 항력 (양력·마하수·희박기체 효과 미포함)",
+    "가정: 각 단은 단일 축(또는 지정된 단위 추력 방향)으로 추력을 내며 추력중심 어긋남·자세동역학은 다루지 않는다",
+    "가정: 추진제 질량은 추력에 비례하여 연속적으로 감소하며 탱크 내 슬로싱·무게중심 이동은 모델링하지 않는다"
+  ],
+  "sources": [
+    "물리 엔진: Kinetra SP-01 dynamics.py (2체+J2+항력 RK4) + SP-02 vehicle.py (2단·페어링 분리)",
+    "행성 상수: data/bodies/earth.json (CODATA/NASA NSSDCA) · JPL SSD GM/WGS-84 R_eq/EGM2008 J2 인용",
+    "교육·비무기 범위(CB-03): 민간 교육용 궤도 발사체 모델 전용, 무기·유도·추진제 화학 없음"
+  ],
+  "samples": [
+    {
+      "t_s": 0.0,
+      "position_m": [
+        6378137.0,
+        0.0,
+        0.0
+      ],
+      "velocity_m_s": [
+        0.0,
+        408.7388,
+        221.9271
+      ],
+      "altitude_m": 0.0,
+      "speed_m_s": 465.1011,
+      "mass_kg": 394800.0,
+      "thrust_n": 6200000.0,
+      "phase": "stage1_ascent"
+    },
+    {
+      "t_s": 2.5,
+      "position_m": [
+        6378155.6185,
+        1022.0634,
+        553.9701
+      ],
+      "velocity_m_s": [
+        14.9803,
+        408.9125,
+        221.2483
+      ],
+      "altitude_m": 18.7244,
+      "speed_m_s": 465.1717,
+      "mass_kg": 390363.339986,
+      "thrust_n": 6200000.0,
+      "phase": "stage1_ascent"
+    },
+    {
+      "t_s": 6.5,
+      "position_m": [
+        6378265.198,
+        2658.2827,
+        1436.7776
+      ],
+      "velocity_m_s": [
+        40.0361,
+        409.1989,
+        220.1536
+      ],
+      "altitude_m": 128.9138,
+      "speed_m_s": 466.3842,
+      "mass_kg": 381490.019957,
+      "thrust_n": 6200000.0,
+      "phase": "stage1_ascent"
+    },
+    {
+      "t_s": 10.5,
+      "position_m": [
+        6378477.7595,
+        4295.6693,
+        2315.1832
+      ],
+      "velocity_m_s": [
+        66.4812,
+        409.4964,
+        219.0472
+      ],
+      "altitude_m": 342.6261,
+      "speed_m_s": 469.1362,
+      "mass_kg": 372616.699928,
+      "thrust_n": 6200000.0,
+      "phase": "stage1_ascent"
+    },
+    {
+      "t_s": 14.5,
+      "position_m": [
+        6378798.9776,
+        5934.7632,
+        3189.4048
+      ],
+      "velocity_m_s": [
+        94.3697,
+        410.3984,
+        218.2489
+      ],
+      "altitude_m": 665.5358,
+      "speed_m_s": 474.3049,
+      "mass_kg": 363743.379899,
+      "thrust_n": 6200000.0,
+      "phase": "stage1_ascent"
+    },
+    {
+      "t_s": 18.5,
+      "position_m": [
+        6379234.5853,
+        7582.8691,
+        4063.3223
+      ],
+      "velocity_m_s": [
+        123.6581,
+        414.1782,
+        218.9901
+      ],
+      "altitude_m": 1103.3862,
+      "speed_m_s": 484.5529,
+      "mass_kg": 354870.059871,
+      "thrust_n": 6200000.0,
+      "phase": "stage1_ascent"
+    },
+    {
+      "t_s": 22.5,
+      "position_m": [
+        6379789.9569,
+        9252.4496,
+        4943.605
+      ],
+      "velocity_m_s": [
+        154.2324,
+        421.1535,
+        221.4412
+      ],
+      "altitude_m": 1661.5815,
+      "speed_m_s": 500.194,
+      "mass_kg": 345996.739842,
+      "thrust_n": 6200000.0,
+      "phase": "stage1_ascent"
+    },
+    {
+      "t_s": 26.5,
+      "position_m": [
+        6380470.0055,
+        10956.4982,
+        5837.2112
+      ],
+      "velocity_m_s": [
+        185.9774,
+        431.4298,
+        225.6621
+      ],
+      "altitude_m": 2345.0828,
+      "speed_m_s": 521.1935,
+      "mass_kg": 337123.419813,
+      "thrust_n": 6200000.0,
+      "phase": "stage1_ascent"
+    },
+    {
+      "t_s": 30.5,
+      "position_m": [
+        6381279.1864,
+        12708.4297,
+        6751.3474
+      ],
+      "velocity_m_s": [
+        218.7801,
+        445.1126,
+        231.7174
+      ],
+      "altitude_m": 3158.4123,
+      "speed_m_s": 547.433,
+      "mass_kg": 328250.099785,
+      "thrust_n": 6200000.0,
+      "phase": "stage1_ascent"
+    },
+    {
+      "t_s": 34.5,
+      "position_m": [
+        6382221.5128,
+        14522.0835,
+        7693.4888
+      ],
+      "velocity_m_s": [
+        252.5328,
+        462.309,
+        239.6768
+      ],
+      "altitude_m": 4105.6716,
+      "speed_m_s": 578.7465,
+      "mass_kg": 319376.779756,
+      "thrust_n": 6200000.0,
+      "phase": "stage1_ascent"
+    },
+    {
+      "t_s": 38.5,
+      "position_m": [
+        6383300.5815,
+        16411.7355,
+        8671.4015
+      ],
+      "velocity_m_s": [
+        287.1352,
+        483.1308,
+        249.6162
+      ],
+      "altitude_m": 5190.5689,
+      "speed_m_s": 614.9555,
+      "mass_kg": 310503.459727,
+      "thrust_n": 6200000.0,
+      "phase": "stage1_ascent"
+    },
+    {
+      "t_s": 42.5,
+      "position_m": [
+        6384519.6044,
+        18392.1219,
+        9693.1675
+      ],
+      "velocity_m_s": [
+        322.4954,
+        507.697,
+        261.6176
+      ],
+      "altitude_m": 6416.454,
+      "speed_m_s": 655.8988,
+      "mass_kg": 301630.139698,
+      "thrust_n": 6200000.0,
+      "phase": "stage1_ascent"
+    },
+    {
+      "t_s": 46.5,
+      "position_m": [
+        6385881.4432,
+        20478.4765,
+        10767.21
+      ],
+      "velocity_m_s": [
+        358.5298,
+        536.1376,
+        275.7699
+      ],
+      "altitude_m": 7786.3559,
+      "speed_m_s": 701.4529,
+      "mass_kg": 292756.81967,
+      "thrust_n": 6200000.0,
+      "phase": "stage1_ascent"
+    },
+    {
+      "t_s": 50.5,
+      "position_m": [
+        6387388.6403,
+        22686.5791,
+        11902.3211
+      ],
+      "velocity_m_s": [
+        395.1623,
+        568.5962,
+        292.1684
+      ],
+      "altitude_m": 9303.0184,
+      "speed_m_s": 751.5432,
+      "mass_kg": 283883.499641,
+      "thrust_n": 6200000.0,
+      "phase": "stage1_ascent"
+    },
+    {
+      "t_s": 54.5,
+      "position_m": [
+        6389043.4438,
+        25032.8157,
+        13107.688
+      ],
+      "velocity_m_s": [
+        432.3214,
+        605.2326,
+        310.9154
+      ],
+      "altitude_m": 10968.9296,
+      "speed_m_s": 806.1493,
+      "mass_kg": 275010.179612,
+      "thrust_n": 6200000.0,
+      "phase": "stage1_ascent"
+    },
+    {
+      "t_s": 58.5,
+      "position_m": [
+        6390847.8216,
+        27534.2467,
+        14392.9207
+      ],
+      "velocity_m_s": [
+        469.9379,
+        646.2245,
+        332.12
+      ],
+      "altitude_m": 12786.3425,
+      "speed_m_s": 865.3043,
+      "mass_kg": 266136.859584,
+      "thrust_n": 6200000.0,
+      "phase": "stage1_ascent"
+    },
+    {
+      "t_s": 62.5,
+      "position_m": [
+        6392803.4636,
+        30208.6808,
+        15768.0783
+      ],
+      "velocity_m_s": [
+        507.9416,
+        691.7687,
+        355.8977
+      ],
+      "altitude_m": 14757.2836,
+      "speed_m_s": 929.0919,
+      "mass_kg": 257263.539555,
+      "thrust_n": 6200000.0,
+      "phase": "stage1_ascent"
+    },
+    {
+      "t_s": 66.5,
+      "position_m": [
+        6394911.7714,
+        33074.7536,
+        17243.6965
+      ],
+      "velocity_m_s": [
+        546.2579,
+        742.0816,
+        382.3712
+      ],
+      "altitude_m": 16883.551,
+      "speed_m_s": 997.6425,
+      "mass_kg": 248390.219526,
+      "thrust_n": 6200000.0,
+      "phase": "stage1_ascent"
+    },
+    {
+      "t_s": 70.5,
+      "position_m": [
+        6397173.8361,
+        36152.0069,
+        18830.8146
+      ],
+      "velocity_m_s": [
+        584.8058,
+        797.4002,
+        411.67
+      ],
+      "altitude_m": 19166.702,
+      "speed_m_s": 1071.1289,
+      "mass_kg": 239516.899497,
+      "thrust_n": 6200000.0,
+      "phase": "stage1_ascent"
+    },
+    {
+      "t_s": 74.5,
+      "position_m": [
+        6399590.4072,
+        39460.9726,
+        20541.006
+      ],
+      "velocity_m_s": [
+        623.4954,
+        857.9826,
+        443.9315
+      ],
+      "altitude_m": 21608.0325,
+      "speed_m_s": 1149.7634,
+      "mass_kg": 230643.579469,
+      "thrust_n": 6200000.0,
+      "phase": "stage1_ascent"
+    },
+    {
+      "t_s": 78.5,
+      "position_m": [
+        6402161.8559,
+        43023.259,
+        22386.4119
+      ],
+      "velocity_m_s": [
+        662.2271,
+        924.1093,
+        479.3025
+      ],
+      "altitude_m": 24208.5531,
+      "speed_m_s": 1233.7965,
+      "mass_kg": 221770.25944,
+      "thrust_n": 6200000.0,
+      "phase": "stage1_ascent"
+    },
+    {
+      "t_s": 82.5,
+      "position_m": [
+        6404888.1352,
+        46861.6458,
+        24379.7815
+      ],
+      "velocity_m_s": [
+        700.8917,
+        996.086,
+        517.9408
+      ],
+      "altitude_m": 26968.9642,
+      "speed_m_s": 1323.5177,
+      "mass_kg": 212896.939411,
+      "thrust_n": 6200000.0,
+      "phase": "stage1_ascent"
+    },
+    {
+      "t_s": 86.5,
+      "position_m": [
+        6407768.7429,
+        51000.1914,
+        26534.5232
+      ],
+      "velocity_m_s": [
+        739.3709,
+        1074.2472,
+        560.0185
+      ],
+      "altitude_m": 29889.6356,
+      "speed_m_s": 1419.2593,
+      "mass_kg": 204023.619383,
+      "thrust_n": 6200000.0,
+      "phase": "stage1_ascent"
+    },
+    {
+      "t_s": 90.5,
+      "position_m": [
+        6410802.6874,
+        55464.3598,
+        28864.7678
+      ],
+      "velocity_m_s": [
+        777.5387,
+        1158.9622,
+        605.7257
+      ],
+      "altitude_m": 32970.5928,
+      "speed_m_s": 1521.4018,
+      "mass_kg": 195150.299354,
+      "thrust_n": 6200000.0,
+      "phase": "stage1_ascent"
+    },
+    {
+      "t_s": 94.5,
+      "position_m": [
+        6413988.4628,
+        60281.1753,
+        31385.4512
+      ],
+      "velocity_m_s": [
+        815.2641,
+        1250.6436,
+        655.2757
+      ],
+      "altitude_m": 36211.5147,
+      "speed_m_s": 1630.3838,
+      "mass_kg": 186276.979325,
+      "thrust_n": 6200000.0,
+      "phase": "stage1_ascent"
+    },
+    {
+      "t_s": 98.5,
+      "position_m": [
+        6417324.0319,
+        65479.4153,
+        34112.4193
+      ],
+      "velocity_m_s": [
+        852.4131,
+        1349.7573,
+        708.9114
+      ],
+      "altitude_m": 39611.744,
+      "speed_m_s": 1746.7136,
+      "mass_kg": 177403.659296,
+      "thrust_n": 6200000.0,
+      "phase": "stage1_ascent"
+    },
+    {
+      "t_s": 102.5,
+      "position_m": [
+        6420806.8196,
+        71089.852,
+        37062.5615
+      ],
+      "velocity_m_s": [
+        888.8512,
+        1456.8374,
+        766.9131
+      ],
+      "altitude_m": 43170.3136,
+      "speed_m_s": 1870.9857,
+      "mass_kg": 168530.339268,
+      "thrust_n": 6200000.0,
+      "phase": "stage1_ascent"
+    },
+    {
+      "t_s": 106.5,
+      "position_m": [
+        6424433.7185,
+        77145.5581,
+        40253.9805
+      ],
+      "velocity_m_s": [
+        924.4471,
+        1572.5036,
+        829.609
+      ],
+      "altitude_m": 46885.9901,
+      "speed_m_s": 2003.9015,
+      "mass_kg": 159657.019239,
+      "thrust_n": 6200000.0,
+      "phase": "stage1_ascent"
+    },
+    {
+      "t_s": 110.5,
+      "position_m": [
+        6428201.1054,
+        83682.2936,
+        43706.2068
+      ],
+      "velocity_m_s": [
+        959.075,
+        1697.4841,
+        897.3873
+      ],
+      "altitude_m": 50757.3381,
+      "speed_m_s": 2146.2947,
+      "mass_kg": 150783.69921,
+      "thrust_n": 6200000.0,
+      "phase": "stage1_ascent"
+    },
+    {
+      "t_s": 114.5,
+      "position_m": [
+        6432104.8733,
+        90738.9971,
+        47440.4704
+      ],
+      "velocity_m_s": [
+        992.6194,
+        1832.6453,
+        970.7124
+      ],
+      "altitude_m": 54782.8087,
+      "speed_m_s": 2299.1661,
+      "mass_kg": 141910.379181,
+      "thrust_n": 6200000.0,
+      "phase": "stage1_ascent"
+    },
+    {
+      "t_s": 118.5,
+      "position_m": [
+        6436140.4804,
+        98358.4115,
+        51480.0449
+      ],
+      "velocity_m_s": [
+        1024.9795,
+        1979.0305,
+        1050.1458
+      ],
+      "altitude_m": 58960.8597,
+      "speed_m_s": 2463.7271,
+      "mass_kg": 133037.059153,
+      "thrust_n": 6200000.0,
+      "phase": "stage1_ascent"
+    },
+    {
+      "t_s": 122.5,
+      "position_m": [
+        6440303.0256,
+        106587.8885,
+        55850.6893
+      ],
+      "velocity_m_s": [
+        1056.0779,
+        2137.9109,
+        1136.3739
+      ],
+      "altitude_m": 63290.1197,
+      "speed_m_s": 2641.4597,
+      "mass_kg": 124163.739124,
+      "thrust_n": 6200000.0,
+      "phase": "stage1_ascent"
+    },
+    {
+      "t_s": 126.5,
+      "position_m": [
+        6444587.3631,
+        115480.4337,
+        60581.2185
+      ],
+      "velocity_m_s": [
+        1085.8727,
+        2310.8556,
+        1230.2458
+      ],
+      "altitude_m": 67769.6155,
+      "speed_m_s": 2834.1979,
+      "mass_kg": 115290.419095,
+      "thrust_n": 6200000.0,
+      "phase": "stage1_ascent"
+    },
+    {
+      "t_s": 130.5,
+      "position_m": [
+        6448988.2855,
+        125096.0815,
+        65704.2534
+      ],
+      "velocity_m_s": [
+        1114.3795,
+        2499.8291,
+        1332.8256
+      ],
+      "altitude_m": 72399.1006,
+      "speed_m_s": 3044.2423,
+      "mass_kg": 106417.099067,
+      "thrust_n": 6200000.0,
+      "phase": "stage1_ascent"
+    },
+    {
+      "t_s": 134.5,
+      "position_m": [
+        6453500.8271,
+        135503.7379,
+        71257.2237
+      ],
+      "velocity_m_s": [
+        1141.7129,
+        2707.3304,
+        1445.4687
+      ],
+      "altitude_m": 77179.5515,
+      "speed_m_s": 3274.5268,
+      "mass_kg": 97543.779038,
+      "thrust_n": 6200000.0,
+      "phase": "stage1_ascent"
+    },
+    {
+      "t_s": 138.5,
+      "position_m": [
+        6458120.8057,
+        146783.6983,
+        77283.7371
+      ],
+      "velocity_m_s": [
+        1168.1705,
+        2936.5961,
+        1569.9309
+      ],
+      "altitude_m": 82113.9681,
+      "speed_m_s": 3528.867,
+      "mass_kg": 88670.459009,
+      "thrust_n": 6200000.0,
+      "phase": "stage1_ascent"
+    },
+    {
+      "t_s": 142.5,
+      "position_m": [
+        6462845.9035,
+        159031.1626,
+        83835.4885
+      ],
+      "velocity_m_s": [
+        1194.443,
+        3191.9022,
+        1708.5326
+      ],
+      "altitude_m": 87208.8123,
+      "speed_m_s": 3812.3507,
+      "mass_kg": 79797.13898,
+      "thrust_n": 6200000.0,
+      "phase": "stage1_ascent"
+    },
+    {
+      "t_s": 146.5,
+      "position_m": [
+        6467642.4144,
+        172202.3007,
+        90888.6969
+      ],
+      "velocity_m_s": [
+        1187.5476,
+        3324.5349,
+        1780.5435
+      ],
+      "altitude_m": 92435.8331,
+      "speed_m_s": 3953.8762,
+      "mass_kg": 74800.0,
+      "thrust_n": 0.0,
+      "phase": "stage_separation"
+    },
+    {
+      "t_s": 150.5,
+      "position_m": [
+        6472331.8355,
+        185573.189,
+        98050.3868
+      ],
+      "velocity_m_s": [
+        1159.3564,
+        3372.223,
+        1806.4433
+      ],
+      "altitude_m": 97596.9874,
+      "speed_m_s": 3997.4032,
+      "mass_kg": 50041.944593,
+      "thrust_n": 920000.0,
+      "phase": "stage2_insertion"
+    },
+    {
+      "t_s": 154.5,
+      "position_m": [
+        6476917.0703,
+        199188.6965,
+        105344.9206
+      ],
+      "velocity_m_s": [
+        1133.0562,
+        3435.7967,
+        1840.9682
+      ],
+      "altitude_m": 102698.4728,
+      "speed_m_s": 4059.2708,
+      "mass_kg": 48938.25175,
+      "thrust_n": 920000.0,
+      "phase": "stage2_insertion"
+    },
+    {
+      "t_s": 158.5,
+      "position_m": [
+        6481394.5995,
+        213061.7183,
+        112779.3043
+      ],
+      "velocity_m_s": [
+        1105.4919,
+        3500.9873,
+        1876.3721
+      ],
+      "altitude_m": 107739.2262,
+      "speed_m_s": 4123.0809,
+      "mass_kg": 47834.558908,
+      "thrust_n": 920000.0,
+      "phase": "stage2_insertion"
+    },
+    {
+      "t_s": 162.5,
+      "position_m": [
+        6485759.224,
+        227198.8107,
+        120357.1019
+      ],
+      "velocity_m_s": [
+        1076.5915,
+        3567.84,
+        1912.6795
+      ],
+      "altitude_m": 112716.3987,
+      "speed_m_s": 4188.8989,
+      "mass_kg": 46730.866066,
+      "thrust_n": 920000.0,
+      "phase": "stage2_insertion"
+    },
+    {
+      "t_s": 166.5,
+      "position_m": [
+        6490005.4488,
+        241606.7201,
+        128081.9802
+      ],
+      "velocity_m_s": [
+        1046.279,
+        3636.4043,
+        1949.9171
+      ],
+      "altitude_m": 117626.9678,
+      "speed_m_s": 4256.7961,
+      "mass_kg": 45627.173223,
+      "thrust_n": 920000.0,
+      "phase": "stage2_insertion"
+    },
+    {
+      "t_s": 170.5,
+      "position_m": [
+        6494127.4756,
+        256292.5266,
+        135957.7873
+      ],
+      "velocity_m_s": [
+        1014.5065,
+        3707.1807,
+        1988.3567
+      ],
+      "altitude_m": 122467.7448,
+      "speed_m_s": 4327.3519,
+      "mass_kg": 42723.480381,
+      "thrust_n": 920000.0,
+      "phase": "stage2_insertion"
+    },
+    {
+      "t_s": 174.5,
+      "position_m": [
+        6498119.6693,
+        271271.1936,
+        143992.6508
+      ],
+      "velocity_m_s": [
+        981.3086,
+        3782.4894,
+        2029.258
+      ],
+      "altitude_m": 127236.2545,
+      "speed_m_s": 4403.1898,
+      "mass_kg": 41619.787539,
+      "thrust_n": 920000.0,
+      "phase": "stage2_insertion"
+    },
+    {
+      "t_s": 178.5,
+      "position_m": [
+        6501975.6232,
+        286555.1848,
+        152193.3419
+      ],
+      "velocity_m_s": [
+        946.3695,
+        3859.8556,
+        2071.2774
+      ],
+      "altitude_m": 131929.3355,
+      "speed_m_s": 4481.55,
+      "mass_kg": 40516.094697,
+      "thrust_n": 920000.0,
+      "phase": "stage2_insertion"
+    },
+    {
+      "t_s": 182.5,
+      "position_m": [
+        6505688.1619,
+        302152.8875,
+        160564.4186
+      ],
+      "velocity_m_s": [
+        909.5825,
+        3939.359,
+        2114.4584
+      ],
+      "altitude_m": 136543.0197,
+      "speed_m_s": 4562.5458,
+      "mass_kg": 39412.401854,
+      "thrust_n": 920000.0,
+      "phase": "stage2_insertion"
+    },
+    {
+      "t_s": 186.5,
+      "position_m": [
+        6509249.6671,
+        318073.0215,
+        169110.6202
+      ],
+      "velocity_m_s": [
+        870.8329,
+        4021.0863,
+        2158.848
+      ],
+      "altitude_m": 141073.0808,
+      "speed_m_s": 4646.3006,
+      "mass_kg": 38308.709012,
+      "thrust_n": 920000.0,
+      "phase": "stage2_insertion"
+    },
+    {
+      "t_s": 190.5,
+      "position_m": [
+        6512652.0431,
+        334324.6677,
+        177836.8821
+      ],
+      "velocity_m_s": [
+        829.9965,
+        4105.1314,
+        2204.4974
+      ],
+      "altitude_m": 145515.0121,
+      "speed_m_s": 4732.9491,
+      "mass_kg": 37205.01617,
+      "thrust_n": 920000.0,
+      "phase": "stage2_insertion"
+    },
+    {
+      "t_s": 194.5,
+      "position_m": [
+        6515886.6775,
+        350917.2997,
+        186748.3533
+      ],
+      "velocity_m_s": [
+        786.9387,
+        4191.5969,
+        2251.4623
+      ],
+      "altitude_m": 149864.0028,
+      "speed_m_s": 4822.6383,
+      "mass_kg": 36101.323328,
+      "thrust_n": 920000.0,
+      "phase": "stage2_insertion"
+    },
+    {
+      "t_s": 198.5,
+      "position_m": [
+        6518944.3971,
+        367860.8186,
+        195850.4156
+      ],
+      "velocity_m_s": [
+        741.5136,
+        4280.5944,
+        2299.8036
+      ],
+      "altitude_m": 154114.9103,
+      "speed_m_s": 4915.5292,
+      "mass_kg": 34997.630485,
+      "thrust_n": 920000.0,
+      "phase": "stage2_insertion"
+    },
+    {
+      "t_s": 202.5,
+      "position_m": [
+        6521815.4184,
+        385165.5937,
+        205148.7052
+      ],
+      "velocity_m_s": [
+        693.5619,
+        4372.2463,
+        2349.5876
+      ],
+      "altitude_m": 158262.2287,
+      "speed_m_s": 5011.7989,
+      "mass_kg": 33893.937643,
+      "thrust_n": 920000.0,
+      "phase": "stage2_insertion"
+    },
+    {
+      "t_s": 206.5,
+      "position_m": [
+        6524489.2918,
+        402842.507,
+        214649.1375
+      ],
+      "velocity_m_s": [
+        642.9094,
+        4466.687,
+        2400.8876
+      ],
+      "altitude_m": 162300.054,
+      "speed_m_s": 5111.6423,
+      "mass_kg": 32790.244801,
+      "thrust_n": 920000.0,
+      "phase": "stage2_insertion"
+    },
+    {
+      "t_s": 210.5,
+      "position_m": [
+        6526954.8382,
+        420903.0048,
+        224357.9345
+      ],
+      "velocity_m_s": [
+        589.365,
+        4564.0644,
+        2453.7841
+      ],
+      "altitude_m": 166222.0429,
+      "speed_m_s": 5215.2748,
+      "mass_kg": 31686.551958,
+      "thrust_n": 920000.0,
+      "phase": "stage2_insertion"
+    },
+    {
+      "t_s": 214.5,
+      "position_m": [
+        6529200.0761,
+        439359.1557,
+        234281.6572
+      ],
+      "velocity_m_s": [
+        532.7183,
+        4664.5423,
+        2508.3661
+      ],
+      "altitude_m": 170021.3668,
+      "speed_m_s": 5322.9357,
+      "mass_kg": 30582.859116,
+      "thrust_n": 920000.0,
+      "phase": "stage2_insertion"
+    },
+    {
+      "t_s": 218.5,
+      "position_m": [
+        6531212.1392,
+        458223.7183,
+        244427.2415
+      ],
+      "velocity_m_s": [
+        472.7368,
+        4768.3022,
+        2564.7323
+      ],
+      "altitude_m": 173690.658,
+      "speed_m_s": 5434.8907,
+      "mass_kg": 29479.166274,
+      "thrust_n": 920000.0,
+      "phase": "stage2_insertion"
+    },
+    {
+      "t_s": 222.5,
+      "position_m": [
+        6532977.181,
+        477510.2177,
+        254802.0406
+      ],
+      "velocity_m_s": [
+        409.1623,
+        4875.5463,
+        2622.9928
+      ],
+      "altitude_m": 177221.9479,
+      "speed_m_s": 5551.4374,
+      "mass_kg": 28375.473432,
+      "thrust_n": 920000.0,
+      "phase": "stage2_insertion"
+    },
+    {
+      "t_s": 226.5,
+      "position_m": [
+        6534480.2646,
+        497233.0349,
+        265413.873
+      ],
+      "velocity_m_s": [
+        341.707,
+        4986.5009,
+        2683.2707
+      ],
+      "altitude_m": 180606.5949,
+      "speed_m_s": 5672.909,
+      "mass_kg": 27271.780589,
+      "thrust_n": 920000.0,
+      "phase": "stage2_insertion"
+    },
+    {
+      "t_s": 230.5,
+      "position_m": [
+        6535705.2344,
+        517407.5102,
+        276271.0794
+      ],
+      "velocity_m_s": [
+        270.0485,
+        5101.4204,
+        2745.7042
+      ],
+      "altitude_m": 183835.1999,
+      "speed_m_s": 5799.6817,
+      "mass_kg": 26168.087747,
+      "thrust_n": 920000.0,
+      "phase": "stage2_insertion"
+    },
+    {
+      "t_s": 234.5,
+      "position_m": [
+        6536634.5665,
+        538050.0653,
+        287382.5885
+      ],
+      "velocity_m_s": [
+        193.8239,
+        5220.5917,
+        2810.4497
+      ],
+      "altitude_m": 186897.5073,
+      "speed_m_s": 5932.1811,
+      "mass_kg": 25064.394905,
+      "thrust_n": 920000.0,
+      "phase": "stage2_insertion"
+    },
+    {
+      "t_s": 238.5,
+      "position_m": [
+        6537249.1924,
+        559178.3454,
+        298757.9946
+      ],
+      "velocity_m_s": [
+        112.6224,
+        5344.3408,
+        2877.6843
+      ],
+      "altitude_m": 189782.2873,
+      "speed_m_s": 6070.892,
+      "mass_kg": 23960.702062,
+      "thrust_n": 920000.0,
+      "phase": "stage2_insertion"
+    },
+    {
+      "t_s": 242.5,
+      "position_m": [
+        6537528.2893,
+        580811.3892,
+        310407.6502
+      ],
+      "velocity_m_s": [
+        25.9762,
+        5473.0398,
+        2947.6105
+      ],
+      "altitude_m": 192477.196,
+      "speed_m_s": 6216.3693,
+      "mass_kg": 22857.00922,
+      "thrust_n": 920000.0,
+      "phase": "stage2_insertion"
+    },
+    {
+      "t_s": 246.5,
+      "position_m": [
+        6537449.031,
+        602969.8309,
+        322342.7756
+      ],
+      "velocity_m_s": [
+        -66.651,
+        5607.1162,
+        3020.4608
+      ],
+      "altitude_m": 194968.6065,
+      "speed_m_s": 6369.2525,
+      "mass_kg": 21753.316378,
+      "thrust_n": 920000.0,
+      "phase": "stage2_insertion"
+    },
+    {
+      "t_s": 250.5,
+      "position_m": [
+        6536986.2863,
+        625676.1442,
+        334575.5918
+      ],
+      "velocity_m_s": [
+        -165.8779,
+        5747.0644,
+        3096.5041
+      ],
+      "altitude_m": 197241.4052,
+      "speed_m_s": 6530.2835,
+      "mass_kg": 20649.623536,
+      "thrust_n": 920000.0,
+      "phase": "stage2_insertion"
+    },
+    {
+      "t_s": 254.5,
+      "position_m": [
+        6536112.2539,
+        648954.9387,
+        347119.4816
+      ],
+      "velocity_m_s": [
+        -272.4245,
+        5893.4606,
+        3176.054
+      ],
+      "altitude_m": 199278.7419,
+      "speed_m_s": 6700.3293,
+      "mass_kg": 19545.930693,
+      "thrust_n": 920000.0,
+      "phase": "stage2_insertion"
+    },
+    {
+      "t_s": 258.5,
+      "position_m": [
+        6534796.012,
+        672833.3237,
+        359989.1877
+      ],
+      "velocity_m_s": [
+        -387.1352,
+        6046.9821,
+        3259.4789
+      ],
+      "altitude_m": 201061.7213,
+      "speed_m_s": 6880.4119,
+      "mass_kg": 18442.237851,
+      "thrust_n": 920000.0,
+      "phase": "stage2_insertion"
+    },
+    {
+      "t_s": 262.5,
+      "position_m": [
+        6533002.9612,
+        697341.3596,
+        373201.0581
+      ],
+      "velocity_m_s": [
+        -511.0106,
+        6208.432,
+        3347.2156
+      ],
+      "altitude_m": 202569.0178,
+      "speed_m_s": 7071.7475,
+      "mass_kg": 17338.545009,
+      "thrust_n": 920000.0,
+      "phase": "stage2_insertion"
+    },
+    {
+      "t_s": 266.5,
+      "position_m": [
+        6530694.1224,
+        722512.6259,
+        386773.3551
+      ],
+      "velocity_m_s": [
+        -645.248,
+        6378.7732,
+        3439.7879
+      ],
+      "altitude_m": 203776.3877,
+      "speed_m_s": 7275.7978,
+      "mass_kg": 16234.852166,
+      "thrust_n": 920000.0,
+      "phase": "stage2_insertion"
+    },
+    {
+      "t_s": 270.5,
+      "position_m": [
+        6527825.2413,
+        748384.9453,
+        400726.6491
+      ],
+      "velocity_m_s": [
+        -791.2983,
+        6559.1731,
+        3537.8309
+      ],
+      "altitude_m": 204656.0436,
+      "speed_m_s": 7494.3413,
+      "mass_kg": 15131.159324,
+      "thrust_n": 920000.0,
+      "phase": "stage2_insertion"
+    },
+    {
+      "t_s": 274.5,
+      "position_m": [
+        6524345.629,
+        775001.3201,
+        415084.3283
+      ],
+      "velocity_m_s": [
+        -950.9433,
+        6751.0666,
+        3642.125
+      ],
+      "altitude_m": 205175.8388,
+      "speed_m_s": 7729.571,
+      "mass_kg": 14027.466482,
+      "thrust_n": 920000.0,
+      "phase": "stage2_insertion"
+    },
+    {
+      "t_s": 278.5,
+      "position_m": [
+        6520213.404,
+        802389.6517,
+        429861.5765
+      ],
+      "velocity_m_s": [
+        -1092.0817,
+        6907.3917,
+        3727.0965
+      ],
+      "altitude_m": 205311.4096,
+      "speed_m_s": 7924.3896,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 285.0,
+      "position_m": [
+        6512922.2439,
+        847263.5418,
+        454074.7214
+      ],
+      "velocity_m_s": [
+        -1151.3409,
+        6899.8911,
+        3723.0651
+      ],
+      "altitude_m": 205341.9828,
+      "speed_m_s": 7924.3484,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 305.0,
+      "position_m": [
+        6488075.3933,
+        985011.4471,
+        528401.6315
+      ],
+      "velocity_m_s": [
+        -1333.2254,
+        6874.2575,
+        3709.2784
+      ],
+      "altitude_m": 205522.9354,
+      "speed_m_s": 7924.1184,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 325.0,
+      "position_m": [
+        6459598.3543,
+        1122208.2233,
+        602431.993
+      ],
+      "velocity_m_s": [
+        -1514.341,
+        6844.7812,
+        3693.4119
+      ],
+      "altitude_m": 205834.9396,
+      "speed_m_s": 7923.7333,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 345.0,
+      "position_m": [
+        6427507.6273,
+        1258777.2058,
+        676124.312
+      ],
+      "velocity_m_s": [
+        -1694.5755,
+        6811.4816,
+        3675.4761
+      ],
+      "altitude_m": 206277.8136,
+      "speed_m_s": 7923.1933,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 365.0,
+      "position_m": [
+        6391821.9501,
+        1394642.1486,
+        749437.3209
+      ],
+      "velocity_m_s": [
+        -1873.8175,
+        6774.3812,
+        3655.483
+      ],
+      "altitude_m": 206851.2963,
+      "speed_m_s": 7922.4989,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 385.0,
+      "position_m": [
+        6352562.2818,
+        1529727.2805,
+        822330.0088
+      ],
+      "velocity_m_s": [
+        -2051.9563,
+        6733.505,
+        3633.4464
+      ],
+      "altitude_m": 207555.0472,
+      "speed_m_s": 7921.6505,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 405.0,
+      "position_m": [
+        6309751.785,
+        1663957.3609,
+        894761.6514
+      ],
+      "velocity_m_s": [
+        -2228.8822,
+        6688.8809,
+        3609.3812
+      ],
+      "altitude_m": 208388.6471,
+      "speed_m_s": 7920.6487,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 425.0,
+      "position_m": [
+        6263415.8054,
+        1797257.7349,
+        966691.8416
+      ],
+      "velocity_m_s": [
+        -2404.4865,
+        6640.5397,
+        3583.304
+      ],
+      "altitude_m": 209351.5984,
+      "speed_m_s": 7919.4943,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 445.0,
+      "position_m": [
+        6213581.8498,
+        1929554.3877,
+        1038080.5184
+      ],
+      "velocity_m_s": [
+        -2578.662,
+        6588.5146,
+        3555.2329
+      ],
+      "altitude_m": 210443.3252,
+      "speed_m_s": 7918.1881,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 465.0,
+      "position_m": [
+        6160279.5615,
+        2060773.9984,
+        1108887.9963
+      ],
+      "velocity_m_s": [
+        -2751.3022,
+        6532.8417,
+        3525.1875
+      ],
+      "altitude_m": 211663.1743,
+      "speed_m_s": 7916.7311,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 485.0,
+      "position_m": [
+        6103540.6945,
+        2190843.9924,
+        1179074.994
+      ],
+      "velocity_m_s": [
+        -2922.3025,
+        6473.5596,
+        3493.1885
+      ],
+      "altitude_m": 213010.4153,
+      "speed_m_s": 7915.1242,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 505.0,
+      "position_m": [
+        6043399.0848,
+        2319692.5935,
+        1248602.6623
+      ],
+      "velocity_m_s": [
+        -3091.5594,
+        6410.7095,
+        3459.2584
+      ],
+      "altitude_m": 214484.2416,
+      "speed_m_s": 7913.3687,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 525.0,
+      "position_m": [
+        5979890.6207,
+        2447248.8747,
+        1317432.6119
+      ],
+      "velocity_m_s": [
+        -3258.9711,
+        6344.3351,
+        3423.4207
+      ],
+      "altitude_m": 216083.7711,
+      "speed_m_s": 7911.4657,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 545.0,
+      "position_m": [
+        5913053.2106,
+        2573442.8077,
+        1385526.9401
+      ],
+      "velocity_m_s": [
+        -3424.4374,
+        6274.4825,
+        3385.7005
+      ],
+      "altitude_m": 217808.0466,
+      "speed_m_s": 7909.4166,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 565.0,
+      "position_m": [
+        5842926.749,
+        2698205.3121,
+        1452848.2577
+      ],
+      "velocity_m_s": [
+        -3587.86,
+        6201.2005,
+        3346.1241
+      ],
+      "altitude_m": 219656.0371,
+      "speed_m_s": 7907.2229,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 585.0,
+      "position_m": [
+        5769553.0815,
+        2821468.3023,
+        1519359.7144
+      ],
+      "velocity_m_s": [
+        -3749.1421,
+        6124.5398,
+        3304.7191
+      ],
+      "altitude_m": 221626.6384,
+      "speed_m_s": 7904.886,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 605.0,
+      "position_m": [
+        5692975.9675,
+        2943164.7341,
+        1585025.0241
+      ],
+      "velocity_m_s": [
+        -3908.189,
+        6044.5537,
+        3261.5143
+      ],
+      "altitude_m": 223718.6744,
+      "speed_m_s": 7902.4076,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 625.0,
+      "position_m": [
+        5613241.0411,
+        3063228.6497,
+        1649808.4889
+      ],
+      "velocity_m_s": [
+        -4064.908,
+        5961.2976,
+        3216.5398
+      ],
+      "altitude_m": 225930.8976,
+      "speed_m_s": 7899.7895,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 645.0,
+      "position_m": [
+        5530395.7714,
+        3181595.2211,
+        1713675.0235
+      ],
+      "velocity_m_s": [
+        -4219.2084,
+        5874.829,
+        3169.8266
+      ],
+      "altitude_m": 228261.9908,
+      "speed_m_s": 7897.0334,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 665.0,
+      "position_m": [
+        5444489.4203,
+        3298200.7925,
+        1776590.1776
+      ],
+      "velocity_m_s": [
+        -4371.0016,
+        5785.2077,
+        3121.4072
+      ],
+      "altitude_m": 230710.5678,
+      "speed_m_s": 7894.1412,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 685.0,
+      "position_m": [
+        5355572.9995,
+        3412982.9211,
+        1838520.1581
+      ],
+      "velocity_m_s": [
+        -4520.2012,
+        5692.4952,
+        3071.3149
+      ],
+      "altitude_m": 233275.1747,
+      "speed_m_s": 7891.115,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 705.0,
+      "position_m": [
+        5263699.2261,
+        3525880.4166,
+        1899431.8507
+      ],
+      "velocity_m_s": [
+        -4666.723,
+        5596.7552,
+        3019.5842
+      ],
+      "altitude_m": 235954.2914,
+      "speed_m_s": 7887.9567,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 725.0,
+      "position_m": [
+        5168922.477,
+        3636833.3792,
+        1959292.8404
+      ],
+      "velocity_m_s": [
+        -4810.4853,
+        5498.053,
+        2966.2506
+      ],
+      "altitude_m": 238746.3325,
+      "speed_m_s": 7884.6685,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 745.0,
+      "position_m": [
+        5071298.742,
+        3745783.2354,
+        2018071.4311
+      ],
+      "velocity_m_s": [
+        -4951.4086,
+        5396.4559,
+        2911.3505
+      ],
+      "altitude_m": 241649.649,
+      "speed_m_s": 7881.2527,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 765.0,
+      "position_m": [
+        4970885.5758,
+        3852672.7735,
+        2075736.6647
+      ],
+      "velocity_m_s": [
+        -5089.4158,
+        5292.0328,
+        2854.9212
+      ],
+      "altitude_m": 244662.5296,
+      "speed_m_s": 7877.7115,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 785.0,
+      "position_m": [
+        4867742.0492,
+        3957446.1767,
+        2132258.3389
+      ],
+      "velocity_m_s": [
+        -5224.4324,
+        5184.8543,
+        2797.001
+      ],
+      "altitude_m": 247783.202,
+      "speed_m_s": 7874.0474,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 805.0,
+      "position_m": [
+        4761928.6992,
+        4060049.0543,
+        2187607.0246
+      ],
+      "velocity_m_s": [
+        -5356.3863,
+        5074.9924,
+        2737.6289
+      ],
+      "altitude_m": 251009.8345,
+      "speed_m_s": 7870.2626,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 825.0,
+      "position_m": [
+        4653507.4782,
+        4160428.4723,
+        2241754.0822
+      ],
+      "velocity_m_s": [
+        -5485.2081,
+        4962.5207,
+        2676.8449
+      ],
+      "altitude_m": 254340.5377,
+      "speed_m_s": 7866.3599,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 845.0,
+      "position_m": [
+        4542541.7029,
+        4258532.9815,
+        2294671.6768
+      ],
+      "velocity_m_s": [
+        -5610.8308,
+        4847.5141,
+        2614.6894
+      ],
+      "altitude_m": 257773.3657,
+      "speed_m_s": 7862.3416,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 865.0,
+      "position_m": [
+        4429096.0017,
+        4354312.6444,
+        2346332.7929
+      ],
+      "velocity_m_s": [
+        -5733.1902,
+        4730.0488,
+        2551.204
+      ],
+      "altitude_m": 261306.318,
+      "speed_m_s": 7858.2106,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 885.0,
+      "position_m": [
+        4313236.2622,
+        4447719.0603,
+        2396711.248
+      ],
+      "velocity_m_s": [
+        -5852.2246,
+        4610.2024,
+        2486.4304
+      ],
+      "altitude_m": 264937.341,
+      "speed_m_s": 7853.9694,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 905.0,
+      "position_m": [
+        4195029.5781,
+        4538705.3887,
+        2445781.7053
+      ],
+      "velocity_m_s": [
+        -5967.8751,
+        4488.0533,
+        2420.4113
+      ],
+      "altitude_m": 268664.3297,
+      "speed_m_s": 7849.6208,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 925.0,
+      "position_m": [
+        4074544.1948,
+        4627226.3712,
+        2493519.6855
+      ],
+      "velocity_m_s": [
+        -6080.0854,
+        4363.6812,
+        2353.1899
+      ],
+      "altitude_m": 272485.1294,
+      "speed_m_s": 7845.1676,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 945.0,
+      "position_m": [
+        3951849.4561,
+        4713238.3517,
+        2539901.578
+      ],
+      "velocity_m_s": [
+        -6188.8019,
+        4237.1666,
+        2284.8099
+      ],
+      "altitude_m": 276397.5374,
+      "speed_m_s": 7840.6126,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 965.0,
+      "position_m": [
+        3827015.7493,
+        4796699.2949,
+        2584904.6504
+      ],
+      "velocity_m_s": [
+        -6293.9739,
+        4108.5911,
+        2215.3153
+      ],
+      "altitude_m": 280399.3048,
+      "speed_m_s": 7835.9588,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 985.0,
+      "position_m": [
+        3700114.4507,
+        4877568.803,
+        2628507.0582
+      ],
+      "velocity_m_s": [
+        -6395.5533,
+        3978.0369,
+        2144.7509
+      ],
+      "altitude_m": 284488.1381,
+      "speed_m_s": 7831.2091,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 1005.0,
+      "position_m": [
+        3571217.8706,
+        4955808.1314,
+        2670687.853
+      ],
+      "velocity_m_s": [
+        -6493.4947,
+        3845.587,
+        2073.1615
+      ],
+      "altitude_m": 288661.7013,
+      "speed_m_s": 7826.3665,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 1025.0,
+      "position_m": [
+        3440399.1988,
+        5031380.2021,
+        2711426.9896
+      ],
+      "velocity_m_s": [
+        -6587.7556,
+        3711.3251,
+        2000.5926
+      ],
+      "altitude_m": 292917.6171,
+      "speed_m_s": 7821.4339,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 1045.0,
+      "position_m": [
+        3307732.4493,
+        5104249.6155,
+        2750705.3327
+      ],
+      "velocity_m_s": [
+        -6678.2961,
+        3575.3353,
+        1927.0898
+      ],
+      "altitude_m": 297253.4696,
+      "speed_m_s": 7816.4146,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 1065.0,
+      "position_m": [
+        3173292.4058,
+        5174382.6617,
+        2788504.6628
+      ],
+      "velocity_m_s": [
+        -6765.0791,
+        3437.7025,
+        1852.699
+      ],
+      "altitude_m": 301666.8052,
+      "speed_m_s": 7811.3115,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 1085.0,
+      "position_m": [
+        3037154.5668,
+        5241747.3283,
+        2824807.6804
+      ],
+      "velocity_m_s": [
+        -6848.0701,
+        3298.5116,
+        1777.4663
+      ],
+      "altitude_m": 306155.1352,
+      "speed_m_s": 7806.1277,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 1105.0,
+      "position_m": [
+        2899395.091,
+        5306313.309,
+        2859598.0111
+      ],
+      "velocity_m_s": [
+        -6927.2377,
+        3157.8482,
+        1701.438
+      ],
+      "altitude_m": 310715.9369,
+      "speed_m_s": 7800.8665,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 1125.0,
+      "position_m": [
+        2760090.7431,
+        5368052.0086,
+        2892860.2074
+      ],
+      "velocity_m_s": [
+        -7002.5528,
+        3015.7978,
+        1624.6606
+      ],
+      "altitude_m": 315346.6563,
+      "speed_m_s": 7795.531,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 1145.0,
+      "position_m": [
+        2619318.8397,
+        5426936.5479,
+        2924579.7525
+      ],
+      "velocity_m_s": [
+        -7073.9891,
+        2872.4465,
+        1547.1807
+      ],
+      "altitude_m": 320044.7091,
+      "speed_m_s": 7790.1244,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 1165.0,
+      "position_m": [
+        2477157.1959,
+        5482941.7665,
+        2954743.0606
+      ],
+      "velocity_m_s": [
+        -7141.5231,
+        2727.8801,
+        1469.0447
+      ],
+      "altitude_m": 324807.483,
+      "speed_m_s": 7784.6499,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 1185.0,
+      "position_m": [
+        2333684.0717,
+        5536044.2245,
+        2983337.4789
+      ],
+      "velocity_m_s": [
+        -7205.1338,
+        2582.1847,
+        1390.2994
+      ],
+      "altitude_m": 329632.3397,
+      "speed_m_s": 7779.1108,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 1205.0,
+      "position_m": [
+        2188978.1195,
+        5586222.2024,
+        3010351.2867
+      ],
+      "velocity_m_s": [
+        -7264.8031,
+        2435.4464,
+        1310.9914
+      ],
+      "altitude_m": 334516.6163,
+      "speed_m_s": 7773.5102,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 1225.0,
+      "position_m": [
+        2043118.332,
+        5633455.7004,
+        3035773.6953
+      ],
+      "velocity_m_s": [
+        -7320.515,
+        2287.751,
+        1231.1673
+      ],
+      "altitude_m": 339457.6272,
+      "speed_m_s": 7767.8515,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 1245.0,
+      "position_m": [
+        1896183.9898,
+        5677726.4354,
+        3059594.8466
+      ],
+      "velocity_m_s": [
+        -7372.2565,
+        2139.1844,
+        1150.8734
+      ],
+      "altitude_m": 344452.6665,
+      "speed_m_s": 7762.138,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 1265.0,
+      "position_m": [
+        1748254.6111,
+        5719017.8376,
+        3081805.8109
+      ],
+      "velocity_m_s": [
+        -7420.0171,
+        1989.832,
+        1070.1563
+      ],
+      "altitude_m": 349499.0089,
+      "speed_m_s": 7756.3728,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 1285.0,
+      "position_m": [
+        1599409.9011,
+        5757315.0453,
+        3102398.5841
+      ],
+      "velocity_m_s": [
+        -7463.7885,
+        1839.7791,
+        989.062
+      ],
+      "altitude_m": 354593.9123,
+      "speed_m_s": 7750.5594,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 1305.0,
+      "position_m": [
+        1449729.7016,
+        5792604.8989,
+        3121366.0846
+      ],
+      "velocity_m_s": [
+        -7503.5653,
+        1689.1107,
+        907.6367
+      ],
+      "altitude_m": 359734.6192,
+      "speed_m_s": 7744.7009,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 1325.0,
+      "position_m": [
+        1299293.9428,
+        5824875.9333,
+        3138702.1488
+      ],
+      "velocity_m_s": [
+        -7539.3441,
+        1537.9113,
+        825.926
+      ],
+      "altitude_m": 364918.3585,
+      "speed_m_s": 7738.8006,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 1345.0,
+      "position_m": [
+        1148182.5946,
+        5854118.3695,
+        3154401.5272
+      ],
+      "velocity_m_s": [
+        -7571.1243,
+        1386.2649,
+        743.9756
+      ],
+      "altitude_m": 370142.3474,
+      "speed_m_s": 7732.8619,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 1365.0,
+      "position_m": [
+        996475.6191,
+        5880324.1051,
+        3168459.8783
+      ],
+      "velocity_m_s": [
+        -7598.9073,
+        1234.2551,
+        661.8308
+      ],
+      "altitude_m": 375403.7929,
+      "speed_m_s": 7726.888,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 1385.0,
+      "position_m": [
+        844252.9239,
+        5903486.7035,
+        3180873.7635
+      ],
+      "velocity_m_s": [
+        -7622.6971,
+        1081.9649,
+        579.5365
+      ],
+      "altitude_m": 380699.8939,
+      "speed_m_s": 7720.8822,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 1405.0,
+      "position_m": [
+        691594.3166,
+        5923601.3825,
+        3191640.6405
+      ],
+      "velocity_m_s": [
+        -7642.4998,
+        929.4768,
+        497.1374
+      ],
+      "altitude_m": 386027.8424,
+      "speed_m_s": 7714.8477,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 1425.0,
+      "position_m": [
+        538579.4592,
+        5940665.0015,
+        3200758.8564
+      ],
+      "velocity_m_s": [
+        -7658.3237,
+        776.8725,
+        414.6778
+      ],
+      "altitude_m": 391384.8259,
+      "speed_m_s": 7708.7878,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 1445.0,
+      "position_m": [
+        385287.8246,
+        5954676.0481,
+        3208227.6405
+      ],
+      "velocity_m_s": [
+        -7670.1794,
+        624.233,
+        332.2015
+      ],
+      "altitude_m": 396768.0281,
+      "speed_m_s": 7702.7058,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 1465.0,
+      "position_m": [
+        231798.6533,
+        5965634.6239,
+        3214047.0963
+      ],
+      "velocity_m_s": [
+        -7678.0796,
+        471.6387,
+        249.7522
+      ],
+      "altitude_m": 402174.6314,
+      "speed_m_s": 7696.6049,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 1485.0,
+      "position_m": [
+        78190.9108,
+        5973542.4287,
+        3218218.1934
+      ],
+      "velocity_m_s": [
+        -7682.0392,
+        319.1691,
+        167.3728
+      ],
+      "altitude_m": 407601.8181,
+      "speed_m_s": 7690.4882,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 1505.0,
+      "position_m": [
+        -75456.7533,
+        5978402.7453,
+        3220742.7587
+      ],
+      "velocity_m_s": [
+        -7682.0748,
+        166.9029,
+        85.106
+      ],
+      "altitude_m": 413046.7719,
+      "speed_m_s": 7684.359,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 1525.0,
+      "position_m": [
+        -229066.046,
+        5980220.4219,
+        3221623.467
+      ],
+      "velocity_m_s": [
+        -7678.2053,
+        14.918,
+        2.9941
+      ],
+      "altitude_m": 418506.6798,
+      "speed_m_s": 7678.2204,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 1545.0,
+      "position_m": [
+        -382559.0699,
+        5979001.8551,
+        3220863.8322
+      ],
+      "velocity_m_s": [
+        -7670.4515,
+        -136.7086,
+        -78.9214
+      ],
+      "altitude_m": 423978.7334,
+      "speed_m_s": 7672.0756,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 1565.0,
+      "position_m": [
+        -535858.3619,
+        5974754.9719,
+        3218468.1964
+      ],
+      "velocity_m_s": [
+        -7658.8361,
+        -287.901,
+        -160.5992
+      ],
+      "altitude_m": 429460.1304,
+      "speed_m_s": 7665.9278,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 1585.0,
+      "position_m": [
+        -688886.9307,
+        5967489.2101,
+        3214441.7207
+      ],
+      "velocity_m_s": [
+        -7643.3834,
+        -438.5841,
+        -241.9986
+      ],
+      "altitude_m": 434948.0759,
+      "speed_m_s": 7659.78,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 1605.0,
+      "position_m": [
+        -841568.2931,
+        5957215.4996,
+        3208790.3739
+      ],
+      "velocity_m_s": [
+        -7624.1199,
+        -588.6836,
+        -323.0796
+      ],
+      "altitude_m": 440439.7844,
+      "speed_m_s": 7653.6353,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 1625.0,
+      "position_m": [
+        -993826.5094,
+        5943946.2423,
+        3201520.922
+      ],
+      "velocity_m_s": [
+        -7601.0737,
+        -738.1266,
+        -403.8026
+      ],
+      "altitude_m": 445932.4806,
+      "speed_m_s": 7647.4969,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 1645.0,
+      "position_m": [
+        -1145586.2183,
+        5927695.2914,
+        3192640.9167
+      ],
+      "velocity_m_s": [
+        -7574.2743,
+        -886.8411,
+        -484.1285
+      ],
+      "altitude_m": 451423.4012,
+      "speed_m_s": 7641.3676,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 1665.0,
+      "position_m": [
+        -1296772.6699,
+        5908477.9302,
+        3182158.6846
+      ],
+      "velocity_m_s": [
+        -7543.7533,
+        -1034.7559,
+        -564.0189
+      ],
+      "altitude_m": 456909.796,
+      "speed_m_s": 7635.2505,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 1685.0,
+      "position_m": [
+        -1447311.7584,
+        5886310.8514,
+        3170083.3149
+      ],
+      "velocity_m_s": [
+        -7509.5436,
+        -1181.8013,
+        -643.436
+      ],
+      "altitude_m": 462388.9293,
+      "speed_m_s": 7629.1487,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 1705.0,
+      "position_m": [
+        -1597130.0537,
+        5861212.1345,
+        3156424.6478
+      ],
+      "velocity_m_s": [
+        -7471.6799,
+        -1327.9084,
+        -722.3425
+      ],
+      "altitude_m": 467858.0811,
+      "speed_m_s": 7623.0649,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 1725.0,
+      "position_m": [
+        -1746154.832,
+        5833201.2237,
+        3141193.2624
+      ],
+      "velocity_m_s": [
+        -7430.1981,
+        -1473.0095,
+        -800.7018
+      ],
+      "altitude_m": 473314.5488,
+      "speed_m_s": 7617.0023,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 1745.0,
+      "position_m": [
+        -1894314.1053,
+        5802298.9056,
+        3124400.4643
+      ],
+      "velocity_m_s": [
+        -7385.1357,
+        -1617.0381,
+        -878.4778
+      ],
+      "altitude_m": 478755.6476,
+      "speed_m_s": 7610.9635,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 1765.0,
+      "position_m": [
+        -2041536.6498,
+        5768527.2858,
+        3106058.2734
+      ],
+      "velocity_m_s": [
+        -7336.5318,
+        -1759.9288,
+        -955.6352
+      ],
+      "altitude_m": 484178.7124,
+      "speed_m_s": 7604.9515,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 1785.0,
+      "position_m": [
+        -2187752.034,
+        5731909.7662,
+        3086179.4108
+      ],
+      "velocity_m_s": [
+        -7284.4265,
+        -1901.6175,
+        -1032.1393
+      ],
+      "altitude_m": 489581.0989,
+      "speed_m_s": 7598.969,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 1805.0,
+      "position_m": [
+        -2332890.6451,
+        5692471.0209,
+        3064777.2865
+      ],
+      "velocity_m_s": [
+        -7228.8615,
+        -2042.041,
+        -1107.9558
+      ],
+      "altitude_m": 494960.1841,
+      "speed_m_s": 7593.0189,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 1825.0,
+      "position_m": [
+        -2476883.7149,
+        5650236.9731,
+        3041865.9863
+      ],
+      "velocity_m_s": [
+        -7169.8796,
+        -2181.1375,
+        -1183.0513
+      ],
+      "altitude_m": 500313.3682,
+      "speed_m_s": 7587.1039,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 1845.0,
+      "position_m": [
+        -2619663.3446,
+        5605234.7707,
+        3017460.2588
+      ],
+      "velocity_m_s": [
+        -7107.5249,
+        -2318.8464,
+        -1257.3931
+      ],
+      "altitude_m": 505638.0753,
+      "speed_m_s": 7581.2266,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 1865.0,
+      "position_m": [
+        -2761162.5287,
+        5557492.7624,
+        2991575.5023
+      ],
+      "velocity_m_s": [
+        -7041.8427,
+        -2455.1083,
+        -1330.9489
+      ],
+      "altitude_m": 510931.7542,
+      "speed_m_s": 7575.3898,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 1885.0,
+      "position_m": [
+        -2901315.1784,
+        5507040.4734,
+        2964227.7516
+      ],
+      "velocity_m_s": [
+        -6972.8793,
+        -2589.8649,
+        -1403.6873
+      ],
+      "altitude_m": 516191.8798,
+      "speed_m_s": 7569.596,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 1905.0,
+      "position_m": [
+        -3040056.1431,
+        5453908.5811,
+        2935433.6649
+      ],
+      "velocity_m_s": [
+        -6900.6822,
+        -2723.0593,
+        -1475.5774
+      ],
+      "altitude_m": 521415.954,
+      "speed_m_s": 7563.8479,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 1925.0,
+      "position_m": [
+        -3177321.2324,
+        5398128.8904,
+        2905210.5103
+      ],
+      "velocity_m_s": [
+        -6825.2999,
+        -2854.6356,
+        -1546.5891
+      ],
+      "altitude_m": 526601.5063,
+      "speed_m_s": 7558.148,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 1945.0,
+      "position_m": [
+        -3313047.2361,
+        5339734.3094,
+        2873576.1526
+      ],
+      "velocity_m_s": [
+        -6746.782,
+        -2984.5393,
+        -1616.6929
+      ],
+      "altitude_m": 531746.0951,
+      "speed_m_s": 7552.4988,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 1965.0,
+      "position_m": [
+        -3447171.9441,
+        5278758.8245,
+        2840549.0398
+      ],
+      "velocity_m_s": [
+        -6665.1789,
+        -3112.7172,
+        -1685.8599
+      ],
+      "altitude_m": 536847.3085,
+      "speed_m_s": 7546.9027,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 1985.0,
+      "position_m": [
+        -3579634.1649,
+        5215237.4761,
+        2806148.1896
+      ],
+      "velocity_m_s": [
+        -6580.5419,
+        -3239.1171,
+        -1754.062
+      ],
+      "altitude_m": 541902.7649,
+      "speed_m_s": 7541.3623,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 2005.0,
+      "position_m": [
+        -3710373.7438,
+        5149206.3334,
+        2770393.1766
+      ],
+      "velocity_m_s": [
+        -6492.9234,
+        -3363.6882,
+        -1821.2717
+      ],
+      "altitude_m": 546910.1143,
+      "speed_m_s": 7535.8798,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 2025.0,
+      "position_m": [
+        -3839331.5799,
+        5080702.4702,
+        2733304.1179
+      ],
+      "velocity_m_s": [
+        -6402.3766,
+        -3486.381,
+        -1887.4621
+      ],
+      "altitude_m": 551867.0383,
+      "speed_m_s": 7530.4576,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 2045.0,
+      "position_m": [
+        -3966449.6429,
+        5009763.9399,
+        2694901.6605
+      ],
+      "velocity_m_s": [
+        -6308.9552,
+        -3607.147,
+        -1952.6072
+      ],
+      "altitude_m": 556771.2519,
+      "speed_m_s": 7525.098,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 2065.0,
+      "position_m": [
+        -4091670.9884,
+        4936429.751,
+        2655206.9677
+      ],
+      "velocity_m_s": [
+        -6212.714,
+        -3725.9391,
+        -2016.6815
+      ],
+      "altitude_m": 561620.5034,
+      "speed_m_s": 7519.8033,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 2085.0,
+      "position_m": [
+        -4214939.7731,
+        4860739.8426,
+        2614241.7055
+      ],
+      "velocity_m_s": [
+        -6113.7084,
+        -3842.7114,
+        -2079.6601
+      ],
+      "altitude_m": 566412.5753,
+      "speed_m_s": 7514.5756,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 2105.0,
+      "position_m": [
+        -4336201.2688,
+        4782735.0596,
+        2572028.0296
+      ],
+      "velocity_m_s": [
+        -6011.9945,
+        -3957.4192,
+        -2141.5189
+      ],
+      "altitude_m": 571145.2852,
+      "speed_m_s": 7509.4173,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 2125.0,
+      "position_m": [
+        -4455401.8763,
+        4702457.1286,
+        2528588.5719
+      ],
+      "velocity_m_s": [
+        -5907.6291,
+        -4070.019,
+        -2202.2344
+      ],
+      "altitude_m": 575816.4865,
+      "speed_m_s": 7504.3303,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 2145.0,
+      "position_m": [
+        -4572489.138,
+        4619948.633,
+        2483946.4275
+      ],
+      "velocity_m_s": [
+        -5800.6695,
+        -4180.4687,
+        -2261.7838
+      ],
+      "altitude_m": 580424.0685,
+      "speed_m_s": 7499.3167,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 2165.0,
+      "position_m": [
+        -4687411.7501,
+        4535252.9895,
+        2438125.1412
+      ],
+      "velocity_m_s": [
+        -5691.1738,
+        -4288.7271,
+        -2320.145
+      ],
+      "altitude_m": 584965.9576,
+      "speed_m_s": 7494.3787,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 2185.0,
+      "position_m": [
+        -4800119.5744,
+        4448414.4232,
+        2391148.6947
+      ],
+      "velocity_m_s": [
+        -5579.2006,
+        -4394.7544,
+        -2377.2963
+      ],
+      "altitude_m": 589440.1176,
+      "speed_m_s": 7489.5182,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 2205.0,
+      "position_m": [
+        -4910563.649,
+        4359477.9441,
+        2343041.4933
+      ],
+      "velocity_m_s": [
+        -5464.8088,
+        -4498.512,
+        -2433.217
+      ],
+      "altitude_m": 593844.5501,
+      "speed_m_s": 7484.7372,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 2225.0,
+      "position_m": [
+        -5018696.1989,
+        4268489.3229,
+        2293828.3531
+      ],
+      "velocity_m_s": [
+        -5348.0581,
+        -4599.9625,
+        -2487.8869
+      ],
+      "altitude_m": 598177.2955,
+      "speed_m_s": 7480.0375,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 2245.0,
+      "position_m": [
+        -5124470.6455,
+        4175495.0675,
+        2243534.4882
+      ],
+      "velocity_m_s": [
+        -5229.0085,
+        -4699.0695,
+        -2541.2863
+      ],
+      "altitude_m": 602436.4331,
+      "speed_m_s": 7475.4211,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 2265.0,
+      "position_m": [
+        -5227841.6161,
+        4080542.399,
+        2192185.4973
+      ],
+      "velocity_m_s": [
+        -5107.7206,
+        -4795.798,
+        -2593.3964
+      ],
+      "altitude_m": 606620.0815,
+      "speed_m_s": 7470.8897,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 2285.0,
+      "position_m": [
+        -5328764.9525,
+        3983679.2287,
+        2139807.3519
+      ],
+      "velocity_m_s": [
+        -4984.2552,
+        -4890.1141,
+        -2644.1988
+      ],
+      "altitude_m": 610726.3997,
+      "speed_m_s": 7466.4452,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 2305.0,
+      "position_m": [
+        -5427197.7188,
+        3884954.1345,
+        2086426.3828
+      ],
+      "velocity_m_s": [
+        -4858.6738,
+        -4981.9851,
+        -2693.6758
+      ],
+      "altitude_m": 614753.5866,
+      "speed_m_s": 7462.0893,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 2325.0,
+      "position_m": [
+        -5523098.2094,
+        3784416.3379,
+        2032069.268
+      ],
+      "velocity_m_s": [
+        -4731.038,
+        -5071.3792,
+        -2741.8105
+      ],
+      "altitude_m": 618699.8825,
+      "speed_m_s": 7457.8236,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 2345.0,
+      "position_m": [
+        -5616425.9563,
+        3682115.6809,
+        1976763.0201
+      ],
+      "velocity_m_s": [
+        -4601.4098,
+        -5158.2661,
+        -2788.5865
+      ],
+      "altitude_m": 622563.5684,
+      "speed_m_s": 7453.6499,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 2365.0,
+      "position_m": [
+        -5707141.7351,
+        3578102.6034,
+        1920534.9739
+      ],
+      "velocity_m_s": [
+        -4469.8516,
+        -5242.6165,
+        -2833.9878
+      ],
+      "altitude_m": 626342.9672,
+      "speed_m_s": 7449.5696,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 2385.0,
+      "position_m": [
+        -5795207.5717,
+        3472428.1205,
+        1863412.7743
+      ],
+      "velocity_m_s": [
+        -4336.4261,
+        -5324.4021,
+        -2877.9993
+      ],
+      "altitude_m": 630036.4438,
+      "speed_m_s": 7445.5845,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 2405.0,
+      "position_m": [
+        -5880586.7481,
+        3365143.7999,
+        1805424.3638
+      ],
+      "velocity_m_s": [
+        -4201.1961,
+        -5403.5958,
+        -2920.6065
+      ],
+      "altitude_m": 633642.4053,
+      "speed_m_s": 7441.696,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 2425.0,
+      "position_m": [
+        -5963243.8074,
+        3256301.7399,
+        1746597.9709
+      ],
+      "velocity_m_s": [
+        -4064.2249,
+        -5480.1718,
+        -2961.7953
+      ],
+      "altitude_m": 637159.3016,
+      "speed_m_s": 7437.9055,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 2445.0,
+      "position_m": [
+        -6043144.559,
+        3145954.5473,
+        1686962.0974
+      ],
+      "velocity_m_s": [
+        -3925.5759,
+        -5554.105,
+        -3001.5523
+      ],
+      "altitude_m": 640585.6255,
+      "speed_m_s": 7434.2145,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 2465.0,
+      "position_m": [
+        -6120256.0831,
+        3034155.3155,
+        1626545.5074
+      ],
+      "velocity_m_s": [
+        -3785.3128,
+        -5625.3718,
+        -3039.8649
+      ],
+      "altitude_m": 643919.9129,
+      "speed_m_s": 7430.6244,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 2485.0,
+      "position_m": [
+        -6194546.7345,
+        2920957.6024,
+        1565377.2148
+      ],
+      "velocity_m_s": [
+        -3643.4993,
+        -5693.9494,
+        -3076.7206
+      ],
+      "altitude_m": 647160.7436,
+      "speed_m_s": 7427.1366,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 2505.0,
+      "position_m": [
+        -6265986.1471,
+        2806415.4097,
+        1503486.4721
+      ],
+      "velocity_m_s": [
+        -3500.1996,
+        -5759.8163,
+        -3112.108
+      ],
+      "altitude_m": 650306.7409,
+      "speed_m_s": 7423.7522,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 2525.0,
+      "position_m": [
+        -6334545.2365,
+        2690583.1608,
+        1440902.7583
+      ],
+      "velocity_m_s": [
+        -3355.4777,
+        -5822.9517,
+        -3146.0159
+      ],
+      "altitude_m": 653356.5723,
+      "speed_m_s": 7420.4726,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 2545.0,
+      "position_m": [
+        -6400196.2038,
+        2573515.6799,
+        1377655.7681
+      ],
+      "velocity_m_s": [
+        -3209.3981,
+        -5883.3363,
+        -3178.4339
+      ],
+      "altitude_m": 656308.9495,
+      "speed_m_s": 7417.299,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 2565.0,
+      "position_m": [
+        -6462912.538,
+        2455268.1712,
+        1313775.3999
+      ],
+      "velocity_m_s": [
+        -3062.0252,
+        -5940.9515,
+        -3209.3521
+      ],
+      "altitude_m": 659162.629,
+      "speed_m_s": 7414.2325,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 2585.0,
+      "position_m": [
+        -6522669.0186,
+        2335896.1979,
+        1249291.7448
+      ],
+      "velocity_m_s": [
+        -2913.4235,
+        -5995.7799,
+        -3238.7611
+      ],
+      "altitude_m": 661916.4116,
+      "speed_m_s": 7411.2743,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 2605.0,
+      "position_m": [
+        -6579441.7178,
+        2215455.6616,
+        1184235.0755
+      ],
+      "velocity_m_s": [
+        -2763.6578,
+        -6047.8052,
+        -3266.6521
+      ],
+      "altitude_m": 664569.1433,
+      "speed_m_s": 7408.4255,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 2625.0,
+      "position_m": [
+        -6633208.0023,
+        2094002.7818,
+        1118635.835
+      ],
+      "velocity_m_s": [
+        -2612.7928,
+        -6097.0118,
+        -3293.0169
+      ],
+      "altitude_m": 667119.7152,
+      "speed_m_s": 7405.687,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 2645.0,
+      "position_m": [
+        -6683946.535,
+        1971594.0758,
+        1052524.6256
+      ],
+      "velocity_m_s": [
+        -2460.8934,
+        -6143.3855,
+        -3317.8478
+      ],
+      "altitude_m": 669567.0637,
+      "speed_m_s": 7403.0599,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 2665.0,
+      "position_m": [
+        -6731637.2762,
+        1848286.3386,
+        985932.198
+      ],
+      "velocity_m_s": [
+        -2308.0245,
+        -6186.9128,
+        -3341.1376
+      ],
+      "altitude_m": 671910.1705,
+      "speed_m_s": 7400.5451,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 2685.0,
+      "position_m": [
+        -6776261.485,
+        1724136.6224,
+        918889.4407
+      ],
+      "velocity_m_s": [
+        -2154.251,
+        -6227.5814,
+        -3362.8797
+      ],
+      "altitude_m": 674148.063,
+      "speed_m_s": 7398.1435,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 2705.0,
+      "position_m": [
+        -6817801.7201,
+        1599202.2175,
+        851427.369
+      ],
+      "velocity_m_s": [
+        -1999.638,
+        -6265.3798,
+        -3383.068
+      ],
+      "altitude_m": 676279.8144,
+      "speed_m_s": 7395.856,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 2725.0,
+      "position_m": [
+        -6856241.8402,
+        1473540.6322,
+        783577.1143
+      ],
+      "velocity_m_s": [
+        -1844.2504,
+        -6300.2978,
+        -3401.6971
+      ],
+      "altitude_m": 678304.5437,
+      "speed_m_s": 7393.6834,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 2745.0,
+      "position_m": [
+        -6891567.0045,
+        1347209.5737,
+        715369.9137
+      ],
+      "velocity_m_s": [
+        -1688.1532,
+        -6332.3257,
+        -3418.7618
+      ],
+      "altitude_m": 680221.4159,
+      "speed_m_s": 7391.6265,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 2765.0,
+      "position_m": [
+        -6923763.6734,
+        1220266.9281,
+        646837.0994
+      ],
+      "velocity_m_s": [
+        -1531.4116,
+        -6361.4551,
+        -3434.2578
+      ],
+      "altitude_m": 682029.6421,
+      "speed_m_s": 7389.686,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 2785.0,
+      "position_m": [
+        -6952819.6076,
+        1092770.7416,
+        578010.0882
+      ],
+      "velocity_m_s": [
+        -1374.0906,
+        -6387.6786,
+        -3448.1809
+      ],
+      "altitude_m": 683728.4796,
+      "speed_m_s": 7387.8626,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 2805.0,
+      "position_m": [
+        -6978723.8687,
+        964779.2017,
+        508920.3715
+      ],
+      "velocity_m_s": [
+        -1216.2552,
+        -6410.9895,
+        -3460.5278
+      ],
+      "altitude_m": 685317.232,
+      "speed_m_s": 7386.157,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 2825.0,
+      "position_m": [
+        -7001466.8186,
+        836350.6174,
+        439599.5043
+      ],
+      "velocity_m_s": [
+        -1057.9703,
+        -6431.3822,
+        -3471.2955
+      ],
+      "altitude_m": 686795.2495,
+      "speed_m_s": 7384.5697,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 2845.0,
+      "position_m": [
+        -7021040.1186,
+        707543.401,
+        370079.0958
+      ],
+      "velocity_m_s": [
+        -899.301,
+        -6448.852,
+        -3480.4816
+      ],
+      "altitude_m": 688161.9286,
+      "speed_m_s": 7383.1014,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 2865.0,
+      "position_m": [
+        -7037436.7292,
+        578416.0491,
+        300390.7985
+      ],
+      "velocity_m_s": [
+        -740.3122,
+        -6463.3952,
+        -3488.0841
+      ],
+      "altitude_m": 689416.7122,
+      "speed_m_s": 7381.7525,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 2885.0,
+      "position_m": [
+        -7050650.9088,
+        449027.1242,
+        230566.2986
+      ],
+      "velocity_m_s": [
+        -581.0687,
+        -6475.0089,
+        -3494.1016
+      ],
+      "altitude_m": 690559.0901,
+      "speed_m_s": 7380.5235,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 2905.0,
+      "position_m": [
+        -7060678.2128,
+        319435.2357,
+        160637.3058
+      ],
+      "velocity_m_s": [
+        -421.6354,
+        -6483.6913,
+        -3498.5333
+      ],
+      "altitude_m": 691588.5986,
+      "speed_m_s": 7379.4149,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 2925.0,
+      "position_m": [
+        -7067515.4925,
+        189699.022,
+        90635.543
+      ],
+      "velocity_m_s": [
+        -262.0771,
+        -6489.4413,
+        -3501.3786
+      ],
+      "altitude_m": 692504.8208,
+      "speed_m_s": 7378.427,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 2945.0,
+      "position_m": [
+        -7071160.8934,
+        59877.1315,
+        20592.7368
+      ],
+      "velocity_m_s": [
+        -102.4583,
+        -6492.259,
+        -3502.6377
+      ],
+      "altitude_m": 693307.3865,
+      "speed_m_s": 7377.5603,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 2965.0,
+      "position_m": [
+        -7071613.8537,
+        -69971.795,
+        -49459.3927
+      ],
+      "velocity_m_s": [
+        57.1562,
+        -6492.1452,
+        -3502.3111
+      ],
+      "altitude_m": 693995.9724,
+      "speed_m_s": 7376.8149,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 2985.0,
+      "position_m": [
+        -7068875.1031,
+        -199789.143,
+        -119489.1417
+      ],
+      "velocity_m_s": [
+        216.702,
+        -6489.1015,
+        -3500.3998
+      ],
+      "altitude_m": 694570.302,
+      "speed_m_s": 7376.1913,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 3005.0,
+      "position_m": [
+        -7062946.6603,
+        -329516.3422,
+        -189464.8324
+      ],
+      "velocity_m_s": [
+        376.1147,
+        -6483.1308,
+        -3496.9055
+      ],
+      "altitude_m": 695030.1456,
+      "speed_m_s": 7375.6895,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 3025.0,
+      "position_m": [
+        -7053831.8317,
+        -459094.8847,
+        -259354.8233
+      ],
+      "velocity_m_s": [
+        535.3299,
+        -6474.2365,
+        -3491.8302
+      ],
+      "altitude_m": 695375.3204,
+      "speed_m_s": 7375.3098,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 3045.0,
+      "position_m": [
+        -7041535.2086,
+        -588466.343,
+        -329127.5183
+      ],
+      "velocity_m_s": [
+        694.2835,
+        -6462.4232,
+        -3485.1764
+      ],
+      "altitude_m": 695605.6907,
+      "speed_m_s": 7375.0524,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 3065.0,
+      "position_m": [
+        -7026062.6654,
+        -717572.3881,
+        -398751.377
+      ],
+      "velocity_m_s": [
+        852.9112,
+        -6447.6962,
+        -3476.9471
+      ],
+      "altitude_m": 695721.1673,
+      "speed_m_s": 7374.9173,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 3075.0,
+      "position_m": [
+        -7017137.6098,
+        -782007.6842,
+        -433497.6539
+      ],
+      "velocity_m_s": [
+        932.083,
+        -6439.242,
+        -3472.2428
+      ],
+      "altitude_m": 695735.8055,
+      "speed_m_s": 7374.8956,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 3085.0,
+      "position_m": [
+        -7007421.3572,
+        -846354.8073,
+        -468194.9242
+      ],
+      "velocity_m_s": [
+        1011.1493,
+        -6430.0617,
+        -3467.1459
+      ],
+      "altitude_m": 695721.7083,
+      "speed_m_s": 7374.9046,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 3105.0,
+      "position_m": [
+        -6985619.7172,
+        -974755.5222,
+        -537426.7596
+      ],
+      "velocity_m_s": [
+        1168.9338,
+        -6409.527,
+        -3455.7767
+      ],
+      "altitude_m": 695607.3185,
+      "speed_m_s": 7375.0143,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 3125.0,
+      "position_m": [
+        -6960667.4538,
+        -1102716.6064,
+        -606415.5676
+      ],
+      "velocity_m_s": [
+        1326.201,
+        -6386.1001,
+        -3442.8439
+      ],
+      "altitude_m": 695378.0496,
+      "speed_m_s": 7375.2463,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 3145.0,
+      "position_m": [
+        -6932575.5481,
+        -1230180.304,
+        -675130.127
+      ],
+      "velocity_m_s": [
+        1482.8874,
+        -6359.7899,
+        -3428.3527
+      ],
+      "altitude_m": 695034.0002,
+      "speed_m_s": 7375.6007,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 3165.0,
+      "position_m": [
+        -6901356.2509,
+        -1357089.0468,
+        -743539.3207
+      ],
+      "velocity_m_s": [
+        1638.9296,
+        -6330.6063,
+        -3412.3083
+      ],
+      "altitude_m": 694575.3159,
+      "speed_m_s": 7376.0772,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 3185.0,
+      "position_m": [
+        -6867023.0794,
+        -1483385.4724,
+        -811612.1453
+      ],
+      "velocity_m_s": [
+        1794.2643,
+        -6298.5601,
+        -3394.7168
+      ],
+      "altitude_m": 694002.1889,
+      "speed_m_s": 7376.6758,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 3205.0,
+      "position_m": [
+        -6829590.8144,
+        -1609012.4423,
+        -879317.7209
+      ],
+      "velocity_m_s": [
+        1948.8285,
+        -6263.6628,
+        -3375.5845
+      ],
+      "altitude_m": 693314.8584,
+      "speed_m_s": 7377.3962,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 3225.0,
+      "position_m": [
+        -6789075.4962,
+        -1733913.0595,
+        -946625.3006
+      ],
+      "velocity_m_s": [
+        2102.5592,
+        -6225.927,
+        -3354.9184
+      ],
+      "altitude_m": 692513.6101,
+      "speed_m_s": 7378.2382,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 3245.0,
+      "position_m": [
+        -6745494.4217,
+        -1858030.6866,
+        -1013504.2806
+      ],
+      "velocity_m_s": [
+        2255.3937,
+        -6185.3661,
+        -3332.7258
+      ],
+      "altitude_m": 691598.7767,
+      "speed_m_s": 7379.2015,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 3265.0,
+      "position_m": [
+        -6698866.1406,
+        -1981308.9637,
+        -1079924.2096
+      ],
+      "velocity_m_s": [
+        2407.2694,
+        -6141.9944,
+        -3309.0147
+      ],
+      "altitude_m": 690570.7375,
+      "speed_m_s": 7380.2859,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 3285.0,
+      "position_m": [
+        -6649210.4511,
+        -2103691.8263,
+        -1145854.7987
+      ],
+      "velocity_m_s": [
+        2558.1241,
+        -6095.8272,
+        -3283.7933
+      ],
+      "altitude_m": 689429.9182,
+      "speed_m_s": 7381.4908,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 3305.0,
+      "position_m": [
+        -6596548.3965,
+        -2225123.5234,
+        -1211265.9309
+      ],
+      "velocity_m_s": [
+        2707.8956,
+        -6046.8806,
+        -3257.0705
+      ],
+      "altitude_m": 688176.7913,
+      "speed_m_s": 7382.816,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 3325.0,
+      "position_m": [
+        -6540902.2605,
+        -2345548.6355,
+        -1276127.6714
+      ],
+      "velocity_m_s": [
+        2856.522,
+        -5995.1716,
+        -3228.8557
+      ],
+      "altitude_m": 686811.8757,
+      "speed_m_s": 7384.261,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 3345.0,
+      "position_m": [
+        -6482295.563,
+        -2464912.0927,
+        -1340410.2769
+      ],
+      "velocity_m_s": [
+        3003.9415,
+        -5940.7182,
+        -3199.1587
+      ],
+      "altitude_m": 685335.7366,
+      "speed_m_s": 7385.8252,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 3365.0,
+      "position_m": [
+        -6420753.0559,
+        -2583159.1928,
+        -1404084.2056
+      ],
+      "velocity_m_s": [
+        3150.0927,
+        -5883.5392,
+        -3167.9898
+      ],
+      "altitude_m": 683748.9858,
+      "speed_m_s": 7387.5081,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 3385.0,
+      "position_m": [
+        -6356300.7176,
+        -2700235.6197,
+        -1467120.1272
+      ],
+      "velocity_m_s": [
+        3294.9144,
+        -5823.6543,
+        -3135.3598
+      ],
+      "altitude_m": 682052.2809,
+      "speed_m_s": 7389.3092,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 3405.0,
+      "position_m": [
+        -6288965.749,
+        -2816087.4614,
+        -1529488.9328
+      ],
+      "velocity_m_s": [
+        3438.3456,
+        -5761.0842,
+        -3101.2801
+      ],
+      "altitude_m": 680246.3261,
+      "speed_m_s": 7391.2279,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 3425.0,
+      "position_m": [
+        -6218776.5674,
+        -2930661.2287,
+        -1591161.7446
+      ],
+      "velocity_m_s": [
+        3580.3256,
+        -5695.8505,
+        -3065.7624
+      ],
+      "altitude_m": 678331.8712,
+      "speed_m_s": 7393.2634,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 3445.0,
+      "position_m": [
+        -6145762.8019,
+        -3043903.8733,
+        -1652109.9261
+      ],
+      "velocity_m_s": [
+        3720.794,
+        -5627.9757,
+        -3028.8192
+      ],
+      "altitude_m": 676309.7122,
+      "speed_m_s": 7395.4151,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 3465.0,
+      "position_m": [
+        -6069955.2876,
+        -3155762.8064,
+        -1712305.0922
+      ],
+      "velocity_m_s": [
+        3859.6905,
+        -5557.4833,
+        -2990.4631
+      ],
+      "altitude_m": 674180.6908,
+      "speed_m_s": 7397.6821,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 3485.0,
+      "position_m": [
+        -5991386.0596,
+        -3266185.9174,
+        -1771719.1189
+      ],
+      "velocity_m_s": [
+        3996.9554,
+        -5484.3976,
+        -2950.7075
+      ],
+      "altitude_m": 671945.6945,
+      "speed_m_s": 7400.0638,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 3505.0,
+      "position_m": [
+        -5910088.3474,
+        -3375121.5925,
+        -1830324.1539
+      ],
+      "velocity_m_s": [
+        4132.529,
+        -5408.744,
+        -2909.5662
+      ],
+      "altitude_m": 669605.656,
+      "speed_m_s": 7402.5593,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 3525.0,
+      "position_m": [
+        -5826096.5679,
+        -3482518.7333,
+        -1888092.6264
+      ],
+      "velocity_m_s": [
+        4266.3522,
+        -5330.5487,
+        -2867.0537
+      ],
+      "altitude_m": 667161.5538,
+      "speed_m_s": 7405.1676,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 3545.0,
+      "position_m": [
+        -5739446.3198,
+        -3588326.7759,
+        -1944997.2574
+      ],
+      "velocity_m_s": [
+        4398.3661,
+        -5249.8388,
+        -2823.1846
+      ],
+      "altitude_m": 664614.4112,
+      "speed_m_s": 7407.8879,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 3565.0,
+      "position_m": [
+        -5650174.376,
+        -3692495.71,
+        -2001011.0703
+      ],
+      "velocity_m_s": [
+        4528.5121,
+        -5166.6426,
+        -2777.9745
+      ],
+      "altitude_m": 661965.2969,
+      "speed_m_s": 7410.7192,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 3585.0,
+      "position_m": [
+        -5558318.677,
+        -3794976.0972,
+        -2056107.4006
+      ],
+      "velocity_m_s": [
+        4656.732,
+        -5080.9891,
+        -2731.4391
+      ],
+      "altitude_m": 659215.3243,
+      "speed_m_s": 7413.6605,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 3605.0,
+      "position_m": [
+        -5463918.3232,
+        -3895719.0912,
+        -2110259.9068
+      ],
+      "velocity_m_s": [
+        4782.968,
+        -4992.9083,
+        -2683.5948
+      ],
+      "altitude_m": 656365.6516,
+      "speed_m_s": 7416.7107,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 3625.0,
+      "position_m": [
+        -5367013.5675,
+        -3994676.4563,
+        -2163442.5806
+      ],
+      "velocity_m_s": [
+        4907.1626,
+        -4902.4314,
+        -2634.4587
+      ],
+      "altitude_m": 653417.4813,
+      "speed_m_s": 7419.8687,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 3645.0,
+      "position_m": [
+        -5267645.8071,
+        -4091800.5867,
+        -2215629.7575
+      ],
+      "velocity_m_s": [
+        5029.259,
+        -4809.5903,
+        -2584.0481
+      ],
+      "altitude_m": 650372.0605,
+      "speed_m_s": 7423.1334,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 3665.0,
+      "position_m": [
+        -5165857.5753,
+        -4187044.5268,
+        -2266796.1271
+      ],
+      "velocity_m_s": [
+        5149.2004,
+        -4714.418,
+        -2532.381
+      ],
+      "altitude_m": 647230.68,
+      "speed_m_s": 7426.5035,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 3685.0,
+      "position_m": [
+        -5061692.5326,
+        -4280361.9898,
+        -2316916.744
+      ],
+      "velocity_m_s": [
+        5266.9307,
+        -4616.9483,
+        -2479.4759
+      ],
+      "altitude_m": 643994.6747,
+      "speed_m_s": 7429.9779,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 3705.0,
+      "position_m": [
+        -4955195.4582,
+        -4371707.3778,
+        -2365967.0383
+      ],
+      "velocity_m_s": [
+        5382.3943,
+        -4517.2164,
+        -2425.352
+      ],
+      "altitude_m": 640665.423,
+      "speed_m_s": 7433.5553,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 3725.0,
+      "position_m": [
+        -4846412.24,
+        -4461035.8018,
+        -2413922.8263
+      ],
+      "velocity_m_s": [
+        5495.5359,
+        -4415.258,
+        -2370.0286
+      ],
+      "altitude_m": 637244.3465,
+      "speed_m_s": 7437.2343,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 3745.0,
+      "position_m": [
+        -4735389.8653,
+        -4548303.1011,
+        -2460760.3212
+      ],
+      "velocity_m_s": [
+        5606.3009,
+        -4311.1101,
+        -2313.526
+      ],
+      "altitude_m": 633732.9099,
+      "speed_m_s": 7441.0136,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 3765.0,
+      "position_m": [
+        -4622176.4103,
+        -4633465.8635,
+        -2506456.1443
+      ],
+      "velocity_m_s": [
+        5714.635,
+        -4204.8107,
+        -2255.8649
+      ],
+      "altitude_m": 630132.6209,
+      "speed_m_s": 7444.8917,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 3785.0,
+      "position_m": [
+        -4506821.0299,
+        -4716481.4454,
+        -2550987.3351
+      ],
+      "velocity_m_s": [
+        5820.4845,
+        -4096.3987,
+        -2197.0664
+      ],
+      "altitude_m": 626445.0293,
+      "speed_m_s": 7448.8672,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 3805.0,
+      "position_m": [
+        -4389373.9463,
+        -4797307.992,
+        -2594331.3631
+      ],
+      "velocity_m_s": [
+        5923.7965,
+        -3985.9139,
+        -2137.1523
+      ],
+      "altitude_m": 622671.7271,
+      "speed_m_s": 7452.9387,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 3825.0,
+      "position_m": [
+        -4269886.438,
+        -4875904.4575,
+        -2636466.1381
+      ],
+      "velocity_m_s": [
+        6024.5183,
+        -3873.3975,
+        -2076.1449
+      ],
+      "altitude_m": 618814.3482,
+      "speed_m_s": 7457.1044,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 3845.0,
+      "position_m": [
+        -4148410.8273,
+        -4952230.6251,
+        -2677370.0215
+      ],
+      "velocity_m_s": [
+        6122.5981,
+        -3758.8912,
+        -2014.067
+      ],
+      "altitude_m": 614874.5679,
+      "speed_m_s": 7461.3629,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 3865.0,
+      "position_m": [
+        -4025000.4688,
+        -5026247.1282,
+        -2717021.8372
+      ],
+      "velocity_m_s": [
+        6217.9846,
+        -3642.4383,
+        -1950.9421
+      ],
+      "altitude_m": 610854.1025,
+      "speed_m_s": 7465.7126,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 3885.0,
+      "position_m": [
+        -3899709.7356,
+        -5097915.47,
+        -2755400.883
+      ],
+      "velocity_m_s": [
+        6310.6272,
+        -3524.0825,
+        -1886.794
+      ],
+      "altitude_m": 606754.7091,
+      "speed_m_s": 7470.1516,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 3905.0,
+      "position_m": [
+        -3772594.0068,
+        -5167198.0449,
+        -2792486.9413
+      ],
+      "velocity_m_s": [
+        6400.4759,
+        -3403.8691,
+        -1821.6474
+      ],
+      "altitude_m": 602578.1849,
+      "speed_m_s": 7474.6784,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 3925.0,
+      "position_m": [
+        -3643709.653,
+        -5234058.1584,
+        -2828260.2906
+      ],
+      "velocity_m_s": [
+        6487.4815,
+        -3281.8442,
+        -1755.5274
+      ],
+      "altitude_m": 598326.3671,
+      "speed_m_s": 7479.291,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 3945.0,
+      "position_m": [
+        -3513114.0223,
+        -5298460.0482,
+        -2862701.7165
+      ],
+      "velocity_m_s": [
+        6571.5956,
+        -3158.0547,
+        -1688.4594
+      ],
+      "altitude_m": 594001.1321,
+      "speed_m_s": 7483.9878,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 3965.0,
+      "position_m": [
+        -3380865.4252,
+        -5360368.9049,
+        -2895792.5229
+      ],
+      "velocity_m_s": [
+        6652.7703,
+        -3032.549,
+        -1620.4698
+      ],
+      "altitude_m": 589604.3956,
+      "speed_m_s": 7488.7668,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 3985.0,
+      "position_m": [
+        -3247023.1191,
+        -5419750.8927,
+        -2927514.5435
+      ],
+      "velocity_m_s": [
+        6730.9587,
+        -2905.3761,
+        -1551.5853
+      ],
+      "altitude_m": 585138.1114,
+      "speed_m_s": 7493.6261,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 4005.0,
+      "position_m": [
+        -3111647.2922,
+        -5476573.1699,
+        -2957850.1525
+      ],
+      "velocity_m_s": [
+        6806.1148,
+        -2776.5864,
+        -1481.8333
+      ],
+      "altitude_m": 580604.2713,
+      "speed_m_s": 7498.5639,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 4025.0,
+      "position_m": [
+        -2974799.0467,
+        -5530803.9104,
+        -2986782.2764
+      ],
+      "velocity_m_s": [
+        6878.1931,
+        -2646.2311,
+        -1411.2415
+      ],
+      "altitude_m": 576004.9047,
+      "speed_m_s": 7503.5779,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 4045.0,
+      "position_m": [
+        -2836540.3819,
+        -5582412.3237,
+        -3014294.405
+      ],
+      "velocity_m_s": [
+        6947.1494,
+        -2514.3625,
+        -1339.8385
+      ],
+      "altitude_m": 571342.0776,
+      "speed_m_s": 7508.6664,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 4065.0,
+      "position_m": [
+        -2696934.1756,
+        -5631368.6763,
+        -3040370.6025
+      ],
+      "velocity_m_s": [
+        7012.9401,
+        -2381.034,
+        -1267.6533
+      ],
+      "altitude_m": 566617.8925,
+      "speed_m_s": 7513.827,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 4085.0,
+      "position_m": [
+        -2556044.1662,
+        -5677644.3122,
+        -3064995.5191
+      ],
+      "velocity_m_s": [
+        7075.5227,
+        -2246.2999,
+        -1194.7154
+      ],
+      "altitude_m": 561834.4875,
+      "speed_m_s": 7519.0578,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 4105.0,
+      "position_m": [
+        -2413934.933,
+        -5721211.6735,
+        -3088154.4018
+      ],
+      "velocity_m_s": [
+        7134.8556,
+        -2110.2158,
+        -1121.055
+      ],
+      "altitude_m": 556994.0358,
+      "speed_m_s": 7524.3564,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 4125.0,
+      "position_m": [
+        -2270671.8765,
+        -5762044.3215,
+        -3109833.1058
+      ],
+      "velocity_m_s": [
+        7190.8983,
+        -1972.8381,
+        -1046.7027
+      ],
+      "altitude_m": 552098.7449,
+      "speed_m_s": 7529.7208,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 4145.0,
+      "position_m": [
+        -2126321.1976,
+        -5800116.957,
+        -3130018.1056
+      ],
+      "velocity_m_s": [
+        7243.6114,
+        -1834.2243,
+        -971.6898
+      ],
+      "altitude_m": 547150.8562,
+      "speed_m_s": 7535.1487,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 4165.0,
+      "position_m": [
+        -1980949.8765,
+        -5835405.4408,
+        -3148696.506
+      ],
+      "velocity_m_s": [
+        7292.9562,
+        -1694.4328,
+        -896.0481
+      ],
+      "altitude_m": 542152.6442,
+      "speed_m_s": 7540.6376,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 4185.0,
+      "position_m": [
+        -1834625.6507,
+        -5867886.8143,
+        -3165856.0534
+      ],
+      "velocity_m_s": [
+        7338.8957,
+        -1553.5232,
+        -819.8099
+      ],
+      "altitude_m": 537106.4154,
+      "speed_m_s": 7546.1853,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 4205.0,
+      "position_m": [
+        -1687416.9918,
+        -5897539.3198,
+        -3181485.1463
+      ],
+      "velocity_m_s": [
+        7381.3936,
+        -1411.5562,
+        -743.0082
+      ],
+      "altitude_m": 532014.5084,
+      "speed_m_s": 7551.7894,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 4225.0,
+      "position_m": [
+        -1539393.0826,
+        -5924342.4203,
+        -3195572.8464
+      ],
+      "velocity_m_s": [
+        7420.415,
+        -1268.5931,
+        -665.6763
+      ],
+      "altitude_m": 526879.292,
+      "speed_m_s": 7557.4475,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 4245.0,
+      "position_m": [
+        -1390623.7921,
+        -5948276.8202,
+        -3208108.8897
+      ],
+      "velocity_m_s": [
+        7455.9262,
+        -1124.6966,
+        -587.8482
+      ],
+      "altitude_m": 521703.1655,
+      "speed_m_s": 7563.157,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 4265.0,
+      "position_m": [
+        -1241179.6514,
+        -5969324.4843,
+        -3219083.6967
+      ],
+      "velocity_m_s": [
+        7487.8948,
+        -979.9302,
+        -509.5584
+      ],
+      "altitude_m": 516488.557,
+      "speed_m_s": 7568.9154,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 4285.0,
+      "position_m": [
+        -1091131.8268,
+        -5987468.658,
+        -3228488.383
+      ],
+      "velocity_m_s": [
+        7516.2895,
+        -834.3584,
+        -430.842
+      ],
+      "altitude_m": 511237.9232,
+      "speed_m_s": 7574.7203,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 4305.0,
+      "position_m": [
+        -940552.0941,
+        -6002693.8864,
+        -3236314.7702
+      ],
+      "velocity_m_s": [
+        7541.0807,
+        -688.0466,
+        -351.7345
+      ],
+      "altitude_m": 505953.748,
+      "speed_m_s": 7580.5689,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 4325.0,
+      "position_m": [
+        -789512.8103,
+        -6014986.0335,
+        -3242555.3958
+      ],
+      "velocity_m_s": [
+        7562.24,
+        -541.0614,
+        -272.2719
+      ],
+      "altitude_m": 500638.5419,
+      "speed_m_s": 7586.4586,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 4345.0,
+      "position_m": [
+        -638086.8863,
+        -6024332.301,
+        -3247203.5235
+      ],
+      "velocity_m_s": [
+        7579.7404,
+        -393.47,
+        -192.4908
+      ],
+      "altitude_m": 495294.8408,
+      "speed_m_s": 7592.3867,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 4365.0,
+      "position_m": [
+        -486347.7569,
+        -6030721.2469,
+        -3250253.1529
+      ],
+      "velocity_m_s": [
+        7593.5564,
+        -245.3407,
+        -112.4283
+      ],
+      "altitude_m": 489925.2053,
+      "speed_m_s": 7598.3506,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 4385.0,
+      "position_m": [
+        -334369.3516,
+        -6034142.8036,
+        -3251699.0298
+      ],
+      "velocity_m_s": [
+        7603.6641,
+        -96.7427,
+        -32.1219
+      ],
+      "altitude_m": 484532.2196,
+      "speed_m_s": 7604.3474,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 4405.0,
+      "position_m": [
+        -182226.0635,
+        -6034588.2957,
+        -3251536.6553
+      ],
+      "velocity_m_s": [
+        7610.0411,
+        52.254,
+        48.3905
+      ],
+      "altitude_m": 479118.4902,
+      "speed_m_s": 7610.3744,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 4425.0,
+      "position_m": [
+        -29992.7176,
+        -6032050.4577,
+        -3249762.2955
+      ],
+      "velocity_m_s": [
+        7612.6666,
+        201.5785,
+        129.0702
+      ],
+      "altitude_m": 473686.6452,
+      "speed_m_s": 7616.4286,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 4445.0,
+      "position_m": [
+        122255.4611,
+        -6026523.4506,
+        -3246372.9906
+      ],
+      "velocity_m_s": [
+        7611.5213,
+        351.1589,
+        209.8784
+      ],
+      "altitude_m": 468239.333,
+      "speed_m_s": 7622.5074,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 4465.0,
+      "position_m": [
+        274442.8816,
+        -6018002.8789,
+        -3241366.5635
+      ],
+      "velocity_m_s": [
+        7606.588,
+        500.9228,
+        290.7758
+      ],
+      "altitude_m": 462779.2212,
+      "speed_m_s": 7628.6077,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 4485.0,
+      "position_m": [
+        426493.6202,
+        -6006485.8064,
+        -3234741.6289
+      ],
+      "velocity_m_s": [
+        7597.8507,
+        650.7967,
+        371.7225
+      ],
+      "altitude_m": 457308.9954,
+      "speed_m_s": 7634.7265,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 4505.0,
+      "position_m": [
+        578331.4565,
+        -5991970.7718,
+        -3226497.6014
+      ],
+      "velocity_m_s": [
+        7585.2955,
+        800.7065,
+        452.6784
+      ],
+      "altitude_m": 451831.3583,
+      "speed_m_s": 7640.861,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 4525.0,
+      "position_m": [
+        729879.9081,
+        -5974457.8038,
+        -3216634.7033
+      ],
+      "velocity_m_s": [
+        7568.9104,
+        950.5775,
+        533.6028
+      ],
+      "altitude_m": 446349.0279,
+      "speed_m_s": 7647.0081,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 4545.0,
+      "position_m": [
+        881062.2683,
+        -5953948.4356,
+        -3205153.973
+      ],
+      "velocity_m_s": [
+        7548.6848,
+        1100.3339,
+        614.4548
+      ],
+      "altitude_m": 440864.7367,
+      "speed_m_s": 7653.1648,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 4565.0,
+      "position_m": [
+        1031801.6429,
+        -5930445.7185,
+        -3192057.2716
+      ],
+      "velocity_m_s": [
+        7524.6106,
+        1249.8996,
+        695.193
+      ],
+      "altitude_m": 435381.2304,
+      "speed_m_s": 7659.3281,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 4585.0,
+      "position_m": [
+        1182020.989,
+        -5903954.2353,
+        -3177347.2906
+      ],
+      "velocity_m_s": [
+        7496.6811,
+        1399.1977,
+        775.7757
+      ],
+      "altitude_m": 429901.2664,
+      "speed_m_s": 7665.4947,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 4605.0,
+      "position_m": [
+        1331643.154,
+        -5874480.1125,
+        -3161027.5583
+      ],
+      "velocity_m_s": [
+        7464.8919,
+        1548.1506,
+        856.1611
+      ],
+      "altitude_m": 424427.6124,
+      "speed_m_s": 7671.6617,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 4625.0,
+      "position_m": [
+        1480590.9156,
+        -5842031.0325,
+        -3143102.4457
+      ],
+      "velocity_m_s": [
+        7429.2405,
+        1696.6803,
+        936.3067
+      ],
+      "altitude_m": 418963.0455,
+      "speed_m_s": 7677.8258,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 4645.0,
+      "position_m": [
+        1628787.0226,
+        -5806616.244,
+        -3123577.1732
+      ],
+      "velocity_m_s": [
+        7389.7265,
+        1844.7083,
+        1016.17
+      ],
+      "altitude_m": 413510.35,
+      "speed_m_s": 7683.9839,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 4665.0,
+      "position_m": [
+        1776154.2366,
+        -5768246.5728,
+        -3102457.8152
+      ],
+      "velocity_m_s": [
+        7346.3517,
+        1992.1554,
+        1095.7081
+      ],
+      "altitude_m": 408072.3168,
+      "speed_m_s": 7690.1328,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 4685.0,
+      "position_m": [
+        1922615.3744,
+        -5726934.4308,
+        -3079751.3055
+      ],
+      "velocity_m_s": [
+        7299.1197,
+        2138.9421,
+        1174.8779
+      ],
+      "altitude_m": 402651.7415,
+      "speed_m_s": 7696.2692,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 4705.0,
+      "position_m": [
+        2068093.3512,
+        -5682693.8246,
+        -3055465.4416
+      ],
+      "velocity_m_s": [
+        7248.0367,
+        2284.9885,
+        1253.6363
+      ],
+      "altitude_m": 397251.4227,
+      "speed_m_s": 7702.3901,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 4725.0,
+      "position_m": [
+        2212511.2241,
+        -5635540.3631,
+        -3029608.8889
+      ],
+      "velocity_m_s": [
+        7193.1109,
+        2430.2142,
+        1331.9396
+      ],
+      "altitude_m": 391874.161,
+      "speed_m_s": 7708.492,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 4745.0,
+      "position_m": [
+        2355792.2372,
+        -5585491.2642,
+        -3002191.1839
+      ],
+      "velocity_m_s": [
+        7134.3527,
+        2574.5387,
+        1409.7442
+      ],
+      "altitude_m": 386522.7573,
+      "speed_m_s": 7714.5717,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 4765.0,
+      "position_m": [
+        2497859.8668,
+        -5532565.3603,
+        -2973222.7373
+      ],
+      "velocity_m_s": [
+        7071.7749,
+        2717.8812,
+        1487.0064
+      ],
+      "altitude_m": 381200.0108,
+      "speed_m_s": 7720.626,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 4785.0,
+      "position_m": [
+        2638637.8671,
+        -5476783.1032,
+        -2942714.8366
+      ],
+      "velocity_m_s": [
+        7005.3925,
+        2860.1605,
+        1563.6823
+      ],
+      "altitude_m": 375908.7181,
+      "speed_m_s": 7726.6516,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 4805.0,
+      "position_m": [
+        2778050.3171,
+        -5418166.5675,
+        -2910679.6474
+      ],
+      "velocity_m_s": [
+        6935.2229,
+        3001.2955,
+        1639.7279
+      ],
+      "altitude_m": 370651.6711,
+      "speed_m_s": 7732.6451,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 4825.0,
+      "position_m": [
+        2916021.6678,
+        -5356739.4531,
+        -2877130.2151
+      ],
+      "velocity_m_s": [
+        6861.286,
+        3141.2049,
+        1715.0993
+      ],
+      "altitude_m": 365431.6554,
+      "speed_m_s": 7738.6032,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 4845.0,
+      "position_m": [
+        3052476.79,
+        -5292527.0868,
+        -2842080.4652
+      ],
+      "velocity_m_s": [
+        6783.604,
+        3279.8072,
+        1789.7523
+      ],
+      "altitude_m": 360251.4489,
+      "speed_m_s": 7744.5227,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 4865.0,
+      "position_m": [
+        3187341.0224,
+        -5225556.4222,
+        -2805545.2034
+      ],
+      "velocity_m_s": [
+        6702.2014,
+        3417.0211,
+        1863.6431
+      ],
+      "altitude_m": 355113.8198,
+      "speed_m_s": 7750.4001,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 4885.0,
+      "position_m": [
+        3320540.2208,
+        -5155856.039,
+        -2767540.115
+      ],
+      "velocity_m_s": [
+        6617.1053,
+        3552.7655,
+        1936.7277
+      ],
+      "altitude_m": 350021.5253,
+      "speed_m_s": 7756.2323,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 4905.0,
+      "position_m": [
+        3452000.8074,
+        -5083456.1406,
+        -2728081.7634
+      ],
+      "velocity_m_s": [
+        6528.3453,
+        3686.9591,
+        2008.9621
+      ],
+      "altitude_m": 344977.3092,
+      "speed_m_s": 7762.0158,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 4925.0,
+      "position_m": [
+        3581649.8201,
+        -5008388.5507,
+        -2687187.588
+      ],
+      "velocity_m_s": [
+        6435.9535,
+        3819.5212,
+        2080.3028
+      ],
+      "altitude_m": 339983.9011,
+      "speed_m_s": 7767.7473,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 4945.0,
+      "position_m": [
+        3709414.9634,
+        -4930686.7085,
+        -2644875.9018
+      ],
+      "velocity_m_s": [
+        6339.9643,
+        3950.371,
+        2150.706
+      ],
+      "altitude_m": 335044.0138,
+      "speed_m_s": 7773.4236,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 4965.0,
+      "position_m": [
+        3835224.658,
+        -4850385.6626,
+        -2601165.8875
+      ],
+      "velocity_m_s": [
+        6240.415,
+        4079.4282,
+        2220.1284
+      ],
+      "altitude_m": 330160.3419,
+      "speed_m_s": 7779.0413,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 4985.0,
+      "position_m": [
+        3959008.092,
+        -4767522.0638,
+        -2556077.5937
+      ],
+      "velocity_m_s": [
+        6137.3451,
+        4206.613,
+        2288.5268
+      ],
+      "altitude_m": 325335.5603,
+      "speed_m_s": 7784.5971,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 5005.0,
+      "position_m": [
+        4080695.2719,
+        -4682134.1557,
+        -2509631.9296
+      ],
+      "velocity_m_s": [
+        6030.7968,
+        4331.8459,
+        2355.8583
+      ],
+      "altitude_m": 320572.3217,
+      "speed_m_s": 7790.0878,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 5025.0,
+      "position_m": [
+        4200217.0736,
+        -4594261.765,
+        -2461850.6595
+      ],
+      "velocity_m_s": [
+        5920.8149,
+        4455.0482,
+        2422.0803
+      ],
+      "altitude_m": 315873.2555,
+      "speed_m_s": 7795.51,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 5045.0,
+      "position_m": [
+        4317505.2935,
+        -4503946.2895,
+        -2412756.3963
+      ],
+      "velocity_m_s": [
+        5807.4467,
+        4576.1414,
+        2487.1506
+      ],
+      "altitude_m": 311240.9656,
+      "speed_m_s": 7800.8606,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 5065.0,
+      "position_m": [
+        4432492.7,
+        -4411230.6854,
+        -2362372.5941
+      ],
+      "velocity_m_s": [
+        5690.7421,
+        4695.0482,
+        2551.0272
+      ],
+      "altitude_m": 306678.0287,
+      "speed_m_s": 7806.1363,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 5085.0,
+      "position_m": [
+        4545113.0847,
+        -4316159.4519,
+        -2310723.5402
+      ],
+      "velocity_m_s": [
+        5570.7535,
+        4811.6916,
+        2613.6689
+      ],
+      "altitude_m": 302186.9926,
+      "speed_m_s": 7811.3338,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 5105.0,
+      "position_m": [
+        4655301.3139,
+        -4218778.616,
+        -2257834.3461
+      ],
+      "velocity_m_s": [
+        5447.5359,
+        4925.9958,
+        2675.0345
+      ],
+      "altitude_m": 297770.3742,
+      "speed_m_s": 7816.4501,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 5125.0,
+      "position_m": [
+        4762993.3792,
+        -4119135.7143,
+        -2203730.9379
+      ],
+      "velocity_m_s": [
+        5321.1469,
+        5037.8858,
+        2735.0836
+      ],
+      "altitude_m": 293430.6576,
+      "speed_m_s": 7821.482,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 5145.0,
+      "position_m": [
+        4868126.4489,
+        -4017279.7741,
+        -2148440.0458
+      ],
+      "velocity_m_s": [
+        5191.6466,
+        5147.2874,
+        2793.7763
+      ],
+      "altitude_m": 289170.2927,
+      "speed_m_s": 7826.4263,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 5165.0,
+      "position_m": [
+        4970638.9183,
+        -3913261.2924,
+        -2091989.1925
+      ],
+      "velocity_m_s": [
+        5059.0976,
+        5254.1278,
+        2851.0732
+      ],
+      "altitude_m": 284991.6931,
+      "speed_m_s": 7831.28,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 5185.0,
+      "position_m": [
+        5070470.4603,
+        -3807132.2145,
+        -2034406.6811
+      ],
+      "velocity_m_s": [
+        4923.5649,
+        5358.3352,
+        2906.9357
+      ],
+      "altitude_m": 280897.2341,
+      "speed_m_s": 7836.04,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 5205.0,
+      "position_m": [
+        5167562.0751,
+        -3698945.909,
+        -1975721.5822
+      ],
+      "velocity_m_s": [
+        4785.1163,
+        5459.8389,
+        2961.3257
+      ],
+      "altitude_m": 276889.2515,
+      "speed_m_s": 7840.7033,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 5225.0,
+      "position_m": [
+        5261856.1397,
+        -3588757.1438,
+        -1915963.7197
+      ],
+      "velocity_m_s": [
+        4643.8218,
+        5558.5697,
+        3014.2059
+      ],
+      "altitude_m": 272970.0392,
+      "speed_m_s": 7845.2671,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 5245.0,
+      "position_m": [
+        5353296.4569,
+        -3476622.0581,
+        -1855163.6561
+      ],
+      "velocity_m_s": [
+        4499.7539,
+        5654.4598,
+        3065.5397
+      ],
+      "altitude_m": 269141.8479,
+      "speed_m_s": 7849.7283,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 5265.0,
+      "position_m": [
+        5441828.3034,
+        -3362598.1347,
+        -1793352.6772
+      ],
+      "velocity_m_s": [
+        4352.9874,
+        5747.4426,
+        3115.2915
+      ],
+      "altitude_m": 265406.8829,
+      "speed_m_s": 7854.0841,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 5285.0,
+      "position_m": [
+        5527398.4774,
+        -3246744.1697,
+        -1730562.7754
+      ],
+      "velocity_m_s": [
+        4203.5997,
+        5837.4533,
+        3163.4263
+      ],
+      "altitude_m": 261767.3028,
+      "speed_m_s": 7858.3317,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 5305.0,
+      "position_m": [
+        5609955.3456,
+        -3129120.2409,
+        -1666826.6326
+      ],
+      "velocity_m_s": [
+        4051.6703,
+        5924.4285,
+        3209.91
+      ],
+      "altitude_m": 258225.2177,
+      "speed_m_s": 7862.4683,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 5325.0,
+      "position_m": [
+        5689448.8889,
+        -3009787.6752,
+        -1602177.6019
+      ],
+      "velocity_m_s": [
+        3897.281,
+        6008.3068,
+        3254.7096
+      ],
+      "altitude_m": 254782.6872,
+      "speed_m_s": 7866.4913,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 5345.0,
+      "position_m": [
+        5765830.7475,
+        -2888809.0137,
+        -1536649.689
+      ],
+      "velocity_m_s": [
+        3740.516,
+        6089.0283,
+        3297.793
+      ],
+      "altitude_m": 251441.7191,
+      "speed_m_s": 7870.398,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 5365.0,
+      "position_m": [
+        5839054.2652,
+        -2766247.9754,
+        -1470277.5321
+      ],
+      "velocity_m_s": [
+        3581.4615,
+        6166.535,
+        3339.1289
+      ],
+      "altitude_m": 248204.2676,
+      "speed_m_s": 7874.1858,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 5385.0,
+      "position_m": [
+        5909074.5319,
+        -2642169.4203,
+        -1403096.3818
+      ],
+      "velocity_m_s": [
+        3420.2058,
+        6240.7708,
+        3378.6874
+      ],
+      "altitude_m": 245072.2316,
+      "speed_m_s": 7877.8523,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 5405.0,
+      "position_m": [
+        5975848.4256,
+        -2516639.3102,
+        -1335142.0797
+      ],
+      "velocity_m_s": [
+        3256.8394,
+        6311.6817,
+        3416.4394
+      ],
+      "altitude_m": 242047.4534,
+      "speed_m_s": 7881.3949,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 5425.0,
+      "position_m": [
+        6039334.6533,
+        -2389724.668,
+        -1266451.0362
+      ],
+      "velocity_m_s": [
+        3091.4548,
+        6379.2155,
+        3452.357
+      ],
+      "altitude_m": 239131.7168,
+      "speed_m_s": 7884.8115,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 5445.0,
+      "position_m": [
+        6099493.7898,
+        -2261493.5365,
+        -1197060.2078
+      ],
+      "velocity_m_s": [
+        2924.1462,
+        6443.3225,
+        3486.4135
+      ],
+      "altitude_m": 236326.7461,
+      "speed_m_s": 7888.0995,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 5465.0,
+      "position_m": [
+        6156288.3159,
+        -2132014.9348,
+        -1127007.0736
+      ],
+      "velocity_m_s": [
+        2755.0099,
+        6503.9548,
+        3518.5834
+      ],
+      "altitude_m": 233634.2041,
+      "speed_m_s": 7891.257,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 5485.0,
+      "position_m": [
+        6209682.6549,
+        -2001358.814,
+        -1056329.6111
+      ],
+      "velocity_m_s": [
+        2584.144,
+        6561.067,
+        3548.8424
+      ],
+      "altitude_m": 231055.6908,
+      "speed_m_s": 7894.2816,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 5505.0,
+      "position_m": [
+        6259643.2075,
+        -1869596.012,
+        -985066.2711
+      ],
+      "velocity_m_s": [
+        2411.648,
+        6614.6159,
+        3577.1674
+      ],
+      "altitude_m": 228592.7426,
+      "speed_m_s": 7897.1714,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 5525.0,
+      "position_m": [
+        6306138.385,
+        -1736798.2058,
+        -913255.9524
+      ],
+      "velocity_m_s": [
+        2237.6235,
+        6664.5608,
+        3603.5368
+      ],
+      "altitude_m": 226246.8299,
+      "speed_m_s": 7899.9244,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 5545.0,
+      "position_m": [
+        6349138.6415,
+        -1603037.8641,
+        -840937.9755
+      ],
+      "velocity_m_s": [
+        2062.1732,
+        6710.8633,
+        3627.93
+      ],
+      "altitude_m": 224019.3569,
+      "speed_m_s": 7902.5388,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 5565.0,
+      "position_m": [
+        6388616.5036,
+        -1468388.1977,
+        -768152.0556
+      ],
+      "velocity_m_s": [
+        1885.4016,
+        6753.4875,
+        3650.328
+      ],
+      "altitude_m": 221911.6597,
+      "speed_m_s": 7905.0127,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 5585.0,
+      "position_m": [
+        6424546.5989,
+        -1332923.1094,
+        -694938.2755
+      ],
+      "velocity_m_s": [
+        1707.4143,
+        6792.4001,
+        3670.7131
+      ],
+      "altitude_m": 219925.0052,
+      "speed_m_s": 7907.3445,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 5605.0,
+      "position_m": [
+        6456905.6823,
+        -1196717.1425,
+        -621337.0577
+      ],
+      "velocity_m_s": [
+        1528.3183,
+        6827.5704,
+        3689.0692
+      ],
+      "altitude_m": 218060.5902,
+      "speed_m_s": 7909.5326,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 5625.0,
+      "position_m": [
+        6485672.6607,
+        -1059845.4292,
+        -547389.1356
+      ],
+      "velocity_m_s": [
+        1348.2219,
+        6858.9703,
+        3705.3812
+      ],
+      "altitude_m": 216319.5403,
+      "speed_m_s": 7911.5754,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 5645.0,
+      "position_m": [
+        6510828.6156,
+        -922383.6368,
+        -473135.5251
+      ],
+      "velocity_m_s": [
+        1167.2342,
+        6886.5743,
+        3719.6359
+      ],
+      "altitude_m": 214702.9086,
+      "speed_m_s": 7913.4716,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 5665.0,
+      "position_m": [
+        6532356.8237,
+        -784407.914,
+        -398617.4947
+      ],
+      "velocity_m_s": [
+        985.4656,
+        6910.3598,
+        3731.8213
+      ],
+      "altitude_m": 213211.6749,
+      "speed_m_s": 7915.2199,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 5685.0,
+      "position_m": [
+        6550242.7759,
+        -645994.8363,
+        -323876.5364
+      ],
+      "velocity_m_s": [
+        803.0272,
+        6930.3067,
+        3741.9271
+      ],
+      "altitude_m": 211846.7452,
+      "speed_m_s": 7916.8189,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 5705.0,
+      "position_m": [
+        6564474.1934,
+        -507221.3508,
+        -248954.3351
+      ],
+      "velocity_m_s": [
+        620.0309,
+        6946.3979,
+        3749.9443
+      ],
+      "altitude_m": 210608.9501,
+      "speed_m_s": 7918.2678,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 5725.0,
+      "position_m": [
+        6575041.0426,
+        -368164.72,
+        -173892.7385
+      ],
+      "velocity_m_s": [
+        436.5892,
+        6958.6191,
+        3755.8655
+      ],
+      "altitude_m": 209499.0447,
+      "speed_m_s": 7919.5654,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 5745.0,
+      "position_m": [
+        6581935.5474,
+        -228902.4651,
+        -98733.7261
+      ],
+      "velocity_m_s": [
+        252.8153,
+        6966.9587,
+        3759.685
+      ],
+      "altitude_m": 208517.7076,
+      "speed_m_s": 7920.7108,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 5765.0,
+      "position_m": [
+        6585152.199,
+        -89512.3097,
+        -23519.3785
+      ],
+      "velocity_m_s": [
+        68.8229,
+        6971.4079,
+        3761.3985
+      ],
+      "altitude_m": 207665.5402,
+      "speed_m_s": 7921.7033,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 5785.0,
+      "position_m": [
+        6584687.7644,
+        49927.8782,
+        51708.1538
+      ],
+      "velocity_m_s": [
+        -115.2743,
+        6971.9612,
+        3761.0032
+      ],
+      "altitude_m": 206943.0664,
+      "speed_m_s": 7922.5422,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 5805.0,
+      "position_m": [
+        6580541.2921,
+        189340.1433,
+        126906.6817
+      ],
+      "velocity_m_s": [
+        -299.3619,
+        6968.6154,
+        3758.498
+      ],
+      "altitude_m": 206350.732,
+      "speed_m_s": 7923.227,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 5825.0,
+      "position_m": [
+        6572714.1152,
+        328646.5014,
+        202034.0089
+      ],
+      "velocity_m_s": [
+        -483.3257,
+        6961.3707,
+        3753.8833
+      ],
+      "altitude_m": 205888.904,
+      "speed_m_s": 7923.757,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 5845.0,
+      "position_m": [
+        6561209.8535,
+        467768.9968,
+        277047.9636
+      ],
+      "velocity_m_s": [
+        -667.0513,
+        6950.2299,
+        3747.1612
+      ],
+      "altitude_m": 205557.8707,
+      "speed_m_s": 7924.1321,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 5865.0,
+      "position_m": [
+        6546034.4119,
+        606629.7608,
+        351906.4296
+      ],
+      "velocity_m_s": [
+        -850.4246,
+        6935.1988,
+        3738.3352
+      ],
+      "altitude_m": 205357.8412,
+      "speed_m_s": 7924.3519,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 5885.0,
+      "position_m": [
+        6527195.9775,
+        745151.0695,
+        426567.378
+      ],
+      "velocity_m_s": [
+        -1033.3316,
+        6916.2861,
+        3727.4104
+      ],
+      "altitude_m": 205288.945,
+      "speed_m_s": 7924.4164,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 5905.0,
+      "position_m": [
+        6504705.0142,
+        883255.4021,
+        500988.8987
+      ],
+      "velocity_m_s": [
+        -1215.6586,
+        6893.5033,
+        3714.3936
+      ],
+      "altitude_m": 205351.2322,
+      "speed_m_s": 7924.3255,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 5925.0,
+      "position_m": [
+        6478574.255,
+        1020865.4979,
+        575129.2314
+      ],
+      "velocity_m_s": [
+        -1397.2924,
+        6866.865,
+        3699.2931
+      ],
+      "altitude_m": 205544.6733,
+      "speed_m_s": 7924.0792,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 5945.0,
+      "position_m": [
+        6448818.6922,
+        1157904.4146,
+        648946.797
+      ],
+      "velocity_m_s": [
+        -1578.1202,
+        6836.3885,
+        3682.1187
+      ],
+      "altitude_m": 205869.1591,
+      "speed_m_s": 7923.6778,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 5965.0,
+      "position_m": [
+        6415455.5649,
+        1294295.585,
+        722400.2288
+      ],
+      "velocity_m_s": [
+        -1758.0302,
+        6802.094,
+        3662.8818
+      ],
+      "altitude_m": 206324.5009,
+      "speed_m_s": 7923.1216,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 5985.0,
+      "position_m": [
+        6378504.3453,
+        1429962.8737,
+        795448.4026
+      ],
+      "velocity_m_s": [
+        -1936.911,
+        6764.0044,
+        3641.5952
+      ],
+      "altitude_m": 206910.4307,
+      "speed_m_s": 7922.411,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 6005.0,
+      "position_m": [
+        6337986.7218,
+        1564830.6335,
+        868050.4675
+      ],
+      "velocity_m_s": [
+        -2114.6523,
+        6722.1456,
+        3618.2734
+      ],
+      "altitude_m": 207626.6012,
+      "speed_m_s": 7921.5465,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 6025.0,
+      "position_m": [
+        6293926.5804,
+        1698823.7608,
+        940165.876
+      ],
+      "velocity_m_s": [
+        -2291.1447,
+        6676.5462,
+        3592.9323
+      ],
+      "altitude_m": 208472.5864,
+      "speed_m_s": 7920.5287,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 6045.0,
+      "position_m": [
+        6246349.9841,
+        1831867.751,
+        1011754.414
+      ],
+      "velocity_m_s": [
+        -2466.2798,
+        6627.2374,
+        3565.5893
+      ],
+      "altitude_m": 209447.8818,
+      "speed_m_s": 7919.3585,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 6065.0,
+      "position_m": [
+        6195285.15,
+        1963888.752,
+        1082776.2293
+      ],
+      "velocity_m_s": [
+        -2639.9507,
+        6574.2532,
+        3536.2633
+      ],
+      "altitude_m": 210551.9047,
+      "speed_m_s": 7918.0365,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 6085.0,
+      "position_m": [
+        6140762.4246,
+        2094813.6184,
+        1153191.8616
+      ],
+      "velocity_m_s": [
+        -2812.0514,
+        6517.6302,
+        3504.9745
+      ],
+      "altitude_m": 211783.995,
+      "speed_m_s": 7916.5639,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 6105.0,
+      "position_m": [
+        6082814.2567,
+        2224569.9636,
+        1222962.2701
+      ],
+      "velocity_m_s": [
+        -2982.4776,
+        6457.4078,
+        3471.7447
+      ],
+      "altitude_m": 213143.4157,
+      "speed_m_s": 7914.9415,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 6125.0,
+      "position_m": [
+        6021475.169,
+        2353086.2117,
+        1292048.8617
+      ],
+      "velocity_m_s": [
+        -3151.1264,
+        6393.6277,
+        3436.5968
+      ],
+      "altitude_m": 214629.3535,
+      "speed_m_s": 7913.1707,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 6145.0,
+      "position_m": [
+        5956781.7271,
+        2480291.6477,
+        1360413.5183
+      ],
+      "velocity_m_s": [
+        -3317.8963,
+        6326.3342,
+        3399.5554
+      ],
+      "altitude_m": 216240.9193,
+      "speed_m_s": 7911.2525,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 6165.0,
+      "position_m": [
+        5888772.5073,
+        2606116.4675,
+        1428018.6236
+      ],
+      "velocity_m_s": [
+        -3482.6877,
+        6255.5741,
+        3360.6461
+      ],
+      "altitude_m": 217977.1495,
+      "speed_m_s": 7909.1885,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 6185.0,
+      "position_m": [
+        5817488.0619,
+        2730491.8263,
+        1494827.0892
+      ],
+      "velocity_m_s": [
+        -3645.4027,
+        6181.3965,
+        3319.896
+      ],
+      "altitude_m": 219837.0064,
+      "speed_m_s": 7906.98,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    },
+    {
+      "t_s": 6190.0,
+      "position_m": [
+        5799160.134,
+        2761351.215,
+        1511400.4367
+      ],
+      "velocity_m_s": [
+        -3685.7457,
+        6162.3241,
+        3309.4241
+      ],
+      "altitude_m": 220321.1588,
+      "speed_m_s": 7906.4055,
+      "mass_kg": 13000.0,
+      "thrust_n": 0.0,
+      "phase": "leo_orbit_coast"
+    }
+  ]
+}

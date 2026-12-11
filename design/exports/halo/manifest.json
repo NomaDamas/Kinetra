@@ -1551,6 +1551,761 @@
         "bundle_build_wall_s": 15.886,
         "encode_wall_s": 12.439
       }
+    },
+    {
+      "key": "sp06_water_rocket",
+      "episode_id": "sp06-water-rocket-earth",
+      "title_ko": "SP-06 물로켓 2상 가변질량 발사 (지구)",
+      "filename": "sp06-water-rocket-earth.mp4",
+      "storage_mode": "github_release",
+      "release_tag": "halo-demos-space-v1",
+      "asset_url": "https://github.com/NomaDamas/Kinetra/releases/download/halo-demos-space-v1/sp06-water-rocket-earth.mp4",
+      "committed_path": null,
+      "sha256": "sha256:1a3a69861f86bbc9ff260d45342cb54c657037cafc3dc64cc28b7396e33ffacd",
+      "size_bytes": 628145,
+      "width": 1280,
+      "height": 720,
+      "fps": 24,
+      "codec": "h264",
+      "frame_count": 660,
+      "duration_s": 27.5,
+      "is_combat": false,
+      "safety_disclaimer": null,
+      "seed": 20260601,
+      "n_samples": 1,
+      "sim_duration_s": 7.0044,
+      "timestep_s": 0.001,
+      "platform_tag": {
+        "os": {
+          "kind": "linux",
+          "kernel_release": "7.0.0-31-generic"
+        },
+        "cpu": {
+          "architecture": "x86_64",
+          "model": "Intel(R) Core(TM) i7-7700 CPU @ 3.60GHz"
+        },
+        "image_digest": null,
+        "engine": {
+          "name": "mujoco",
+          "version": "4.0.0",
+          "distribution": "wheel",
+          "artifact_hash": "sha256:1cea4f32972ade944fef7a9b586272a83352bf0c6404455d7ea56d7f9edaa136"
+        },
+        "runtime": {
+          "python": "3.12.3",
+          "numpy": "2.5.4"
+        },
+        "core_build": {
+          "commit": "af156c5b262731d5226ae4bd176d1f7269b35d1e"
+        },
+        "compute": {
+          "integrator": "rk4",
+          "timestep_s": 0.001,
+          "substeps_per_tick": 1,
+          "solver": {
+            "dynamics_backend": "sp03_water_rocket_rk4",
+            "j2_enabled": false
+          }
+        },
+        "threads": {
+          "physics": 1,
+          "solver": 1
+        }
+      },
+      "platform_summary": "linux/x86_64 · mujoco 4.0.0 · rk4 dt=0.001 s · threads=1/1",
+      "run_hashes": {
+        "trajectory_hashes": {
+          "earth": "sha256:8f087fd50bd874dc694fcfad5d20f8366c319febcc2023399c57083780305cd5"
+        },
+        "frames_digests": {
+          "earth": "sha256:4073e31629ae64fc721f2e27d879a586b8ac038620e04794c150a19c7ecb5b2f"
+        },
+        "halo_manifest_hash": "sha256:0038f193a767aa96ecb2652fe88b40977cd11bda7dee588704eff0564b3fa939"
+      },
+      "verdict_summary": {
+        "earth": {
+          "kind": "preview_only",
+          "is_verdict": false,
+          "evidence_level": "L1",
+          "evidence_label": "1회 실행. 판정이 아닙니다",
+          "apogee_m": 56.973,
+          "burnout_velocity_m_s": 57.802,
+          "flight_time_s": 7.004,
+          "horizontal_range_m": 21.047,
+          "total_impulse_n_s": 25.579,
+          "share_web_url": "https://play.kinetra.app/play?v=1&rt=web&mode=recorded_replay&origin=web&planet=earth&project=sp06-water-rocket-earth&space_replay=design/exports/halo/space-trajectories/sp06-water-rocket-earth.json&hash=sha256:c2524da04f938e3f56367c58e091a712b25145ff9dc409860118365add24885c",
+          "trajectory_json": "design/exports/halo/space-trajectories/sp06-water-rocket-earth.json"
+        }
+      },
+      "camera_presets": [
+        {
+          "preset_id": "space-tracking-local",
+          "kind": "tracking",
+          "label_ko": "추적 카메라 (발사·상승)",
+          "coordinate_frame": "local_xz",
+          "fov_deg": 48.0,
+          "badge": "default",
+          "source_ref": "Kinetra SP-06 built-in tracking camera preset for local ascent/ballistic replay (V4 read-only)",
+          "v4_notice": "카메라는 궤적을 바꾸지 않습니다"
+        },
+        {
+          "preset_id": "space-overview-local",
+          "kind": "orbit_overview",
+          "label_ko": "전경 카메라 (비행 궤적 전체)",
+          "coordinate_frame": "local_xz",
+          "fov_deg": 46.0,
+          "badge": "default",
+          "source_ref": "Kinetra SP-06 built-in flight-arc overview camera preset (V4 read-only)",
+          "v4_notice": "카메라는 궤적을 바꾸지 않습니다"
+        }
+      ],
+      "trajectory_json": "design/exports/halo/space-trajectories/sp06-water-rocket-earth.json",
+      "segments": [
+        {
+          "id": "question",
+          "label_ko": "질문",
+          "start_s": 0.0,
+          "end_s": 4.5,
+          "duration_s": 4.5,
+          "caption_count": 2,
+          "captions": [
+            {
+              "role": "question",
+              "text": "2 L PET 물로켓(물 0.68 L, 5 bar, 단열 팽창)을 지구에서 82° 발사하면 얼마나 높이 오를까?"
+            },
+            {
+              "role": "provenance_notice",
+              "text": "입력 배지(V5): 병 2.0 L·물 0.68 L·5 bar [선언] · 지구 g=9.80665 m/s² [인용: data/bodies/earth.json] · 담수 ρ=998.207 kg/m³ [인용: data/liquids/freshwater.json]"
+            }
+          ]
+        },
+        {
+          "id": "attempt",
+          "label_ko": "시도",
+          "start_s": 4.5,
+          "end_s": 17.5,
+          "duration_s": 13.0,
+          "caption_count": 3,
+          "captions": [
+            {
+              "role": "sample_label",
+              "text": "표본 중 하나 · 1회 실행. 판정이 아닙니다 (추적 + 전경 카메라, V4 궤적 불변)"
+            },
+            {
+              "role": "planet_metric",
+              "text": "시뮬 실측: 정점 57.0 m (t=2.96 s) · 연소 종료 속도 57.8 m/s · 총충격량 25.6 N·s · 최대 추력 304 N [시뮬]"
+            },
+            {
+              "role": "model_label",
+              "text": "근사 등급 L1-lumped-1D-bernoulli-isentropic: 1D 베르누이 물 배출 + 단열 공기 블로다운 + SP-01 집중 항력"
+            }
+          ]
+        },
+        {
+          "id": "verdict_reveal",
+          "label_ko": "판정 공개",
+          "start_s": 17.5,
+          "end_s": 23.5,
+          "duration_s": 6.0,
+          "caption_count": 6,
+          "captions": [
+            {
+              "role": "verdict_headline",
+              "text": "미리보기 결과 (판정 아님 · L1): 정점 57.0 m, 체공 7.00 s, 수평 도달 21.0 m [시뮬]"
+            },
+            {
+              "role": "sample_label",
+              "text": "미리보기(L1) · 정식 판정은 몬테카를로 실행이 필요합니다"
+            },
+            {
+              "role": "assumption",
+              "text": "핵심 가정: 단열 팽창 k=1.4 [인용], 노즐 Cd=0.95·항력계수 Cd=0.45 [선언], 질량 보존 오차 1.11e-16 kg [시뮬]"
+            },
+            {
+              "role": "out_of_model",
+              "text": "모델 밖: 노즐 내부 비정상 유체 관성, 수증기 응축·열전달, 슬로싱, 6자유도 핀 안정성·측풍"
+            },
+            {
+              "role": "platform_tag",
+              "text": "플랫폼 태그(H1): linux/x86_64 · mujoco 4.0.0 · rk4 dt=0.001 s · threads=1/1"
+            },
+            {
+              "role": "l3_notice",
+              "text": "실물 검증 없음"
+            }
+          ]
+        },
+        {
+          "id": "end_card",
+          "label_ko": "엔드카드",
+          "start_s": 23.5,
+          "end_s": 27.5,
+          "duration_s": 4.0,
+          "caption_count": 4,
+          "captions": [
+            {
+              "role": "verdict_code",
+              "text": "SP-03 지구 물로켓 미리보기 요약: 정점 57.0 m · 연소종료 57.8 m/s (1회 실행. 판정이 아닙니다)"
+            },
+            {
+              "role": "v4_notice",
+              "text": "V4 궤적 불변: 카메라는 궤적을 바꾸지 않습니다 (추적·전경 카메라 해시 동일)"
+            },
+            {
+              "role": "l3_notice",
+              "text": "실물 검증 없음"
+            },
+            {
+              "role": "project_meta",
+              "text": "Kinetra Space SP-06 · 비무기 교육용 물로켓 시뮬레이션 · 공유 플레이 링크로 궤적 리플레이 가능"
+            }
+          ]
+        }
+      ],
+      "credits": [
+        "물리 엔진: Kinetra SP-03 water_rocket.py + SP-01 dynamics.py (결정론 RK4)",
+        "행성·액체 상수: data/bodies/earth.json (CODATA/NASA 인용) · data/liquids/freshwater.json (ITTC 인용)",
+        "교육·비무기 범위(CB-03): 교실 물로켓 모델 전용, 무기·유도·추진제 화학 없음"
+      ],
+      "honesty_labels": [
+        "1회 실행. 판정이 아닙니다",
+        "미리보기(L1) · 정식 판정은 몬테카를로 실행이 필요합니다",
+        "실물 검증 없음",
+        "카메라는 궤적을 바꾸지 않습니다",
+        "근사: 1D 발사관 피스톤(누설·벽면 마찰 미포함)",
+        "근사: 1D 비압축 베르누이 물 배출(노즐 유량계수 Cd 집중)",
+        "근사: 이상기체 팽창(등온 또는 단열 플래그 명시, 응축·열전달 미포함)",
+        "근사: 1D 등엔트로피 공기 블로다운(초크/비초크 노즐 유동)",
+        "근사: 집중 2차 항력 및 균일 중력(SP-01 행성 모델)",
+        "가정: 단열 가역 기체 팽창 (k = gamma = 1.4)"
+      ],
+      "verification": {
+        "passed": true,
+        "notice": "SP-06 데모 1 검증 통과: SP-03 지구 물로켓 결정론 RK4 실측, 추적·전경 카메라 V4 궤적 해시 불변, L1 미리보기/L3 실물 검증 없음/V5 출처 배지 확인"
+      },
+      "share_urls": {
+        "earth": "https://play.kinetra.app/play?v=1&rt=web&mode=recorded_replay&origin=web&planet=earth&project=sp06-water-rocket-earth&space_replay=design/exports/halo/space-trajectories/sp06-water-rocket-earth.json&hash=sha256:c2524da04f938e3f56367c58e091a712b25145ff9dc409860118365add24885c"
+      },
+      "timings_s": {
+        "bundle_build_wall_s": 0.765,
+        "encode_wall_s": 43.079
+      }
+    },
+    {
+      "key": "sp06_model_rocket",
+      "episode_id": "sp06-model-rocket-3planets",
+      "title_ko": "SP-06 모형로켓 3행성 비교 (지구·화성·달)",
+      "filename": "sp06-model-rocket-3planets.mp4",
+      "storage_mode": "github_release",
+      "release_tag": "halo-demos-space-v1",
+      "asset_url": "https://github.com/NomaDamas/Kinetra/releases/download/halo-demos-space-v1/sp06-model-rocket-3planets.mp4",
+      "committed_path": null,
+      "sha256": "sha256:a9d94c27cdc697fc34bf9950e727f33638e171d2273b0a8e6cd18d054deac242",
+      "size_bytes": 819395,
+      "width": 1280,
+      "height": 720,
+      "fps": 24,
+      "codec": "h264",
+      "frame_count": 660,
+      "duration_s": 27.5,
+      "is_combat": false,
+      "safety_disclaimer": null,
+      "seed": 20260602,
+      "n_samples": 1,
+      "sim_duration_s": 148.3,
+      "timestep_s": 0.02,
+      "platform_tag": {
+        "os": {
+          "kind": "linux",
+          "kernel_release": "7.0.0-31-generic"
+        },
+        "cpu": {
+          "architecture": "x86_64",
+          "model": "Intel(R) Core(TM) i7-7700 CPU @ 3.60GHz"
+        },
+        "image_digest": null,
+        "engine": {
+          "name": "mujoco",
+          "version": "4.0.0",
+          "distribution": "wheel",
+          "artifact_hash": "sha256:1cea4f32972ade944fef7a9b586272a83352bf0c6404455d7ea56d7f9edaa136"
+        },
+        "runtime": {
+          "python": "3.12.3",
+          "numpy": "2.5.4"
+        },
+        "core_build": {
+          "commit": "af156c5b262731d5226ae4bd176d1f7269b35d1e"
+        },
+        "compute": {
+          "integrator": "rk4",
+          "timestep_s": 0.02,
+          "substeps_per_tick": 1,
+          "solver": {
+            "dynamics_backend": "sp01_sp02_rk4",
+            "j2_enabled": true
+          }
+        },
+        "threads": {
+          "physics": 1,
+          "solver": 1
+        }
+      },
+      "platform_summary": "linux/x86_64 · mujoco 4.0.0 · rk4 dt=0.02 s · threads=1/1",
+      "run_hashes": {
+        "trajectory_hashes": {
+          "earth": "sha256:fe6ad4bf7fec934f375da7eccaad0acbd7e2a25b71ff9d2a91b18efe4eab48aa",
+          "mars": "sha256:eb1f5967de371218222a093718444fdd7097bbda8dd4df1161efa0b3758814a0",
+          "moon": "sha256:77a2d7b8c4d1703efc424b2fd83e1b34b2e001bc05f03f4264a2ef4ea7b56e19"
+        },
+        "frames_digests": {
+          "earth": "sha256:acb9270c1bec25290ac150a79f181cc49d92929ed2eb553a4afdff480460b29e",
+          "mars": "sha256:c61cd957640ffccb33e2f4c945f331e5358b653b73299922d6d6fc610fdebf83",
+          "moon": "sha256:5c3484ba97173eb96a7cb97bc6ff949ee59276121fc517e8a08bf2978dec0677"
+        },
+        "halo_manifest_hash": "sha256:08780f1ca19954693bd20dc0948a05cd252bd42fb80971f68ddc2bc47960e4d9"
+      },
+      "verdict_summary": {
+        "earth": {
+          "kind": "preview_only",
+          "is_verdict": false,
+          "evidence_level": "L1",
+          "evidence_label": "1회 실행. 판정이 아닙니다",
+          "apogee_m": 201.75,
+          "apogee_time_s": 6.0,
+          "max_speed_m_s": 74.57,
+          "flight_time_s": 13.88,
+          "liftoff_twr": 15.81,
+          "share_web_url": "https://play.kinetra.app/play?v=1&rt=web&mode=recorded_replay&origin=web&planet=earth&project=sp06-model-rocket-3planets&space_replay=design/exports/halo/space-trajectories/sp06-model-rocket-3planets.json&hash=sha256:fe6ad4bf7fec934f375da7eccaad0acbd7e2a25b71ff9d2a91b18efe4eab48aa",
+          "trajectory_json": "design/exports/halo/space-trajectories/sp06-model-rocket-3planets.json"
+        },
+        "mars": {
+          "kind": "preview_only",
+          "is_verdict": false,
+          "evidence_level": "L1",
+          "evidence_label": "1회 실행. 판정이 아닙니다",
+          "apogee_m": 1645.92,
+          "apogee_time_s": 29.98,
+          "max_speed_m_s": 113.95,
+          "flight_time_s": 60.52,
+          "liftoff_twr": 41.57,
+          "share_web_url": "https://play.kinetra.app/play?v=1&rt=web&mode=recorded_replay&origin=web&planet=mars&project=sp06-model-rocket-3planets&space_replay=design/exports/halo/space-trajectories/sp06-model-rocket-3planets.json&hash=sha256:eb1f5967de371218222a093718444fdd7097bbda8dd4df1161efa0b3758814a0",
+          "trajectory_json": "design/exports/halo/space-trajectories/sp06-model-rocket-3planets.json"
+        },
+        "moon": {
+          "kind": "preview_only",
+          "is_verdict": false,
+          "evidence_level": "L1",
+          "evidence_label": "1회 실행. 판정이 아닙니다",
+          "apogee_m": 4394.3,
+          "apogee_time_s": 74.52,
+          "max_speed_m_s": 119.93,
+          "flight_time_s": 148.3,
+          "liftoff_twr": 95.7,
+          "share_web_url": "https://play.kinetra.app/play?v=1&rt=web&mode=recorded_replay&origin=web&planet=moon&project=sp06-model-rocket-3planets&space_replay=design/exports/halo/space-trajectories/sp06-model-rocket-3planets.json&hash=sha256:77a2d7b8c4d1703efc424b2fd83e1b34b2e001bc05f03f4264a2ef4ea7b56e19",
+          "trajectory_json": "design/exports/halo/space-trajectories/sp06-model-rocket-3planets.json"
+        }
+      },
+      "camera_presets": [
+        {
+          "preset_id": "space-tracking-local",
+          "kind": "tracking",
+          "label_ko": "추적 카메라 (발사·상승)",
+          "coordinate_frame": "local_xz",
+          "fov_deg": 48.0,
+          "badge": "default",
+          "source_ref": "Kinetra SP-06 built-in tracking camera preset for local ascent/ballistic replay (V4 read-only)",
+          "v4_notice": "카메라는 궤적을 바꾸지 않습니다"
+        },
+        {
+          "preset_id": "space-overview-local",
+          "kind": "orbit_overview",
+          "label_ko": "전경 카메라 (비행 궤적 전체)",
+          "coordinate_frame": "local_xz",
+          "fov_deg": 46.0,
+          "badge": "default",
+          "source_ref": "Kinetra SP-06 built-in flight-arc overview camera preset (V4 read-only)",
+          "v4_notice": "카메라는 궤적을 바꾸지 않습니다"
+        }
+      ],
+      "trajectory_json": "design/exports/halo/space-trajectories/sp06-model-rocket-3planets.json",
+      "segments": [
+        {
+          "id": "question",
+          "label_ko": "질문",
+          "start_s": 0.0,
+          "end_s": 4.5,
+          "duration_s": 4.5,
+          "caption_count": 2,
+          "captions": [
+            {
+              "role": "question",
+              "text": "같은 C급 모형로켓(건조 65 g, 합성 추력곡선)을 지구·화성·달에서 84° 발사하면 정점이 얼마나 달라질까?"
+            },
+            {
+              "role": "provenance_notice",
+              "text": "출처·배지(V5): C급 추력곡선 synthetic_c_class.json [선언] · Tsiolkovsky 이상 Δv=121.1 m/s · 행성 중력·대기 [인용: data/bodies/*.json]"
+            }
+          ]
+        },
+        {
+          "id": "attempt",
+          "label_ko": "시도",
+          "start_s": 4.5,
+          "end_s": 17.5,
+          "duration_s": 13.0,
+          "caption_count": 3,
+          "captions": [
+            {
+              "role": "sample_label",
+              "text": "표본 중 하나 · 1회 실행. 판정이 아닙니다 (3행성 동시 추적 카메라, V4 궤적 불변)"
+            },
+            {
+              "role": "planet_metric",
+              "text": "지구 정점 201.7 m (체공 13.9 s) · 화성 정점 1645.9 m (체공 60.5 s) · 달 정점 4394.3 m (체공 148.3 s) [시뮬]"
+            },
+            {
+              "role": "model_label",
+              "text": "단일 물리 경로(SP-01 L1 RK4): 중력 + J2 + 등온 지수 대기 항력(달은 진공 ρ0=0)"
+            }
+          ]
+        },
+        {
+          "id": "verdict_reveal",
+          "label_ko": "판정 공개",
+          "start_s": 17.5,
+          "end_s": 23.5,
+          "duration_s": 6.0,
+          "caption_count": 6,
+          "captions": [
+            {
+              "role": "verdict_headline",
+              "text": "3행성 미리보기 비교 (판정 아님 · L1): 달 4394 m > 화성 1646 m > 지구 202 m [시뮬]"
+            },
+            {
+              "role": "sample_label",
+              "text": "달은 지구 대비 21.8배 고도 도달 (저중력 + 진공 항력 0) · 미리보기(L1) · 정식 판정은 몬테카를로 실행이 필요합니다"
+            },
+            {
+              "role": "assumption",
+              "text": "핵심 가정: 항력계수 Cd=0.55·단면적 12.5 cm² [선언], 합성 C급 곡선 [선언], 화성 공칭 대기 밀도 [인용]"
+            },
+            {
+              "role": "out_of_model",
+              "text": "모델 밖: 6자유도 자세·핀 안정성, 천음속 마하수 의존 항력, 측풍, 낙하산 전개"
+            },
+            {
+              "role": "platform_tag",
+              "text": "플랫폼 태그(H1): linux/x86_64 · mujoco 4.0.0 · rk4 dt=0.02 s · threads=1/1"
+            },
+            {
+              "role": "l3_notice",
+              "text": "실물 검증 없음"
+            }
+          ]
+        },
+        {
+          "id": "end_card",
+          "label_ko": "엔드카드",
+          "start_s": 23.5,
+          "end_s": 27.5,
+          "duration_s": 4.0,
+          "caption_count": 4,
+          "captions": [
+            {
+              "role": "verdict_code",
+              "text": "SP-02+SP-01 3행성 비교 요약: 지구 202 m / 화성 1646 m / 달 4394 m (1회 실행. 판정이 아닙니다)"
+            },
+            {
+              "role": "v4_notice",
+              "text": "V4 궤적 불변: 카메라는 궤적을 바꾸지 않습니다 (3행성 해시 검증 통과)"
+            },
+            {
+              "role": "l3_notice",
+              "text": "실물 검증 없음"
+            },
+            {
+              "role": "project_meta",
+              "text": "Kinetra Space SP-06 · 비무기 교육용 모형로켓 3행성 비교 · 공유 링크에서 궤적 리플레이 가능"
+            }
+          ]
+        }
+      ],
+      "credits": [
+        "물리 엔진: Kinetra SP-01 dynamics.py (RK4) + SP-02 vehicle.py (가변질량·추력곡선)",
+        "행성 상수: data/bodies/{earth,mars,moon}.json (CODATA/NASA NSSDCA 인용)",
+        "추력곡선: data/space/thrust_curves/synthetic_c_class.json (교육용 합성 선언 예시)"
+      ],
+      "honesty_labels": [
+        "1회 실행. 판정이 아닙니다",
+        "미리보기(L1) · 정식 판정은 몬테카를로 실행이 필요합니다",
+        "실물 검증 없음",
+        "카메라는 궤적을 바꾸지 않습니다",
+        "근사: 점질량 2체 중력 + J2 편평도 항 (고차 조화항·제3천체 섭동 미포함)",
+        "근사: 등온 지수 대기 밀도 모델 (고도·위도·계절·태양활동 변화 미포함, 화성은 W-03d 표면 밀도 분포 연동)",
+        "근사: 상수 항력계수·단면적 집중 항력 (양력·마하수·희박기체 효과 미포함)",
+        "가정: 각 단은 단일 축(또는 지정된 단위 추력 방향)으로 추력을 내며 추력중심 어긋남·자세동역학은 다루지 않는다"
+      ],
+      "verification": {
+        "passed": true,
+        "notice": "SP-06 데모 2 검증 통과: 지구·화성·달 단일 물리 경로(SP-01+SP-02) 결정론 RK4 실측, 추적·전경 카메라 V4 해시 불변, L1/L3/V5 배지 확인"
+      },
+      "share_urls": {
+        "earth": "https://play.kinetra.app/play?v=1&rt=web&mode=recorded_replay&origin=web&planet=earth&project=sp06-model-rocket-3planets&space_replay=design/exports/halo/space-trajectories/sp06-model-rocket-3planets.json&hash=sha256:fe6ad4bf7fec934f375da7eccaad0acbd7e2a25b71ff9d2a91b18efe4eab48aa",
+        "mars": "https://play.kinetra.app/play?v=1&rt=web&mode=recorded_replay&origin=web&planet=mars&project=sp06-model-rocket-3planets&space_replay=design/exports/halo/space-trajectories/sp06-model-rocket-3planets.json&hash=sha256:eb1f5967de371218222a093718444fdd7097bbda8dd4df1161efa0b3758814a0",
+        "moon": "https://play.kinetra.app/play?v=1&rt=web&mode=recorded_replay&origin=web&planet=moon&project=sp06-model-rocket-3planets&space_replay=design/exports/halo/space-trajectories/sp06-model-rocket-3planets.json&hash=sha256:77a2d7b8c4d1703efc424b2fd83e1b34b2e001bc05f03f4264a2ef4ea7b56e19"
+      },
+      "timings_s": {
+        "bundle_build_wall_s": 15.909,
+        "encode_wall_s": 58.681
+      }
+    },
+    {
+      "key": "sp06_two_stage_leo",
+      "episode_id": "sp06-two-stage-leo-earth",
+      "title_ko": "SP-06 2단 발사체 지구 저궤도(LEO) 진입",
+      "filename": "sp06-two-stage-leo-earth.mp4",
+      "storage_mode": "github_release",
+      "release_tag": "halo-demos-space-v1",
+      "asset_url": "https://github.com/NomaDamas/Kinetra/releases/download/halo-demos-space-v1/sp06-two-stage-leo-earth.mp4",
+      "committed_path": null,
+      "sha256": "sha256:4ab75f8b2c08c47edd53c314b6d31b54c7c0ff637b2db5d937491bde6387004f",
+      "size_bytes": 1826702,
+      "width": 1280,
+      "height": 720,
+      "fps": 24,
+      "codec": "h264",
+      "frame_count": 684,
+      "duration_s": 28.5,
+      "is_combat": false,
+      "safety_disclaimer": null,
+      "seed": 20260603,
+      "n_samples": 1,
+      "sim_duration_s": 6190.0,
+      "timestep_s": 0.5,
+      "platform_tag": {
+        "os": {
+          "kind": "linux",
+          "kernel_release": "7.0.0-31-generic"
+        },
+        "cpu": {
+          "architecture": "x86_64",
+          "model": "Intel(R) Core(TM) i7-7700 CPU @ 3.60GHz"
+        },
+        "image_digest": null,
+        "engine": {
+          "name": "mujoco",
+          "version": "4.0.0",
+          "distribution": "wheel",
+          "artifact_hash": "sha256:1cea4f32972ade944fef7a9b586272a83352bf0c6404455d7ea56d7f9edaa136"
+        },
+        "runtime": {
+          "python": "3.12.3",
+          "numpy": "2.5.4"
+        },
+        "core_build": {
+          "commit": "af156c5b262731d5226ae4bd176d1f7269b35d1e"
+        },
+        "compute": {
+          "integrator": "rk4",
+          "timestep_s": 0.5,
+          "substeps_per_tick": 1,
+          "solver": {
+            "dynamics_backend": "sp01_sp02_direct_propagate_rk4",
+            "j2_enabled": true
+          }
+        },
+        "threads": {
+          "physics": 1,
+          "solver": 1
+        }
+      },
+      "platform_summary": "linux/x86_64 · mujoco 4.0.0 · rk4 dt=0.5 s · threads=1/1",
+      "run_hashes": {
+        "trajectory_hashes": {
+          "earth": "sha256:113276bcda2b88c5a3026ee7dae3cbcba5c0a48ea67d12b929cb059ec793b29f"
+        },
+        "frames_digests": {
+          "earth": "sha256:ba15d96f35267c08a981bf4ec740201d528ca891a4c2e9b20703b1295f65c920"
+        },
+        "halo_manifest_hash": "sha256:5381fd496fcce0257293fc26f2e0bc98ee9b73245c8a8a118456c871b4e9caaa"
+      },
+      "verdict_summary": {
+        "earth": {
+          "kind": "preview_only",
+          "is_verdict": false,
+          "evidence_level": "L1",
+          "evidence_label": "1회 실행. 판정이 아닙니다",
+          "orbit_achieved": true,
+          "periapsis_altitude_km": 205.29,
+          "apoapsis_altitude_km": 713.54,
+          "eccentricity": 0.03717,
+          "inclination_deg": 28.35,
+          "period_min": 93.78,
+          "share_web_url": "https://play.kinetra.app/play?v=1&rt=web&mode=recorded_replay&origin=web&planet=earth&project=sp06-two-stage-leo-earth&space_replay=design/exports/halo/space-trajectories/sp06-two-stage-leo-earth.json&hash=sha256:451bc14c12dfc747994b7458b126045174e4507b5ffe04ffec35e74a7b30c5a1",
+          "trajectory_json": "design/exports/halo/space-trajectories/sp06-two-stage-leo-earth.json"
+        }
+      },
+      "camera_presets": [
+        {
+          "preset_id": "space-tracking-orbital",
+          "kind": "tracking",
+          "label_ko": "추적 카메라 (우주선 근접)",
+          "coordinate_frame": "pci_3d",
+          "fov_deg": 46.0,
+          "badge": "default",
+          "source_ref": "Kinetra SP-06 built-in spacecraft tracking camera preset in PCI inertial coordinates (V4 read-only)",
+          "v4_notice": "카메라는 궤적을 바꾸지 않습니다"
+        },
+        {
+          "preset_id": "space-orbit-overview",
+          "kind": "orbit_overview",
+          "label_ko": "궤도 전경 카메라 (행성·궤도 전체)",
+          "coordinate_frame": "pci_3d",
+          "fov_deg": 44.0,
+          "badge": "default",
+          "source_ref": "Kinetra SP-06 built-in planet + full orbit overview camera preset (V4 read-only)",
+          "v4_notice": "카메라는 궤적을 바꾸지 않습니다"
+        }
+      ],
+      "trajectory_json": "design/exports/halo/space-trajectories/sp06-two-stage-leo-earth.json",
+      "segments": [
+        {
+          "id": "question",
+          "label_ko": "질문",
+          "start_s": 0.0,
+          "end_s": 4.5,
+          "duration_s": 4.5,
+          "caption_count": 2,
+          "captions": [
+            {
+              "role": "question",
+              "text": "2단 교육용 발사체(이상 Δv 9.1 km/s, 이륙 TWR 1.54)로 지구 저궤도(LEO) 진입과 1회 공전이 가능할까?"
+            },
+            {
+              "role": "provenance_notice",
+              "text": "입력·출처(V5): 2단 직렬 발사체·피치 프로파일 [선언] · 지구 GM·R_eq·J2·g0=9.80665 m/s² [인용: NASA NSSDCA / data/bodies/earth.json]"
+            }
+          ]
+        },
+        {
+          "id": "attempt",
+          "label_ko": "시도",
+          "start_s": 4.5,
+          "end_s": 18.5,
+          "duration_s": 14.0,
+          "caption_count": 3,
+          "captions": [
+            {
+              "role": "sample_label",
+              "text": "표본 중 하나 · 1회 실행. 판정이 아닙니다 (추적 + 궤도 전경 카메라 동시 표시, V4 궤적 불변)"
+            },
+            {
+              "role": "planet_metric",
+              "text": "1단 분리 t=147 s · 페어링 분리 t=170 s · SECO t=278 s (205.3 km, 7924 m/s) [시뮬]"
+            },
+            {
+              "role": "model_label",
+              "text": "SP-01 L1 직접 적분(미리보기): 2체 중력 + J2 편평도 + 자전 지수 대기 항력 (SP-04 미션 판정 전 L1 프리뷰)"
+            }
+          ]
+        },
+        {
+          "id": "verdict_reveal",
+          "label_ko": "판정 공개",
+          "start_s": 18.5,
+          "end_s": 24.5,
+          "duration_s": 6.0,
+          "caption_count": 6,
+          "captions": [
+            {
+              "role": "verdict_headline",
+              "text": "LEO 진입 미리보기 결과 (판정 아님 · L1): 근지점 205.3 km × 원지점 713.5 km · e=0.0372 · 주기 93.8분 [시뮬]"
+            },
+            {
+              "role": "sample_label",
+              "text": "이상 Δv=9056 m/s [선언] · 미리보기(L1) · 정식 판정은 몬테카를로 실행이 필요합니다"
+            },
+            {
+              "role": "assumption",
+              "text": "핵심 가정: 상수 진공/해면 Isp(285/340 s), 순간 단·페어링 분리, 고정 피치 프로그램 [선언]"
+            },
+            {
+              "role": "out_of_model",
+              "text": "모델 밖: 6자유도 자세 제어, 고도별 노즐 배압 Isp 변화, 열방호·구조 좌굴, 고차 중력 조화항(J3+)"
+            },
+            {
+              "role": "platform_tag",
+              "text": "플랫폼 태그(H1): linux/x86_64 · mujoco 4.0.0 · rk4 dt=0.5 s · threads=1/1"
+            },
+            {
+              "role": "l3_notice",
+              "text": "실물 검증 없음"
+            }
+          ]
+        },
+        {
+          "id": "end_card",
+          "label_ko": "엔드카드",
+          "start_s": 24.5,
+          "end_s": 28.5,
+          "duration_s": 4.0,
+          "caption_count": 4,
+          "captions": [
+            {
+              "role": "verdict_code",
+              "text": "SP-06 2단 LEO 진입 미리보기 요약: 205×714 km (i=28.3°, 1회 실행. 판정이 아닙니다)"
+            },
+            {
+              "role": "v4_notice",
+              "text": "V4 궤적 불변: 카메라는 궤적을 바꾸지 않습니다 (추적·궤도 전경 해시 동일)"
+            },
+            {
+              "role": "l3_notice",
+              "text": "실물 검증 없음"
+            },
+            {
+              "role": "project_meta",
+              "text": "Kinetra Space SP-06 · 비무기 교육용 궤도 발사체 · 공유 플레이 페이지에서 궤도 리플레이 가능"
+            }
+          ]
+        }
+      ],
+      "credits": [
+        "물리 엔진: Kinetra SP-01 dynamics.py (2체+J2+항력 RK4) + SP-02 vehicle.py (2단·페어링 분리)",
+        "행성 상수: data/bodies/earth.json (CODATA/NASA NSSDCA) · JPL SSD GM/WGS-84 R_eq/EGM2008 J2 인용",
+        "교육·비무기 범위(CB-03): 민간 교육용 궤도 발사체 모델 전용, 무기·유도·추진제 화학 없음"
+      ],
+      "honesty_labels": [
+        "1회 실행. 판정이 아닙니다",
+        "미리보기(L1) · 정식 판정은 몬테카를로 실행이 필요합니다",
+        "실물 검증 없음",
+        "카메라는 궤적을 바꾸지 않습니다",
+        "근사: 점질량 2체 중력 + J2 편평도 항 (고차 조화항·제3천체 섭동 미포함)",
+        "근사: 등온 지수 대기 밀도 모델 (고도·위도·계절·태양활동 변화 미포함, 화성은 W-03d 표면 밀도 분포 연동)",
+        "근사: 상수 항력계수·단면적 집중 항력 (양력·마하수·희박기체 효과 미포함)",
+        "가정: 각 단은 단일 축(또는 지정된 단위 추력 방향)으로 추력을 내며 추력중심 어긋남·자세동역학은 다루지 않는다",
+        "가정: 추진제 질량은 추력에 비례하여 연속적으로 감소하며 탱크 내 슬로싱·무게중심 이동은 모델링하지 않는다"
+      ],
+      "verification": {
+        "passed": true,
+        "notice": "SP-06 데모 3 검증 통과: SP-02 2단 발사체 + SP-01 궤도 역학 직접 적분 결정론 RK4 실측, 추적·궤도 전경 카메라 V4 해시 불변, L1 미리보기/L3/V5 배지 확인"
+      },
+      "share_urls": {
+        "earth": "https://play.kinetra.app/play?v=1&rt=web&mode=recorded_replay&origin=web&planet=earth&project=sp06-two-stage-leo-earth&space_replay=design/exports/halo/space-trajectories/sp06-two-stage-leo-earth.json&hash=sha256:451bc14c12dfc747994b7458b126045174e4507b5ffe04ffec35e74a7b30c5a1"
+      },
+      "timings_s": {
+        "bundle_build_wall_s": 0.829,
+        "encode_wall_s": 51.007
+      }
     }
-  ]
+  ],
+  "space_storage": {
+    "mode": "github_release",
+    "issue": "SP-06",
+    "release_tag": "halo-demos-space-v1",
+    "release_url": "https://github.com/NomaDamas/Kinetra/releases/tag/halo-demos-space-v1",
+    "trajectories_dir": "design/exports/halo/space-trajectories",
+    "rationale": "SP-06 우주·물로켓 데모 3편 실측 H.264 mp4 에셋을 별도 GitHub Release `halo-demos-space-v1`에 업로드하고, 기존 H-07 5편 에셋(`halo-demos-v1`)은 그대로 보존한다. 공유 플레이 페이지 리플레이용 궤적 JSON과 검증 가능한 sha256·H1 플랫폼 태그·V4 궤적 해시는 저장소에 커밋한다."
+  }
 }
