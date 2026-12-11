@@ -79,6 +79,25 @@ export const DEFAULT_SPACE_COMPARE_FIXTURES: Readonly<Record<SpaceTemplateId, Sp
     "two-stage-launcher": twoStageFixture as SpaceComparePayload,
   });
 
+/**
+ * Format numeric part specification values for compact display without raw
+ * floating-point noise (e.g. `8.896443230521` -> `"8.90"`), while keeping
+ * integers exact and preserving small decimal values like `0.022`, `0.06`, `0.12`.
+ */
+export function formatSpecValue(value: number): string {
+  if (!Number.isFinite(value)) {
+    return String(value);
+  }
+  if (Number.isInteger(value)) {
+    return String(value);
+  }
+  const abs = Math.abs(value);
+  if (abs < 1) {
+    return Number(value.toPrecision(4)).toString();
+  }
+  return value.toFixed(2);
+}
+
 export function SpacePanel({
   initialTemplateId = "water-rocket",
   initialPlanet = "earth",
@@ -397,7 +416,7 @@ export function SpacePanel({
                     {part.specs.map((sp) => (
                       <span key={sp.label} className="kin-space__spec-chip">
                         <span>
-                          {sp.label}: <strong className="kin-space__mono">{sp.value}</strong> {sp.unit}
+                          {sp.label}: <strong className="kin-space__mono">{formatSpecValue(sp.value)}</strong> {sp.unit}
                         </span>
                         <ValueBadge
                           kind={sp.badge}
@@ -741,89 +760,101 @@ export function SpacePanel({
                     {row.planet === planet && <span className="kin-space__current-tag">현재</span>}
                   </th>
                   <td className="kin-space__mono">
-                    <span>{row.gravityText}</span>{" "}
-                    <ValueBadge
-                      kind={row.gravityBadge}
-                      aria-label={`${row.planetLabelKo} 표면 중력 근거`}
-                      onClick={() =>
-                        setActiveEvidence({
-                          titleKo: `${row.planetLabelKo} 표면 중력`,
-                          badge: row.gravityBadge,
-                          source: row.gravitySource,
-                        })
-                      }
-                    />
+                    <span className="kin-space__cell-metric">
+                      <span>{row.gravityText}</span>
+                      <ValueBadge
+                        kind={row.gravityBadge}
+                        aria-label={`${row.planetLabelKo} 표면 중력 근거`}
+                        onClick={() =>
+                          setActiveEvidence({
+                            titleKo: `${row.planetLabelKo} 표면 중력`,
+                            badge: row.gravityBadge,
+                            source: row.gravitySource,
+                          })
+                        }
+                      />
+                    </span>
                   </td>
                   <td className="kin-space__mono">
-                    <span>{row.surfaceDensityText}</span>{" "}
-                    <ValueBadge
-                      kind={row.surfaceDensityBadge}
-                      aria-label={`${row.planetLabelKo} 대기 밀도 근거`}
-                      onClick={() =>
-                        setActiveEvidence({
-                          titleKo: `${row.planetLabelKo} 표면 대기 밀도`,
-                          badge: row.surfaceDensityBadge,
-                          source: `data/bodies/${row.planet}.json`,
-                        })
-                      }
-                    />
+                    <span className="kin-space__cell-metric">
+                      <span>{row.surfaceDensityText}</span>
+                      <ValueBadge
+                        kind={row.surfaceDensityBadge}
+                        aria-label={`${row.planetLabelKo} 대기 밀도 근거`}
+                        onClick={() =>
+                          setActiveEvidence({
+                            titleKo: `${row.planetLabelKo} 표면 대기 밀도`,
+                            badge: row.surfaceDensityBadge,
+                            source: `data/bodies/${row.planet}.json`,
+                          })
+                        }
+                      />
+                    </span>
                   </td>
                   <td className="kin-space__mono">
-                    <strong>{row.apogeeText}</strong>{" "}
-                    <ValueBadge
-                      kind={row.apogeeBadge}
-                      aria-label={`${row.planetLabelKo} 정점 고도 근거`}
-                      onClick={() =>
-                        setActiveEvidence({
-                          titleKo: `${row.planetLabelKo} 정점 고도 (${row.apogeeText})`,
-                          badge: row.apogeeBadge,
-                          source: comparePayload.planets[row.planet].summary.apogee_m.source,
-                        })
-                      }
-                    />
+                    <span className="kin-space__cell-metric">
+                      <strong>{row.apogeeText}</strong>
+                      <ValueBadge
+                        kind={row.apogeeBadge}
+                        aria-label={`${row.planetLabelKo} 정점 고도 근거`}
+                        onClick={() =>
+                          setActiveEvidence({
+                            titleKo: `${row.planetLabelKo} 정점 고도 (${row.apogeeText})`,
+                            badge: row.apogeeBadge,
+                            source: comparePayload.planets[row.planet].summary.apogee_m.source,
+                          })
+                        }
+                      />
+                    </span>
                   </td>
                   <td className="kin-space__mono">{row.apogeeDeltaVsEarthText}</td>
                   <td className="kin-space__mono">
-                    <span>{row.maxSpeedText}</span>{" "}
-                    <ValueBadge
-                      kind={row.maxSpeedBadge}
-                      aria-label={`${row.planetLabelKo} 최고 속도 근거`}
-                      onClick={() =>
-                        setActiveEvidence({
-                          titleKo: `${row.planetLabelKo} 최고 속도`,
-                          badge: row.maxSpeedBadge,
-                          source: comparePayload.planets[row.planet].summary.max_speed_m_s.source,
-                        })
-                      }
-                    />
+                    <span className="kin-space__cell-metric">
+                      <span>{row.maxSpeedText}</span>
+                      <ValueBadge
+                        kind={row.maxSpeedBadge}
+                        aria-label={`${row.planetLabelKo} 최고 속도 근거`}
+                        onClick={() =>
+                          setActiveEvidence({
+                            titleKo: `${row.planetLabelKo} 최고 속도`,
+                            badge: row.maxSpeedBadge,
+                            source: comparePayload.planets[row.planet].summary.max_speed_m_s.source,
+                          })
+                        }
+                      />
+                    </span>
                   </td>
                   <td className="kin-space__mono">
-                    <span>{row.liftoffTwrText}</span>{" "}
-                    <ValueBadge
-                      kind={row.liftoffTwrBadge}
-                      aria-label={`${row.planetLabelKo} 이륙 TWR 근거`}
-                      onClick={() =>
-                        setActiveEvidence({
-                          titleKo: `${row.planetLabelKo} 이륙 TWR`,
-                          badge: row.liftoffTwrBadge,
-                          source: comparePayload.planets[row.planet].summary.liftoff_twr.source,
-                        })
-                      }
-                    />
+                    <span className="kin-space__cell-metric">
+                      <span>{row.liftoffTwrText}</span>
+                      <ValueBadge
+                        kind={row.liftoffTwrBadge}
+                        aria-label={`${row.planetLabelKo} 이륙 TWR 근거`}
+                        onClick={() =>
+                          setActiveEvidence({
+                            titleKo: `${row.planetLabelKo} 이륙 TWR`,
+                            badge: row.liftoffTwrBadge,
+                            source: comparePayload.planets[row.planet].summary.liftoff_twr.source,
+                          })
+                        }
+                      />
+                    </span>
                   </td>
                   <td className="kin-space__mono">
-                    <span>{row.deltaVText}</span>{" "}
-                    <ValueBadge
-                      kind={row.deltaVBadge}
-                      aria-label={`${row.planetLabelKo} 이상 Δv 근거`}
-                      onClick={() =>
-                        setActiveEvidence({
-                          titleKo: `${row.planetLabelKo} 이상 Δv`,
-                          badge: row.deltaVBadge,
-                          source: comparePayload.planets[row.planet].summary.delta_v_m_s.source,
-                        })
-                      }
-                    />
+                    <span className="kin-space__cell-metric">
+                      <span>{row.deltaVText}</span>
+                      <ValueBadge
+                        kind={row.deltaVBadge}
+                        aria-label={`${row.planetLabelKo} 이상 Δv 근거`}
+                        onClick={() =>
+                          setActiveEvidence({
+                            titleKo: `${row.planetLabelKo} 이상 Δv`,
+                            badge: row.deltaVBadge,
+                            source: comparePayload.planets[row.planet].summary.delta_v_m_s.source,
+                          })
+                        }
+                      />
+                    </span>
                   </td>
                   <td>{row.orbitStatusKo}</td>
                 </tr>

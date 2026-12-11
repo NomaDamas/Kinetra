@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   DEFAULT_SPACE_COMPARE_FIXTURES,
   FORBIDDEN_SPACE_COPY_TERMS,
+  formatSpecValue,
   SpacePanel,
 } from "../src/space/index.ts";
 
@@ -190,5 +191,25 @@ describe("SpacePanel React component (SP-05)", () => {
       warp10.click();
     });
     expect(warp10.getAttribute("aria-pressed")).toBe("true");
+  });
+
+  it("formats part spec values cleanly without raw floating-point noise (SP-05a)", () => {
+    expect(formatSpecValue(2)).toBe("2");
+    expect(formatSpecValue(4)).toBe("4");
+    expect(formatSpecValue(3.0)).toBe("3");
+    expect(formatSpecValue(8.896443230521)).toBe("8.90");
+    expect(formatSpecValue(0.022)).toBe("0.022");
+    expect(formatSpecValue(0.06)).toBe("0.06");
+    expect(formatSpecValue(0.12)).toBe("0.12");
+    expect(formatSpecValue(0.012110916279000001)).toBe("0.01211");
+
+    act(() => {
+      root.render(createElement(SpacePanel, { initialTemplateId: "water-rocket" }));
+    });
+    const nozzleSpecText =
+      container.querySelector('[data-testid="space-part-nozzle"]')?.textContent ?? "";
+    expect(nozzleSpecText).toContain("8.90 N");
+    expect(nozzleSpecText).not.toContain("8.896443230521");
+    expect(nozzleSpecText).toContain("0.022 m");
   });
 });
