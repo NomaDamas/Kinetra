@@ -121,6 +121,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--kin-space-300);
+  min-width: 0;
   padding: var(--kin-space-400);
   background: var(--kin-color-bg-card);
   border: 1px solid var(--kin-color-border-subtle);
@@ -235,6 +236,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--kin-space-100);
+  min-width: 0;
   padding: var(--kin-space-200);
   background: var(--kin-color-bg-panel);
   border: 1px solid var(--kin-color-border-subtle);
@@ -274,6 +276,11 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--kin-space-200);
+  min-width: 0;
+}
+
+.kin-space__part-controls > .kin-value-badge {
+  flex-shrink: 0;
 }
 
 .kin-space__mat-label {
@@ -282,12 +289,18 @@
   gap: var(--kin-space-200);
   font: var(--kin-type-caption);
   color: var(--kin-color-text-secondary);
-  flex: 1;
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.kin-space__mat-label > span {
+  flex-shrink: 0;
 }
 
 .kin-space__mat-label .kin-space__select {
-  flex: 1;
+  flex: 1 1 0;
   min-width: 0;
+  width: 0;
   height: var(--kin-size-control-md);
 }
 
@@ -656,12 +669,12 @@
 .kin-space__table {
   width: 100%;
   border-collapse: collapse;
-  font: var(--kin-type-body);
+  font: var(--kin-type-caption);
 }
 
 .kin-space__table th,
 .kin-space__table td {
-  padding: var(--kin-space-200) var(--kin-space-300);
+  padding: var(--kin-space-200) var(--kin-space-200);
   border-bottom: 1px solid var(--kin-color-border-subtle);
   text-align: left;
   vertical-align: middle;
@@ -669,9 +682,29 @@
 }
 
 .kin-space__table thead th {
-  font: var(--kin-type-label);
+  font: var(--kin-type-caption);
   color: var(--kin-color-text-secondary);
   background: var(--kin-color-bg-card);
+}
+
+.kin-space__table td.kin-space__mono {
+  white-space: normal;
+}
+
+.kin-space__table .kin-space__cell-metric {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--kin-space-100);
+}
+
+.kin-space__table .kin-space__cell-metric > span,
+.kin-space__table .kin-space__cell-metric > strong {
+  white-space: nowrap;
+}
+
+.kin-space__table td:last-child {
+  white-space: normal;
 }
 
 .kin-space__table-row--active {
@@ -679,7 +712,7 @@
 }
 
 .kin-space__current-tag {
-  margin-left: var(--kin-space-200);
+  margin-left: var(--kin-space-100);
   padding: var(--kin-space-050) var(--kin-space-100);
   border-radius: var(--kin-radius-xs);
   background: var(--kin-color-bg-raised);

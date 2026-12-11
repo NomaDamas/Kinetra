@@ -1,5 +1,6 @@
 export {
   DEFAULT_SPACE_COMPARE_FIXTURES,
+  formatSpecValue,
   SpacePanel,
   type SpaceEvidenceDetail,
   type SpacePanelProps,
