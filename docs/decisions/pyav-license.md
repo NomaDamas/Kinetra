@@ -1,6 +1,6 @@
 # 결정: PyAV 휠의 GPL 구성요소 배포 결정 (I-01c)
 
-- 상태: **[제안] (실제 설치 휠 감사 완료, 창업자 최종 배포 서명 `[확인 필요]`).** 작성일: 2026-12-10. 이슈 #490, 부모 I-01 #157, 선행 I-01a #158 (PR #483).
+- 상태: **확정 — 서버 전용 내부 서비스 (옵션 1, GPL PyAV 휠 클라이언트 미배포).** 작성일: 2026-12-10 · **창업자 승인 반영일: 2026-12-11** (`창업자 승인(채팅, 2026-12-11)`; 승인 기록이며 공식 법률 자문 완료가 아님, 외부 법률 검토 `[확인 필요]`). 이슈 #490, #798, 부모 I-01 #157, 선행 I-01a #158 (PR #483).
 - 대목표·핵심 가치: **G1** — 창업자가 세 행성 어디서든 상상한 물건을 만들어 정직한 판정이 붙은 Halo로 내보낸다. / **V5 깨끗한 출처** — 수치, 부품, 에셋은 출처와 라이선스가 기록된 것만 쓴다. 사용자가 선언한 값과 가져온 에셋은 배지로 구분한다.
 - 관련 파일: [`docs/decisions/stt.md`](stt.md) 5절, `assets/LEDGER.csv`(`dep-av-18.1.0`, `dep-faster-whisper-1.2.1`, `dep-ctranslate2-4.9.0`), `packages/engine/pyproject.toml`, `packages/engine/src/kinetra_engine/stt/transcriber.py`, `packages/engine/tests/test_pyav_license_policy.py`.
 - **주의 (법률 자문 아님):** 이 문서는 실제 설치된 PyAV 휠의 바이너리·빌드 플래그·링크 관계를 사실대로 조사하고 기술적 배포 선택지를 정리한 엔지니어링 기록이며 공식 법률 자문이 아니다. 상업 재배포 전 외부 법률 검토와 창업자 서명이 필요하다 **`[확인 필요]`**.
@@ -14,11 +14,12 @@
    - 그러나 동일한 휠의 `av.libs/`에 **`libx264-d6533a8d.so.165` (2,177,713 B)**와 **`libx265-f5385bb8.so.216` (20,591,817 B)**가 함께 들어 있고, `libavcodec_configuration()`에 **`--enable-libx264 --enable-libx265`**가 켜져 있으며, `readelf -d` / `ldd` 및 `import av` 뒤 `/proc/self/maps`에서 `libavcodec-5e6b81c2.so.62.28.102`가 두 GPL-2.0-or-later 라이브러리를 `DT_NEEDED`로 직접 동적 링크함이 확인됐다.
    - `kinetra_engine.stt`는 비디오 코덱을 전혀 쓰지 않으나(오디오 컨테이너 디코딩 전용, `AUDIO_FORMATS`), `transcriber._decode()`가 `import av`를 실행하거나 `faster_whisper`를 임포트하는 순간(`faster_whisper/__init__.py` → `audio.py` 최상위 `import av`) `libx264`/`libx265`가 프로세스 주소 공간에 매핑된다.
    - 반면 `kinetra_core`, `kinetra_engine`, `kinetra_engine.stt` 모듈 임포트만으로는 `av`가 로드되지 않는다(지연 임포트 격리 확인).
-2. **단계별 권고 경로 (`[제안]`, 창업자 최종 결정 `[확인 필요]`):**
-   - **개발 및 서버 전용 내부 호스팅(S1 내부 서비스):** GPL PyAV 휠을 외부 사용자에게 **재배포(convey)** 하지 않는 개발 환경(`uv sync`) 및 자체 호스팅 서버 내부 실행으로 한정한다(선택지 1 / 이슈 #490 선택지 D의 조건부 운용). 단, 배포 아티팩트(설치 프로그램, 배포 컨테이너 이미지, 오프라인 번들)에 PyAV GPL 휠이 섞이지 않도록 `test_pyav_license_policy.py`의 자동 라이선스 정책 가드로 감시한다.
-   - **첫 외부 배포물(설치 프로그램·배포 이미지·로컬 패키지) 생성 전 필수 전환:** 선택지 3 (**클라이언트/브라우저 Web Audio API → WAV/PCM 전송 + 코어 `wave`/`scipy` PCM 디코딩 + `ctranslate2` 직접 추론 또는 `faster-whisper`의 `av` 분리**)을 1순위, 브라우저/업로드 컨테이너 호환이 서버 측에서 꼭 필요할 경우 선택지 2 (**LGPL-only PyAV 자체 빌드: `--disable-libx264 --disable-libx265`, `--enable-gpl` 없음**)를 2순위로 채택한다.
-   - **GPL 링크 수용(이슈 #490 선택지 C)은 비권고:** `docs/plan/studio-plan.md` 5.1절·15.2절("GPL 코드는 링크하지 않는다") 및 `docs/process/rea-policy.md` 원칙과 정면 충돌한다.
-3. **창업자 최종 배포 서명:** **`[확인 필요]`** — 이슈 #490 코멘트에서 아래 4절의 선택지 중 하나를 확정해야 첫 외부 배포물 착수가 가능하다.
+2. **확정 배포 경로 (창업자 승인(채팅, 2026-12-11)):**
+   - **최종 결정 — 옵션 1(서버 전용 내부 서비스):** PyAV 휠(`av==18.1.0`, `libx264`/`libx265` GPL-2.0-or-later 포함)은 **개발 환경(`uv sync`) 및 자체 호스팅 서버 내부 서비스 전용**으로만 실행하며, **클라이언트·설치 프로그램·배포 컨테이너·오프라인 번들 등 외부 배포물에는 절대 포함·배포하지 않는다**.
+   - **자동 라이선스 정책 가드 유지:** `packages/engine/tests/test_pyav_license_policy.py`가 `redistributed_artifact` 대상에 대해 GPL 구성요소(`--enable-gpl`, `--enable-libx264`, `--enable-libx265`, `libx264*`, `libx265*`)를 즉시 차단(fail-closed)하고, `av` 임포트를 `kinetra_engine/stt/transcriber.py` 내부 지연 임포트로 격리한다.
+   - **향후 외부 배포물 전환 조건:** 추후 로컬 설치형·외부 배포 아티팩트를 생성할 때는 사전에 옵션 3(**클라이언트 Web Audio API → WAV/PCM 전송 + 코어 `wave`/`scipy` PCM 디코딩 + `av` 제거**)을 1순위, 옵션 2(**LGPL-only PyAV 자체 빌드**)를 2순위로 전환한다.
+   - **GPL 링크 수용(옵션 4 / 이슈 #490 선택지 C)은 영구 비채택:** `docs/plan/studio-plan.md` 5.1절·15.2절("GPL 코드는 링크하지 않는다") 및 `docs/process/rea-policy.md` 원칙을 유지한다.
+3. **창업자 최종 배포 서명:** **승인 완료 — `창업자 승인(채팅, 2026-12-11)`** (서버 전용 내부 서비스 확정, GPL PyAV 휠 클라이언트 미배포). 외부 상업 재배포 전 법률 검토는 여전히 **`[확인 필요]`**로 유지한다.
 
 ---
 
@@ -123,7 +124,7 @@
 
 이슈 #490이 닫힌 뒤에도 다음 회귀가 CI에서 즉시 드러나도록 `packages/engine/tests/test_pyav_license_policy.py`를 추가한다.
 
-1. **원장 정직성 가드:** `assets/LEDGER.csv`의 `dep-av-18.1.0` 행이 존재하고 SPDX 표현식에 `GPL-2.0-or-later`와 `LGPL-2.1-or-later`가 기록돼 있으며, 결정 문서 `docs/decisions/pyav-license.md`에 `[확인 필요]` 창업자 서명 대기와 실제 휠 감사 근거가 빠지지 않았는지 검증한다.
+1. **원장 정직성 가드:** `assets/LEDGER.csv`의 `dep-av-18.1.0` 행이 존재하고 SPDX 표현식에 `GPL-2.0-or-later`와 `LGPL-2.1-or-later`가 기록돼 있으며, 결정 문서 `docs/decisions/pyav-license.md`에 서버 전용 내부 서비스 확정(창업자 승인(채팅, 2026-12-11)), 법률 자문 아님 고지 및 외부 법률 검토 `[확인 필요]` 표기, 그리고 실제 휠 감사 근거가 빠지지 않았는지 검증한다.
 2. **비-STT 경로 격리 가드:** `kinetra_core`, `kinetra_engine`, `kinetra_engine.stt`를 임포트하는 것만으로는 `av`가 `sys.modules`에 올라오지 않음을 검증한다(실제 디코딩 시점 외 코어 프로세스 오염 방지).
 3. **`av` 사용처 봉쇄 가드:** 저장소 제품 코드(`packages/*/src/**/*.py`)에서 `av`를 임포트하는 파일이 허용 목록(`kinetra_engine/stt/transcriber.py`) 밖으로 새지 않음을 정적 AST 검사로 강제한다.
 4. **실제 설치 PyAV 휠 검사기 & 배포 게이트 테스트:**
@@ -135,13 +136,19 @@
 
 ---
 
-## 6. 창업자 결정 요청 체크리스트 (`[확인 필요]`)
+## 6. 창업자 결정 기록 및 후속 체크리스트
 
-첫 설치 프로그램, 배포 컨테이너 이미지, 또는 오프라인 패키지 빌드 잎에 착수하기 전에 창업자가 이슈 #490 코멘트로 아래 중 하나를 확정한다:
+| 항목 | 값 |
+|---|---|
+| 최종 결정 | **옵션 1 — 서버 전용 내부 서비스** (GPL PyAV 휠은 클라이언트에 절대 배포하지 않음) |
+| 결정자 | 창업자 |
+| 결정 일자 | `2026-12-11` |
+| 결정 출처 | `창업자 승인(채팅, 2026-12-11)` (`#798`) — 승인 기록이며 공식 법률 자문 대체가 아니다 |
+| 자동 정책 가드 | `packages/engine/tests/test_pyav_license_policy.py` (`REDISTRIBUTED_ARTIFACT` fail-closed 차단 유지) |
 
-- [ ] **`[확인 필요]` 최종 배포 옵션 선택:** 옵션 1(S1 서버 전용 내부 실행 유지 후 배포 전 옵션 3 전환) / 옵션 2(LGPL-only PyAV 자체 빌드) / 옵션 3(PCM WAV + `wave`/`scipy` + `av` 제거 즉시 착수) / 옵션 4(GPL 수용 — `plan-change` 필요).
-- [ ] **`[확인 필요]` 후속 구현 잎 등록:** 옵션 2 또는 옵션 3 확정 시 구현 이슈를 등록하고, 완료 후 `assets/LEDGER.csv`(`dep-av-18.1.0`)와 `docs/decisions/stt.md` 5절을 갱신한다.
-- [ ] **`[확인 필요]` 외부 재배포 전 법률 검토:** 옵션 1의 내부 서비스 경계, 옵션 2의 LGPL-3.0 동적 링크·재링크 고지 요건, 또는 `ctranslate2` Intel oneMKL 고지문 요건 확인.
+- [x] **최종 배포 옵션 확정 (2026-12-11):** 옵션 1(서버 전용 내부 서비스, GPL PyAV 휠 클라이언트 미배포) — `창업자 승인(채팅, 2026-12-11)`.
+- [ ] **`[확인 필요]` 외부 배포 전환 시 후속 구현 잎 등록:** 추후 외부 설치 프로그램·배포 컨테이너·로컬 패키지를 만들 때는 착수 전에 옵션 3(PCM WAV + `wave`/`scipy` + `av` 제거) 또는 옵션 2(LGPL-only 자체 빌드) 구현 이슈를 완료하고 `assets/LEDGER.csv`(`dep-av-18.1.0`)와 `docs/decisions/stt.md` 5절을 갱신한다.
+- [ ] **`[확인 필요]` 외부 재배포 전 법률 검토:** 옵션 1의 내부 네트워크 서비스 경계, 향후 외부 배포 전환 시 LGPL-3.0 동적 링크·재링크 고지 요건 및 `ctranslate2` Intel oneMKL 고지문 요건 확인.
 
 ---
 

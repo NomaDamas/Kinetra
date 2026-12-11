@@ -354,19 +354,71 @@ def test_h1_cross_episode_platform_tag_mismatch_flagged_not_comparable(
     assert "s9_determinism_h1_tag" in report.blocking_failures
 
 
+def test_founder_conditional_go_approval_transitions_without_fabricating_unverified_items(
+    v01_bundle: V01RocketCarHaloBundle,
+    v02_bundle: V02RoverHaloBundle,
+):
+    """Founder CONDITIONAL_GO approval yields CONDITIONAL_GO while preserving unverified human/hardware items and P1=NOT_SATISFIED."""
+    report = evaluate_s1_go(
+        S1GoInputs(
+            v01_bundle=v01_bundle,
+            v02_bundle=v02_bundle,
+            founder=FounderE2eEvidence(
+                founder_decision_comment_url="창업자 승인(채팅, 2026-12-11)",
+                founder_decision="CONDITIONAL_GO",
+                physical_world_validations_count=0,
+            ),
+        )
+    )
+    assert report.decision is S1GoDecision.CONDITIONAL_GO
+    assert report.automated_checks_passed is True
+    assert report.blocking_failures == ()
+    assert report.founder_decision_recorded is True
+    assert "founder_decision_signoff" not in report.blocking_unverified
+    assert "s10_v03_non_developer_usability" in report.blocking_unverified
+    assert "s9_xr_headset_assembly_voice" in report.blocking_unverified
+    assert UNVERIFIED_TAG in report.decision_label_ko
+    # CONDITIONAL_GO does not fabricate full GO or unlock GD track premise P1
+    assert report.gd_track.open_gd_track is False
+    p1 = next(c for c in report.gd_track.premises if c.code == "P1")
+    assert p1.status is GdTrackStatus.NOT_SATISFIED
+
+
 def test_rendered_markdown_and_committed_decision_doc_are_honest_and_complete(
     v01_bundle: V01RocketCarHaloBundle,
     v02_bundle: V02RoverHaloBundle,
 ):
     """Rendered markdown and committed `docs/decisions/s1-go.md` include all DoD sections and zero forbidden claims."""
-    report = evaluate_s1_go(S1GoInputs(v01_bundle=v01_bundle, v02_bundle=v02_bundle))
-    rendered = render_s1_go_markdown(report, recorded_date="2026-12-09")
+    hold_report = evaluate_s1_go(S1GoInputs(v01_bundle=v01_bundle, v02_bundle=v02_bundle))
+    rendered_hold = render_s1_go_markdown(hold_report, recorded_date="2026-12-09")
+
+    cond_go_report = evaluate_s1_go(
+        S1GoInputs(
+            v01_bundle=v01_bundle,
+            v02_bundle=v02_bundle,
+            founder=FounderE2eEvidence(
+                founder_decision_comment_url="창업자 승인(채팅, 2026-12-11)",
+                founder_decision="CONDITIONAL_GO",
+                physical_world_validations_count=0,
+            ),
+        )
+    )
+    rendered_cond_go = render_s1_go_markdown(cond_go_report, recorded_date="2026-12-11")
 
     assert DECISION_DOC_PATH.is_file(), "docs/decisions/s1-go.md must exist"
     committed = DECISION_DOC_PATH.read_text(encoding="utf-8")
 
-    for doc_name, text in (("rendered", rendered), ("committed", committed)):
-        assert "CONDITIONAL_HOLD" in text, doc_name
+    assert "CONDITIONAL_HOLD" in rendered_hold
+    assert "CONDITIONAL_GO" in rendered_cond_go
+    assert "CONDITIONAL_GO" in committed
+    assert "창업자 승인(채팅, 2026-12-11)" in committed
+    assert "미실시(창업자 면제, [확인 필요])" in committed
+
+    for doc_name, text in (
+        ("rendered_hold", rendered_hold),
+        ("rendered_cond_go", rendered_cond_go),
+        ("committed", committed),
+    ):
         assert UNVERIFIED_TAG in text, doc_name
         assert "실물 검증 0건" in text, doc_name
         assert "헤드셋 실기 미확보" in text, doc_name

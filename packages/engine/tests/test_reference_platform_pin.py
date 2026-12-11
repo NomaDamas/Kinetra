@@ -60,6 +60,8 @@ EXPECTED_MUJOCO_VERSION = "4.0.0"
 EXPECTED_MUJOCO_DIST = "mujoco-core"
 EXPECTED_MUJOCO_SPEC = f"{EXPECTED_MUJOCO_DIST}=={EXPECTED_MUJOCO_VERSION}"
 EXPECTED_NUMPY_PY312_VERSION = "2.5.4"
+EXPECTED_REF_IMAGE_DIGEST = "sha256:531f855bda2c73cd6ef67d56b733b357cea384185b3022bd09f05e002cd144ca"
+EXPECTED_REF_IMAGE = f"ghcr.io/astral-sh/uv@{EXPECTED_REF_IMAGE_DIGEST}"
 
 SHA256_RE = re.compile(r"^sha256:[0-9a-f]{64}$")
 IMMUTABLE_IMAGE_RE = re.compile(r"^[^@\s]+@(sha256:[0-9a-f]{64})$")
@@ -229,18 +231,24 @@ def test_engine_workflow_enforces_locked_uv_sync_and_immutable_container_policy(
         ".github/workflows/engine.yml must execute `uv sync --locked`"
     )
 
-    # If a container is configured on the pytest job (after founder approval), it MUST be digest-pinned
-    # and match KINETRA_IMAGE_DIGEST verbatim. Mutable tags (e.g. `:latest`, `:24.04`) are forbidden.
+    # After founder approval (2026-12-11), the pytest job MUST pin the authoritative uv container
+    # image by immutable @sha256 digest and match env.KINETRA_IMAGE_DIGEST verbatim.
     container = pytest_job.get("container")
-    if container is not None:
-        image = container if isinstance(container, str) else container.get("image", "")
-        match = IMMUTABLE_IMAGE_RE.match(image)
-        assert match is not None, f"CI container image must be pinned by @sha256:<64-hex>, got {image!r}"
-        digest = match.group(1)
-        job_env = {**wf.get("env", {}), **pytest_job.get("env", {})}
-        assert job_env.get("KINETRA_IMAGE_DIGEST") == digest, (
-            "CI job env.KINETRA_IMAGE_DIGEST must exactly match the container image @sha256 digest"
-        )
+    assert container is not None, ".github/workflows/engine.yml pytest job must configure a digest-pinned container"
+    image = container if isinstance(container, str) else container.get("image", "")
+    match = IMMUTABLE_IMAGE_RE.match(image)
+    assert match is not None, f"CI container image must be pinned by @sha256:<64-hex>, got {image!r}"
+    assert image == EXPECTED_REF_IMAGE, f"expected pinned reference image {EXPECTED_REF_IMAGE!r}, got {image!r}"
+    digest = match.group(1)
+    job_env = {**wf.get("env", {}), **pytest_job.get("env", {})}
+    assert job_env.get("KINETRA_IMAGE_DIGEST") == digest, (
+        "CI job env.KINETRA_IMAGE_DIGEST must exactly match the container image @sha256 digest"
+    )
+    # Slim uv container requires git and OCCT/OCP OpenGL/X11 runtime libraries plus safe.directory.
+    all_runs = "\n".join(run_commands)
+    for pkg in ("git", "procps", "libgl1", "libglu1-mesa", "libxrender1", "libxext6", "libsm6", "libice6", "libxi6", "libfontconfig1"):
+        assert pkg in all_runs, f".github/workflows/engine.yml must install required runtime apt package {pkg!r}"
+    assert "safe.directory" in all_runs, ".github/workflows/engine.yml must configure git safe.directory in root container"
 
 
 # --- 5. H1/H3 KINETRA_IMAGE_DIGEST contract ----------------------------------------------------------------
@@ -334,6 +342,9 @@ def test_reference_platform_decision_doc_exists_and_covers_h1_h3_and_pending_app
         "H3",
         "H7",
         "[확인 필요]",
+        "창업자 승인(채팅, 2026-12-11)",
+        EXPECTED_REF_IMAGE,
+        EXPECTED_REF_IMAGE_DIGEST,
         "sha256:1cea4f32972ade944fef7a9b586272a83352bf0c6404455d7ea56d7f9edaa136",
         "sha256:7300cc232f27ceb8694aa45b26c790667eebd4a06286156b49b9726e3bf1d7cf",
     ):
