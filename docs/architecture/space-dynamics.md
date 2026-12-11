@@ -178,3 +178,37 @@ $$\dot{\mathbf{r}} = \mathbf{v}, \qquad \dot{\mathbf{v}} = \mathbf{a}_{\text{2bo
 ### 4. 공개 참조 모델 대조 요약
 
 Dean Wheeler의 Sim Water Rocket 공식 JavaScript 포트(Air Command Water Rockets Simulator, `http://www.aircommandrockets.com/sim/simulator.htm`)의 공개 프리셋 3종과 동일 입력으로 대조한 결과 정점 고도와 연소 종료 속도 모두 ±5% 이내로 일치한다(세부 입력 표·방정식 차이·재현 명령은 `docs/research/sp03-water-rocket-reference.md` 참고).
+
+
+---
+
+## SP-04: 임무 계층 — 중력 턴 상승·궤도 진입·호만 전이·몬테카를로 판정 (이슈 #806)
+
+- 상태: 구현됨 (`packages/engine/src/kinetra_engine/space/mission.py`, `packages/judge/src/kinetra_judge/space_mission.py`, 테스트 `packages/engine/tests/test_space_mission_engine.py`, `packages/judge/tests/test_space_mission.py`).
+- 근거: 이슈 #806 (SP-04), 핵심 가치 **V1 정직한 판정** · **V5 깨끗한 출처**.
+- 의존성 재사용: 물리 적분·중력·대기항력은 SP-01(`space/dynamics.py`), 다단 발사체·질량·단 분리·추력은 SP-02(`space/vehicle.py`), 몬테카를로 독립 스트림 샘플링 및 95% Wilson 신뢰구간은 J-01a(`kinetra_judge/mc.py`)를 직접 호출하며 물리를 중복 구현하지 않는다.
+
+### 1. 데이터 기반 대기 상한 (`atmosphere_ceiling_m`)
+
+- 코드에 행성별 고정 고도나 중력/밀도 리터럴을 두지 않고, `data/bodies/{earth,mars,moon}.json`에서 읽은 표면 밀도 $\rho_0$와 SP-01 등온 지수 대기 척도고도 $H$로부터 임계 밀도 $\rho_{\text{ceil}} = 5.5\times 10^{-7}\,\text{kg/m}^3$(`RHO_ATMOSPHERE_CEILING_KG_M3`, 배지 `default`)에 해당하는 고도를 산출한다.
+  $$h_{\text{ceil}} = \begin{cases} 0 & (\rho_0 \le 0 \text{ 또는 } H \le 0) \\ \max\left(0,\; H \ln(\rho_0 / \rho_{\text{ceil}})\right) & (\text{그 외}) \end{cases}$$
+- 산출 값: 지구 약 124.2 km, 화성 약 114.1 km, 달 정확히 0.0 m(진공). 화성 W-03d 표본 추출 시 배지가 `estimate`로 연동된다.
+
+### 2. 중력 턴 상승(`PitchProgram`, `simulate_ascent`)과 궤도 요소(`orbital_elements_from_state`)
+
+- **피치 프로그램 (`PitchProgram`)**: 수직 유지 구간(`vertical_hold_s`, `turn_start_altitude_m`) → 킥각(`kick_angle_rad`) 이후 멱법칙 피치 전환(`turn_exponent`, `turn_end_altitude_m`) → 수평 가속(`final_pitch_rad`). 선택적 `target_apoapsis_altitude_m` + `circularize_at_apoapsis=True` 설정 시 상단 1차 엔진 정지(SECO-1) → 원점 관성 비행 → 잔여 추진제 범위 내 원궤도화 연소(SECO-2)를 수행한다.
+- **고전 궤도 요소 (`orbital_elements_from_state`)**: 3차원 PCI 상태 $(\mathbf{r}, \mathbf{v})$에서 $(a, e, i, \Omega, \omega, \nu)$, 근점/원점 고도, 궤도 주기, 비역학적 에너지, 궤도 유형(`circular|elliptic|parabolic|hyperbolic|suborbital_radial`)을 추출한다.
+- **궤도 진입 판정 및 단별 $\Delta v$ 부족 리포트 (`evaluate_orbit_insertion`)**:
+  - 성공 조건: 지표 충돌 없음, 속박 궤도($e < 1$), 근점 고도 $h_p > h_{\text{ceil}}$ (및 선택적 목표 최소 근점 고도·최대 이심률 충족).
+  - 실패 시 이륙 TWR 부족(`insufficient_liftoff_twr`), 탄도 충돌(`suborbital_impact`), 대기 상한 미만 근점(`periapsis_below_atmosphere_ceiling`), 목표 미달 등을 분류하고, **어느 단(`culprit_stage_id`)에서 $\Delta v$ 또는 추력이 얼마나 부족했는지** `StageDeltaVDeficit` 목록으로 보고한다.
+
+### 3. 호만 전이 (`compute_hohmann_transfer`, `execute_hohmann_transfer`)
+
+- 두 원궤도 반지름 $r_1, r_2$에 대해 해석해 2-충격 호만 전이량($\Delta v_1, \Delta v_2, \Delta v_{\text{tot}}, T_{\text{transfer}}$)을 계산하고, SP-01 RK4로 전이 반타원 궤적을 적분한 뒤 두 번째 연소를 적용해 도달 반지름·속도 오차 및 가용 $\Delta v$/추진제 부족량을 반환한다. 해석해 대비 상대 오차 $\le 10^{-6}$을 테스트로 검증한다.
+
+### 4. 몬테카를로 판정(`kinetra_judge/space_mission.py`, V1)
+
+- **1회 미리보기 vs 판정 분리 (V1)**:
+  - `simulate_ascent`, `evaluate_orbit_insertion`, `execute_hohmann_transfer`, `run_space_mission_preview`의 모든 단일 실행 출력은 `run_kind = "preview"`, `is_verdict = False`, `preview_notice = "1회 실행. 판정이 아닙니다"`를 고정 부착한다.
+  - `judge_space_mission`은 `n >= 2`를 강제(`n < 2`이면 `ValueError` 거부)하며, `kinetra_judge.mc.sample_assumptions`의 J-01a 행별 독립 시드 스트림(`derive_seed(seed, "assumption", key)`)으로 `thrust_scale`, `mass_scale`, `drag_scale`(및 화성의 W-03d `mars_surface_density`)을 샘플링해 `p_success`와 95% Wilson 신뢰구간(`wilson_ci`), 단별 실패 귀속 집계(`stage_failure_summaries`)를 `SpaceMissionVerdict` 스키마로 반환한다.
+- **안전선 (CB-03)**: `mission_name`, `vehicle.id`, `vehicle.name`, `stage_id` 등 모든 명칭 입력에 SP-01 `reject_weapon_name`과 SP-02 `check_non_weapon_text`를 우회 없이 적용하며 `kinetra_engine.pvp`와 코드를 공유하지 않는다.
