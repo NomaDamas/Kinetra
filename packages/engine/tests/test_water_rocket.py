@@ -424,6 +424,7 @@ def test_all_outputs_carry_v5_badges_and_fl04b_disclosures() -> None:
     # FL-04b approximation tier & out-of-model disclosures
     disc = res.disclosure
     assert disc.approximation_tier == WATER_ROCKET_MODEL_APPROX_TIER
+    assert disc.dynamics_backend == "sp01_dynamics"
     assert disc.out_of_model_heading == WATER_ROCKET_OUT_OF_MODEL_HEADING
     assert len(disc.approximation_labels) >= 4
     assert len(disc.out_of_model_items) >= 4

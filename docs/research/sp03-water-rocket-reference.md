@@ -53,7 +53,7 @@ Air Command `ui/ui.js`의 `defaultParameters` 및 `defaultCharlieParameters`와 
 
 ## 4. 잔여 차이(1%–3.5%)의 물리적·데이터적 원인 (V1 정직한 분석)
 
-1. **대기 밀도 및 고도 변화**: Air Command 시뮬레이터는 298.15 K 이상기체 고정 밀도($1.1839\ \text{kg/m}^3$)를 전 고도에 상수로 사용한다. 반면 SP-03은 Kinetra `data/bodies/earth.json`의 NASA NSSDCA 지표 밀도($1.217\ \text{kg/m}^3$)와 지수 고도 감쇠($H = 8{,}500\ \text{m}$)를 사용한다. Case 3(고도 ~700 m)에서는 지수 대기로 인한 고고도 밀도 감소가 정점 고도를 약 +3% 높이는 주원인이다.
+1. **대기 밀도 및 고도 변화**: Air Command 시뮬레이터는 298.15 K 이상기체 고정 밀도($1.1839\ \text{kg/m}^3$)를 전 고도에 상수로 사용한다. 반면 SP-03은 SP-01 `kinetra_engine.space.dynamics`(`PlanetModel.from_body`, `atmosphere_density`, `drag_force`)를 직접 호출해 Kinetra `data/bodies/earth.json`의 NASA NSSDCA 지표 밀도($1.217\ \text{kg/m}^3$)와 지수 고도 감쇠($H = 8{,}500\ \text{m}$)를 사용한다. Case 3(고도 ~700 m)에서는 지수 대기로 인한 고고도 밀도 감소가 정점 고도를 약 +3% 높이는 주원인이다.
 2. **물 밀도 출처**: Air Command는 $997.0\ \text{kg/m}^3$ (25 °C), Kinetra는 `data/liquids/freshwater.json`의 $998.2072\ \text{kg/m}^3$ (20 °C, IAPWS-95)을 사용한다.
 3. **수증기 응축 잠열 및 노즐 형상 내부 관성**: Air Command(`compressed.js`)는 상대습도 100% 수증기 응축 점프(`Condensation`)와 15구간 베지어 노즐 내부 유체 관성(`funcB`)을 포함하는 반면, SP-03은 `L1-lumped-1D-bernoulli-isentropic` 근사로 응축과 노즐 테이퍼 내부 관성을 모델 밖으로 명시했다.
 4. **발사관 초기 기체 보정**: Air Command `LaunchTube`는 `u = lVol + volBot - volWat - 0.4 * ltLength * A_lt` 경험 보정항을 쓰며, SP-03은 기하학적 가용 기체 부피 $V_{\text{air},0} + V_{\text{launcher}}$ 를 그대로 적분한다.
@@ -62,7 +62,7 @@ Air Command `ui/ui.js`의 `defaultParameters` 및 `defaultCharlieParameters`와 
 
 ```bash
 # SP-03 전체 단위·참조 대조·질량/에너지 수지·3행성·무기가드 테스트
-uv run pytest packages/engine/tests/test_water_rocket.py -q
+uv run pytest packages/engine/tests/test_water_rocket.py packages/engine/tests/test_space_dynamics.py -q
 
 # 중력·액체 밀도 리터럴 하드코딩 금지 검사
 uv run pytest packages/core/tests/test_bodies.py packages/core/tests/test_liquids.py -q -k "no_gravity_literal or no_density_literal"

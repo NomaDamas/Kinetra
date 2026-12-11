@@ -28,8 +28,7 @@ Phases simulated sequentially:
      (subsonic expansion to `p_atm`) nozzle flow regimes with momentum + pressure thrust.
   4. **Ballistic coast (`ballistic_coast`)**: fixed-step 3D (x-z plane, +Z up) integration under
      planetary gravity and lumped quadratic drag via SP-01 (`kinetra_engine.space.dynamics`
-     `PlanetModel`, `atmosphere_density`, `drag_force`), imported lazily with a minimal private
-     data-backed fallback (`_ballistic.py`) when SP-01 is not yet merged on the branch.
+     `PlanetModel`, `atmosphere_density`, `drag_force`).
 
 Out of scope: missiles, weapon launchers, guidance/targeting, warheads/fuzes, propellant
 chemistry, physical manufacturing drawings/BOM, CFD/sloshing/nozzle-neck transient inertia,
@@ -43,7 +42,7 @@ import re
 from collections.abc import Callable
 from dataclasses import dataclass
 from enum import StrEnum
-from typing import Any, Literal
+from typing import Literal
 
 from kinetra_core import (
     BODY_IDS,
@@ -52,17 +51,16 @@ from kinetra_core import (
     Source,
     Unit,
     has_natural_surface_liquid,
-    load_body,
     load_liquid,
 )
 from kinetra_core.export_policy import has_real_weapon_designation
 from kinetra_core.liquid_guard import NO_SURFACE_LIQUID_EVIDENCE_NOTICE_KO
 from kinetra_engine.agent.safety import DEFAULT_SAFETY_GUARD
 
-from ._ballistic import (
-    FallbackPlanetModel,
-    fallback_atmosphere_density,
-    fallback_drag_force,
+from .dynamics import (
+    PlanetModel,
+    atmosphere_density,
+    drag_force,
 )
 
 # ---------------------------------------------------------------------------
@@ -204,63 +202,11 @@ class WaterRocketModelDisclosure:
     approximation_tier: str
     expansion_mode: Literal["isothermal", "adiabatic"]
     planet_id: str
-    dynamics_backend: Literal["sp01_dynamics", "private_ballistic_fallback"]
+    dynamics_backend: Literal["sp01_dynamics"]
     approximation_labels: tuple[str, ...]
     out_of_model_heading: str
     out_of_model_items: tuple[tuple[str, str], ...]
     non_natural_liquid_notice: str | None
-
-
-# ---------------------------------------------------------------------------
-# SP-01 lazy dynamics binding (contract-first with minimal private fallback)
-# ---------------------------------------------------------------------------
-
-
-@dataclass(frozen=True)
-class _DynamicsAdapter:
-    backend_name: Literal["sp01_dynamics", "private_ballistic_fallback"]
-    planet: Any
-    gravity_m_s2: float
-    atmosphere_density_fn: Callable[[Any, float], float]
-    drag_force_fn: Callable[[tuple[float, float, float], float, float, float], tuple[float, float, float]]
-
-
-def _extract_gravity(planet: Any, body_id: str) -> float:
-    """Read surface gravity [m/s^2] from PlanetModel or data/bodies without hardcoding."""
-    for attr in ("gravity_m_s2", "surface_gravity", "g0", "g"):
-        val = getattr(planet, attr, None)
-        if isinstance(val, (int, float)) and val > 0:
-            return float(val)
-        if hasattr(val, "value"):
-            return float(val.value)
-    # Fallback to data/bodies authoritative value if PlanetModel exposes mu/radius only
-    body = load_body(body_id)
-    return float(body.gravity.value)
-
-
-def _resolve_dynamics(planet_id: str) -> _DynamicsAdapter:
-    """Lazily import SP-01 `kinetra_engine.space.dynamics`; fall back to `_ballistic.py` if absent."""
-    try:
-        from . import dynamics as sp01_dynamics  # type: ignore[attr-defined]
-
-        planet = sp01_dynamics.PlanetModel.from_body(planet_id)
-        gravity_m_s2 = _extract_gravity(planet, planet_id)
-        return _DynamicsAdapter(
-            backend_name="sp01_dynamics",
-            planet=planet,
-            gravity_m_s2=gravity_m_s2,
-            atmosphere_density_fn=sp01_dynamics.atmosphere_density,
-            drag_force_fn=sp01_dynamics.drag_force,
-        )
-    except (ImportError, AttributeError):
-        planet = FallbackPlanetModel.from_body(planet_id)
-        return _DynamicsAdapter(
-            backend_name="private_ballistic_fallback",
-            planet=planet,
-            gravity_m_s2=planet.gravity_m_s2,
-            atmosphere_density_fn=fallback_atmosphere_density,
-            drag_force_fn=fallback_drag_force,
-        )
 
 
 # ---------------------------------------------------------------------------
@@ -559,11 +505,11 @@ def simulate_water_rocket(
         raise ValueError("history_stride must be >= 1")
 
     # Load authoritative planetary and liquid data (zero hardcoded gravity/density literals)
-    body = load_body(config.planet_id)
+    planet = PlanetModel.from_body(config.planet_id)
+    body = planet.body
     liquid = load_liquid(config.liquid_id)
-    dyn = _resolve_dynamics(config.planet_id)
 
-    g = dyn.gravity_m_s2
+    g = planet.surface_gravity_m_s2
     rho_w = float(liquid.density.value)
 
     default_p_atm, p_atm_badge, p_atm_ref, p_atm_url = _PLANET_SURFACE_PRESSURE_PA[config.planet_id]
@@ -646,8 +592,8 @@ def simulate_water_rocket(
     history: list[TimeSample] = []
 
     def _aero_drag_vec(v_x: float, v_z: float, alt_m: float) -> tuple[float, float, float]:
-        rho_a = dyn.atmosphere_density_fn(dyn.planet, alt_m)
-        fx, _fy, fz = dyn.drag_force_fn((v_x, 0.0, v_z), rho_a, cd_aero, area_aero)
+        rho_a = atmosphere_density(planet, alt_m)
+        fx, _fy, fz = drag_force((v_x, 0.0, v_z), rho_a, cd_aero, area_aero)
         return fx, fz, math.hypot(fx, fz)
 
     def _record(
@@ -1164,7 +1110,7 @@ def simulate_water_rocket(
         approximation_tier=WATER_ROCKET_MODEL_APPROX_TIER,
         expansion_mode=config.expansion_mode.value,  # type: ignore[arg-type]
         planet_id=config.planet_id,
-        dynamics_backend=dyn.backend_name,
+        dynamics_backend="sp01_dynamics",
         approximation_labels=tuple(approx_labels),
         out_of_model_heading=WATER_ROCKET_OUT_OF_MODEL_HEADING,
         out_of_model_items=WATER_ROCKET_OUT_OF_MODEL_ITEMS,

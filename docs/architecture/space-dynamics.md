@@ -89,7 +89,7 @@ $$\dot{\mathbf{r}} = \mathbf{v}, \qquad \dot{\mathbf{v}} = \mathbf{a}_{\text{2bo
 
 ## SP-03: 물로켓 2상 가변질량 모델 (`water_rocket.py`, 이슈 #805)
 
-- 상태: 구현됨 (`packages/engine/src/kinetra_engine/space/water_rocket.py`, 폴백 `packages/engine/src/kinetra_engine/space/_ballistic.py`, 테스트 `packages/engine/tests/test_water_rocket.py`).
+- 상태: 구현됨 (`packages/engine/src/kinetra_engine/space/water_rocket.py`, 테스트 `packages/engine/tests/test_water_rocket.py`).
 - 근거: 이슈 #805(SP-03), 핵심 가치 **V1 정직한 판정** · **V5 깨끗한 출처**, 교실 반복 실험(YAC) 및 3행성 통합 물리 시뮬레이션.
 - 안전선 (범위 밖): 로켓런처·미사일·유도·표적·탄두·신관·추진제 화학·실물 제작 도면/BOM 금지. 무기 명칭 입력은 기존 CB-03/CB-07a 가드 패턴(`kinetra_core.export_policy.has_real_weapon_designation` + `kinetra_engine.agent.safety.DEFAULT_SAFETY_GUARD` + 비무기 토큰 가드)으로 거부하며, 대결 모듈(`kinetra_engine.pvp`)과 코드를 전혀 공유하지 않는다.
 
@@ -115,7 +115,7 @@ $$\dot{\mathbf{r}} = \mathbf{v}, \qquad \dot{\mathbf{v}} = \mathbf{a}_{\text{2bo
 1. **발사관 피스톤 (`launch_tube`, 선택)**: 발사관 길이와 직경이 양수일 때 노즐을 밀봉한 피스톤으로 모델링한다. 가용 기체 부피 $V_{\text{lt},0} = V_{\text{air},0} + V_{\text{launcher}}$ 가 이동거리 $s$ 에 따라 $V(s) = V_{\text{lt},0} + A_{\text{lt}} s$ 로 팽창하며 추력 $F = \max(0, (p - p_{\text{atm}}) A_{\text{lt}})$ 를 낸다.
 2. **물 배출 (`water_expulsion`)**: 비압축성 베르누이 유출 $v_e = \sqrt{2(p - p_{\text{atm}})/\rho_w}$, 유량 $\dot{m}_w = \rho_w C_d A_{\text{noz}} v_e$, 추력 $T = \dot{m}_w v_e = 2 C_d A_{\text{noz}} (p - p_{\text{atm}})$. 병 내부 기체 압력은 명시적 `expansion_mode` 플래그에 따라 등온($k = 1$) 또는 단열($k = \gamma$) 법칙 $p = p_0 (V_{\text{air},0}/V_{\text{air}})^k$ 로 갱신된다.
 3. **공기 블로다운 (`air_blowdown`)**: 물 고갈 후 잔여 압축 공기의 1D 등엔트로피 노즐 방출. 임계압력비 $p^* / p = (2/(\gamma+1))^{\gamma/(\gamma-1)}$ 로 초크(음속 출구, $p_e = p^* \ge p_{\text{atm}}$)와 비초크(아음속, $p_e = p_{\text{atm}}$) 영역을 구분하고, 추력 $T = \dot{m}_g v_e + C_d A_{\text{noz}}(p_e - p_{\text{atm}})$ 를 적분한다.
-4. **탄도 비행 (`ballistic_coast`)**: SP-01 계약(`kinetra_engine.space.dynamics`의 `PlanetModel.from_body`, `atmosphere_density`, `drag_force`)을 지연 임포트하여 3행성 동일 코드 경로로 중력과 집중 2차 항력을 적용한다. 브랜치에 SP-01 `dynamics.py`가 아직 머지되지 않은 경우 `data/bodies/*.json`만 읽는 비공개 폴백 `_ballistic.py`로 자동 전환되며, `disclosure.dynamics_backend`에 사용된 백엔드를 기록한다.
+4. **탄도 비행 (`ballistic_coast`)**: SP-01 `kinetra_engine.space.dynamics`의 `PlanetModel.from_body`, `atmosphere_density`, `drag_force`를 직접 호출하여 3행성 동일 코드 경로로 중력과 집중 2차 항력을 적용한다 (`disclosure.dynamics_backend == "sp01_dynamics"`).
 
 ### 3. 출력 배지 및 FL-04b 방식 근사 등급·한계 고지
 
