@@ -81,9 +81,48 @@ $$\dot{\mathbf{r}} = \mathbf{v}, \qquad \dot{\mathbf{v}} = \mathbf{a}_{\text{2bo
 
 ---
 
-## SP-02: 발사체·다단 로켓 (`space/vehicle.py`)
+## SP-02: 발사체·단 분리·추력 곡선 모델 (`vehicle.py`)
 
-*(SP-02 PR에서 작성 예정)*
+코드: `packages/engine/src/kinetra_engine/space/vehicle.py`
+테스트: `packages/engine/tests/test_space_vehicle.py`
+프리셋 데이터: `data/space/thrust_curves/synthetic_{a,b,c}_class.json`
+
+### 1. 모델 구성
+
+- **`Stage`**: 건조질량(`dry_mass` [kg]), 추진제 질량(`propellant_mass` [kg]), 그리고 두 가지 추진 정의 중 하나를 받는다.
+  1. **상수 비추력(`isp_s`)**: `rated_thrust_n` [N] 또는 `burn_time_s` [s]와 함께 지정한다. 유효 배기속도는 $v_e = I_{\mathrm{sp}}\,g_0$이며, $g_0$은 `data/bodies/earth.json`의 CODATA 2018 표준 중력 가속도(`cite` 배지)에서 읽는다(코드 리터럴 없음).
+  2. **시간별 추력 곡선(`ThrustCurveTable`)**: 조각별 선형 $(t, F(t))$ 표. 구간 밖에서는 외삽하지 않고 $0\;\mathrm{N}$을 반환한다. 총 충격량은 정확한 사다리꼴 적분 $I_{\mathrm{tot}} = \int F(t)\,dt$로 계산하며, `isp_s`가 없으면 $v_e = I_{\mathrm{tot}} / m_p$로 질량 보존을 정확히 맞춘다.
+- **`Fairing`**: 페어링 질량과 분리 시각(`jettison_time_s` [s]).
+- **`Vehicle`**: 직렬 다단 로켓(`stages[0]` 부스터 → `stages[-1]` 상단) + 선택적 `fairing` + 선택적 `payload_mass`.
+  - `mass_at(t)`: 시점 $t$의 총 질량(페이로드 + 미분리 페어링 + 미분리 단 건조질량 + 잔여 추진제).
+  - `thrust_at(t)`: 현재 연소 중인 단의 추력 크기 [N].
+  - `separation_events()`: 모든 단 분리와 페어링 분리 이벤트를 `(time_s, kind, component_id)` 순으로 정렬해 반환한다.
+  - `force_fn(direction=...)`: SP-01 `dynamics.accel(state, planet, vehicle_forces)`에 바로 넘길 수 있는 `force_fn(state) -> (fx, fy, fz)` [N]를 반환한다(고정 단위 벡터 또는 상태 의존 자세 함수 지원).
+  - `twr_report(planet)`: `data/bodies/<planet>.json`의 행성 중력을 읽어 이륙 TWR, 단별 점화 TWR, 연소 시간을 계산한다(B-14 패턴 재사용).
+
+### 2. 해석해 및 #577 필요조건 상한 일치성
+
+- **치올콥스키 이상 $\Delta v$ (`delta_v_tsiolkovsky`)**: 각 단의 $\Delta v_i = v_{e,i}\ln(m_{0,i}/m_{1,i})$를 합산한다. 연소 도중 페어링이 분리되면 분리 전후 두 구간으로 정확히 나누어 적분한다. 테스트에서 해석해와 $10^{-9}$ 이내 일치를 검증한다.
+- **질량 보존**: 임의 시각 $t$에서 $m(t) + m_{\mathrm{burned}}(t) + m_{\mathrm{jettisoned}}(t) = m(0)$이 부동소수점 오차 내에서 정확히 성립한다.
+- **#577 `thruster_bound` 일치성 (`check_vehicle_necessary_bound`)**:
+  - 요구 $\Delta v$가 치올콥스키 이상 상한을 초과하거나, 요구 수직 고도가 #577 `goddard_vertical_height_bound`(단일 단) 또는 무손실 충격 상한 $\Delta v^2/(2g)$(다단)을 초과하면 `INFEASIBLE_NECESSARY_CONDITION`을 반환한다.
+  - 상한 이내 통과는 가능성 증명이 아니며 실제 궤적 시뮬레이션(V1)이 필요하다.
+
+### 3. 추력 곡선 출처·배지 정책 (V5)
+
+- JSON(`load_thrust_curve_json`)과 ThrustCurve RASP `.eng`(`parse_rasp_eng`) 가져오기를 지원한다.
+- 모든 가져온 곡선은 비어 있지 않고 자리표시가 아닌 `badge`와 `source.ref`가 필수이며, `badge == "cite"`이면 `source.locator` 또는 `source.url`이 없으면 거부한다(`ThrustCurveValidationError`).
+- 저장소에 동봉된 `data/space/thrust_curves/synthetic_{a,b,c}_class.json`은 외부 데이터시트 재배포 라이선스 불명확성을 피하기 위해 제작한 교육용 합성 예시이며, `badge: "declared"`로 정직하게 표기하고 외부 출처·제조사 측정을 주장하지 않는다.
+- 모든 수치 출력(`BadgedValue`)은 단위(`Unit`), 배지(`sim|cite|declared|estimate` — 해석 계산은 입력 중 가장 약한 배지 `weakest`), 출처(`Source`), 입력 배지 분해(`inputs`)를 함께 반환한다.
+
+### 4. 모델 한계 및 범위 밖 (Honesty / V1)
+
+- **단일 축·강체 가변질량 근사**: 6자유도 자세 동역학, 추력중심 어긋남, 추진제 슬로싱, 연소 중 무게중심 이동을 모델링하지 않는다.
+- **고도 무관 상수 $I_{\mathrm{sp}}$**: 대기압에 따른 노즐 배압 손실과 진공/해면 $I_{\mathrm{sp}}$ 전환을 포함하지 않는다.
+- **순간 분리**: 단·페어링 분리는 지정 시각에 질량을 즉시 제거하며, 분리 스프링 충격량·기구 간섭은 다루지 않는다.
+- **병렬 부스터 미포함**: 현재 `Vehicle`은 직렬 다단(serial staging)만 지원한다.
+- **안전선 범위 밖(CB-03)**: 미사일·로켓런처·유도·표적·탄두·신관·추진제 화학·실물 제작 도면/BOM은 지원하지 않으며, 무기 명칭 입력은 `check_non_weapon_text`가 `SpaceSafetyLineError`로 거부한다(우회 플래그 없음, `kinetra_engine.pvp`와 코드 공유 없음).
+
 
 ---
 
