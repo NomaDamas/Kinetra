@@ -56,6 +56,32 @@
 - 원본 해시: `sha256:a5a400dda19a17f0ceb0c4a2542387ae376e3f0518ba0f9769564402df55affd`
 - 확인자: omp
 
+### asset-kenney-rock_large_a-glb
+
+- 표기: Nature Kit (rock_largeA), Kenney. CC0 1.0.
+- 저작자: Kenney (Kenney Vleugels)
+- 라이선스: CC0-1.0
+- 원본: https://raw.githubusercontent.com/shorepine/kenney/main/3d/nature/rock_largeA.glb https://kenney.nl/assets/nature-kit https://creativecommons.org/publicdomain/zero/1.0/
+- 경로: `assets/models/props/rock_large_a.glb`
+- 용도: 시각(지형 바위 3D 모델): 대형 지형 바위 GLB 메시. V-01/CB-09a 지상 장면 배경 소품 및 Studio 3D 에셋 카탈로그에서 사용
+- 변경 내역: 없음(Kenney Nature Kit CC0 원본 glb 를 수정 없이 사용)
+- 받은 날짜: 2026-12-11
+- 원본 해시: `sha256:6dd15390fd96501dcd1454765a17ba61dbbd8d47705dfe5149c8dd92b353ce25`
+- 확인자: omp
+
+### asset-kenney-ship_cargo_a-glb
+
+- 표기: Watercraft Pack (ship-cargo-a), Kenney. CC0 1.0.
+- 저작자: Kenney (Kenney Vleugels)
+- 라이선스: CC0-1.0
+- 원본: https://raw.githubusercontent.com/shorepine/kenney/main/3d/watercraft/ship-cargo-a.glb https://kenney.nl/assets/watercraft-pack https://creativecommons.org/publicdomain/zero/1.0/
+- 경로: `assets/models/maritime/ship_cargo_a.glb`
+- 용도: 시각(해상 선박 3D 모델): 화물선 A GLB 메시. CB-09b 해상 대결 빨강 진영(p2) Halo 영상 및 Studio 3D 에셋 카탈로그에서 사용
+- 변경 내역: 없음(Kenney Watercraft Pack CC0 원본 glb 를 수정 없이 사용)
+- 받은 날짜: 2026-12-11
+- 원본 해시: `sha256:db3bbb076894cee821ec9b24951e5537ebbdc5ab5413d6c17ffb7d4e649c14fb`
+- 확인자: omp
+
 ### asset-khronos-toy_car-glb
 
 - 표기: ToyCar glTF 2.0 Sample Model, Khronos Group (glTF-Sample-Assets). CC0 1.0.
@@ -82,6 +108,32 @@
 - 원본 해시: `sha256:379101dfcee399267addf771709107c35e826b0b9e5233272f123e4c8a585c4e`
 - 확인자: omp
 
+### asset-nasa-asteroid_rock-glb
+
+- 표기: 1999 RQ36 Asteroid 3D Model, NASA/JPL-Caltech, NASA 3D Resources. Public Domain (NASA Media Usage Guidelines).
+- 저작자: NASA/JPL-Caltech
+- 라이선스: LicenseRef-NASA-PublicDomain
+- 원본: https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/1999%20RQ36%20asteroid/1999%20RQ36%20asteroid.glb https://github.com/nasa/NASA-3D-Resources https://www.nasa.gov/nasa-brand-center/images-and-media/
+- 경로: `assets/models/props/asteroid_rock.glb`
+- 용도: 시각(지형 암석 3D 모델): 1999 RQ36(Bennu) 소행성 암석 GLB 메시. V-01/V-02/CB-09a 행성 지형 소품 및 Studio 3D 에셋 카탈로그에서 사용
+- 변경 내역: 없음(NASA 3D Resources 원본 glb 를 수정 없이 사용). LicenseRef 사유: 미국 연방정부 저작물(17 U.S.C. § 105) 퍼블릭 도메인, NASA Media Usage Guidelines 준수
+- 받은 날짜: 2026-12-11
+- 원본 해시: `sha256:644af15678447df90c2d9e85674809c7fc70f439e0865418aa6618a8483b7958`
+- 확인자: omp
+
+### asset-nasa-explorer_rocket-glb
+
+- 표기: Explorer Jupiter-C Rocket 3D Model, NASA 3D Resources. Public Domain (NASA Media Usage Guidelines).
+- 저작자: NASA (National Aeronautics and Space Administration)
+- 라이선스: LicenseRef-NASA-PublicDomain
+- 원본: https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Explorer%20Jupiter-C%20Rocket/Explorer%20Jupiter-C%20Rocket.glb https://github.com/nasa/NASA-3D-Resources https://www.nasa.gov/nasa-brand-center/images-and-media/
+- 경로: `assets/models/space/explorer_rocket.glb`
+- 용도: 시각(우주 발사체 3D 모델): Explorer Jupiter-C 로켓 GLB 메시. SP-06 모형로켓 3행성 비교 Halo 영상 및 Studio 3D 에셋 카탈로그에서 사용
+- 변경 내역: 없음(NASA 3D Resources 원본 glb 를 수정 없이 사용). LicenseRef 사유: 미국 연방정부 저작물(17 U.S.C. § 105) 퍼블릭 도메인, NASA Media Usage Guidelines 준수
+- 받은 날짜: 2026-12-11
+- 원본 해시: `sha256:6584639c0cdb982de8bfb24682c3f541789b73a396d11e95e564a78862393460`
+- 확인자: omp
+
 ### asset-nasa-iss-glb
 
 - 표기: International Space Station (ISS) 3D Model, NASA 3D Resources. Public Domain (NASA Media Usage Guidelines).
@@ -93,6 +145,19 @@
 - 변경 내역: 없음(NASA 3D Resources 원본 glb 를 수정 없이 사용). LicenseRef 사유: 미국 연방정부 저작물(17 U.S.C. § 105) 퍼블릭 도메인, NASA Media Usage Guidelines 준수
 - 받은 날짜: 2026-12-11
 - 원본 해시: `sha256:2ba4427413b0dd89a33d2acaf962dea8a96a3b1d8dceda05cc7aad547ffd3d16`
+- 확인자: omp
+
+### asset-nasa-mobile_launcher_pad-glb
+
+- 표기: Mobile Launcher (Pad Only) 3D Model, NASA 3D Resources. Public Domain (NASA Media Usage Guidelines).
+- 저작자: NASA (National Aeronautics and Space Administration)
+- 라이선스: LicenseRef-NASA-PublicDomain
+- 원본: https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Mobile%20Launcher/Mobile%20Launcher%20(pad%20only).glb https://github.com/nasa/NASA-3D-Resources https://www.nasa.gov/nasa-brand-center/images-and-media/
+- 경로: `assets/models/space/mobile_launcher_pad.glb`
+- 용도: 시각(발사대 3D 모델): NASA 이동식 발사대 패드 GLB 메시. SP-06 물로켓·모형로켓·2단 LEO Halo 발사장면 및 Studio 3D 에셋 카탈로그에서 사용
+- 변경 내역: 없음(NASA 3D Resources 원본 glb 를 수정 없이 사용). LicenseRef 사유: 미국 연방정부 저작물(17 U.S.C. § 105) 퍼블릭 도메인, NASA Media Usage Guidelines 준수
+- 받은 날짜: 2026-12-11
+- 원본 해시: `sha256:b1678b4a1b9c286726b5efda03e0d1803e96edda4b723d94865dbe4946d6fcc6`
 - 확인자: omp
 
 ### asset-nasa-perseverance_rover-glb
@@ -119,6 +184,162 @@
 - 변경 내역: 없음(NASA 3D Resources 원본 glb 를 수정 없이 사용). LicenseRef 사유: 미국 연방정부 저작물(17 U.S.C. § 105) 퍼블릭 도메인, NASA Media Usage Guidelines 준수
 - 받은 날짜: 2026-12-11
 - 원본 해시: `sha256:6c44497bce54ee0b09d0edb8e33a6f484762a320dab1c54b383e434f5bba06b5`
+- 확인자: omp
+
+### asset-ph-beige_wall_001-arm-1k
+
+- 표기: beige_wall_001 (AO·거칠기·금속성(ARM)), Dimitrios Savva (Photography); Rico Cilliers (Processing), Poly Haven. CC0 1.0.
+- 저작자: Dimitrios Savva (Photography); Rico Cilliers (Processing)
+- 라이선스: CC0-1.0
+- 원본: https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/beige_wall_001/beige_wall_001_arm_1k.jpg https://polyhaven.com/a/beige_wall_001 https://api.polyhaven.com/files/beige_wall_001 https://polyhaven.com/license
+- 경로: `assets/textures/materials/beige_wall_001/beige_wall_001_arm_1k.jpg`
+- 용도: 시각(PBR 재료 텍스처): POM·폴리머(Polymer) 부품 재질 AO·거칠기·금속성(ARM). Studio 재료 PBR 카탈로그 및 3D 뷰포트에서 사용
+- 변경 내역: 없음(Poly Haven 1k jpg 를 수정 없이 사용). Poly Haven 은 모든 에셋을 CC0 로 배포한다(https://polyhaven.com/license). 받은 파일의 md5 는 Poly Haven files API 가 알려 준 값과 일치
+- 받은 날짜: 2026-12-11
+- 원본 해시: `sha256:2382c7cccde8baedb61830a3c61264c5567aca4fbf825425fcc0544d40323f3d`
+- 확인자: omp
+
+### asset-ph-beige_wall_001-diff-1k
+
+- 표기: beige_wall_001 (albedo(색)), Dimitrios Savva (Photography); Rico Cilliers (Processing), Poly Haven. CC0 1.0.
+- 저작자: Dimitrios Savva (Photography); Rico Cilliers (Processing)
+- 라이선스: CC0-1.0
+- 원본: https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/beige_wall_001/beige_wall_001_diff_1k.jpg https://polyhaven.com/a/beige_wall_001 https://api.polyhaven.com/files/beige_wall_001 https://polyhaven.com/license
+- 경로: `assets/textures/materials/beige_wall_001/beige_wall_001_diff_1k.jpg`
+- 용도: 시각(PBR 재료 텍스처): POM·폴리머(Polymer) 부품 재질 albedo(색). Studio 재료 PBR 카탈로그 및 3D 뷰포트에서 사용
+- 변경 내역: 없음(Poly Haven 1k jpg 를 수정 없이 사용). Poly Haven 은 모든 에셋을 CC0 로 배포한다(https://polyhaven.com/license). 받은 파일의 md5 는 Poly Haven files API 가 알려 준 값과 일치
+- 받은 날짜: 2026-12-11
+- 원본 해시: `sha256:72104704d0b9bd3713c5f6238971252b63eccf6e61263059c674caa8f3d0fa6d`
+- 확인자: omp
+
+### asset-ph-beige_wall_001-nor_gl-1k
+
+- 표기: beige_wall_001 (법선(OpenGL, Y+)), Dimitrios Savva (Photography); Rico Cilliers (Processing), Poly Haven. CC0 1.0.
+- 저작자: Dimitrios Savva (Photography); Rico Cilliers (Processing)
+- 라이선스: CC0-1.0
+- 원본: https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/beige_wall_001/beige_wall_001_nor_gl_1k.jpg https://polyhaven.com/a/beige_wall_001 https://api.polyhaven.com/files/beige_wall_001 https://polyhaven.com/license
+- 경로: `assets/textures/materials/beige_wall_001/beige_wall_001_nor_gl_1k.jpg`
+- 용도: 시각(PBR 재료 텍스처): POM·폴리머(Polymer) 부품 재질 법선(OpenGL, Y+). Studio 재료 PBR 카탈로그 및 3D 뷰포트에서 사용
+- 변경 내역: 없음(Poly Haven 1k jpg 를 수정 없이 사용). Poly Haven 은 모든 에셋을 CC0 로 배포한다(https://polyhaven.com/license). 받은 파일의 md5 는 Poly Haven files API 가 알려 준 값과 일치
+- 받은 날짜: 2026-12-11
+- 원본 해시: `sha256:cec747be50f91da0693986080b6f59ef868d53cb2ab7d577982165ece63ed75e`
+- 확인자: omp
+
+### asset-ph-blue_metal_plate-arm-1k
+
+- 표기: blue_metal_plate (AO·거칠기·금속성(ARM)), Rob Tuytel, Poly Haven. CC0 1.0.
+- 저작자: Rob Tuytel
+- 라이선스: CC0-1.0
+- 원본: https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/blue_metal_plate/blue_metal_plate_arm_1k.jpg https://polyhaven.com/a/blue_metal_plate https://api.polyhaven.com/files/blue_metal_plate https://polyhaven.com/license
+- 경로: `assets/textures/materials/blue_metal_plate/blue_metal_plate_arm_1k.jpg`
+- 용도: 시각(PBR 재료 텍스처): 알루미늄(Aluminum) 구조 부품 재질 AO·거칠기·금속성(ARM). Studio 재료 PBR 카탈로그 및 3D 뷰포트에서 사용
+- 변경 내역: 없음(Poly Haven 1k jpg 를 수정 없이 사용). Poly Haven 은 모든 에셋을 CC0 로 배포한다(https://polyhaven.com/license). 받은 파일의 md5 는 Poly Haven files API 가 알려 준 값과 일치
+- 받은 날짜: 2026-12-11
+- 원본 해시: `sha256:9321b539fe9cf0136ea04c3405b95ae82383f31c258b9c0e37ff8a1e577b637f`
+- 확인자: omp
+
+### asset-ph-blue_metal_plate-diff-1k
+
+- 표기: blue_metal_plate (albedo(색)), Rob Tuytel, Poly Haven. CC0 1.0.
+- 저작자: Rob Tuytel
+- 라이선스: CC0-1.0
+- 원본: https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/blue_metal_plate/blue_metal_plate_diff_1k.jpg https://polyhaven.com/a/blue_metal_plate https://api.polyhaven.com/files/blue_metal_plate https://polyhaven.com/license
+- 경로: `assets/textures/materials/blue_metal_plate/blue_metal_plate_diff_1k.jpg`
+- 용도: 시각(PBR 재료 텍스처): 알루미늄(Aluminum) 구조 부품 재질 albedo(색). Studio 재료 PBR 카탈로그 및 3D 뷰포트에서 사용
+- 변경 내역: 없음(Poly Haven 1k jpg 를 수정 없이 사용). Poly Haven 은 모든 에셋을 CC0 로 배포한다(https://polyhaven.com/license). 받은 파일의 md5 는 Poly Haven files API 가 알려 준 값과 일치
+- 받은 날짜: 2026-12-11
+- 원본 해시: `sha256:a0162bffce47d4a35613a12af22571b28c18412dc5805cbb69eac343554ef750`
+- 확인자: omp
+
+### asset-ph-blue_metal_plate-nor_gl-1k
+
+- 표기: blue_metal_plate (법선(OpenGL, Y+)), Rob Tuytel, Poly Haven. CC0 1.0.
+- 저작자: Rob Tuytel
+- 라이선스: CC0-1.0
+- 원본: https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/blue_metal_plate/blue_metal_plate_nor_gl_1k.jpg https://polyhaven.com/a/blue_metal_plate https://api.polyhaven.com/files/blue_metal_plate https://polyhaven.com/license
+- 경로: `assets/textures/materials/blue_metal_plate/blue_metal_plate_nor_gl_1k.jpg`
+- 용도: 시각(PBR 재료 텍스처): 알루미늄(Aluminum) 구조 부품 재질 법선(OpenGL, Y+). Studio 재료 PBR 카탈로그 및 3D 뷰포트에서 사용
+- 변경 내역: 없음(Poly Haven 1k jpg 를 수정 없이 사용). Poly Haven 은 모든 에셋을 CC0 로 배포한다(https://polyhaven.com/license). 받은 파일의 md5 는 Poly Haven files API 가 알려 준 값과 일치
+- 받은 날짜: 2026-12-11
+- 원본 해시: `sha256:970f0273c9e2e3b4fc8338bfd58a28c413b70ac4d1734d9dc8a136724bde56e6`
+- 확인자: omp
+
+### asset-ph-corrugated_iron_02-arm-1k
+
+- 표기: corrugated_iron_02 (AO·거칠기·금속성(ARM)), Sergej Majboroda (Photography); Jenelle van Heerden (Processing), Poly Haven. CC0 1.0.
+- 저작자: Sergej Majboroda (Photography); Jenelle van Heerden (Processing)
+- 라이선스: CC0-1.0
+- 원본: https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/corrugated_iron_02/corrugated_iron_02_arm_1k.jpg https://polyhaven.com/a/corrugated_iron_02 https://api.polyhaven.com/files/corrugated_iron_02 https://polyhaven.com/license
+- 경로: `assets/textures/materials/corrugated_iron_02/corrugated_iron_02_arm_1k.jpg`
+- 용도: 시각(PBR 재료 텍스처): 티타늄·선체(Titanium/Hull) 외판 재질 AO·거칠기·금속성(ARM). Studio 재료 PBR 카탈로그 및 3D 뷰포트에서 사용
+- 변경 내역: 없음(Poly Haven 1k jpg 를 수정 없이 사용). Poly Haven 은 모든 에셋을 CC0 로 배포한다(https://polyhaven.com/license). 받은 파일의 md5 는 Poly Haven files API 가 알려 준 값과 일치
+- 받은 날짜: 2026-12-11
+- 원본 해시: `sha256:da4197f5b3e199ef693082836ca803f9d5cad2b4998a1c1c3dc4ac384f93a890`
+- 확인자: omp
+
+### asset-ph-corrugated_iron_02-diff-1k
+
+- 표기: corrugated_iron_02 (albedo(색)), Sergej Majboroda (Photography); Jenelle van Heerden (Processing), Poly Haven. CC0 1.0.
+- 저작자: Sergej Majboroda (Photography); Jenelle van Heerden (Processing)
+- 라이선스: CC0-1.0
+- 원본: https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/corrugated_iron_02/corrugated_iron_02_diff_1k.jpg https://polyhaven.com/a/corrugated_iron_02 https://api.polyhaven.com/files/corrugated_iron_02 https://polyhaven.com/license
+- 경로: `assets/textures/materials/corrugated_iron_02/corrugated_iron_02_diff_1k.jpg`
+- 용도: 시각(PBR 재료 텍스처): 티타늄·선체(Titanium/Hull) 외판 재질 albedo(색). Studio 재료 PBR 카탈로그 및 3D 뷰포트에서 사용
+- 변경 내역: 없음(Poly Haven 1k jpg 를 수정 없이 사용). Poly Haven 은 모든 에셋을 CC0 로 배포한다(https://polyhaven.com/license). 받은 파일의 md5 는 Poly Haven files API 가 알려 준 값과 일치
+- 받은 날짜: 2026-12-11
+- 원본 해시: `sha256:7a7b43099d015c1b08ebb175da5965caeae44b86de65a727b3fffa20a7c69a93`
+- 확인자: omp
+
+### asset-ph-corrugated_iron_02-nor_gl-1k
+
+- 표기: corrugated_iron_02 (법선(OpenGL, Y+)), Sergej Majboroda (Photography); Jenelle van Heerden (Processing), Poly Haven. CC0 1.0.
+- 저작자: Sergej Majboroda (Photography); Jenelle van Heerden (Processing)
+- 라이선스: CC0-1.0
+- 원본: https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/corrugated_iron_02/corrugated_iron_02_nor_gl_1k.jpg https://polyhaven.com/a/corrugated_iron_02 https://api.polyhaven.com/files/corrugated_iron_02 https://polyhaven.com/license
+- 경로: `assets/textures/materials/corrugated_iron_02/corrugated_iron_02_nor_gl_1k.jpg`
+- 용도: 시각(PBR 재료 텍스처): 티타늄·선체(Titanium/Hull) 외판 재질 법선(OpenGL, Y+). Studio 재료 PBR 카탈로그 및 3D 뷰포트에서 사용
+- 변경 내역: 없음(Poly Haven 1k jpg 를 수정 없이 사용). Poly Haven 은 모든 에셋을 CC0 로 배포한다(https://polyhaven.com/license). 받은 파일의 md5 는 Poly Haven files API 가 알려 준 값과 일치
+- 받은 날짜: 2026-12-11
+- 원본 해시: `sha256:9743c93668689c36a67e9c4dc8d6a0870fe91202f82dcdaf70ddc330c12f9ecb`
+- 확인자: omp
+
+### asset-ph-dark_rock-arm-1k
+
+- 표기: dark_rock (AO·거칠기·금속성(ARM)), Amal Kumar, Poly Haven. CC0 1.0.
+- 저작자: Amal Kumar
+- 라이선스: CC0-1.0
+- 원본: https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/dark_rock/dark_rock_arm_1k.jpg https://polyhaven.com/a/dark_rock https://api.polyhaven.com/files/dark_rock https://polyhaven.com/license
+- 경로: `assets/textures/materials/dark_rock/dark_rock_arm_1k.jpg`
+- 용도: 시각(PBR 재료 텍스처): 암석·지형(Rock/Terrain) 표면 재질 AO·거칠기·금속성(ARM). Studio 재료 PBR 카탈로그 및 3D 뷰포트에서 사용
+- 변경 내역: 없음(Poly Haven 1k jpg 를 수정 없이 사용). Poly Haven 은 모든 에셋을 CC0 로 배포한다(https://polyhaven.com/license). 받은 파일의 md5 는 Poly Haven files API 가 알려 준 값과 일치
+- 받은 날짜: 2026-12-11
+- 원본 해시: `sha256:face3801e899586af4868008705fcd5fe7a587aae88a13f18aadc3b2568300ca`
+- 확인자: omp
+
+### asset-ph-dark_rock-diff-1k
+
+- 표기: dark_rock (albedo(색)), Amal Kumar, Poly Haven. CC0 1.0.
+- 저작자: Amal Kumar
+- 라이선스: CC0-1.0
+- 원본: https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/dark_rock/dark_rock_diff_1k.jpg https://polyhaven.com/a/dark_rock https://api.polyhaven.com/files/dark_rock https://polyhaven.com/license
+- 경로: `assets/textures/materials/dark_rock/dark_rock_diff_1k.jpg`
+- 용도: 시각(PBR 재료 텍스처): 암석·지형(Rock/Terrain) 표면 재질 albedo(색). Studio 재료 PBR 카탈로그 및 3D 뷰포트에서 사용
+- 변경 내역: 없음(Poly Haven 1k jpg 를 수정 없이 사용). Poly Haven 은 모든 에셋을 CC0 로 배포한다(https://polyhaven.com/license). 받은 파일의 md5 는 Poly Haven files API 가 알려 준 값과 일치
+- 받은 날짜: 2026-12-11
+- 원본 해시: `sha256:7e1148b1749b2200de463b943d4c8994bb24467c96418aa3c283bf65c30e7300`
+- 확인자: omp
+
+### asset-ph-dark_rock-nor_gl-1k
+
+- 표기: dark_rock (법선(OpenGL, Y+)), Amal Kumar, Poly Haven. CC0 1.0.
+- 저작자: Amal Kumar
+- 라이선스: CC0-1.0
+- 원본: https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/dark_rock/dark_rock_nor_gl_1k.jpg https://polyhaven.com/a/dark_rock https://api.polyhaven.com/files/dark_rock https://polyhaven.com/license
+- 경로: `assets/textures/materials/dark_rock/dark_rock_nor_gl_1k.jpg`
+- 용도: 시각(PBR 재료 텍스처): 암석·지형(Rock/Terrain) 표면 재질 법선(OpenGL, Y+). Studio 재료 PBR 카탈로그 및 3D 뷰포트에서 사용
+- 변경 내역: 없음(Poly Haven 1k jpg 를 수정 없이 사용). Poly Haven 은 모든 에셋을 CC0 로 배포한다(https://polyhaven.com/license). 받은 파일의 md5 는 Poly Haven files API 가 알려 준 값과 일치
+- 받은 날짜: 2026-12-11
+- 원본 해시: `sha256:0693d68d1a01b07389c7db22f56f9519ef572135bc2c1e59afbcdb6f52130fcc`
 - 확인자: omp
 
 ### asset-ph-grass_ground-diff-1k
@@ -171,6 +392,45 @@
 - 변경 내역: 없음(Poly Haven 1k hdr 를 수정 없이 사용). Poly Haven 은 모든 에셋을 CC0 로 배포한다(https://polyhaven.com/license). 받은 파일의 md5 는 Poly Haven files API 가 알려 준 값과 일치
 - 받은 날짜: 2026-11-11
 - 원본 해시: `sha256:de7ba9d0b070470dbb70d0144294c8708068df353537b26ab59c394707e84377`
+- 확인자: omp
+
+### asset-ph-metal_plate_02-arm-1k
+
+- 표기: metal_plate_02 (AO·거칠기·금속성(ARM)), Rob Tuytel, Poly Haven. CC0 1.0.
+- 저작자: Rob Tuytel
+- 라이선스: CC0-1.0
+- 원본: https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/metal_plate_02/metal_plate_02_arm_1k.jpg https://polyhaven.com/a/metal_plate_02 https://api.polyhaven.com/files/metal_plate_02 https://polyhaven.com/license
+- 경로: `assets/textures/materials/metal_plate_02/metal_plate_02_arm_1k.jpg`
+- 용도: 시각(PBR 재료 텍스처): 강철(Steel) 프레임·장갑 재질 AO·거칠기·금속성(ARM). Studio 재료 PBR 카탈로그 및 3D 뷰포트에서 사용
+- 변경 내역: 없음(Poly Haven 1k jpg 를 수정 없이 사용). Poly Haven 은 모든 에셋을 CC0 로 배포한다(https://polyhaven.com/license). 받은 파일의 md5 는 Poly Haven files API 가 알려 준 값과 일치
+- 받은 날짜: 2026-12-11
+- 원본 해시: `sha256:e099a8385d53f4a515b7e0ce94f85d88657fcac49c23979474f5394b22dd550b`
+- 확인자: omp
+
+### asset-ph-metal_plate_02-diff-1k
+
+- 표기: metal_plate_02 (albedo(색)), Rob Tuytel, Poly Haven. CC0 1.0.
+- 저작자: Rob Tuytel
+- 라이선스: CC0-1.0
+- 원본: https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/metal_plate_02/metal_plate_02_diff_1k.jpg https://polyhaven.com/a/metal_plate_02 https://api.polyhaven.com/files/metal_plate_02 https://polyhaven.com/license
+- 경로: `assets/textures/materials/metal_plate_02/metal_plate_02_diff_1k.jpg`
+- 용도: 시각(PBR 재료 텍스처): 강철(Steel) 프레임·장갑 재질 albedo(색). Studio 재료 PBR 카탈로그 및 3D 뷰포트에서 사용
+- 변경 내역: 없음(Poly Haven 1k jpg 를 수정 없이 사용). Poly Haven 은 모든 에셋을 CC0 로 배포한다(https://polyhaven.com/license). 받은 파일의 md5 는 Poly Haven files API 가 알려 준 값과 일치
+- 받은 날짜: 2026-12-11
+- 원본 해시: `sha256:6e80877d0e9d5973d96298c6091df7ace906b0a6760afc4f3592e4855f3f1d4c`
+- 확인자: omp
+
+### asset-ph-metal_plate_02-nor_gl-1k
+
+- 표기: metal_plate_02 (법선(OpenGL, Y+)), Rob Tuytel, Poly Haven. CC0 1.0.
+- 저작자: Rob Tuytel
+- 라이선스: CC0-1.0
+- 원본: https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/metal_plate_02/metal_plate_02_nor_gl_1k.jpg https://polyhaven.com/a/metal_plate_02 https://api.polyhaven.com/files/metal_plate_02 https://polyhaven.com/license
+- 경로: `assets/textures/materials/metal_plate_02/metal_plate_02_nor_gl_1k.jpg`
+- 용도: 시각(PBR 재료 텍스처): 강철(Steel) 프레임·장갑 재질 법선(OpenGL, Y+). Studio 재료 PBR 카탈로그 및 3D 뷰포트에서 사용
+- 변경 내역: 없음(Poly Haven 1k jpg 를 수정 없이 사용). Poly Haven 은 모든 에셋을 CC0 로 배포한다(https://polyhaven.com/license). 받은 파일의 md5 는 Poly Haven files API 가 알려 준 값과 일치
+- 받은 날짜: 2026-12-11
+- 원본 해시: `sha256:58736fbb8aa4fc6690cf8152b174db65caf22a766375b625fb0087e1bc955bc7`
 - 확인자: omp
 
 ### asset-ph-moon_01-diff-1k
@@ -262,6 +522,32 @@
 - 변경 내역: 없음(Poly Haven 1k jpg 를 수정 없이 사용). Poly Haven 은 모든 에셋을 CC0 로 배포한다(https://polyhaven.com/license). 받은 파일의 md5 는 Poly Haven files API 가 알려 준 값과 일치
 - 받은 날짜: 2026-11-11
 - 원본 해시: `sha256:d28d3cb3cb1cff885eff978ebab96e2e887aad9c82294978554bc09ae00b2832`
+- 확인자: omp
+
+### asset-quaternius-boat_wsail-glb
+
+- 표기: BoatWSail 3D Model, Quaternius (Tomás Laulhé). CC0 1.0.
+- 저작자: Quaternius (Tomás Laulhé)
+- 라이선스: CC0-1.0
+- 원본: https://raw.githubusercontent.com/QuirkyCort/gears/master/public/models/Quaternius%20-%20Ships/BoatWSail.glb https://quaternius.com/ https://creativecommons.org/publicdomain/zero/1.0/
+- 경로: `assets/models/maritime/boat_wsail.glb`
+- 용도: 시각(해상 선박 3D 모델): 돛단 보트 GLB 메시. FL-05c 바다 보트 Halo 영상 및 Studio 3D 에셋 카탈로그에서 사용
+- 변경 내역: 없음(Quaternius CC0 Ships 팩 원본 glb 를 수정 없이 사용)
+- 받은 날짜: 2026-12-11
+- 원본 해시: `sha256:dd0d959f66c058e2afcfc01227f80b83347b5105d324690596a0c0eb6e65fb95`
+- 확인자: omp
+
+### asset-quaternius-sail_ship-glb
+
+- 표기: Sail Ship 3D Model, Quaternius (Tomás Laulhé). CC0 1.0.
+- 저작자: Quaternius (Tomás Laulhé)
+- 라이선스: CC0-1.0
+- 원본: https://raw.githubusercontent.com/QuirkyCort/gears/master/public/models/Quaternius%20-%20Ships/Sail%20ship.glb https://quaternius.com/ https://creativecommons.org/publicdomain/zero/1.0/
+- 경로: `assets/models/maritime/sail_ship.glb`
+- 용도: 시각(해상 선박 3D 모델): 대형 범선 GLB 메시. CB-09b 해상 대결 파랑 진영(p1) Halo 영상 및 Studio 3D 에셋 카탈로그에서 사용
+- 변경 내역: 없음(Quaternius CC0 Ships 팩 원본 glb 를 수정 없이 사용)
+- 받은 날짜: 2026-12-11
+- 원본 해시: `sha256:797c86a5d558e543a623b7e963982f2c447941d79eeff19ee5ac77a4f02dc8ea`
 - 확인자: omp
 
 ### asset-sss-earth-2k

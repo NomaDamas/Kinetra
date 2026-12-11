@@ -48,6 +48,7 @@ import sys as _sys
 _MEDIA_DIR_STR = str(Path(__file__).resolve().parent)
 if _MEDIA_DIR_STR not in _sys.path:
     _sys.path.insert(0, _MEDIA_DIR_STR)
+import fx_renderer as _fx_renderer
 import glb_mesh as _glb_mesh
 
 from kinetra_core import (
@@ -341,6 +342,44 @@ class BodyMeshOverride:
     tint_strength: float = 0.0
     hide_body_prefixes: tuple[str, ...] = ()
     max_triangles: int = 1100
+    yaw_offset_rad: float = 0.0
+
+
+@dataclass(frozen=True)
+class StaticMeshProp:
+    """Visual-only static 3D GLB terrain prop (rocks, launch pad) in world coordinates (V4)."""
+
+    model_key: str
+    position: tuple[float, float, float]
+    scale: float
+    yaw_rad: float = 0.0
+    tint_rgb: tuple[int, int, int] | None = None
+    tint_strength: float = 0.0
+    max_triangles: int = 380
+
+
+@dataclass(frozen=True)
+class ThrusterPlumeSpec:
+    """Visual-only rear rocket thruster flame attached to a simulated body (V4)."""
+
+    body_id: str
+    local_nozzle_offset: tuple[float, float, float] = (-0.28, 0.0, 0.04)
+    local_exhaust_dir: tuple[float, float, float] = (-1.0, 0.0, 0.0)
+    plume_length_m: float = 0.42
+    plume_radius_m: float = 0.055
+    burn_start_s: float = 0.0
+    burn_end_s: float = 1e6
+
+
+@dataclass(frozen=True)
+class ImpactSparkEvent:
+    """Real recorded MuJoCo contact/break event timestamp for impact sparks (V4)."""
+
+    sim_time_s: float
+    position: tuple[float, float, float]
+    mode: str = "ground"  # "ground" | "naval"
+    scale_m: float = 0.55
+    duration_s: float = 0.55
 
 
 @dataclass(frozen=True)
@@ -355,6 +394,9 @@ class ViewportScene:
     water_elevation_m: float | None = None
     visual_waves: bool = False
     static_boxes: tuple[StaticBox, ...] = ()
+    static_meshes: tuple[StaticMeshProp, ...] = ()
+    thruster_plumes: tuple[ThrusterPlumeSpec, ...] = ()
+    impact_events: tuple[ImpactSparkEvent, ...] = ()
     target_x_m: float | None = None
     status_badge: str = ""
     metric_line: str = ""
@@ -616,60 +658,101 @@ def _render_viewport_3d(
         col = tuple(int(sky_t[c] + (sky_b[c] - sky_t[c]) * frac) for c in range(3))
         draw.rectangle([0, row, w, min(h, row + 2)], fill=col)
 
-    textured_ok = _glb_mesh.render_textured_ground(
-        panel,
-        planet=scene.planet,
-        cam_pos=cam_pos,
-        right=right,
-        up=up,
-        fwd=fwd,
-        focal=focal,
-        fog_color=sky_b,
-        tile_size_m=1.8,
-        fog_distance_m=14.0,
-        ground_z=0.0,
-    )
-    if not textured_ok:
-        horizon_y = int(h * 0.42)
-        draw.rectangle([0, horizon_y, w, h], fill=theme["ground"])
-
-    gx_center = math.floor(target[0])
-    grid_col = theme["grid"]
-    for gx in range(gx_center - 6, gx_center + 8):
-        p_a = np.array([[float(gx), -3.5, 0.0], [float(gx), 3.5, 0.0]], dtype=np.float64)
-        proj, zc = _project_points(p_a, cam_pos, right, up, fwd, local_rect, focal)
-        if zc[0] > 0.15 and zc[1] > 0.15:
-            draw.line([(proj[0, 0], proj[0, 1]), (proj[1, 0], proj[1, 1])], fill=grid_col, width=1)
-    for gy in (-3, -2, -1, 0, 1, 2, 3):
-        p_a = np.array([[float(gx_center - 6), float(gy), 0.0], [float(gx_center + 7), float(gy), 0.0]], dtype=np.float64)
-        proj, zc = _project_points(p_a, cam_pos, right, up, fwd, local_rect, focal)
-        if zc[0] > 0.15 and zc[1] > 0.15:
-            draw.line([(proj[0, 0], proj[0, 1]), (proj[1, 0], proj[1, 1])], fill=grid_col, width=1)
-
     if scene.water_elevation_m is not None:
-        wz = scene.water_elevation_m
-        water_quad = np.array(
-            [
-                [target[0] - 8.0, -5.0, wz],
-                [target[0] + 10.0, -5.0, wz],
-                [target[0] + 10.0, 5.0, wz],
-                [target[0] - 8.0, 5.0, wz],
-            ],
-            dtype=np.float64,
+        # Build vessel wake sources directly from recorded MuJoCo poses (V4 read-only)
+        wake_sources: list[_fx_renderer.VesselWakeSource] = []
+        prev_frame = _sample_frame_at_time(scene.frames, max(0.0, sim_time_s - 0.06))
+        prev_map = {p.body: p for p in prev_frame.poses}
+        dt_vel = max(1e-3, float(frame.sim_time_s) - float(prev_frame.sim_time_s))
+        ov_map = scene.mesh_overrides or {}
+        wake_body_ids = list(ov_map.keys()) if ov_map else [scene.primary_body_id]
+        for bid in wake_body_ids:
+            pose_now = pose_map.get(bid)
+            if pose_now is None:
+                continue
+            p_now = np.array([pose_now.position.x, pose_now.position.y, pose_now.position.z], dtype=np.float64)
+            r_now = _quat_wxyz_to_rot(
+                pose_now.orientation.w, pose_now.orientation.x, pose_now.orientation.y, pose_now.orientation.z
+            )
+            p_prev = prev_map.get(bid)
+            if p_prev is not None and dt_vel > 5e-3:
+                vel_xy = np.array(
+                    [pose_now.position.x - p_prev.position.x, pose_now.position.y - p_prev.position.y, 0.0],
+                    dtype=np.float64,
+                ) / dt_vel
+                spd = float(np.linalg.norm(vel_xy))
+            else:
+                vel_xy = np.zeros(3, dtype=np.float64)
+                spd = 0.0
+            fwd_v = r_now[:, 0].copy()
+            fwd_v[2] = 0.0
+            if spd > 0.08:
+                fwd_v = vel_xy / spd
+            elif float(np.linalg.norm(fwd_v)) > 1e-6:
+                fwd_v /= float(np.linalg.norm(fwd_v))
+            else:
+                fwd_v = np.array([1.0, 0.0, 0.0], dtype=np.float64)
+            ov_v = ov_map.get(bid)
+            hlen = ov_v.scale if ov_v is not None else 0.95
+            wake_sources.append(
+                _fx_renderer.VesselWakeSource(
+                    position=p_now,
+                    forward=fwd_v,
+                    speed_m_s=max(spd, 0.55 if sim_time_s > 0.02 else 0.18),
+                    hull_length_m=hlen,
+                    hull_beam_m=hlen * 0.38,
+                )
+            )
+
+        ocean_ok = _fx_renderer.render_ocean_surface(
+            panel,
+            cam_pos=cam_pos,
+            right=right,
+            up=up,
+            fwd=fwd,
+            focal=focal,
+            sim_time_s=sim_time_s,
+            water_z=scene.water_elevation_m,
+            planet=scene.planet,
+            sky_top=sky_t,
+            sky_bot=sky_b,
+            vessels=wake_sources,
+            sun_dir=_LIGHT_DIR,
+            fog_distance_m=24.0,
         )
-        wp, wzc = _project_points(water_quad, cam_pos, right, up, fwd, local_rect, focal)
-        if np.all(wzc > 0.1):
-            poly = [(float(wp[i, 0]), float(wp[i, 1])) for i in range(4)]
-            draw.polygon(poly, fill=theme["water"], outline=theme["water_line"])
-        if scene.visual_waves:
-            for k in range(-4, 6):
-                wx = math.floor(target[0]) + k * 0.9
-                phase = sim_time_s * 2.5 + k * 0.7
-                z_wave = wz + 0.015 * math.sin(phase)
-                pts_w = np.array([[wx, -2.8, z_wave], [wx + 0.45, 2.8, z_wave]], dtype=np.float64)
-                pw, zw = _project_points(pts_w, cam_pos, right, up, fwd, local_rect, focal)
-                if zw[0] > 0.15 and zw[1] > 0.15:
-                    draw.line([(pw[0, 0], pw[0, 1]), (pw[1, 0], pw[1, 1])], fill=theme["water_line"], width=1)
+        if not ocean_ok:
+            horizon_y = int(h * 0.42)
+            draw.rectangle([0, horizon_y, w, h], fill=theme["water"])
+    else:
+        textured_ok = _glb_mesh.render_textured_ground(
+            panel,
+            planet=scene.planet,
+            cam_pos=cam_pos,
+            right=right,
+            up=up,
+            fwd=fwd,
+            focal=focal,
+            fog_color=sky_b,
+            tile_size_m=1.8,
+            fog_distance_m=14.0,
+            ground_z=0.0,
+        )
+        if not textured_ok:
+            horizon_y = int(h * 0.42)
+            draw.rectangle([0, horizon_y, w, h], fill=theme["ground"])
+
+        gx_center = math.floor(target[0])
+        grid_col = theme["grid"]
+        for gx in range(gx_center - 6, gx_center + 8):
+            p_a = np.array([[float(gx), -3.5, 0.0], [float(gx), 3.5, 0.0]], dtype=np.float64)
+            proj, zc = _project_points(p_a, cam_pos, right, up, fwd, local_rect, focal)
+            if zc[0] > 0.15 and zc[1] > 0.15:
+                draw.line([(proj[0, 0], proj[0, 1]), (proj[1, 0], proj[1, 1])], fill=grid_col, width=1)
+        for gy in (-3, -2, -1, 0, 1, 2, 3):
+            p_a = np.array([[float(gx_center - 6), float(gy), 0.0], [float(gx_center + 7), float(gy), 0.0]], dtype=np.float64)
+            proj, zc = _project_points(p_a, cam_pos, right, up, fwd, local_rect, focal)
+            if zc[0] > 0.15 and zc[1] > 0.15:
+                draw.line([(proj[0, 0], proj[0, 1]), (proj[1, 0], proj[1, 1])], fill=grid_col, width=1)
 
     if scene.target_x_m is not None:
         tz = scene.water_elevation_m if scene.water_elevation_m is not None else 0.02
@@ -742,6 +825,34 @@ def _render_viewport_3d(
     for _depth, poly, fill, outline in polygons:
         draw.polygon(poly, fill=fill, outline=outline)
 
+    # Render static background terrain props (rocks / pads) back-to-front
+    if scene.static_meshes:
+        prop_draws: list[tuple[float, StaticMeshProp, np.ndarray]] = []
+        for sp in scene.static_meshes:
+            sp_pos = np.array(sp.position, dtype=np.float64)
+            sp_depth = float(np.dot(sp_pos - cam_pos, fwd))
+            if sp_depth > 0.15:
+                prop_draws.append((sp_depth, sp, sp_pos))
+        prop_draws.sort(key=lambda item: item[0], reverse=True)
+        for _d, sp, sp_pos in prop_draws:
+            sp_mesh = _glb_mesh.load_named_model(sp.model_key, max_triangles=sp.max_triangles, align_mode="raw_z")
+            _glb_mesh.rasterize_glb_mesh(
+                draw,
+                sp_mesh,
+                position=sp_pos,
+                rotation=_rot_z(sp.yaw_rad),
+                scale=sp.scale,
+                cam_pos=cam_pos,
+                right=right,
+                up=up,
+                fwd=fwd,
+                rect=local_rect,
+                focal=focal,
+                tint_rgb=sp.tint_rgb,
+                tint_strength=sp.tint_strength,
+                light_dir=_LIGHT_DIR,
+            )
+
     # Render realistic GLB meshes back-to-front at exact recorded MuJoCo poses (V4)
     mesh_draws.sort(key=lambda item: item[0], reverse=True)
     for _depth, ov, b_pos, b_rot in mesh_draws:
@@ -750,12 +861,13 @@ def _render_viewport_3d(
             max_triangles=ov.max_triangles,
             align_mode=ov.align_mode,
         )
+        m_rot = b_rot @ _rot_z(ov.yaw_offset_rad) if abs(ov.yaw_offset_rad) > 1e-6 else b_rot
         m_pos = b_pos + b_rot @ np.array([0.0, 0.0, ov.z_offset_m], dtype=np.float64)
         _glb_mesh.rasterize_glb_mesh(
             draw,
             mesh_obj,
             position=m_pos,
-            rotation=b_rot,
+            rotation=m_rot,
             scale=ov.scale,
             cam_pos=cam_pos,
             right=right,
@@ -767,6 +879,59 @@ def _render_viewport_3d(
             tint_strength=ov.tint_strength,
             light_dir=_LIGHT_DIR,
         )
+
+    # Render active rocket thruster plumes & smoke trails (e.g., V-01 rocket car)
+    if scene.thruster_plumes and sim_time_s > 0.005:
+        for tp_idx, tp in enumerate(scene.thruster_plumes):
+            if not (tp.burn_start_s <= sim_time_s <= tp.burn_end_s):
+                continue
+            tp_pose = pose_map.get(tp.body_id)
+            if tp_pose is None:
+                continue
+            b_pos = np.array([tp_pose.position.x, tp_pose.position.y, tp_pose.position.z], dtype=np.float64)
+            b_rot = _quat_wxyz_to_rot(
+                tp_pose.orientation.w, tp_pose.orientation.x, tp_pose.orientation.y, tp_pose.orientation.z
+            )
+            nozzle_world = b_pos + b_rot @ np.array(tp.local_nozzle_offset, dtype=np.float64)
+            exhaust_world = b_rot @ np.array(tp.local_exhaust_dir, dtype=np.float64)
+            _fx_renderer.render_rocket_plume(
+                panel,
+                nozzle_pos=nozzle_world,
+                exhaust_dir=exhaust_world,
+                cam_pos=cam_pos,
+                right=right,
+                up=up,
+                fwd=fwd,
+                focal=focal,
+                sim_time_s=sim_time_s,
+                plume_length_m=tp.plume_length_m,
+                plume_radius_m=tp.plume_radius_m,
+                intensity=1.0,
+                altitude_m=0.0,
+                ground_z=0.0,
+                include_smoke=(scene.planet != "moon"),
+                seed=211 + tp_idx * 37,
+            )
+
+    # Render deterministic collision impact sparks, flash & debris/splash at recorded contact/break times
+    if scene.impact_events:
+        for ev_idx, ev in enumerate(scene.impact_events):
+            age_s = sim_time_s - ev.sim_time_s
+            if 0.0 <= age_s <= ev.duration_s:
+                _fx_renderer.render_impact_sparks(
+                    panel,
+                    impact_pos=np.array(ev.position, dtype=np.float64),
+                    cam_pos=cam_pos,
+                    right=right,
+                    up=up,
+                    fwd=fwd,
+                    focal=focal,
+                    age_s=age_s,
+                    duration_s=ev.duration_s,
+                    mode=ev.mode,
+                    scale_m=ev.scale_m,
+                    seed=707 + ev_idx * 53,
+                )
 
     draw.rectangle([0, 0, w, 34], fill=(12, 16, 23))
     draw.text((10, 6), scene.label, font=fonts.get(16, bold=True), fill=TEXT_PRIMARY)
@@ -918,10 +1083,16 @@ def _compose_episode_frame(
                 trail_slice: list[tuple[float, float, float]] = []
                 broke = False
             else:
-                sim_t = last_t * seg_frac
+                if vp.impact_events:
+                    sim_t = last_t * min(1.0, seg_frac / 0.88)
+                    fx_extra_t = max(0.0, (seg_frac - 0.88) / 0.12) * 0.28
+                    sim_t_render = sim_t + fx_extra_t
+                else:
+                    sim_t = last_t * seg_frac
+                    sim_t_render = sim_t
                 orbit = 6.0 * math.sin(seg_frac * math.pi)
                 trail_full = trails[idx]
-                cutoff = max(1, int(len(trail_full) * seg_frac))
+                cutoff = max(1, int(len(trail_full) * min(1.0, seg_frac / 0.88 if vp.impact_events else seg_frac)))
                 trail_slice = trail_full[:cutoff]
                 bt = break_times[idx]
                 broke = bt is not None and sim_t >= bt
@@ -930,7 +1101,7 @@ def _compose_episode_frame(
                 img,
                 (vx0, vy0, vx1, vy1),
                 vp,
-                sim_time_s=sim_t,
+                sim_time_s=sim_t_render if seg.segment_id == "attempt" else sim_t,
                 cam_orbit_deg=orbit,
                 fonts=fonts,
                 trail_positions=trail_slice,
@@ -1093,21 +1264,19 @@ def _encode_episode_mp4(
                 arr = np.asarray(img, dtype=np.uint8)
                 if active_seg_id in ("verdict_reveal", "end_card"):
                     static_cache[active_seg_id] = arr
-            if i == int(round(11.0 * fps)) and os.environ.get("KINETRA_SAVE_PREVIEWS_DIR"):
+            if os.environ.get("KINETRA_SAVE_PREVIEWS_DIR"):
                 pdir = Path(os.environ["KINETRA_SAVE_PREVIEWS_DIR"])
-                pdir.mkdir(parents=True, exist_ok=True)
-                preview_names = {
-                    "v01": "real-v01.png",
-                    "v02": "real-v02-rover.png",
-                    "cb09a": "real-cb09a.png",
+                preview_schedule = {
+                    "v01": (11.0, "fx-v01-flame.png"),
+                    "fl05c": (11.5, "fx-fl05c-ocean.png"),
+                    "cb09a": (13.0, "fx-cb09a-sparks.png"),
+                    "cb09b": (15.8, "fx-cb09b-naval.png"),
                 }
-                if plan.key in preview_names:
-                    Image.fromarray(arr, mode="RGB").save(pdir / preview_names[plan.key])
-            if i == int(round(8.5 * fps)) and os.environ.get("KINETRA_SAVE_PREVIEWS_DIR"):
-                if plan.key == "sp06_two_stage_leo":
-                    pdir = Path(os.environ["KINETRA_SAVE_PREVIEWS_DIR"])
-                    pdir.mkdir(parents=True, exist_ok=True)
-                    Image.fromarray(arr, mode="RGB").save(pdir / "real-sp06-leo.png")
+                if plan.key in preview_schedule:
+                    target_t, fname = preview_schedule[plan.key]
+                    if i == int(round(target_t * fps)):
+                        pdir.mkdir(parents=True, exist_ok=True)
+                        Image.fromarray(arr, mode="RGB").save(pdir / fname)
             vframe = av.VideoFrame.from_ndarray(arr, format="rgb24")
             for pkt in stream.encode(vframe):
                 container.mux(pkt)
@@ -1209,6 +1378,43 @@ def _build_plan_v01(cache: PartCache, *, n_samples: int) -> EpisodeRenderPlan:
                 cam_distance=1.55,
                 cam_height=0.65,
                 cam_azimuth_deg=-55.0,
+                static_meshes=(
+                    StaticMeshProp(
+                        model_key="rock_large_a" if planet == "earth" else "asteroid_rock",
+                        position=(0.65, 1.35, 0.10),
+                        scale=0.52,
+                        yaw_rad=0.4,
+                        tint_rgb=(176, 86, 54) if planet == "mars" else ((132, 136, 144) if planet == "moon" else None),
+                        tint_strength=0.42 if planet != "earth" else 0.0,
+                    ),
+                    StaticMeshProp(
+                        model_key="asteroid_rock",
+                        position=(1.85, -1.45, 0.14),
+                        scale=0.44,
+                        yaw_rad=1.9,
+                        tint_rgb=(168, 82, 52) if planet == "mars" else ((128, 132, 142) if planet == "moon" else (112, 118, 108)),
+                        tint_strength=0.36,
+                    ),
+                    StaticMeshProp(
+                        model_key="rock_large_a" if planet == "earth" else "asteroid_rock",
+                        position=(2.75, 1.55, 0.12),
+                        scale=0.58,
+                        yaw_rad=2.6,
+                        tint_rgb=(162, 78, 48) if planet == "mars" else ((122, 126, 136) if planet == "moon" else None),
+                        tint_strength=0.38 if planet != "earth" else 0.0,
+                    ),
+                ),
+                thruster_plumes=(
+                    ThrusterPlumeSpec(
+                        body_id="chassis-1",
+                        local_nozzle_offset=(-0.30, 0.0, 0.07),
+                        local_exhaust_dir=(-1.0, 0.0, 0.0),
+                        plume_length_m=0.52,
+                        plume_radius_m=0.058,
+                        burn_start_s=0.01,
+                        burn_end_s=2.05,
+                    ),
+                ),
                 mesh_overrides={
                     "chassis-1": BodyMeshOverride(
                         model_key="toy_car",
@@ -1248,7 +1454,7 @@ def _build_plan_v01(cache: PartCache, *, n_samples: int) -> EpisodeRenderPlan:
         credits_lines=(
             "물리 엔진: MuJoCo 4.0.0 (Google DeepMind, Apache-2.0)",
             "행성 상수: data/bodies/{earth,mars,moon}.json (CODATA/NASA 인용)",
-            "3D 시각 에셋(V5): Khronos ToyCar (CC0-1.0) · Poly Haven 지면 텍스처 (CC0-1.0, assets/LEDGER.csv)",
+            "3D 시각 에셋(V5): Khronos ToyCar (CC0-1.0) · NASA RQ36 암석 (Public Domain) · Kenney 바위 (CC0-1.0) · Poly Haven 지면 (CC0-1.0)",
         ),
         trajectory_hashes=dict(bundle.manifest.trajectory_hashes),
         frames_digests=dict(bundle.manifest.frames_digests),
@@ -1319,6 +1525,32 @@ def _build_plan_v02(cache: PartCache, *, n_samples: int) -> EpisodeRenderPlan:
                 cam_distance=2.1,
                 cam_height=0.85,
                 cam_azimuth_deg=-62.0,
+                static_meshes=(
+                    StaticMeshProp(
+                        model_key="asteroid_rock",
+                        position=(0.40, 1.45, 0.14),
+                        scale=0.48,
+                        yaw_rad=0.6,
+                        tint_rgb=(176, 86, 54) if planet == "mars" else ((130, 134, 142) if planet == "moon" else (102, 114, 96)),
+                        tint_strength=0.40,
+                    ),
+                    StaticMeshProp(
+                        model_key="asteroid_rock",
+                        position=(1.65, -1.55, 0.16),
+                        scale=0.56,
+                        yaw_rad=2.1,
+                        tint_rgb=(168, 82, 52) if planet == "mars" else ((124, 128, 136) if planet == "moon" else (96, 108, 92)),
+                        tint_strength=0.42,
+                    ),
+                    StaticMeshProp(
+                        model_key="asteroid_rock",
+                        position=(2.95, 1.54, 0.15),
+                        scale=0.52,
+                        yaw_rad=3.55,
+                        tint_rgb=(172, 84, 52) if planet == "mars" else ((136, 140, 148) if planet == "moon" else (106, 112, 98)),
+                        tint_strength=0.38,
+                    ),
+                ),
                 mesh_overrides={
                     "chassis-1": BodyMeshOverride(
                         model_key="perseverance_rover",
@@ -1358,7 +1590,7 @@ def _build_plan_v02(cache: PartCache, *, n_samples: int) -> EpisodeRenderPlan:
         credits_lines=(
             "물리 엔진: MuJoCo 4.0.0 (Google DeepMind, Apache-2.0)",
             "행성 상수: data/bodies/{earth,mars,moon}.json (CODATA/NASA 인용)",
-            "3D 시각 에셋(V5): NASA/JPL Mars 2020 Perseverance Rover (Public Domain) · Poly Haven 지면 (CC0-1.0)",
+            "3D 시각 에셋(V5): NASA/JPL Perseverance Rover & RQ36 암석 (Public Domain) · Poly Haven 지면 (CC0-1.0)",
         ),
         trajectory_hashes=dict(bundle.manifest.trajectory_hashes),
         frames_digests=dict(bundle.manifest.frames_digests),
@@ -1467,9 +1699,18 @@ def _build_plan_fl05c(cache: PartCache, *, n_samples: int) -> EpisodeRenderPlan:
                     f"x={prev.final_x_m:.3f}m · vmax={prev.max_speed_m_s:.2f}m/s · "
                     f"ρ={env.liquid_density_kg_per_m3:g}kg/m³ ({env.liquid_density_badge_label_ko})"
                 ),
-                cam_distance=3.2,
-                cam_height=1.25,
+                cam_distance=2.85,
+                cam_height=1.18,
                 cam_azimuth_deg=-52.0,
+                mesh_overrides={
+                    "boat-1": BodyMeshOverride(
+                        model_key="boat_wsail",
+                        scale=1.35,
+                        z_offset_m=0.22,
+                        align_mode="vehicle_x",
+                        max_triangles=1020,
+                    )
+                },
             )
         )
 
@@ -1499,7 +1740,7 @@ def _build_plan_fl05c(cache: PartCache, *, n_samples: int) -> EpisodeRenderPlan:
         credits_lines=(
             "물리 엔진: MuJoCo 4.0.0 (Apache-2.0) + FL-03a/b/c 부력·수중 항력·부가질량 근사",
             "액체 상수: data/liquids/seawater.json (ITTC 인용) / 화성 수역은 사용자 선언(근거 없음)",
-            "시각 에셋(V5): Poly Haven 지구·화성 지면 텍스처 (CC0-1.0) · FL-04b 시각 파도 · L-03 floating-boat",
+            "3D 시각 에셋(V5): Quaternius BoatWSail (CC0-1.0) · Poly Haven (CC0-1.0) · Gerstner/Fresnel 실사 수면 FX",
         ),
         trajectory_hashes=dict(bundle.manifest.trajectory_hashes),
         frames_digests=dict(bundle.manifest.frames_digests),
@@ -1558,6 +1799,34 @@ def _build_plan_cb09a(cache: PartCache, *, n_runs: int) -> EpisodeRenderPlan:
     combined_geoms.update(_extract_body_geoms(p1_proj, cache, prefix="p1-", faction="p1"))
     combined_geoms.update(_extract_body_geoms(p2_proj, cache, prefix="p2-", faction="p2"))
 
+    # Derive real collision/break impact locations from recorded MuJoCo frames (V4 read-only)
+    cb09a_impacts: list[ImpactSparkEvent] = []
+    contact_times = sorted(
+        {
+            round(float(f.sim_time_s), 3)
+            for f in frames
+            if any(
+                e.kind == "break" or (e.kind == "contact" and getattr(e, "body", "") and "armor" in str(getattr(e, "body", "")))
+                for e in f.events
+            )
+            and f.sim_time_s >= 0.40
+        }
+    )
+    if not contact_times and frames:
+        contact_times = [float(frames[-1].sim_time_s) * 0.90]
+    for ct in contact_times[:3]:
+        cf = _sample_frame_at_time(frames, ct)
+        p1_c = next((p for p in cf.poses if p.body == "p1-chassis-1"), cf.poses[0])
+        p2_c = next((p for p in cf.poses if p.body == "p2-chassis-1"), cf.poses[-1])
+        mid = (
+            0.5 * (float(p1_c.position.x) + float(p2_c.position.x)),
+            0.5 * (float(p1_c.position.y) + float(p2_c.position.y)),
+            max(0.14, 0.5 * (float(p1_c.position.z) + float(p2_c.position.z)) + 0.08),
+        )
+        cb09a_impacts.append(
+            ImpactSparkEvent(sim_time_s=max(0.0, ct - 0.06), position=mid, mode="ground", scale_m=0.52, duration_s=0.45)
+        )
+
     prev = bundle.single_run_preview
     vp = ViewportScene(
         label=f"지구 지상 대결 · 파랑={bundle.p1_vehicle.display_name} vs 빨강={bundle.p2_vehicle.display_name}",
@@ -1565,6 +1834,12 @@ def _build_plan_cb09a(cache: PartCache, *, n_runs: int) -> EpisodeRenderPlan:
         frames=frames,
         body_geoms=combined_geoms,
         primary_body_id="p1-chassis-1",
+        static_meshes=(
+            StaticMeshProp(model_key="rock_large_a", position=(-1.25, 1.35, 0.12), scale=0.62, yaw_rad=0.5),
+            StaticMeshProp(model_key="asteroid_rock", position=(1.30, 1.45, 0.18), scale=0.52, yaw_rad=2.2, tint_rgb=(116, 118, 108), tint_strength=0.35),
+            StaticMeshProp(model_key="rock_large_a", position=(0.15, 2.05, 0.14), scale=0.74, yaw_rad=1.4),
+        ),
+        impact_events=tuple(cb09a_impacts),
         status_badge="1회 미리보기 · 플레이 물리(판정 아님) · 단순화 모델",
         metric_line=(
             f"지속 {prev.duration_simulated_s:.3f}s · 접촉 {prev.contact_ticks}틱 · "
@@ -1623,7 +1898,7 @@ def _build_plan_cb09a(cache: PartCache, *, n_runs: int) -> EpisodeRenderPlan:
         platform_summary=bundle.manifest.platform_summary,
         credits_lines=(
             "물리 엔진: MuJoCo 4.0.0 (Apache-2.0) + CB-06 PvpArenaSession / CB-07c CombatHaloRenderer",
-            "3D 시각 에셋(V5): Khronos ToyCar (CC0-1.0, 팀 색상 틴트) · Poly Haven 지구 지면 (CC0-1.0)",
+            "3D 시각 에셋(V5): Khronos ToyCar (CC0-1.0) · NASA RQ36 암석 (Public Domain) · Kenney 바위 (CC0-1.0) · Poly Haven 지면 (CC0-1.0)",
             "안전선: 게임 레벨 운동에너지·파단 전용, 실존 무기·표장 없음, game_only 부품 하드웨어 내보내기 차단",
         ),
         trajectory_hashes={"preview": bundle.manifest.preview_trajectory_hash},
@@ -1666,6 +1941,33 @@ def _build_plan_cb09b(cache: PartCache, *, n_runs: int) -> EpisodeRenderPlan:
 
     env = bundle.environment
     nm = bundle.nominal_match
+    # Real naval impact/break timestamp from nominal match frames (V4 read-only)
+    cb09b_impacts: list[ImpactSparkEvent] = []
+    if nm.breaks:
+        bt_ev = float(nm.breaks[0].sim_time_s)
+    elif bundle.nominal_frames:
+        bt_ev = float(bundle.nominal_frames[-1].sim_time_s) * 0.92
+    else:
+        bt_ev = 0.65
+    if bundle.nominal_frames:
+        cf_b = _sample_frame_at_time(bundle.nominal_frames, bt_ev)
+        p1_h = next((p for p in cf_b.poses if p.body == "p1-hull-1"), cf_b.poses[0])
+        p2_h = next((p for p in cf_b.poses if p.body == "p2-hull-1"), cf_b.poses[-1])
+        mid_b = (
+            0.5 * (float(p1_h.position.x) + float(p2_h.position.x)),
+            0.5 * (float(p1_h.position.y) + float(p2_h.position.y)),
+            max(env.basin_surface_elevation_m + 0.16, 0.5 * (float(p1_h.position.z) + float(p2_h.position.z))),
+        )
+        cb09b_impacts.append(
+            ImpactSparkEvent(
+                sim_time_s=max(0.0, bt_ev - 0.10),
+                position=mid_b,
+                mode="naval",
+                scale_m=0.85,
+                duration_s=0.55,
+            )
+        )
+
     vp = ViewportScene(
         label="지구 바다 해상 대결 · 파랑=진영 A(p1) vs 빨강=진영 B(p2)",
         planet="earth",
@@ -1674,6 +1976,7 @@ def _build_plan_cb09b(cache: PartCache, *, n_runs: int) -> EpisodeRenderPlan:
         primary_body_id="p1-hull-1",
         water_elevation_m=env.basin_surface_elevation_m,
         visual_waves=True,
+        impact_events=tuple(cb09b_impacts),
         status_badge="1회 미리보기 · 플레이 물리(판정 아님) · 부력/수중항력/부가질량 근사",
         metric_line=(
             f"지속 {nm.duration_simulated_s:.3f}s · 접촉 {nm.contacts.contact_ticks}틱 · "
@@ -1683,6 +1986,28 @@ def _build_plan_cb09b(cache: PartCache, *, n_runs: int) -> EpisodeRenderPlan:
         cam_distance=3.8,
         cam_height=1.55,
         cam_azimuth_deg=-76.0,
+        mesh_overrides={
+            "p1-hull-1": BodyMeshOverride(
+                model_key="sail_ship",
+                scale=1.68,
+                z_offset_m=0.22,
+                align_mode="vehicle_x",
+                tint_rgb=(64, 152, 245),
+                tint_strength=0.40,
+                hide_body_prefixes=("p1-fender-",),
+                max_triangles=1120,
+            ),
+            "p2-hull-1": BodyMeshOverride(
+                model_key="ship_cargo_a",
+                scale=1.58,
+                z_offset_m=0.14,
+                align_mode="vehicle_x",
+                tint_rgb=(236, 82, 92),
+                tint_strength=0.52,
+                hide_body_prefixes=("p2-fender-",),
+                max_triangles=1058,
+            ),
+        },
     )
 
     seg_label_map = {
@@ -1717,6 +2042,7 @@ def _build_plan_cb09b(cache: PartCache, *, n_runs: int) -> EpisodeRenderPlan:
         credits_lines=(
             "물리 엔진: MuJoCo 4.0.0 (Apache-2.0) + FL-03a/b/c 유체 근사 + CB-07c CombatHaloRenderer",
             "환경 상수: data/bodies/earth.json (CODATA 인용) · data/liquids/seawater.json (ITTC 인용)",
+            "3D 시각 에셋(V5): Quaternius Sail Ship (CC0-1.0) · Kenney Watercraft ship-cargo-a (CC0-1.0) · Gerstner/Fresnel 수면 FX",
             "안전선: 자체 제작 부유 보트 2척, 실존 무기·군 표장 없음, 게임 레벨 충돌·결합부 파단 전용",
         ),
         trajectory_hashes={"preview": bundle.manifest.trajectory_hash},
@@ -1801,6 +2127,18 @@ def _encode_space_episode_mp4(
                 arr = np.asarray(img, dtype=np.uint8)
                 if active_seg_id in ("verdict_reveal", "end_card"):
                     static_cache[active_seg_id] = arr
+            if os.environ.get("KINETRA_SAVE_PREVIEWS_DIR"):
+                pdir = Path(os.environ["KINETRA_SAVE_PREVIEWS_DIR"])
+                # Capture during active powered jet/burn phase inside attempt segment (start_s=4.5)
+                space_preview_schedule = {
+                    "sp06_water_rocket": (6.75, "fx-sp06-water.png"),
+                    "sp06_model_rocket": (6.15, "fx-sp06-model-3p.png"),
+                }
+                if plan.key in space_preview_schedule:
+                    target_t, fname = space_preview_schedule[plan.key]
+                    if i == int(round(target_t * fps)):
+                        pdir.mkdir(parents=True, exist_ok=True)
+                        Image.fromarray(arr, mode="RGB").save(pdir / fname)
             vframe = av.VideoFrame.from_ndarray(arr, format="rgb24")
             for pkt in stream.encode(vframe):
                 container.mux(pkt)
