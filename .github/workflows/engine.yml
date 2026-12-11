@@ -26,11 +26,12 @@ jobs:
       OPENBLAS_NUM_THREADS: "1"
       MKL_NUM_THREADS: "1"
     steps:
-      - name: Install git and OCCT/OCP runtime deps (required by checkout, git tests, and build123d/OCP)
+      - name: Install git, procps, and OCCT/OCP runtime deps (required by checkout, git/guard tests, and build123d/OCP)
         run: |
           apt-get update -qq
           apt-get install -y --no-install-recommends \
             git \
+            procps \
             libgl1 \
             libglu1-mesa \
             libxrender1 \

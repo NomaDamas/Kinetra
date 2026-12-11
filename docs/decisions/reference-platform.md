@@ -115,7 +115,7 @@ jobs:
 
 - **단일 원본 원칙:** `container.image`의 `@sha256:...` 다이제스트와 `env.KINETRA_IMAGE_DIGEST` 값은 반드시 문자 단위로 동일해야 하며, `packages/engine/tests/test_reference_platform_pin.py`가 CI에서 이를 자동 검증한다.
 - **추가 `apt` 런타임 패키지 (`[확인 필요]` — 다이제스트 미고정):** `ghcr.io/astral-sh/uv@sha256:531f855bda2c73cd6ef67d56b733b357cea384185b3022bd09f05e002cd144ca` 슬림 이미지에는 `git`과 OCCT/`OCP`(`build123d`) 동적 링크 공유 라이브러리가 포함되지 않으므로, 현재 기준 플랫폼 CI 실행 환경은 **고정 이미지 다이제스트 + 아래 `apt` 패키지(`--no-install-recommends`)** 조합으로 구성된다:
-  - `git`, `libgl1`, `libglu1-mesa`, `libxrender1`, `libxext6`, `libsm6`, `libice6`, `libxi6`, `libfontconfig1`
+  - `git`, `procps`, `libgl1`, `libglu1-mesa`, `libxrender1`, `libxext6`, `libsm6`, `libice6`, `libxi6`, `libfontconfig1`
   - **주의 (`[확인 필요]`):** 위 `apt` 패키지는 Debian Bookworm 저장소에서 실행 시점 최신 패치로 설치되므로 OCI 이미지 다이제스트처럼 버전·해시가 고정되어 있지 않다(물리 코어 `mujoco-core==4.0.0`·`numpy==2.5.4`·`libm`/`glibc`는 고정 이미지 레이어에 포함되며 OCCT/OpenGL 패키지는 CAD/메시 내보내기 테스트 경로 전용이다). 추후 전용 기준 플랫폼 이미지를 직접 빌드·게시할 때 이 패키지를 이미지 레이어에 함께 구워 완전 불변화한다.
 
 ### 3.3 커널 릴리스·CPU 모델과 A0-05a(`#432`)의 연계
@@ -179,7 +179,7 @@ uv run pytest packages/engine/tests/test_reference_platform_pin.py -q
 
 | 항목 | 값 |
 |---|---|
-| 확정된 권위 기준 플랫폼 | `ghcr.io/astral-sh/uv@sha256:531f855bda2c73cd6ef67d56b733b357cea384185b3022bd09f05e002cd144ca` (`linux/amd64`, Debian 12 Bookworm, Python `3.13.11`, `uv 0.9.30`) + `mujoco-core==4.0.0` + `numpy==2.5.4` (`uv.lock`) + CI `apt` 런타임 패키지(`git`, `libgl1`, `libglu1-mesa`, `libxrender1`, `libxext6`, `libsm6`, `libice6`, `libxi6`, `libfontconfig1`; `apt` 패키지는 다이제스트 미고정 `[확인 필요]`) |
+| 확정된 권위 기준 플랫폼 | `ghcr.io/astral-sh/uv@sha256:531f855bda2c73cd6ef67d56b733b357cea384185b3022bd09f05e002cd144ca` (`linux/amd64`, Debian 12 Bookworm, Python `3.13.11`, `uv 0.9.30`) + `mujoco-core==4.0.0` + `numpy==2.5.4` (`uv.lock`) + CI `apt` 런타임 패키지(`git`, `procps`, `libgl1`, `libglu1-mesa`, `libxrender1`, `libxext6`, `libsm6`, `libice6`, `libxi6`, `libfontconfig1`; `apt` 패키지는 다이제스트 미고정 `[확인 필요]`) |
 | 결정자 | 창업자 |
 | 결정 일자 | `2026-12-11` |
 | 결정 출처 | `창업자 승인(채팅, 2026-12-11)` (`#798`) — 승인 기록이며 미실시 교차 CPU 실측의 대체가 아니다 |

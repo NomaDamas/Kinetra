@@ -246,7 +246,7 @@ def test_engine_workflow_enforces_locked_uv_sync_and_immutable_container_policy(
     )
     # Slim uv container requires git and OCCT/OCP OpenGL/X11 runtime libraries plus safe.directory.
     all_runs = "\n".join(run_commands)
-    for pkg in ("git", "libgl1", "libglu1-mesa", "libxrender1", "libxext6", "libsm6", "libice6", "libxi6", "libfontconfig1"):
+    for pkg in ("git", "procps", "libgl1", "libglu1-mesa", "libxrender1", "libxext6", "libsm6", "libice6", "libxi6", "libfontconfig1"):
         assert pkg in all_runs, f".github/workflows/engine.yml must install required runtime apt package {pkg!r}"
     assert "safe.directory" in all_runs, ".github/workflows/engine.yml must configure git safe.directory in root container"
 
