@@ -34,7 +34,7 @@
       "numpy": "2.5.4"
     },
     "core_build": {
-      "commit": "0d35a71bf178f2c5b20d163cfa8a367064fb2bfd"
+      "commit": "cc698a76d2f8a371e027e17a97f5f96469588a04"
     },
     "compute": {
       "integrator": "rk4",
@@ -143,7 +143,7 @@
   "sources": [
     "물리 엔진: Kinetra SP-03 water_rocket.py + SP-01 dynamics.py (결정론 RK4)",
     "행성·액체 상수: data/bodies/earth.json (CODATA/NASA 인용) · data/liquids/freshwater.json (ITTC 인용)",
-    "3D 시각 에셋(V5): NASA 3D Resources Saturn V (Public Domain) · Poly Haven 지구 지면 텍스처 (CC0-1.0)",
+    "3D 시각 에셋(V5): NASA Mobile Launcher Pad & Explorer Rocket (Public Domain) · Poly Haven 지구 지면 (CC0-1.0) · 2상 물 제트 FX",
     "교육·비무기 범위(CB-03): 교실 물로켓 모델 전용, 무기·유도·추진제 화학 없음"
   ],
   "samples": [

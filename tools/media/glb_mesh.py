@@ -62,10 +62,17 @@ PLANET_TEXTURE_PATHS: Mapping[str, Path] = {
 
 MODEL_PATHS: Mapping[str, Path] = {
     "saturn_v": REPO_ROOT / "assets" / "models" / "space" / "saturn_v.glb",
+    "explorer_rocket": REPO_ROOT / "assets" / "models" / "space" / "explorer_rocket.glb",
+    "mobile_launcher_pad": REPO_ROOT / "assets" / "models" / "space" / "mobile_launcher_pad.glb",
     "perseverance_rover": REPO_ROOT / "assets" / "models" / "space" / "perseverance_rover.glb",
     "apollo_lunar_module": REPO_ROOT / "assets" / "models" / "space" / "apollo_lunar_module.glb",
     "iss": REPO_ROOT / "assets" / "models" / "space" / "iss.glb",
     "toy_car": REPO_ROOT / "assets" / "models" / "vehicles" / "toy_car.glb",
+    "boat_wsail": REPO_ROOT / "assets" / "models" / "maritime" / "boat_wsail.glb",
+    "sail_ship": REPO_ROOT / "assets" / "models" / "maritime" / "sail_ship.glb",
+    "ship_cargo_a": REPO_ROOT / "assets" / "models" / "maritime" / "ship_cargo_a.glb",
+    "asteroid_rock": REPO_ROOT / "assets" / "models" / "props" / "asteroid_rock.glb",
+    "rock_large_a": REPO_ROOT / "assets" / "models" / "props" / "rock_large_a.glb",
 }
 
 _COMPONENT_DTYPES: dict[int, np.dtype[Any]] = {
@@ -814,7 +821,7 @@ def _convert_y_up_to_z_up(verts: np.ndarray, align_mode: str = "vehicle_x") -> n
     z_up[..., 1] = -verts[..., 2]
     z_up[..., 2] = verts[..., 1]
 
-    if align_mode == "vehicle_x":
+    if align_mode in ("vehicle_x", "vehicle_x_flip"):
         flat = z_up.reshape((-1, 3))
         span = flat.max(axis=0) - flat.min(axis=0)
         if span[1] > span[0] * 1.05:
@@ -823,6 +830,9 @@ def _convert_y_up_to_z_up(verts: np.ndarray, align_mode: str = "vehicle_x") -> n
             rot[..., 1] = z_up[..., 0]
             rot[..., 2] = z_up[..., 2]
             z_up = rot
+        if align_mode == "vehicle_x_flip":
+            z_up[..., 0] = -z_up[..., 0]
+            z_up[..., 1] = -z_up[..., 1]
     return z_up
 
 

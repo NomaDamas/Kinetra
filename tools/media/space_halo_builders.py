@@ -71,6 +71,7 @@ from kinetra_engine.space.water_rocket import (
 )
 from kinetra_judge.halo_v01 import L3_EMPTY_LABEL, format_platform_tag_summary
 
+import fx_renderer as _fx_renderer
 import glb_mesh as _glb_mesh
 
 from space_cameras import (
@@ -146,6 +147,9 @@ class SpaceViewportScene:
     apoapsis_alt_m: float = 0.0
     periapsis_alt_m: float | None = None
     event_markers: tuple[tuple[float, str], ...] = ()
+    model_key: str = "saturn_v"
+    exhaust_kind: str = "rocket_flame"  # "rocket_flame" | "water_jet"
+    show_launch_pad: bool = True
 
 
 @dataclass(frozen=True)
@@ -439,6 +443,9 @@ def build_plan_sp06_water_rocket() -> SpaceEpisodePlan:
         ),
         apoapsis_alt_m=apogee_m,
         event_markers=event_markers,
+        model_key="explorer_rocket",
+        exhaust_kind="water_jet",
+        show_launch_pad=True,
     )
 
     segments = (
@@ -521,7 +528,7 @@ def build_plan_sp06_water_rocket() -> SpaceEpisodePlan:
     credits_lines = (
         "물리 엔진: Kinetra SP-03 water_rocket.py + SP-01 dynamics.py (결정론 RK4)",
         "행성·액체 상수: data/bodies/earth.json (CODATA/NASA 인용) · data/liquids/freshwater.json (ITTC 인용)",
-        "3D 시각 에셋(V5): NASA 3D Resources Saturn V (Public Domain) · Poly Haven 지구 지면 텍스처 (CC0-1.0)",
+        "3D 시각 에셋(V5): NASA Mobile Launcher Pad & Explorer Rocket (Public Domain) · Poly Haven 지구 지면 (CC0-1.0) · 2상 물 제트 FX",
         "교육·비무기 범위(CB-03): 교실 물로켓 모델 전용, 무기·유도·추진제 화학 없음",
     )
 
@@ -780,6 +787,9 @@ def build_plan_sp06_model_rocket() -> SpaceEpisodePlan:
                     (vehicle.total_burn_duration_s, "연소 종료"),
                     (metrics["apogee_time_s"], f"정점 {metrics['apogee_m']:.0f} m"),
                 ),
+                model_key="explorer_rocket",
+                exhaust_kind="rocket_flame",
+                show_launch_pad=True,
             )
         )
 
@@ -874,7 +884,7 @@ def build_plan_sp06_model_rocket() -> SpaceEpisodePlan:
     credits_lines = (
         "물리 엔진: Kinetra SP-01 dynamics.py (RK4) + SP-02 vehicle.py (가변질량·추력곡선)",
         "행성 상수: data/bodies/{earth,mars,moon}.json (CODATA/NASA NSSDCA 인용)",
-        "3D 시각 에셋(V5): NASA 3D Resources Saturn V (Public Domain) · Poly Haven 지구·화성·달 지면 (CC0-1.0)",
+        "3D 시각 에셋(V5): NASA Explorer Jupiter-C Rocket & Mobile Launcher Pad (Public Domain) · Poly Haven 지구·화성·달 지면 (CC0-1.0)",
         "추력곡선: data/space/thrust_curves/synthetic_c_class.json (교육용 합성 선언 예시)",
     )
 
@@ -1166,6 +1176,9 @@ def build_plan_sp06_two_stage_leo() -> SpaceEpisodePlan:
         apoapsis_alt_m=elements["apoapsis_altitude_m"]["value"],
         periapsis_alt_m=elements["periapsis_altitude_m"]["value"],
         event_markers=ev_markers,
+        model_key="saturn_v",
+        exhaust_kind="rocket_flame",
+        show_launch_pad=True,
     )
 
     segments = (
@@ -1252,7 +1265,7 @@ def build_plan_sp06_two_stage_leo() -> SpaceEpisodePlan:
     credits_lines = (
         "물리 엔진: Kinetra SP-01 dynamics.py (2체+J2+항력 RK4) + SP-02 vehicle.py (2단·페어링 분리)",
         "행성 상수: data/bodies/earth.json (CODATA/NASA NSSDCA) · JPL SSD GM/WGS-84 R_eq/EGM2008 J2 인용",
-        "3D 시각 에셋(V5): NASA Saturn V (Public Domain) · Solar System Scope 2K 지구 텍스처 (CC-BY-4.0)",
+        "3D 시각 에셋(V5): NASA Saturn V & Mobile Launcher Pad (Public Domain) · Solar System Scope 2K 지구 텍스처 (CC-BY-4.0)",
         "교육·비무기 범위(CB-03): 민간 교육용 궤도 발사체 모델 전용, 무기·유도·추진제 화학 없음",
     )
 
@@ -1547,11 +1560,32 @@ def render_space_viewport(
             p2, zc = project_space_points(seg, pose, local_rect)
             if zc[0] > 0.1 and zc[1] > 0.1:
                 draw.line([(float(p2[0, 0]), float(p2[0, 1])), (float(p2[1, 0]), float(p2[1, 1]))], fill=theme["grid"], width=1)
-        # Launch pad marker at origin
+        # Launch pad marker + NASA Mobile Launcher Pad GLB mesh at origin
         pad_pts = np.array([[-grid_step * 0.2, 0.0, 0.0], [grid_step * 0.2, 0.0, 0.0]], dtype=np.float64)
         pp, pz = project_space_points(pad_pts, pose, local_rect)
         if pz[0] > 0.1 and pz[1] > 0.1:
-            draw.line([(float(pp[0, 0]), float(pp[0, 1])), (float(pp[1, 0]), float(pp[1, 1]))], fill=TEXT_WARN, width=3)
+            draw.line([(float(pp[0, 0]), float(pp[0, 1])), (float(pp[1, 0]), float(pp[1, 1]))], fill=TEXT_WARN, width=2)
+        if scene.show_launch_pad:
+            pad_origin = np.array([0.0, 0.0, 0.0], dtype=np.float64)
+            pad_z_cam = float(np.dot(pad_origin - cam_pos_arr, cam_fwd_arr))
+            if pad_z_cam > 0.2:
+                pad_px = h * (0.24 if preset.kind == "tracking" else 0.14)
+                pad_scale = min(max(3.0, (pad_px * pad_z_cam) / max(1.0, focal)), max(8.0, pose.distance_m * 0.48))
+                pad_mesh = _glb_mesh.load_named_model("mobile_launcher_pad", max_triangles=950, align_mode="raw_z")
+                pad_z_off = -float(pad_mesh.bounds_min[2]) * pad_scale
+                _glb_mesh.rasterize_glb_mesh(
+                    draw,
+                    pad_mesh,
+                    position=np.array([0.0, 0.0, pad_z_off], dtype=np.float64),
+                    rotation=np.eye(3, dtype=np.float64),
+                    scale=pad_scale,
+                    cam_pos=cam_pos_arr,
+                    right=cam_right_arr,
+                    up=cam_up_arr,
+                    fwd=cam_fwd_arr,
+                    rect=local_rect,
+                    focal=focal,
+                )
 
     # Project full trajectory ghost path (faint reference) + flown trail (bright accent)
     all_pts = np.array([s.position_m for s in scene.samples], dtype=np.float64)
@@ -1609,20 +1643,84 @@ def render_space_viewport(
         target_px = h * (0.28 if preset.kind == "tracking" else 0.16)
         rocket_scale = (target_px * dist_to_rocket) / max(1.0, focal)
 
-        if cur.thrust_n > 0.0:
-            plume_len = target_px * 0.58
-            plume_w = max(3.5, target_px * 0.09)
-            tail_cx = cx - ux2 * (target_px * 0.48)
-            tail_cy = cy - uy2 * (target_px * 0.48)
-            plume_tip = (tail_cx - ux2 * plume_len, tail_cy - uy2 * plume_len)
-            plume_l = (tail_cx + px2 * plume_w, tail_cy + py2 * plume_w)
-            plume_r = (tail_cx - px2 * plume_w, tail_cy - py2 * plume_w)
-            draw.polygon([plume_tip, plume_l, plume_r], fill=FLAME_OUTER)
-            inner_tip = (tail_cx - ux2 * (plume_len * 0.62), tail_cy - uy2 * (plume_len * 0.62))
-            draw.polygon([inner_tip, plume_l, plume_r], fill=FLAME_INNER)
-
-        saturn_full = _glb_mesh.load_named_model("saturn_v", max_triangles=950, align_mode="rocket_z")
         cur_pos_arr = np.array(cur.position_m, dtype=np.float64)
+
+        # In PCI orbital view at liftoff (low altitude), render NASA Mobile Launcher Pad at launch site
+        if scene.coordinate_frame == "pci_3d" and scene.show_launch_pad and cur.altitude_m < 25_000.0:
+            pad_pos_pci = np.array(scene.samples[0].position_m, dtype=np.float64)
+            pad_up_pci = pad_pos_pci / max(1.0, float(np.linalg.norm(pad_pos_pci)))
+            pad_ref = np.array([0.0, 0.0, 1.0], dtype=np.float64) if abs(pad_up_pci[2]) < 0.9 else np.array([0.0, 1.0, 0.0], dtype=np.float64)
+            pad_x = np.cross(pad_ref, pad_up_pci)
+            pad_x /= max(1e-9, float(np.linalg.norm(pad_x)))
+            pad_y = np.cross(pad_up_pci, pad_x)
+            pad_rot_pci = np.column_stack([pad_x, pad_y, pad_up_pci])
+            pad_mesh = _glb_mesh.load_named_model("mobile_launcher_pad", max_triangles=900, align_mode="raw_z")
+            _glb_mesh.rasterize_glb_mesh(
+                draw,
+                pad_mesh,
+                position=pad_pos_pci - pad_up_pci * (rocket_scale * 0.25),
+                rotation=pad_rot_pci,
+                scale=rocket_scale * 0.92,
+                cam_pos=cam_pos_arr,
+                right=cam_right_arr,
+                up=cam_up_arr,
+                fwd=cam_fwd_arr,
+                rect=local_rect,
+                focal=focal,
+                min_z_cam=max(1e-3, pose.distance_m * 1e-4),
+            )
+
+        # Realistic exhaust FX: two-phase water jet/spray/mist OR fiery Mach-diamond rocket flame & smoke
+        if cur.thrust_n > 0.0:
+            nozzle_world = cur_pos_arr - z_axis * (rocket_scale * 0.46)
+            exhaust_dir = -z_axis
+            max_thr = max((s.thrust_n for s in scene.samples), default=1.0)
+            thr_intensity = max(0.45, min(1.35, cur.thrust_n / max(1e-3, max_thr * 0.85)))
+            if scene.exhaust_kind == "water_jet":
+                _fx_renderer.render_water_jet(
+                    panel,
+                    nozzle_pos=nozzle_world,
+                    exhaust_dir=exhaust_dir,
+                    cam_pos=cam_pos_arr,
+                    right=cam_right_arr,
+                    up=cam_up_arr,
+                    fwd=cam_fwd_arr,
+                    focal=focal,
+                    sim_time_s=cur.t_s,
+                    phase=cur.phase,
+                    jet_length_m=rocket_scale * (1.25 if "water" in cur.phase or "launch" in cur.phase else 0.92),
+                    jet_radius_m=rocket_scale * 0.085,
+                    intensity=thr_intensity,
+                    ground_z=0.0 if scene.coordinate_frame == "local_xz" else None,
+                    seed=313,
+                )
+            else:
+                vac_exp = 0.0
+                if scene.planet == "moon":
+                    vac_exp = 0.85
+                elif scene.coordinate_frame == "pci_3d":
+                    vac_exp = min(1.0, max(0.0, cur.altitude_m / 65_000.0))
+                _fx_renderer.render_rocket_plume(
+                    panel,
+                    nozzle_pos=nozzle_world,
+                    exhaust_dir=exhaust_dir,
+                    cam_pos=cam_pos_arr,
+                    right=cam_right_arr,
+                    up=cam_up_arr,
+                    fwd=cam_fwd_arr,
+                    focal=focal,
+                    sim_time_s=cur.t_s,
+                    plume_length_m=rocket_scale * (1.05 + 0.35 * vac_exp),
+                    plume_radius_m=rocket_scale * 0.095,
+                    intensity=thr_intensity,
+                    altitude_m=cur.altitude_m,
+                    vacuum_expansion=vac_exp,
+                    ground_z=0.0 if scene.coordinate_frame == "local_xz" else None,
+                    include_smoke=(scene.planet != "moon" and cur.altitude_m < 28_000.0),
+                    seed=409 if scene.coordinate_frame == "pci_3d" else 521,
+                )
+
+        saturn_full = _glb_mesh.load_named_model(scene.model_key, max_triangles=950, align_mode="rocket_z")
 
         # Check for stage separation event in SP-06 2-stage LEO demo (visual-only stage split)
         sep_t = next((et for (et, lbl) in scene.event_markers if "1단 분리" in lbl), None)
@@ -1774,7 +1872,15 @@ def compose_space_episode_frame(
             vp = plan.viewports[0]
             vp_w = (width - 32 - gap) // 2
             last_t = vp.samples[-1].t_s
-            sim_t = last_t * seg_frac
+            if vp.exhaust_kind == "water_jet":
+                # Give the 0..0.21s powered water-jet + air blowdown phase first 30% of attempt time (slow-mo replay)
+                burn_end = next((s.t_s for s in reversed(vp.samples) if s.thrust_n > 0.0), 0.21)
+                if seg_frac <= 0.30:
+                    sim_t = burn_end * (seg_frac / 0.30)
+                else:
+                    sim_t = burn_end + (last_t - burn_end) * ((seg_frac - 0.30) / 0.70)
+            else:
+                sim_t = last_t * seg_frac
             render_space_viewport(
                 img,
                 (16, top_y, 16 + vp_w, top_y + vp_h),
@@ -1806,7 +1912,15 @@ def compose_space_episode_frame(
                     sim_t = 0.0
                     preset = vp.overview_preset
                 else:
-                    sim_t = last_t * seg_frac
+                    if vp.model_key == "explorer_rocket":
+                        # Slow-mo the 0..1.74s powered burn in first 25% of attempt so 3-planet flame & pad liftoff shine
+                        burn_end = next((s.t_s for s in reversed(vp.samples) if s.thrust_n > 0.0), 1.74)
+                        if seg_frac <= 0.25:
+                            sim_t = burn_end * (seg_frac / 0.25)
+                        else:
+                            sim_t = burn_end + (last_t - burn_end) * ((seg_frac - 0.25) / 0.75)
+                    else:
+                        sim_t = last_t * seg_frac
                     preset = vp.tracking_preset if seg_frac < 0.65 else vp.overview_preset
                 render_space_viewport(
                     img,
