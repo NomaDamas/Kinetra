@@ -26,12 +26,23 @@ jobs:
       OPENBLAS_NUM_THREADS: "1"
       MKL_NUM_THREADS: "1"
     steps:
-      - name: Install git (required by checkout and git-based repository tests)
+      - name: Install git and OCCT/OCP runtime deps (required by checkout, git tests, and build123d/OCP)
         run: |
           apt-get update -qq
-          apt-get install -y --no-install-recommends git
+          apt-get install -y --no-install-recommends \
+            git \
+            libgl1 \
+            libglu1-mesa \
+            libxrender1 \
+            libxext6 \
+            libsm6 \
+            libice6 \
+            libxi6 \
+            libfontconfig1
           rm -rf /var/lib/apt/lists/*
       - uses: actions/checkout@v4
+      - name: Configure git safe.directory for root container
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
       - name: uv sync
         run: uv sync --locked
       - name: seed_issues offline tests (fake gh)
