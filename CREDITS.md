@@ -56,6 +56,188 @@
 - 원본 해시: `sha256:a5a400dda19a17f0ceb0c4a2542387ae376e3f0518ba0f9769564402df55affd`
 - 확인자: omp
 
+### asset-kenney-arena_armored_rover-glb
+
+- 표기: Space Kit (rover), Kenney (www.kenney.nl). CC0 1.0.
+- 저작자: Kenney (www.kenney.nl)
+- 라이선스: CC0-1.0
+- 원본: https://raw.githubusercontent.com/shorepine/kenney/main/3d/space/rover.glb https://kenney.nl/assets/space-kit https://creativecommons.org/publicdomain/zero/1.0/
+- 경로: `assets/models/arena/arena_armored_rover.glb`
+- 용도: 시각(대결 아레나 게임 전용 3D 모델, export_policy=game_only): SF 장갑 로버 게임 플랫폼 시각 메시. 게임 물리입니다. 실제 무기의 성능이 아닙니다
+- 변경 내역: 없음(Kenney Space Kit CC0 원본 glb 를 수정 없이 사용)
+- 받은 날짜: 2026-12-11
+- 원본 해시: `sha256:9784549775017e540ab84e6fc0eb8a1902dbeff9ba4285cecb97c086d2937fa5`
+- 확인자: omp
+
+### asset-kenney-arena_ballista-glb
+
+- 표기: Tower Defense Kit (weapon-ballista), Kenney (www.kenney.nl). CC0 1.0.
+- 저작자: Kenney (www.kenney.nl)
+- 라이선스: CC0-1.0
+- 원본: https://raw.githubusercontent.com/shorepine/kenney/main/3d/tower-defense/weapon-ballista.glb https://kenney.nl/assets/tower-defense-kit https://creativecommons.org/publicdomain/zero/1.0/
+- 경로: `assets/models/arena/arena_ballista.glb`
+- 용도: 시각(대결 아레나 게임 전용 3D 모델, export_policy=game_only): 게임 발리스타 발사장치 시각 메시. 게임 물리입니다. 실제 무기의 성능이 아닙니다
+- 변경 내역: 없음(Kenney Tower Defense Kit CC0 원본 glb 를 수정 없이 사용)
+- 받은 날짜: 2026-12-11
+- 원본 해시: `sha256:bbffefb6f7a54a2680115579e903769d9ce3ca7ae893a68a6ab404c619adbf43`
+- 확인자: omp
+
+### asset-kenney-arena_cannon_classic-glb
+
+- 표기: Tower Defense Kit (weapon-cannon), Kenney (www.kenney.nl). CC0 1.0.
+- 저작자: Kenney (www.kenney.nl)
+- 라이선스: CC0-1.0
+- 원본: https://raw.githubusercontent.com/shorepine/kenney/main/3d/tower-defense/weapon-cannon.glb https://kenney.nl/assets/tower-defense-kit https://creativecommons.org/publicdomain/zero/1.0/
+- 경로: `assets/models/arena/arena_cannon_classic.glb`
+- 용도: 시각(대결 아레나 게임 전용 3D 모델, export_policy=game_only): 클래식 타워디펜스 게임 캐논 시각 메시. 게임 물리입니다. 실제 무기의 성능이 아닙니다
+- 변경 내역: 없음(Kenney Tower Defense Kit CC0 원본 glb 를 수정 없이 사용)
+- 받은 날짜: 2026-12-11
+- 원본 해시: `sha256:91a181b2b3ef37d281628f02b0f0cfc3b9a0477a7eb0b79222f8fa1c162fc7ff`
+- 확인자: omp
+
+### asset-kenney-arena_catapult-glb
+
+- 표기: Tower Defense Kit (weapon-catapult), Kenney (www.kenney.nl). CC0 1.0.
+- 저작자: Kenney (www.kenney.nl)
+- 라이선스: CC0-1.0
+- 원본: https://raw.githubusercontent.com/shorepine/kenney/main/3d/tower-defense/weapon-catapult.glb https://kenney.nl/assets/tower-defense-kit https://creativecommons.org/publicdomain/zero/1.0/
+- 경로: `assets/models/arena/arena_catapult.glb`
+- 용도: 시각(대결 아레나 게임 전용 3D 모델, export_policy=game_only): 게임 투석기 발사장치 시각 메시. 게임 물리입니다. 실제 무기의 성능이 아닙니다
+- 변경 내역: 없음(Kenney Tower Defense Kit CC0 원본 glb 를 수정 없이 사용)
+- 받은 날짜: 2026-12-11
+- 원본 해시: `sha256:bff65ffa70c5cfbf5937d69614aa9abf7f490c1a094cee2fdd4cde33e9575ade`
+- 확인자: omp
+
+### asset-kenney-arena_craft_speeder-glb
+
+- 표기: Space Kit (craft_racer), Kenney (www.kenney.nl). CC0 1.0.
+- 저작자: Kenney (www.kenney.nl)
+- 라이선스: CC0-1.0
+- 원본: https://raw.githubusercontent.com/shorepine/kenney/main/3d/space/craft_racer.glb https://kenney.nl/assets/space-kit https://creativecommons.org/publicdomain/zero/1.0/
+- 경로: `assets/models/arena/arena_craft_speeder.glb`
+- 용도: 시각(대결 아레나 게임 전용 3D 모델, export_policy=game_only): SF 고속 스피더 게임 기체 시각 메시. 게임 물리입니다. 실제 무기의 성능이 아닙니다
+- 변경 내역: 없음(Kenney Space Kit CC0 원본 glb 를 수정 없이 사용)
+- 받은 날짜: 2026-12-11
+- 원본 해시: `sha256:bce8cb3d037a67e151ea6b68bba5876f53f4c77dfd43892c1c72892d5ab1c5aa`
+- 확인자: omp
+
+### asset-kenney-arena_kinetic_pod-glb
+
+- 표기: Tower Defense Kit (weapon-ammo-boulder), Kenney (www.kenney.nl). CC0 1.0.
+- 저작자: Kenney (www.kenney.nl)
+- 라이선스: CC0-1.0
+- 원본: https://raw.githubusercontent.com/shorepine/kenney/main/3d/tower-defense/weapon-ammo-boulder.glb https://kenney.nl/assets/tower-defense-kit https://creativecommons.org/publicdomain/zero/1.0/
+- 경로: `assets/models/arena/arena_kinetic_pod.glb`
+- 용도: 시각(대결 아레나 게임 전용 3D 모델, export_policy=game_only): 운동에너지 투석 포드 게임 시각 메시. 게임 물리입니다. 실제 무기의 성능이 아닙니다
+- 변경 내역: 없음(Kenney Tower Defense Kit CC0 원본 glb 를 수정 없이 사용)
+- 받은 날짜: 2026-12-11
+- 원본 해시: `sha256:c779fb23a83b2762c0203a60e9549304d52230485b17c1748fb84ecea04e7a7a`
+- 확인자: omp
+
+### asset-kenney-arena_kinetic_slug-glb
+
+- 표기: Tower Defense Kit (weapon-ammo-cannonball), Kenney (www.kenney.nl). CC0 1.0.
+- 저작자: Kenney (www.kenney.nl)
+- 라이선스: CC0-1.0
+- 원본: https://raw.githubusercontent.com/shorepine/kenney/main/3d/tower-defense/weapon-ammo-cannonball.glb https://kenney.nl/assets/tower-defense-kit https://creativecommons.org/publicdomain/zero/1.0/
+- 경로: `assets/models/arena/arena_kinetic_slug.glb`
+- 용도: 시각(대결 아레나 게임 전용 3D 모델, export_policy=game_only): 운동에너지 구형 슬러그 게임 시각 메시. 게임 물리입니다. 실제 무기의 성능이 아닙니다
+- 변경 내역: 없음(Kenney Tower Defense Kit CC0 원본 glb 를 수정 없이 사용)
+- 받은 날짜: 2026-12-11
+- 원본 해시: `sha256:7d8d706818fc9936a70fb18a2e412275ae2d32df6a6adbfa83daf7bf735ab266`
+- 확인자: omp
+
+### asset-kenney-arena_turret_double-glb
+
+- 표기: Space Kit (turret_double), Kenney (www.kenney.nl). CC0 1.0.
+- 저작자: Kenney (www.kenney.nl)
+- 라이선스: CC0-1.0
+- 원본: https://raw.githubusercontent.com/shorepine/kenney/main/3d/space/turret_double.glb https://kenney.nl/assets/space-kit https://creativecommons.org/publicdomain/zero/1.0/
+- 경로: `assets/models/arena/arena_turret_double.glb`
+- 용도: 시각(대결 아레나 게임 전용 3D 모델, export_policy=game_only): SF 쌍발 게임 포탑 시각 메시. 게임 물리입니다. 실제 무기의 성능이 아닙니다
+- 변경 내역: 없음(Kenney Space Kit CC0 원본 glb 를 수정 없이 사용)
+- 받은 날짜: 2026-12-11
+- 원본 해시: `sha256:a707823a86f895f6418df2340f2e231d7d88be6c2069d3245433299cec1f9f9c`
+- 확인자: omp
+
+### asset-kenney-arena_turret_single-glb
+
+- 표기: Space Kit (turret_single), Kenney (www.kenney.nl). CC0 1.0.
+- 저작자: Kenney (www.kenney.nl)
+- 라이선스: CC0-1.0
+- 원본: https://raw.githubusercontent.com/shorepine/kenney/main/3d/space/turret_single.glb https://kenney.nl/assets/space-kit https://creativecommons.org/publicdomain/zero/1.0/
+- 경로: `assets/models/arena/arena_turret_single.glb`
+- 용도: 시각(대결 아레나 게임 전용 3D 모델, export_policy=game_only): SF 단발 게임 포탑 시각 메시. 게임 물리입니다. 실제 무기의 성능이 아닙니다
+- 변경 내역: 없음(Kenney Space Kit CC0 원본 glb 를 수정 없이 사용)
+- 받은 날짜: 2026-12-11
+- 원본 해시: `sha256:ef27f43718c846297f90a0b20446b13c6a1f092cd995ea730f27d6e003efd1e0`
+- 확인자: omp
+
+### asset-kenney-arena_turret_td-glb
+
+- 표기: Tower Defense Kit (weapon-turret), Kenney (www.kenney.nl). CC0 1.0.
+- 저작자: Kenney (www.kenney.nl)
+- 라이선스: CC0-1.0
+- 원본: https://raw.githubusercontent.com/shorepine/kenney/main/3d/tower-defense/weapon-turret.glb https://kenney.nl/assets/tower-defense-kit https://creativecommons.org/publicdomain/zero/1.0/
+- 경로: `assets/models/arena/arena_turret_td.glb`
+- 용도: 시각(대결 아레나 게임 전용 3D 모델, export_policy=game_only): 타워디펜스 게임 포탑 시각 메시. 게임 물리입니다. 실제 무기의 성능이 아닙니다
+- 변경 내역: 없음(Kenney Tower Defense Kit CC0 원본 glb 를 수정 없이 사용)
+- 받은 날짜: 2026-12-11
+- 원본 해시: `sha256:8f3adfc5b3d21e1d25a8d5031a6d6e1303e601a92095a75978f83c7012a33baa`
+- 확인자: omp
+
+### asset-kenney-debris_plate-glb
+
+- 표기: Car Kit (debris-plate-a), Kenney (www.kenney.nl). CC0 1.0.
+- 저작자: Kenney (www.kenney.nl)
+- 라이선스: CC0-1.0
+- 원본: https://raw.githubusercontent.com/shorepine/kenney/main/3d/car/debris-plate-a.glb https://kenney.nl/assets/car-kit https://creativecommons.org/publicdomain/zero/1.0/
+- 경로: `assets/models/props/debris_plate.glb`
+- 용도: 시각(파편 소품 3D 모델): 충돌 파편 금속판 GLB 메시. 결합부 파단·파편 연출 및 Studio 3D 카탈로그에서 사용
+- 변경 내역: 없음(Kenney Car Kit CC0 원본 glb 를 수정 없이 사용)
+- 받은 날짜: 2026-12-11
+- 원본 해시: `sha256:3ecb3242d9e984dadd149fcdd0ded5f43e803b6370b6ddf2b7ab24876aa361ae`
+- 확인자: omp
+
+### asset-kenney-debris_tire-glb
+
+- 표기: Car Kit (debris-tire), Kenney (www.kenney.nl). CC0 1.0.
+- 저작자: Kenney (www.kenney.nl)
+- 라이선스: CC0-1.0
+- 원본: https://raw.githubusercontent.com/shorepine/kenney/main/3d/car/debris-tire.glb https://kenney.nl/assets/car-kit https://creativecommons.org/publicdomain/zero/1.0/
+- 경로: `assets/models/props/debris_tire.glb`
+- 용도: 시각(파편 소품 3D 모델): 충돌 파편 타이어 GLB 메시. 결합부 파단·파편 연출 및 Studio 3D 카탈로그에서 사용
+- 변경 내역: 없음(Kenney Car Kit CC0 원본 glb 를 수정 없이 사용)
+- 받은 날짜: 2026-12-11
+- 원본 해시: `sha256:7c3f5968244e2c617c698820e943493b8480c7bef8535fbab04d4a501b3489e9`
+- 확인자: omp
+
+### asset-kenney-gate_finish-glb
+
+- 표기: Toy Car Kit (gate-finish), Kenney (www.kenney.nl). CC0 1.0.
+- 저작자: Kenney (www.kenney.nl)
+- 라이선스: CC0-1.0
+- 원본: https://raw.githubusercontent.com/shorepine/kenney/main/3d/toy-car/gate-finish.glb https://kenney.nl/assets/toy-car-kit https://creativecommons.org/publicdomain/zero/1.0/
+- 경로: `assets/models/props/gate_finish.glb`
+- 용도: 시각(미션 소품 3D 모델): 트랙 결승선 아치 게이트 GLB 메시. 미션 목표·결승선 연출 및 Studio 3D 카탈로그에서 사용
+- 변경 내역: 없음(Kenney Toy Car Kit CC0 원본 glb 를 수정 없이 사용)
+- 받은 날짜: 2026-12-11
+- 원본 해시: `sha256:735544560f5e9b4b49fc6d1e59ae62a5e0a2d351a50a7a145f587a0dbb96df9e`
+- 확인자: omp
+
+### asset-kenney-race_future-glb
+
+- 표기: Car Kit (race-future), Kenney (www.kenney.nl). CC0 1.0.
+- 저작자: Kenney (www.kenney.nl)
+- 라이선스: CC0-1.0
+- 원본: https://raw.githubusercontent.com/shorepine/kenney/main/3d/car/race-future.glb https://kenney.nl/assets/car-kit https://creativecommons.org/publicdomain/zero/1.0/
+- 경로: `assets/models/vehicles/race_future.glb`
+- 용도: 시각(차량 3D 모델): 미래형 경주 차량 GLB 메시. 미션·트랙 주행 장면 및 Studio 3D 카탈로그에서 사용
+- 변경 내역: 없음(Kenney Car Kit CC0 원본 glb 를 수정 없이 사용)
+- 받은 날짜: 2026-12-11
+- 원본 해시: `sha256:869e2a58d2c12de474e824aff137334491b8f234b97127cf23f1ea04e42deec6`
+- 확인자: omp
+
 ### asset-kenney-rock_large_a-glb
 
 - 표기: Nature Kit (rock_largeA), Kenney. CC0 1.0.
@@ -69,6 +251,58 @@
 - 원본 해시: `sha256:6dd15390fd96501dcd1454765a17ba61dbbd8d47705dfe5149c8dd92b353ce25`
 - 확인자: omp
 
+### asset-kenney-rocket_modular_base-glb
+
+- 표기: Space Kit (rocket_baseA), Kenney (www.kenney.nl). CC0 1.0.
+- 저작자: Kenney (www.kenney.nl)
+- 라이선스: CC0-1.0
+- 원본: https://raw.githubusercontent.com/shorepine/kenney/main/3d/space/rocket_baseA.glb https://kenney.nl/assets/space-kit https://creativecommons.org/publicdomain/zero/1.0/
+- 경로: `assets/models/space/rocket_modular_base.glb`
+- 용도: 시각(조립식 로켓 3D 모델): 조립식 로켓 하단 노즐 베이스 GLB 메시. 모듈형 로켓 쇼케이스 및 Studio 3D 카탈로그에서 사용
+- 변경 내역: 없음(Kenney Space Kit CC0 원본 glb 를 수정 없이 사용)
+- 받은 날짜: 2026-12-11
+- 원본 해시: `sha256:cd1e61105d70a6d8ae4d5245b7c8655e6f13c879af9e4db7195191d64f01e2bd`
+- 확인자: omp
+
+### asset-kenney-rocket_modular_fins-glb
+
+- 표기: Space Kit (rocket_finsA), Kenney (www.kenney.nl). CC0 1.0.
+- 저작자: Kenney (www.kenney.nl)
+- 라이선스: CC0-1.0
+- 원본: https://raw.githubusercontent.com/shorepine/kenney/main/3d/space/rocket_finsA.glb https://kenney.nl/assets/space-kit https://creativecommons.org/publicdomain/zero/1.0/
+- 경로: `assets/models/space/rocket_modular_fins.glb`
+- 용도: 시각(조립식 로켓 3D 모델): 조립식 로켓 안정 날개(핀) GLB 메시. 모듈형 로켓 쇼케이스 및 Studio 3D 카탈로그에서 사용
+- 변경 내역: 없음(Kenney Space Kit CC0 원본 glb 를 수정 없이 사용)
+- 받은 날짜: 2026-12-11
+- 원본 해시: `sha256:656c530940f3a50a1ea9107a67452252ea6b00a8a3d24bbe84faed1f9f086e01`
+- 확인자: omp
+
+### asset-kenney-rocket_modular_fuel-glb
+
+- 표기: Space Kit (rocket_fuelA), Kenney (www.kenney.nl). CC0 1.0.
+- 저작자: Kenney (www.kenney.nl)
+- 라이선스: CC0-1.0
+- 원본: https://raw.githubusercontent.com/shorepine/kenney/main/3d/space/rocket_fuelA.glb https://kenney.nl/assets/space-kit https://creativecommons.org/publicdomain/zero/1.0/
+- 경로: `assets/models/space/rocket_modular_fuel.glb`
+- 용도: 시각(조립식 로켓 3D 모델): 조립식 로켓 중간 탱크 동체 GLB 메시. 모듈형 로켓 쇼케이스 및 Studio 3D 카탈로그에서 사용
+- 변경 내역: 없음(Kenney Space Kit CC0 원본 glb 를 수정 없이 사용)
+- 받은 날짜: 2026-12-11
+- 원본 해시: `sha256:093c94f292a974d4765224d7704c948d4b33d8e7e891489d4c66eb4b0b263868`
+- 확인자: omp
+
+### asset-kenney-rocket_modular_top-glb
+
+- 표기: Space Kit (rocket_topA), Kenney (www.kenney.nl). CC0 1.0.
+- 저작자: Kenney (www.kenney.nl)
+- 라이선스: CC0-1.0
+- 원본: https://raw.githubusercontent.com/shorepine/kenney/main/3d/space/rocket_topA.glb https://kenney.nl/assets/space-kit https://creativecommons.org/publicdomain/zero/1.0/
+- 경로: `assets/models/space/rocket_modular_top.glb`
+- 용도: 시각(조립식 로켓 3D 모델): 조립식 로켓 상단 노즈콘 GLB 메시. 모듈형 로켓 쇼케이스 및 Studio 3D 카탈로그에서 사용
+- 변경 내역: 없음(Kenney Space Kit CC0 원본 glb 를 수정 없이 사용)
+- 받은 날짜: 2026-12-11
+- 원본 해시: `sha256:29cd77e5f86546e46947781cec63dcb29b56b8f4cc66262bf1b52928eecc2c19`
+- 확인자: omp
+
 ### asset-kenney-ship_cargo_a-glb
 
 - 표기: Watercraft Pack (ship-cargo-a), Kenney. CC0 1.0.
@@ -80,6 +314,19 @@
 - 변경 내역: 없음(Kenney Watercraft Pack CC0 원본 glb 를 수정 없이 사용)
 - 받은 날짜: 2026-12-11
 - 원본 해시: `sha256:db3bbb076894cee821ec9b24951e5537ebbdc5ab5413d6c17ffb7d4e649c14fb`
+- 확인자: omp
+
+### asset-kenney-water_bottle_prop-glb
+
+- 표기: Pirate Kit (bottle-large), Kenney (www.kenney.nl). CC0 1.0.
+- 저작자: Kenney (www.kenney.nl)
+- 라이선스: CC0-1.0
+- 원본: https://raw.githubusercontent.com/shorepine/kenney/main/3d/pirate/bottle-large.glb https://kenney.nl/assets/pirate-kit https://creativecommons.org/publicdomain/zero/1.0/
+- 경로: `assets/models/space/water_bottle_prop.glb`
+- 용도: 시각(물로켓 3D 모델): 물로켓 병 본체 시각 소품 GLB 메시. SP-06 물로켓 장면 및 Studio 3D 카탈로그에서 사용
+- 변경 내역: 없음(Kenney Pirate Kit CC0 원본 glb 를 수정 없이 사용)
+- 받은 날짜: 2026-12-11
+- 원본 해시: `sha256:03ae246d2fe0a76c448626b5e6e12ff10313175d713489abac7cbf42f14c0b1f`
 - 확인자: omp
 
 ### asset-khronos-toy_car-glb

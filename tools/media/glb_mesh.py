@@ -73,6 +73,28 @@ MODEL_PATHS: Mapping[str, Path] = {
     "ship_cargo_a": REPO_ROOT / "assets" / "models" / "maritime" / "ship_cargo_a.glb",
     "asteroid_rock": REPO_ROOT / "assets" / "models" / "props" / "asteroid_rock.glb",
     "rock_large_a": REPO_ROOT / "assets" / "models" / "props" / "rock_large_a.glb",
+    # A1-04 Kenney CC0-1.0 Game Arena visual skins (export_policy=game_only)
+    "arena_turret_single": REPO_ROOT / "assets" / "models" / "arena" / "arena_turret_single.glb",
+    "arena_turret_double": REPO_ROOT / "assets" / "models" / "arena" / "arena_turret_double.glb",
+    "arena_cannon_classic": REPO_ROOT / "assets" / "models" / "arena" / "arena_cannon_classic.glb",
+    "arena_catapult": REPO_ROOT / "assets" / "models" / "arena" / "arena_catapult.glb",
+    "arena_ballista": REPO_ROOT / "assets" / "models" / "arena" / "arena_ballista.glb",
+    "arena_turret_td": REPO_ROOT / "assets" / "models" / "arena" / "arena_turret_td.glb",
+    "arena_kinetic_slug": REPO_ROOT / "assets" / "models" / "arena" / "arena_kinetic_slug.glb",
+    "arena_kinetic_pod": REPO_ROOT / "assets" / "models" / "arena" / "arena_kinetic_pod.glb",
+    "arena_armored_rover": REPO_ROOT / "assets" / "models" / "arena" / "arena_armored_rover.glb",
+    "arena_craft_speeder": REPO_ROOT / "assets" / "models" / "arena" / "arena_craft_speeder.glb",
+    # A1-04 Kenney CC0-1.0 Water-rocket & Modular rocket parts
+    "water_bottle_prop": REPO_ROOT / "assets" / "models" / "space" / "water_bottle_prop.glb",
+    "rocket_modular_base": REPO_ROOT / "assets" / "models" / "space" / "rocket_modular_base.glb",
+    "rocket_modular_fins": REPO_ROOT / "assets" / "models" / "space" / "rocket_modular_fins.glb",
+    "rocket_modular_fuel": REPO_ROOT / "assets" / "models" / "space" / "rocket_modular_fuel.glb",
+    "rocket_modular_top": REPO_ROOT / "assets" / "models" / "space" / "rocket_modular_top.glb",
+    # A1-04 Kenney CC0-1.0 Vehicles & Mission/Debris props
+    "race_future": REPO_ROOT / "assets" / "models" / "vehicles" / "race_future.glb",
+    "debris_plate": REPO_ROOT / "assets" / "models" / "props" / "debris_plate.glb",
+    "debris_tire": REPO_ROOT / "assets" / "models" / "props" / "debris_tire.glb",
+    "gate_finish": REPO_ROOT / "assets" / "models" / "props" / "gate_finish.glb",
 }
 
 _COMPONENT_DTYPES: dict[int, np.dtype[Any]] = {
