@@ -212,3 +212,38 @@ Dean Wheeler의 Sim Water Rocket 공식 JavaScript 포트(Air Command Water Rock
   - `simulate_ascent`, `evaluate_orbit_insertion`, `execute_hohmann_transfer`, `run_space_mission_preview`의 모든 단일 실행 출력은 `run_kind = "preview"`, `is_verdict = False`, `preview_notice = "1회 실행. 판정이 아닙니다"`를 고정 부착한다.
   - `judge_space_mission`은 `n >= 2`를 강제(`n < 2`이면 `ValueError` 거부)하며, `kinetra_judge.mc.sample_assumptions`의 J-01a 행별 독립 시드 스트림(`derive_seed(seed, "assumption", key)`)으로 `thrust_scale`, `mass_scale`, `drag_scale`(및 화성의 W-03d `mars_surface_density`)을 샘플링해 `p_success`와 95% Wilson 신뢰구간(`wilson_ci`), 단별 실패 귀속 집계(`stage_failure_summaries`)를 `SpaceMissionVerdict` 스키마로 반환한다.
 - **안전선 (CB-03)**: `mission_name`, `vehicle.id`, `vehicle.name`, `stage_id` 등 모든 명칭 입력에 SP-01 `reject_weapon_name`과 SP-02 `check_non_weapon_text`를 우회 없이 적용하며 `kinetra_engine.pvp`와 코드를 공유하지 않는다.
+
+## SP-07: 대회 비행 로그 CSV 대조 리포트 및 모형로켓 추력곡선 입력 (`space_flight_log.py`, `thrust_curve_import.py`, 이슈 #809)
+
+- 상태: 구현됨 (`packages/judge/src/kinetra_judge/space_flight_log.py`, `packages/engine/src/kinetra_engine/space/thrust_curve_import.py`, 테스트 `packages/judge/tests/test_space_flight_log.py`, `packages/engine/tests/test_thrust_curve_import.py`).
+- 근거: 이슈 #809(SP-07), 핵심 가치 **V5 깨끗한 출처** · **V1 정직한 판정**, G5 실측 대조·보정 루프.
+
+### 1. 모형로켓 추력곡선 입력 (`space/thrust_curve_import.py`)
+
+SP-02 `vehicle.py`의 `ThrustCurveTable`, `load_thrust_curve_json`, `parse_rasp_eng`를 중복 구현하지 않고 재사용하면서 사용자 추력곡선 가져오기를 확장한다.
+
+- **지원 형식**:
+  - CSV 시간-추력 표 (`parse_thrust_curve_csv`): 단위를 헤더(`time_s`/`time_ms`, `thrust_n`/`thrust_kn`/`thrust_lbf`) 또는 명시적 인자로 선언해야 하며, 단위 미선언·충돌은 거부한다. `lbf -> N` 환산은 `data/bodies/earth.json`의 CODATA 표준 중력을 사용한다(중력 리터럴 없음).
+  - RASP `.eng` (`import_rasp_eng_curve`): 주석·헤더·출처 안전선 검사 후 `vehicle.parse_rasp_eng`에 위임한다.
+  - JSON (`import_thrust_curve_json`) 및 파일 확장자 자동 분기 (`load_thrust_curve_file`).
+- **V5 출처·라이선스 필수 (`ThrustCurveProvenance`)**:
+  - 비어 있거나 자리표시자(`TBD`, `출처 없음` 등)인 `source` 또는 `license`는 모두 거부한다.
+  - `license`는 `kinetra_core.spdx.check_spdx` 허용 목록으로 검증한다(`NC`, `NOASSERTION`, `NONE`, `UNKNOWN` 거부).
+  - 사용자 입력 곡선은 기본 `Badge.DECLARED`(`declared`) 배지를 부여한다.
+- **안전선 (CB-03, 입력·출력 양방향 차단)**:
+  - `check_non_weapon_text` + `reject_weapon_name`으로 무기·미사일·런처·유도·탄두 명칭을 거부한다.
+  - `check_no_propellant_formulation_key` / `check_no_propellant_formulation_text`로 추진제 배합·화학 조성·산화제/바인더 비율·제조 절차 관련 필드와 텍스트를 **입력과 출력(`to_dict` 허용 키 목록 포함) 모두에서 거부**한다(`PropellantFormulationRejectedError`).
+
+### 2. 대회 비행 로그 CSV 대조 리포트 (`kinetra_judge/space_flight_log.py`)
+
+M-09(`earth_validation.py`) 하네스 방식을 따라 시뮬레이션 예측(`PredictedFlightProfile` — SP-01 `dynamics.propagate` 또는 SP-03 `simulate_water_rocket` 결과에서 직접 변환 가능)과 비행 로그 CSV를 대조한다.
+
+- **CSV 가져오기 (`parse_flight_log_csv`)**:
+  - 필수 열: 시간(`time_s`/`time_ms`), 고도(`altitude_m`/`altitude_ft`), 가속도(`accel_m_s2`/`accel_g`). 단위 미선언 입력은 거부하며 `accel_g` 환산은 `data/bodies/earth.json` 표준 중력을 읽는다.
+  - 출처(`source`)와 SPDX 라이선스(`license`) 필수, 무기·추진제 배합 입력 거부.
+- **예측 대비 오차 리포트 (`FlightErrorMetrics`, `FlightLogComparisonReport`)**:
+  - 겹치는 시간 구간에서 고도 RMSE/MAE/최대오차/편향, 가속도 RMSE/MAE/최대오차/편향, 정점 고도 오차(`apogee_delta_m`, `apogee_rel_error`), 정점 도달 시간 오차(`time_to_apogee_delta_s`), 최대 가속도 오차를 계산하고 허용 기준 초과 시 `mismatch_detected=True`로 보고한다.
+  - M-09 정직성 규율: `SYNTHETIC_HARNESS_CHECK` 로그는 항상 `SYNTHETIC_ONLY` (`l3_verified=False`, `[확인 필요]`)로 유지되며, 실측 후 보정한 예측(`post_hoc_tuned=True`)이나 사전 등록 감사 실패는 `POST_HOC_CALIBRATION_ONLY`("보정 뒤 수치를 검증이라 부르지 않는다")로 기록한다. 단일 예측은 `is_verdict=False`("1회 실행. 판정이 아닙니다")로 명시한다.
+- **보정 제안 (`CalibrationSuggestion`)**:
+  - 오차 패턴에 따라 항력계수(`drag_coefficient`), 건조질량(`dry_mass_kg`), 선언 추력 배율/노즐 유량계수(`thrust_scale_declared`), 센서 시각 동기화(`sensor_timing_offset_s`) 점검 항목을 생성한다.
+  - 모든 제안은 `label="[제안]"`과 `auto_applied=False`가 강제되며, 시뮬레이션 입력·예측 객체에 **절대 자동 적용되지 않는다**. 추진제 배합·화학 항목은 제안 대상에서 완전히 배제된다.
