@@ -1,0 +1,801 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kinetra A1-02 · Real GLSL Shaders FX Showcase (Three.js WebGL)</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27><rect width=%2716%27 height=%2716%27 fill=%27%230b1729%27/></svg>">
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden;
+    background: #070e1a; color: #eef3fa;
+    font-family: "Noto Sans CJK KR", "Noto Sans KR", system-ui, -apple-system, sans-serif;
+  }
+  #canvas-wrap { position: fixed; inset: 0; }
+  canvas { display: block; width: 100%; height: 100%; }
+  .hud-top {
+    position: fixed; top: 14px; left: 16px; right: 16px;
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
+    pointer-events: none; z-index: 10;
+  }
+  .title-card {
+    background: rgba(10, 17, 29, 0.86); border: 1px solid rgba(102, 168, 236, 0.38);
+    border-radius: 10px; padding: 10px 14px; max-width: 580px;
+    backdrop-filter: blur(8px);
+  }
+  .title-card h1 { margin: 0 0 4px; font-size: 16px; font-weight: 700; letter-spacing: -0.01em; }
+  .title-card p { margin: 0; font-size: 11.5px; color: #b7c8df; line-height: 1.4; }
+  .badge-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 7px; }
+  .badge {
+    font-size: 10.5px; font-weight: 600; padding: 2px 8px; border-radius: 999px;
+    background: rgba(44, 100, 170, 0.28); border: 1px solid rgba(102, 200, 255, 0.45);
+    color: #93dcff;
+  }
+  .badge.honest { background: rgba(34, 118, 76, 0.34); border-color: rgba(102, 224, 154, 0.52); color: #95f2bc; }
+  .badge.l0 { background: rgba(164, 96, 28, 0.34); border-color: rgba(255, 184, 92, 0.52); color: #ffd089; }
+  .status-pill {
+    background: rgba(10, 17, 29, 0.88); border: 1px solid rgba(102, 168, 236, 0.38);
+    border-radius: 8px; padding: 8px 12px; font-size: 11.5px; color: #95f2bc;
+    text-align: right; min-width: 240px;
+  }
+  .controls-bar {
+    position: fixed; top: 82px; right: 16px; z-index: 12;
+    display: flex; flex-direction: column; gap: 6px;
+    background: rgba(10, 17, 29, 0.84); border: 1px solid rgba(86, 120, 162, 0.42);
+    border-radius: 8px; padding: 8px 10px; font-size: 11px; color: #cad8ec;
+  }
+  .controls-bar label { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .controls-bar input[type="range"] { width: 100px; accent-color: #5bc0ff; }
+  .controls-bar select {
+    background: #132033; color: #eef3fa; border: 1px solid #3c577c;
+    border-radius: 4px; padding: 2px 6px; font-size: 11px;
+  }
+  .labels-bar {
+    position: fixed; bottom: 52px; left: 16px; right: 16px;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
+    pointer-events: none; z-index: 9;
+  }
+  .fx-chip {
+    background: rgba(12, 19, 31, 0.82); border: 1px solid rgba(86, 118, 158, 0.42);
+    border-radius: 8px; padding: 6px 10px; text-align: center;
+  }
+  .fx-chip strong { display: block; font-size: 12px; color: #f0f5fc; }
+  .fx-chip span { font-size: 10.5px; color: #8fb8df; }
+  .hud-bottom {
+    position: fixed; bottom: 10px; left: 16px; right: 16px;
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    background: rgba(10, 15, 24, 0.86); border: 1px solid rgba(74, 96, 128, 0.4);
+    border-radius: 8px; padding: 7px 14px; font-size: 11px; color: #aebed6;
+    z-index: 10; pointer-events: none;
+  }
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "../../../tools/gltf-check/node_modules/three/build/three.module.js",
+    "three/addons/": "../../../tools/gltf-check/node_modules/three/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+<div id="canvas-wrap"></div>
+
+<div class="hud-top">
+  <div class="title-card">
+    <h1>Kinetra A1-02 · 실사 GLSL 커스텀 셰이더 FX 쇼케이스</h1>
+    <p>Gerstner·Fresnel·항적 수면, 마하 다이아몬드·체적 연기 로켓 불꽃, 물로켓 2상 분사 제트, 파단 스파크·플래시 4종 GLSL 셰이더를 실사 GLB 에셋과 동시 렌더링합니다.</p>
+    <div class="badge-row">
+      <span class="badge honest">V4 시각 전용 · affectsPhysics: false</span>
+      <span class="badge honest" id="water-honesty-badge"></span>
+      <span class="badge l0" id="impact-l0-badge"></span>
+    </div>
+  </div>
+  <div class="status-pill" id="status">셰이더 컴파일 및 에셋 로드 중...</div>
+</div>
+
+<div class="controls-bar">
+  <label>스로틀 <input id="ctl-throttle" type="range" min="0" max="1" step="0.05" value="1"></label>
+  <label>대기압(진공↔해수면) <input id="ctl-pressure" type="range" min="0" max="1" step="0.05" value="0.92"></label>
+  <label>물 제트 상
+    <select id="ctl-jet-phase">
+      <option value="water" selected>water (액체 분사)</option>
+      <option value="air">air (공기 미스트)</option>
+      <option value="off">off</option>
+    </select>
+  </label>
+</div>
+
+<div class="labels-bar">
+  <div class="fx-chip"><strong>1. Rocket Plume + Smoke</strong><span>Saturn V · 3000K Core · Mach Diamonds · PointLight</span></div>
+  <div class="fx-chip"><strong>2. Gerstner Fresnel Ocean</strong><span>4-Wave Gerstner · Fresnel · Vessel V-Wake & Foam</span></div>
+  <div class="fx-chip"><strong>3. Water-Rocket 2-Phase Jet</strong><span>Foaming Liquid Column · Spray Cone · Air Blow-Down</span></div>
+  <div class="fx-chip"><strong>4. Impact Sparks & Flash</strong><span>ToyCar + Poly Haven · RecordedBreakEvent · L0 Visual</span></div>
+</div>
+
+<div class="hud-bottom">
+  <span id="bottom-honesty-left"></span>
+  <span id="bottom-honesty-right"></span>
+</div>
+
+<script type="module">
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { DRACOLoader } from "three/addons/loaders/DRACOLoader.js";
+
+const SHADERS = {
+  "waterVertex": "\nprecision highp float;\n\nuniform float uTime;\nuniform float uWaveScale;\nuniform vec4 uWave0;      // (dirX, dirZ, steepness, wavelength)\nuniform vec4 uWave1;\nuniform vec4 uWave2;\nuniform vec4 uWave3;\nuniform vec4 uWaveSpeeds; // kinematic phase speeds [m/s] (no gravity literals)\nuniform vec2 uVesselPos;  // world (x, z)\nuniform vec2 uVesselVel;  // world (vx, vz)\n\nvarying vec3 vWorldPos;\nvarying vec3 vWorldNormal;\nvarying float vCrestFactor;\nvarying float vWakeMask;\nvarying float vEdgeFade;\n\nconst float TWO_PI = 6.28318530718;\n\n// Evaluate one kinematic Gerstner wave component and accumulate analytical tangent/bitangent.\nvec3 applyGerstnerWave(\n  vec4 wave,\n  float speed,\n  vec3 p,\n  inout vec3 tangent,\n  inout vec3 bitangent,\n  inout float crestAccum\n) {\n  vec2 d = normalize(wave.xy);\n  float steep = wave.z * uWaveScale;\n  float wl = max(wave.w, 0.25);\n  float k = TWO_PI / wl;\n  float amp = steep / k;\n  float phase = k * (dot(d, p.xz) - speed * uTime);\n  float cosP = cos(phase);\n  float sinP = sin(phase);\n\n  // Analytical partial derivatives dP/dx (tangent) and dP/dz (bitangent)\n  tangent += vec3(\n    -d.x * d.x * (steep * sinP),\n     d.x * (steep * cosP),\n    -d.x * d.y * (steep * sinP)\n  );\n  bitangent += vec3(\n    -d.x * d.y * (steep * sinP),\n     d.y * (steep * cosP),\n    -d.y * d.y * (steep * sinP)\n  );\n\n  crestAccum += max(0.0, sinP) * steep;\n\n  return vec3(\n    d.x * (amp * cosP),\n    amp * sinP,\n    d.y * (amp * cosP)\n  );\n}\n\n// Compute Kelvin-inspired V-wake height perturbation and foam mask behind moving vessel.\nvec2 evaluateVesselWake(vec2 xz) {\n  float speed = length(uVesselVel);\n  if (speed < 0.05) {\n    return vec2(0.0);\n  }\n  vec2 fwd = uVesselVel / speed;\n  vec2 right = vec2(-fwd.y, fwd.x);\n  vec2 rel = xz - uVesselPos;\n\n  // aft > 0 behind vessel, lat = signed perpendicular distance\n  float aft = -dot(rel, fwd);\n  float lat = abs(dot(rel, right));\n\n  // Kelvin half-angle ~19.47 deg => tan(19.47 deg) ~= 0.3535\n  float wakeHalfWidth = max(0.28, aft * 0.36 + 0.25);\n  float inAft = smoothstep(-0.35, 0.45, aft) * exp(-max(0.0, aft) * 0.14);\n  float vArm = exp(-pow((lat - wakeHalfWidth) / (0.32 + 0.08 * max(0.0, aft)), 2.0));\n  float centerline = exp(-pow(lat / 0.45, 2.0)) * exp(-max(0.0, aft) * 0.22);\n\n  float speedFactor = clamp(speed / 3.5, 0.0, 1.5);\n  float ripple = sin(aft * 4.8 - uTime * 7.5 + lat * 2.2);\n  float heightOffset = (vArm * 0.085 * ripple + centerline * 0.03 * cos(aft * 6.5 - uTime * 9.0)) * inAft * speedFactor;\n  float foamMask = clamp((vArm * 0.92 + centerline * 0.65) * inAft * speedFactor, 0.0, 1.0);\n  return vec2(heightOffset, foamMask);\n}\n\nvoid main() {\n  vec4 worldBase = modelMatrix * vec4(position, 1.0);\n  vec3 p = worldBase.xyz;\n\n  vec3 tangent = vec3(1.0, 0.0, 0.0);\n  vec3 bitangent = vec3(0.0, 0.0, 1.0);\n  float crestAccum = 0.0;\n\n  vec3 disp = vec3(0.0);\n  disp += applyGerstnerWave(uWave0, uWaveSpeeds.x, p, tangent, bitangent, crestAccum);\n  disp += applyGerstnerWave(uWave1, uWaveSpeeds.y, p, tangent, bitangent, crestAccum);\n  disp += applyGerstnerWave(uWave2, uWaveSpeeds.z, p, tangent, bitangent, crestAccum);\n  disp += applyGerstnerWave(uWave3, uWaveSpeeds.w, p, tangent, bitangent, crestAccum);\n\n  vec2 wake = evaluateVesselWake(p.xz);\n  disp.y += wake.x;\n\n  // Finite-difference slope contribution of the wake for normal fidelity\n  float wakeEps = 0.18;\n  float wakeDx = evaluateVesselWake(p.xz + vec2(wakeEps, 0.0)).x - wake.x;\n  float wakeDz = evaluateVesselWake(p.xz + vec2(0.0, wakeEps)).x - wake.x;\n  tangent.y += wakeDx / wakeEps;\n  bitangent.y += wakeDz / wakeEps;\n\n  vec3 displacedWorld = p + disp;\n  vec3 analyticalNormal = normalize(cross(bitangent, tangent));\n  if (analyticalNormal.y < 0.0) {\n    analyticalNormal = -analyticalNormal;\n  }\n\n  vWorldPos = displacedWorld;\n  vWorldNormal = analyticalNormal;\n  vCrestFactor = clamp(crestAccum * 1.45, 0.0, 1.0);\n  vWakeMask = wake.y;\n  vEdgeFade = 1.0 - smoothstep(0.38, 0.5, length(uv - vec2(0.5)));\n\n  gl_Position = projectionMatrix * viewMatrix * vec4(displacedWorld, 1.0);\n}\n",
+  "waterFragment": "\nprecision highp float;\n\nuniform float uTime;\nuniform vec3 uSkyColor;\nuniform vec3 uHorizonColor;\nuniform vec3 uDeepColor;\nuniform vec3 uShallowColor;\nuniform vec3 uSunColor;\nuniform vec3 uSunDir;\nuniform float uFoamThreshold;\nuniform float uOpticalDepth;\n\nvarying vec3 vWorldPos;\nvarying vec3 vWorldNormal;\nvarying float vCrestFactor;\nvarying float vWakeMask;\nvarying float vEdgeFade;\n\n// Deterministic procedural 2D hash & value noise for capillary ripples and foam breakup\nfloat hash21(vec2 p) {\n  p = fract(p * vec2(123.34, 456.21));\n  p += dot(p, p + 45.32);\n  return fract(p.x * p.y);\n}\n\nfloat valueNoise(vec2 p) {\n  vec2 i = floor(p);\n  vec2 f = fract(p);\n  vec2 u = f * f * (3.0 - 2.0 * f);\n  float a = hash21(i);\n  float b = hash21(i + vec2(1.0, 0.0));\n  float c = hash21(i + vec2(0.0, 1.0));\n  float d = hash21(i + vec2(1.0, 1.0));\n  return mix(mix(a, b, u.x), mix(c, d, u.x), u.y);\n}\n\nfloat fbm2(vec2 p) {\n  float s = 0.0;\n  float a = 0.5;\n  mat2 rot = mat2(0.8, 0.6, -0.6, 0.8);\n  for (int i = 0; i < 4; i++) {\n    s += a * valueNoise(p);\n    p = rot * p * 2.05 + vec2(11.3, 7.1);\n    a *= 0.5;\n  }\n  return s;\n}\n\nvoid main() {\n  // High-frequency capillary micro-normal perturbation (two counter-drifting octaves)\n  vec2 uv1 = vWorldPos.xz * 1.65 + vec2(uTime * 0.42, uTime * 0.24);\n  vec2 uv2 = vWorldPos.xz * 3.40 + vec2(-uTime * 0.31, uTime * 0.53);\n  float n1 = fbm2(uv1);\n  float n2 = fbm2(uv2);\n  float eps = 0.08;\n  float gx = (fbm2(uv1 + vec2(eps, 0.0)) - n1) + 0.55 * (fbm2(uv2 + vec2(eps, 0.0)) - n2);\n  float gz = (fbm2(uv1 + vec2(0.0, eps)) - n1) + 0.55 * (fbm2(uv2 + vec2(0.0, eps)) - n2);\n\n  vec3 N = normalize(vWorldNormal + vec3(-gx * 0.48, 0.0, -gz * 0.48));\n  vec3 V = normalize(cameraPosition - vWorldPos);\n  vec3 L = normalize(uSunDir);\n\n  float NdotV = clamp(dot(N, V), 0.0, 1.0);\n  float NdotL = clamp(dot(N, L), 0.0, 1.0);\n\n  // Schlick Fresnel reflection (water dielectric F0 = 0.02)\n  float fresnel = 0.02 + 0.98 * pow(1.0 - NdotV, 5.0);\n\n  // Sky reflection gradient along reflected vector R\n  vec3 R = reflect(-V, N);\n  float skyElev = clamp(R.y * 0.5 + 0.5, 0.0, 1.0);\n  vec3 skyReflect = mix(uHorizonColor, uSkyColor, pow(skyElev, 0.65));\n\n  // Shallow-to-deep absorption color modulated by optical depth, viewing angle, and crest subsurface scatter\n  float opticalPath = clamp((1.0 - NdotV * 0.65) * (uOpticalDepth / 5.0), 0.0, 1.0);\n  vec3 waterBody = mix(uShallowColor, uDeepColor, smoothstep(0.05, 0.95, opticalPath));\n\n  // Backlit turquoise subsurface scattering through thin wave crests\n  float sss = pow(clamp(dot(V, -L + N * 0.45), 0.0, 1.0), 3.0) * (0.25 + 0.75 * vCrestFactor);\n  waterBody += uShallowColor * vec3(0.35, 0.85, 0.72) * sss * 0.55;\n\n  // Diffuse grazing shading + Fresnel sky blend\n  vec3 color = mix(waterBody * (0.55 + 0.45 * NdotL), skyReflect, clamp(fresnel * 0.92, 0.0, 0.96));\n\n  // Crisp dual-lobe sun specular glint + capillary sparkle\n  vec3 H = normalize(L + V);\n  float NdotH = clamp(dot(N, H), 0.0, 1.0);\n  float specBroad = pow(NdotH, 96.0) * 0.55;\n  float specCrisp = pow(NdotH, 420.0) * 2.4;\n  float glitter = pow(clamp(NdotH * (0.88 + 0.24 * n2), 0.0, 1.0), 180.0) * 0.85;\n  color += uSunColor * (specBroad + specCrisp + glitter) * (0.35 + 0.65 * fresnel);\n\n  // Whitecap foam on high crests + lacy vessel wake foam\n  float foamNoise = fbm2(vWorldPos.xz * 2.8 + vec2(uTime * 0.25, -uTime * 0.18));\n  float crestFoam = smoothstep(uFoamThreshold, uFoamThreshold + 0.24, vCrestFactor + (foamNoise - 0.45) * 0.35);\n  float wakeFoam = smoothstep(0.14, 0.62, vWakeMask * (0.65 + 0.7 * foamNoise));\n  float foam = clamp(max(crestFoam * 0.72, wakeFoam * 0.95), 0.0, 1.0);\n\n  vec3 foamColor = mix(vec3(0.86, 0.93, 0.97), vec3(1.0, 0.99, 0.97), NdotL);\n  color = mix(color, foamColor, foam);\n\n  float alpha = clamp(0.84 + 0.14 * fresnel + 0.12 * foam, 0.0, 0.98) * mix(0.88, 1.0, vEdgeFade);\n  gl_FragColor = vec4(color, alpha);\n}\n",
+  "defaultWaves": [
+    {
+      "dirX": 0.91,
+      "dirZ": 0.41,
+      "steepness": 0.24,
+      "wavelengthM": 5.4,
+      "phaseSpeedMps": 2.35
+    },
+    {
+      "dirX": 0.44,
+      "dirZ": -0.9,
+      "steepness": 0.19,
+      "wavelengthM": 3.1,
+      "phaseSpeedMps": 1.85
+    },
+    {
+      "dirX": -0.78,
+      "dirZ": 0.63,
+      "steepness": 0.14,
+      "wavelengthM": 1.9,
+      "phaseSpeedMps": 1.38
+    },
+    {
+      "dirX": 0.22,
+      "dirZ": 0.97,
+      "steepness": 0.1,
+      "wavelengthM": 1.15,
+      "phaseSpeedMps": 1.05
+    }
+  ],
+  "waterLabel": "시각 전용: 파도",
+  "waterHonestyNotice": "파도: 시각 전용(물리 수면은 평면)",
+  "plumeVertex": "\nprecision highp float;\n\nuniform float uTime;\nuniform float uThrottle;\nuniform float uAmbientPressureRatio;\nuniform float uLayerScale;\n\nvarying vec2 vUv;\nvarying vec3 vLocalPos;\nvarying vec3 vWorldNormal;\nvarying vec3 vViewDir;\nvarying float vAxial; // 0.0 at nozzle exit -> 1.0 at exhaust tail\n\nfloat hash12(vec2 p) {\n  vec3 p3 = fract(vec3(p.xyx) * 0.1031);\n  p3 += dot(p3, p3.yzx + 33.33);\n  return fract((p3.x + p3.y) * p3.z);\n}\n\nvoid main() {\n  vUv = uv;\n  // uv.y = 1 at top (nozzle), 0 at bottom (exhaust tail)\n  float axial = clamp(1.0 - uv.y, 0.0, 1.0);\n  vAxial = axial;\n\n  // Under-expanded vacuum plume flares radially wider as uAmbientPressureRatio -> 0\n  float vacuumFactor = 1.0 - clamp(uAmbientPressureRatio, 0.0, 1.0);\n  float radialFlare = 1.0 + vacuumFactor * (1.85 * pow(axial, 0.85)) + 0.35 * pow(axial, 1.3);\n\n  // Subtle high-frequency exhaust oscillation along the shear boundary\n  float flutter = 1.0 + 0.065 * axial * sin(axial * 18.0 - uTime * 34.0 + position.x * 5.0);\n  float throttleScale = mix(0.22, 1.0, clamp(uThrottle, 0.0, 1.0));\n\n  vec3 displaced = position;\n  displaced.x *= radialFlare * flutter * uLayerScale * mix(0.55, 1.0, throttleScale);\n  displaced.z *= radialFlare * flutter * uLayerScale * mix(0.55, 1.0, throttleScale);\n  displaced.y *= throttleScale * mix(1.0, 1.28, vacuumFactor);\n\n  vLocalPos = displaced;\n\n  vec4 worldPos = modelMatrix * vec4(displaced, 1.0);\n  vWorldNormal = normalize(mat3(modelMatrix) * normal);\n  vViewDir = normalize(cameraPosition - worldPos.xyz);\n\n  gl_Position = projectionMatrix * viewMatrix * worldPos;\n}\n",
+  "plumeFragment": "\nprecision highp float;\n\nuniform float uTime;\nuniform float uThrottle;\nuniform float uAmbientPressureRatio;\nuniform vec3 uCoreColor;\nuniform vec3 uOuterColor;\nuniform float uLayerScale;\n\nvarying vec2 vUv;\nvarying vec3 vLocalPos;\nvarying vec3 vWorldNormal;\nvarying vec3 vViewDir;\nvarying float vAxial;\n\nfloat hash31(vec3 p) {\n  p = fract(p * vec3(0.1031, 0.1030, 0.0973));\n  p += dot(p, p.yxz + 33.33);\n  return fract((p.x + p.y) * p.z);\n}\n\nfloat noise3(vec3 p) {\n  vec3 i = floor(p);\n  vec3 f = fract(p);\n  f = f * f * (3.0 - 2.0 * f);\n  float n000 = hash31(i + vec3(0.0, 0.0, 0.0));\n  float n100 = hash31(i + vec3(1.0, 0.0, 0.0));\n  float n010 = hash31(i + vec3(0.0, 1.0, 0.0));\n  float n110 = hash31(i + vec3(1.0, 1.0, 0.0));\n  float n001 = hash31(i + vec3(0.0, 0.0, 1.0));\n  float n101 = hash31(i + vec3(1.0, 0.0, 1.0));\n  float n011 = hash31(i + vec3(0.0, 1.0, 1.0));\n  float n111 = hash31(i + vec3(1.0, 1.0, 1.0));\n  float nx00 = mix(n000, n100, f.x);\n  float nx10 = mix(n010, n110, f.x);\n  float nx01 = mix(n001, n101, f.x);\n  float nx11 = mix(n011, n111, f.x);\n  float nxy0 = mix(nx00, nx10, f.y);\n  float nxy1 = mix(nx01, nx11, f.y);\n  return mix(nxy0, nxy1, f.z);\n}\n\nfloat fbm3(vec3 p) {\n  float value = 0.0;\n  float amp = 0.5;\n  for (int i = 0; i < 4; i++) {\n    value += amp * noise3(p);\n    p = p * 2.04 + vec3(3.1, -5.7, 2.3);\n    amp *= 0.5;\n  }\n  return value;\n}\n\nvoid main() {\n  float throttle = clamp(uThrottle, 0.0, 1.0);\n  if (throttle <= 0.005) {\n    discard;\n  }\n\n  float pressure = clamp(uAmbientPressureRatio, 0.0, 1.0);\n  float vacuum = 1.0 - pressure;\n\n  // Soft cylindrical Fresnel edge falloff so cone silhouette never looks polygonal\n  float facing = abs(dot(normalize(vWorldNormal), normalize(vViewDir)));\n  float edgeSoft = pow(clamp(facing, 0.0, 1.0), mix(1.15, 1.85, vacuum));\n\n  // Advected 3D fBm exhaust turbulence moving rapidly downward along exhaust flow\n  vec3 flowCoord = vec3(vLocalPos.x * 2.8, vAxial * 5.2 - uTime * 11.5, vLocalPos.z * 2.8);\n  float turb = fbm3(flowCoord);\n  float fineTurb = fbm3(flowCoord * 2.1 + vec3(0.0, -uTime * 8.0, 1.7));\n\n  // Standing Mach shock diamonds (stronger at atmospheric pressure, diffused in vacuum)\n  float shockFreq = mix(7.5, 22.0, pressure);\n  float shockWave = 0.5 + 0.5 * cos(vAxial * shockFreq - 0.55 - sin(uTime * 16.0) * 0.14);\n  float shockNode = pow(shockWave, 5.5) * exp(-vAxial * 2.1) * pressure;\n  // Centerline pinch concentrates diamonds along axis\n  float diamondIntensity = shockNode * pow(facing, 1.55) * 1.45;\n\n  // Axial attenuation: white-hot throat -> luminous body -> turbulent tail fade\n  float nozzleEntry = smoothstep(0.0, 0.06, vAxial);\n  float tailFade = pow(1.0 - smoothstep(0.18, 1.0, vAxial + (turb - 0.5) * 0.28), 1.55);\n\n  // Temperature ramp (1.0 = 3000K white-hot core, 0.5 = bright gold, 0.0 = deep orange/crimson sheath)\n  float temp = clamp(\n    (1.0 - vAxial * 0.85) * 0.72 +\n    facing * 0.34 +\n    diamondIntensity * 0.55 +\n    (fineTurb - 0.5) * 0.22 -\n    (uLayerScale - 0.65) * 0.25,\n    0.0,\n    1.0\n  );\n\n  vec3 goldColor = mix(uOuterColor, vec3(1.0, 0.82, 0.32), 0.65);\n  vec3 vacuumGlow = vec3(0.95, 0.42, 0.82); // faint purple-magenta ionized plume skirt in vacuum\n  vec3 sheath = mix(uOuterColor, vacuumGlow, vacuum * 0.38 * smoothstep(0.35, 0.95, vAxial));\n  vec3 col = mix(sheath, goldColor, smoothstep(0.15, 0.62, temp));\n  col = mix(col, uCoreColor, smoothstep(0.58, 0.92, temp));\n\n  // Add crisp incandescent Mach diamond core highlights\n  col += vec3(1.0, 0.96, 0.88) * diamondIntensity * 0.95;\n\n  float intensity = (0.55 + 0.65 * turb) * edgeSoft * tailFade * (0.25 + 0.75 * nozzleEntry);\n  intensity *= throttle * mix(1.0, 0.78, vacuum * 0.4);\n  float alpha = clamp(intensity * 1.25, 0.0, 1.0);\n\n  gl_FragColor = vec4(col * (1.1 + 0.6 * throttle), alpha);\n}\n",
+  "smokeVertex": "\nprecision highp float;\n\nattribute vec4 aSeed; // (phaseOffset [0..1], radialAngle [0..2pi], radialSpread [0..1], sizeJitter [0.7..1.4])\n\nuniform float uTime;\nuniform float uThrottle;\nuniform float uAmbientPressureRatio;\nuniform float uPointScale;\n\nvarying float vLife;\nvarying float vSeed;\n\nvoid main() {\n  float throttle = clamp(uThrottle, 0.0, 1.0);\n  // Deterministic looping smoke puff lifecycle along -Y exhaust trail\n  float cycleSpeed = mix(0.35, 0.85, throttle);\n  float life = fract(aSeed.x + uTime * cycleSpeed);\n  vLife = life;\n  vSeed = aSeed.y;\n\n  float vacuum = 1.0 - clamp(uAmbientPressureRatio, 0.0, 1.0);\n  float swirl = aSeed.y + life * 2.2 + sin(uTime * 1.5 + aSeed.x * 12.0) * 0.35;\n  float spread = (0.14 + pow(life, 1.15) * mix(1.45, 2.35, vacuum)) * aSeed.z;\n\n  vec3 pos = position;\n  pos.x += cos(swirl) * spread;\n  pos.z += sin(swirl) * spread;\n  pos.y -= life * mix(2.2, 5.4, throttle);\n\n  vec4 mvPosition = modelViewMatrix * vec4(pos, 1.0);\n  float puffGrow = mix(0.45, 2.35, pow(life, 0.75)) * aSeed.w;\n  float dist = max(0.8, -mvPosition.z);\n  gl_PointSize = clamp((uPointScale * puffGrow * mix(0.4, 1.0, throttle)) / dist, 2.0, 160.0);\n  gl_Position = projectionMatrix * mvPosition;\n}\n",
+  "smokeFragment": "\nprecision highp float;\n\nuniform float uTime;\nuniform float uThrottle;\nuniform float uAmbientPressureRatio;\nuniform vec3 uSmokeColor;\n\nvarying float vLife;\nvarying float vSeed;\n\nfloat hash21(vec2 p) {\n  p = fract(p * vec2(127.1, 311.7));\n  p += dot(p, p + 19.19);\n  return fract(p.x * p.y);\n}\n\nfloat noise2(vec2 p) {\n  vec2 i = floor(p);\n  vec2 f = fract(p);\n  f = f * f * (3.0 - 2.0 * f);\n  return mix(\n    mix(hash21(i), hash21(i + vec2(1.0, 0.0)), f.x),\n    mix(hash21(i + vec2(0.0, 1.0)), hash21(i + vec2(1.0, 1.0)), f.x),\n    f.y\n  );\n}\n\nvoid main() {\n  float throttle = clamp(uThrottle, 0.0, 1.0);\n  if (throttle <= 0.01) {\n    discard;\n  }\n\n  vec2 centered = gl_PointCoord * 2.0 - 1.0;\n  float r = length(centered);\n  if (r > 1.0) {\n    discard;\n  }\n\n  // Rotate procedural billow noise per particle seed\n  float cs = cos(vSeed);\n  float sn = sin(vSeed);\n  vec2 rotUv = mat2(cs, -sn, sn, cs) * centered;\n  float cloud = 0.55 * noise2(rotUv * 2.6 + vec2(vSeed, uTime * 0.4)) +\n                0.45 * noise2(rotUv * 5.2 - vec2(uTime * 0.5, vSeed * 1.7));\n\n  float radialMask = smoothstep(1.0, 0.18, r + (cloud - 0.5) * 0.38);\n  float lifeEnvelope = smoothstep(0.0, 0.14, vLife) * (1.0 - smoothstep(0.55, 1.0, vLife));\n\n  // Warm exhaust backlight near nozzle fading into cool illuminated smoke\n  vec3 warmGlow = vec3(1.0, 0.58, 0.24) * exp(-vLife * 5.2) * 0.85;\n  float topShade = 0.72 + 0.28 * (-centered.y * 0.5 + 0.5);\n  vec3 col = uSmokeColor * topShade + warmGlow;\n\n  // Smoke thins out in near-vacuum\n  float densityScale = mix(0.28, 0.62, clamp(uAmbientPressureRatio, 0.0, 1.0));\n  float alpha = radialMask * lifeEnvelope * throttle * densityScale;\n  if (alpha <= 0.004) {\n    discard;\n  }\n\n  gl_FragColor = vec4(col, alpha);\n}\n",
+  "plumeLabel": "시각 전용: 로켓 불꽃·연기(물리 추력·궤적 무영향)",
+  "waterJetVertex": "\nprecision highp float;\n\nuniform float uTime;\nuniform float uMassFlow;\nuniform float uPhaseBlend; // 1.0 = dense water column, 0.0 = wider air mist cone\n\nvarying vec2 vUv;\nvarying vec3 vLocalPos;\nvarying vec3 vWorldNormal;\nvarying vec3 vViewDir;\nvarying float vAxial;\n\nvoid main() {\n  vUv = uv;\n  float axial = clamp(1.0 - uv.y, 0.0, 1.0);\n  vAxial = axial;\n\n  float flow = clamp(uMassFlow, 0.0, 1.0);\n  // Air blow-down expands wider and shorter than the tight liquid water column\n  float airSpread = mix(2.1, 1.0, uPhaseBlend);\n  float lengthScale = mix(0.68, 1.0, uPhaseBlend) * mix(0.28, 1.0, flow);\n\n  // High-speed helical breakup ripples along the falling column\n  float ripple = 1.0 + 0.09 * axial * sin(axial * 24.0 - uTime * 36.0 + uv.x * 12.56637);\n  float coneFlare = 1.0 + axial * (mix(1.75, 0.72, uPhaseBlend));\n\n  vec3 pos = position;\n  pos.x *= coneFlare * airSpread * ripple * mix(0.6, 1.0, flow);\n  pos.z *= coneFlare * airSpread * ripple * mix(0.6, 1.0, flow);\n  pos.y *= lengthScale;\n\n  vLocalPos = pos;\n\n  vec4 worldPos = modelMatrix * vec4(pos, 1.0);\n  vWorldNormal = normalize(mat3(modelMatrix) * normal);\n  vViewDir = normalize(cameraPosition - worldPos.xyz);\n\n  gl_Position = projectionMatrix * viewMatrix * worldPos;\n}\n",
+  "waterJetFragment": "\nprecision highp float;\n\nuniform float uTime;\nuniform float uMassFlow;\nuniform float uPhaseBlend;\nuniform vec3 uWaterCoreColor;\nuniform vec3 uMistColor;\n\nvarying vec2 vUv;\nvarying vec3 vLocalPos;\nvarying vec3 vWorldNormal;\nvarying vec3 vViewDir;\nvarying float vAxial;\n\nfloat hash21(vec2 p) {\n  p = fract(p * vec2(127.1, 311.7));\n  p += dot(p, p + 34.5);\n  return fract(p.x * p.y);\n}\n\nfloat noise2(vec2 p) {\n  vec2 i = floor(p);\n  vec2 f = fract(p);\n  f = f * f * (3.0 - 2.0 * f);\n  return mix(\n    mix(hash21(i), hash21(i + vec2(1.0, 0.0)), f.x),\n    mix(hash21(i + vec2(0.0, 1.0)), hash21(i + vec2(1.0, 1.0)), f.x),\n    f.y\n  );\n}\n\nfloat streakFbm(vec2 p) {\n  float v = 0.0;\n  float a = 0.5;\n  for (int i = 0; i < 4; i++) {\n    v += a * noise2(p);\n    p = vec2(p.x * 2.1, p.y * 1.9) + vec2(5.2, -3.4);\n    a *= 0.5;\n  }\n  return v;\n}\n\nvoid main() {\n  float flow = clamp(uMassFlow, 0.0, 1.0);\n  if (flow <= 0.005) {\n    discard;\n  }\n\n  // Rapid downward water-jet streaks (anisotropic UV stretched along flow axis)\n  float flowSpeed = mix(9.5, 18.0, uPhaseBlend);\n  float streak = streakFbm(vec2(vUv.x * 9.0, vAxial * 5.0 - uTime * flowSpeed));\n  float foam = streakFbm(vec2(vUv.x * 16.0 + 3.1, vAxial * 9.5 - uTime * (flowSpeed * 1.35)));\n\n  float facing = abs(dot(normalize(vWorldNormal), normalize(vViewDir)));\n  float fresnelRim = pow(1.0 - clamp(facing, 0.0, 1.0), 2.4);\n\n  // Entry smooth near nozzle, turbulent breakup toward tail\n  float nozzleEntry = smoothstep(0.0, 0.05, vAxial);\n  float tailFade = 1.0 - smoothstep(mix(0.28, 0.42, uPhaseBlend), 1.0, vAxial + (streak - 0.5) * 0.3);\n\n  // Dense turquoise-white liquid core vs soft airy blow-down mist\n  vec3 liquidCol = mix(uWaterCoreColor, uMistColor, clamp(0.45 + 0.45 * foam + 0.35 * fresnelRim, 0.0, 1.0));\n  vec3 airCol = mix(uMistColor * 0.92, vec3(1.0), 0.35 + 0.3 * streak);\n  vec3 col = mix(airCol, liquidCol, uPhaseBlend);\n\n  // Crisp sunlit specular sparkle along frothy water ridges\n  float sparkle = pow(clamp(foam * facing, 0.0, 1.0), 3.0) * 0.55 * uPhaseBlend;\n  col += vec3(0.95, 0.99, 1.0) * sparkle;\n\n  float baseOpacity = mix(0.44, 0.88, uPhaseBlend);\n  float alpha = baseOpacity * (0.45 + 0.55 * streak) * pow(facing, 0.65) * nozzleEntry * tailFade * flow;\n  if (alpha <= 0.005) {\n    discard;\n  }\n\n  gl_FragColor = vec4(col, clamp(alpha, 0.0, 0.94));\n}\n",
+  "waterSprayVertex": "\nprecision highp float;\n\nattribute vec4 aDropSeed; // (phase [0..1], angle [0..2pi], coneSpread [0..1], sizeJitter [0.6..1.5])\n\nuniform float uTime;\nuniform float uMassFlow;\nuniform float uPhaseBlend;\nuniform float uPointScale;\n\nvarying float vLife;\nvarying float vKind; // 0..1 distinguishes fine mist from larger foam droplets\n\nvoid main() {\n  float flow = clamp(uMassFlow, 0.0, 1.0);\n  float speed = mix(0.9, 1.85, uPhaseBlend) * mix(0.45, 1.0, flow);\n  float life = fract(aDropSeed.x + uTime * speed);\n  vLife = life;\n  vKind = aDropSeed.z;\n\n  float coneAngle = mix(1.45, 0.55, uPhaseBlend) * (0.25 + 0.75 * aDropSeed.z);\n  float radial = (0.06 + pow(life, 0.92) * coneAngle);\n  float theta = aDropSeed.y + life * 1.4;\n\n  vec3 pos = position;\n  pos.x += cos(theta) * radial;\n  pos.z += sin(theta) * radial;\n  pos.y -= life * mix(1.85, 3.1, uPhaseBlend) * mix(0.35, 1.0, flow);\n\n  vec4 mvPosition = modelViewMatrix * vec4(pos, 1.0);\n  float dist = max(0.7, -mvPosition.z);\n  float grow = mix(mix(0.9, 2.4, life), mix(0.55, 1.15, life), uPhaseBlend);\n  gl_PointSize = clamp((uPointScale * grow * aDropSeed.w * mix(0.45, 1.0, flow)) / dist, 2.0, 96.0);\n  gl_Position = projectionMatrix * mvPosition;\n}\n",
+  "waterSprayFragment": "\nprecision highp float;\n\nuniform float uMassFlow;\nuniform float uPhaseBlend;\nuniform vec3 uMistColor;\n\nvarying float vLife;\nvarying float vKind;\n\nvoid main() {\n  float flow = clamp(uMassFlow, 0.0, 1.0);\n  if (flow <= 0.005) {\n    discard;\n  }\n\n  vec2 c = gl_PointCoord * 2.0 - 1.0;\n  float r = length(c);\n  if (r > 1.0) {\n    discard;\n  }\n\n  // Water droplets have crisper highlights; air blow-down mist is softer and cloudier\n  float sharpness = mix(0.15, 0.55, uPhaseBlend * (1.0 - vKind * 0.4));\n  float disc = smoothstep(1.0, sharpness, r);\n  float lifeFade = smoothstep(0.0, 0.1, vLife) * (1.0 - smoothstep(0.55, 1.0, vLife));\n\n  vec3 highlight = vec3(1.0) * smoothstep(0.55, 0.0, length(c - vec2(-0.22, -0.24))) * 0.45 * uPhaseBlend;\n  vec3 col = mix(uMistColor * 0.94, vec3(0.84, 0.97, 1.0), uPhaseBlend * 0.4) + highlight;\n\n  float alpha = disc * lifeFade * flow * mix(0.42, 0.78, uPhaseBlend);\n  if (alpha <= 0.005) {\n    discard;\n  }\n\n  gl_FragColor = vec4(col, alpha);\n}\n",
+  "waterJetLabel": "시각 전용: 물로켓 2상 분사 제트(물리 추력·궤적 무영향)",
+  "impactSparksVertex": "\nprecision highp float;\n\nattribute vec3 aVelocity; // initial deterministic ballistic burst velocity (m/s)\nattribute vec3 aSparkMeta; // (delayFrac [0..0.12], sizeJitter [0.6..1.5], tempOffset [0..1])\n\nuniform float uAge;\nuniform float uLifetime;\nuniform float uDecelY;\nuniform float uIntensity;\nuniform float uPointScale;\n\nvarying float vLifeNorm;\nvarying float vTemp;\nvarying vec2 vScreenDir;\n\nvoid main() {\n  float delay = aSparkMeta.x * uLifetime;\n  float localAge = uAge - delay;\n  float lifeNorm = clamp(localAge / max(uLifetime, 0.05), 0.0, 1.0);\n  vLifeNorm = lifeNorm;\n  vTemp = aSparkMeta.z;\n\n  // Deterministic kinematic ballistic trajectory with mild air-drag damping (no hardcoded gravity)\n  float t = max(0.0, localAge);\n  float drag = 1.0 - exp(-2.2 * t);\n  vec3 vel = aVelocity * uIntensity;\n  vec3 pos = position + vel * (drag / 2.2);\n  pos.y -= 0.5 * uDecelY * t * t;\n\n  // Keep sparks bouncing/skimming visually above local burst ground plane (-0.02 m)\n  if (pos.y < -0.02) {\n    pos.y = -0.02 + abs(pos.y + 0.02) * 0.32;\n  }\n\n  // Instantaneous velocity vector projected into view space for elongated spark streaks\n  vec3 instVel = vel * exp(-2.2 * t) - vec3(0.0, uDecelY * t, 0.0);\n  vec3 viewVel = (viewMatrix * vec4(instVel, 0.0)).xyz;\n  float vLen = length(viewVel.xy);\n  vScreenDir = vLen > 0.001 ? (viewVel.xy / vLen) : vec2(0.0, 1.0);\n\n  vec4 mvPosition = modelViewMatrix * vec4(pos, 1.0);\n  float dist = max(0.6, -mvPosition.z);\n  float isAlive = step(0.0, localAge) * (1.0 - step(1.0, lifeNorm));\n  float shrink = mix(1.25, 0.25, pow(lifeNorm, 0.8));\n  gl_PointSize = clamp((uPointScale * aSparkMeta.y * shrink * isAlive) / dist, 0.0, 64.0);\n  gl_Position = projectionMatrix * mvPosition;\n}\n",
+  "impactSparksFragment": "\nprecision highp float;\n\nuniform vec3 uHotColor;\nuniform vec3 uEmberColor;\nuniform float uIntensity;\n\nvarying float vLifeNorm;\nvarying float vTemp;\nvarying vec2 vScreenDir;\n\nvoid main() {\n  if (vLifeNorm <= 0.0 || vLifeNorm >= 1.0) {\n    discard;\n  }\n\n  // Orient elliptical spark streak along instantaneous velocity in screen space\n  vec2 p = gl_PointCoord * 2.0 - 1.0;\n  p.y = -p.y;\n  vec2 dir = normalize(vScreenDir);\n  vec2 perp = vec2(-dir.y, dir.x);\n  float along = dot(p, dir);\n  float across = dot(p, perp);\n\n  // Tapered incandescent streak shape (bright head, trailing ember tail)\n  float radialDist = length(vec2(along * 0.55, across * 2.4));\n  if (radialDist > 1.0) {\n    discard;\n  }\n\n  float core = exp(-radialDist * radialDist * 5.2);\n  float halo = smoothstep(1.0, 0.0, radialDist) * 0.65;\n  float cooling = pow(1.0 - vLifeNorm, 1.35);\n\n  vec3 col = mix(uEmberColor, uHotColor, clamp(cooling * 0.85 + core * 0.45 + vTemp * 0.15, 0.0, 1.0));\n  float brightness = (core * 2.2 + halo) * cooling * clamp(uIntensity, 0.5, 2.5);\n  float alpha = clamp((core + halo * 0.8) * cooling, 0.0, 1.0);\n\n  gl_FragColor = vec4(col * brightness, alpha);\n}\n",
+  "impactFlashVertex": "\nprecision highp float;\n\nuniform float uProgress;\n\nvarying vec3 vNormal;\nvarying vec3 vViewDir;\n\nvoid main() {\n  // Smooth expanding L0 break flash envelope\n  float scale = mix(0.28, 1.0, sqrt(clamp(uProgress, 0.0, 1.0)));\n  vec3 pos = position * scale;\n  vec4 worldPos = modelMatrix * vec4(pos, 1.0);\n  vNormal = normalize(mat3(modelMatrix) * normal);\n  vViewDir = normalize(cameraPosition - worldPos.xyz);\n  gl_Position = projectionMatrix * viewMatrix * worldPos;\n}\n",
+  "impactFlashFragment": "\nprecision highp float;\n\nuniform float uProgress;\nuniform float uIntensity;\nuniform vec3 uHotColor;\nuniform vec3 uEmberColor;\n\nvarying vec3 vNormal;\nvarying vec3 vViewDir;\n\nvoid main() {\n  float p = clamp(uProgress, 0.0, 1.0);\n  if (p >= 1.0) {\n    discard;\n  }\n\n  float facing = clamp(abs(dot(normalize(vNormal), normalize(vViewDir))), 0.0, 1.0);\n  float coreGlow = pow(facing, 2.1);\n  float rimRing = pow(1.0 - facing, 2.2) * (0.45 + 0.55 * p);\n  float decay = pow(1.0 - p, 1.5);\n\n  vec3 col = mix(uEmberColor, uHotColor, clamp(coreGlow * 0.85 + (1.0 - p) * 0.4, 0.0, 1.0));\n  float alpha = clamp((coreGlow * 0.95 + rimRing * 0.7) * decay * clamp(uIntensity, 0.4, 2.2), 0.0, 1.0);\n  if (alpha <= 0.004) {\n    discard;\n  }\n\n  gl_FragColor = vec4(col * (1.4 + 0.8 * (1.0 - p)), alpha);\n}\n",
+  "impactL0Label": "L0 시각·청각 표식(단순화 파단 모델): 결합 해제 시점·위치·하중만 표시하며 폭발·균열·FEM 모델이 아니고 물리 궤적을 바꾸지 않습니다",
+  "impactL0ShortLabel": "L0 표식 · 단순화 모델(FEM 아님)"
+};
+const ASSET_BASE = "../../../assets";
+const DRACO_BASE = "../../../tools/gltf-check/node_modules/three/examples/jsm/libs/draco/gltf/";
+
+document.getElementById("water-honesty-badge").textContent = SHADERS.waterHonestyNotice;
+document.getElementById("impact-l0-badge").textContent = SHADERS.impactL0ShortLabel;
+document.getElementById("bottom-honesty-left").textContent = SHADERS.waterLabel + " · " + SHADERS.plumeLabel;
+document.getElementById("bottom-honesty-right").textContent = SHADERS.impactL0Label;
+
+const statusEl = document.getElementById("status");
+const wrap = document.getElementById("canvas-wrap");
+
+const shaderErrors = [];
+const consoleErrors = [];
+const origConsoleError = console.error.bind(console);
+console.error = (...args) => {
+  const msg = args.map((a) => (typeof a === "string" ? a : String(a))).join(" ");
+  consoleErrors.push(msg);
+  if (/shader|webgl|glsl|program|compile|link/i.test(msg)) {
+    shaderErrors.push(msg);
+  }
+  origConsoleError(...args);
+};
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.12;
+wrap.appendChild(renderer.domElement);
+
+// Hook WebGL shader/program status inspection so any GLSL compile/link error is captured deterministically
+const gl = renderer.getContext();
+const origCompileShader = gl.compileShader.bind(gl);
+gl.compileShader = (shader) => {
+  origCompileShader(shader);
+  if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+    const log = gl.getShaderInfoLog(shader) || "unknown compile error";
+    shaderErrors.push("GLSL compile error: " + log);
+  }
+};
+const origLinkProgram = gl.linkProgram.bind(gl);
+gl.linkProgram = (program) => {
+  origLinkProgram(program);
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+    const log = gl.getProgramInfoLog(program) || "unknown link error";
+    shaderErrors.push("GLSL link error: " + log);
+  }
+};
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x0b1729);
+scene.fog = new THREE.FogExp2(0x0d1c33, 0.018);
+
+const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 180);
+camera.position.set(0.2, 5.8, 17.6);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.target.set(0.0, 2.35, 0.0);
+controls.enableDamping = true;
+controls.update();
+
+// Sky gradient dome for crisp horizon atmosphere
+const skyGeo = new THREE.SphereGeometry(85, 32, 20);
+const skyMat = new THREE.ShaderMaterial({
+  side: THREE.BackSide,
+  depthWrite: false,
+  uniforms: {
+    uZenith: { value: new THREE.Color(0x081326) },
+    uHorizon: { value: new THREE.Color(0x285680) },
+    uSunDir: { value: new THREE.Vector3(0.48, 0.56, -0.68).normalize() },
+  },
+  vertexShader: `
+    precision highp float;
+    varying vec3 vDir;
+    void main() {
+      vDir = normalize(position);
+      gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+    }
+  `,
+  fragmentShader: `
+    precision highp float;
+    uniform vec3 uZenith;
+    uniform vec3 uHorizon;
+    uniform vec3 uSunDir;
+    varying vec3 vDir;
+    void main() {
+      vec3 d = normalize(vDir);
+      float h = clamp(d.y * 0.5 + 0.5, 0.0, 1.0);
+      vec3 col = mix(uHorizon, uZenith, pow(smoothstep(0.42, 0.95, h), 0.7));
+      float sunDisc = pow(max(0.0, dot(d, normalize(uSunDir))), 120.0);
+      col += vec3(1.0, 0.9, 0.72) * sunDisc * 1.4;
+      gl_FragColor = vec4(col, 1.0);
+    }
+  `,
+});
+scene.add(new THREE.Mesh(skyGeo, skyMat));
+
+// Scene lighting
+const hemi = new THREE.HemisphereLight(0xbce0ff, 0x2f2824, 1.0);
+scene.add(hemi);
+
+const sunDir = new THREE.Vector3(0.55, 0.72, 0.42).normalize();
+const sun = new THREE.DirectionalLight(0xfff1d6, 2.35);
+sun.position.copy(sunDir).multiplyScalar(22);
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+sun.shadow.camera.left = -14;
+sun.shadow.camera.right = 14;
+sun.shadow.camera.top = 14;
+sun.shadow.camera.bottom = -14;
+scene.add(sun);
+
+const rim = new THREE.DirectionalLight(0x64b8ff, 0.85);
+rim.position.set(-12, 8, -10);
+scene.add(rim);
+
+const texLoader = new THREE.TextureLoader();
+const loadTex = (url, isColor = true) => new Promise((resolve, reject) => {
+  texLoader.load(url, (t) => {
+    if (isColor) t.colorSpace = THREE.SRGBColorSpace;
+    t.wrapS = THREE.RepeatWrapping;
+    t.wrapT = THREE.RepeatWrapping;
+    resolve(t);
+  }, undefined, reject);
+});
+
+// ---------------------------------------------------------------------------
+// 1. Water Surface Shader (Gerstner 4-wave + Fresnel + Wake + Foam) — Center Ocean Basin
+// ---------------------------------------------------------------------------
+const wWaves = SHADERS.defaultWaves;
+const waterGeo = new THREE.PlaneGeometry(7.35, 7.35, 112, 112);
+waterGeo.rotateX(-Math.PI / 2);
+const waterUniforms = {
+  uTime: { value: 1.6 },
+  uWaveScale: { value: 0.62 },
+  uWave0: { value: new THREE.Vector4(wWaves[0].dirX, wWaves[0].dirZ, wWaves[0].steepness, wWaves[0].wavelengthM) },
+  uWave1: { value: new THREE.Vector4(wWaves[1].dirX, wWaves[1].dirZ, wWaves[1].steepness, wWaves[1].wavelengthM) },
+  uWave2: { value: new THREE.Vector4(wWaves[2].dirX, wWaves[2].dirZ, wWaves[2].steepness, wWaves[2].wavelengthM) },
+  uWave3: { value: new THREE.Vector4(wWaves[3].dirX, wWaves[3].dirZ, wWaves[3].steepness, wWaves[3].wavelengthM) },
+  uWaveSpeeds: { value: new THREE.Vector4(wWaves[0].phaseSpeedMps, wWaves[1].phaseSpeedMps, wWaves[2].phaseSpeedMps, wWaves[3].phaseSpeedMps) },
+  uVesselPos: { value: new THREE.Vector2(-0.2, 1.35) },
+  uVesselVel: { value: new THREE.Vector2(2.6, 0.75) },
+  uSkyColor: { value: new THREE.Color(0x5ea9e8) },
+  uHorizonColor: { value: new THREE.Color(0xbadfff) },
+  uDeepColor: { value: new THREE.Color(0x072d52) },
+  uShallowColor: { value: new THREE.Color(0x1ba3b5) },
+  uSunColor: { value: new THREE.Color(0xfff4d6) },
+  uSunDir: { value: sunDir.clone() },
+  uFoamThreshold: { value: 0.46 },
+  uOpticalDepth: { value: 4.4 },
+};
+const waterMat = new THREE.ShaderMaterial({
+  vertexShader: SHADERS.waterVertex,
+  fragmentShader: SHADERS.waterFragment,
+  uniforms: waterUniforms,
+  transparent: true,
+  depthWrite: true,
+  side: THREE.DoubleSide,
+});
+const waterMesh = new THREE.Mesh(waterGeo, waterMat);
+waterMesh.position.set(0.0, -0.04, 0.3);
+scene.add(waterMesh);
+
+// Simple sleek hull marker riding the ocean to visually anchor the Kelvin V-wake
+const boatGroup = new THREE.Group();
+const hullMat = new THREE.MeshStandardMaterial({ color: 0xe9eef4, roughness: 0.35, metalness: 0.15 });
+const hullAccent = new THREE.MeshStandardMaterial({ color: 0xd84326, roughness: 0.45, metalness: 0.1 });
+const hull = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.22, 0.42), hullMat);
+const bow = new THREE.Mesh(new THREE.ConeGeometry(0.28, 0.46, 4), hullAccent);
+bow.rotation.z = -Math.PI / 2;
+bow.rotation.x = Math.PI / 4;
+bow.position.set(0.68, 0.0, 0.0);
+const cabin = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.22, 0.3), hullMat);
+cabin.position.set(-0.08, 0.2, 0.0);
+boatGroup.add(hull, bow, cabin);
+boatGroup.position.set(-0.2, 0.12, 1.35);
+boatGroup.rotation.y = -Math.atan2(0.75, 2.6);
+scene.add(boatGroup);
+
+// ---------------------------------------------------------------------------
+// 2. Rocket Plume + Mach Diamonds + Smoke Trail + Synced Ground PointLight (Left Pad)
+// ---------------------------------------------------------------------------
+function detHash(i, salt) {
+  const x = Math.sin((i + 1) * 12.9898 + salt * 78.233) * 43758.5453123;
+  return x - Math.floor(x);
+}
+
+const plumeGroup = new THREE.Group();
+const plumeLen = 2.65;
+const nozzleR = 0.25;
+const outerGeo = new THREE.CylinderGeometry(nozzleR * 0.92, nozzleR * 2.15, plumeLen, 32, 24, true);
+outerGeo.translate(0, -plumeLen * 0.5, 0);
+const plumeUniforms = {
+  uTime: { value: 1.6 },
+  uThrottle: { value: 1.0 },
+  uAmbientPressureRatio: { value: 0.92 },
+  uCoreColor: { value: new THREE.Color(0xfff4d0) },
+  uOuterColor: { value: new THREE.Color(0xf04808) },
+  uLayerScale: { value: 1.0 },
+};
+const plumeMat = new THREE.ShaderMaterial({
+  vertexShader: SHADERS.plumeVertex,
+  fragmentShader: SHADERS.plumeFragment,
+  uniforms: plumeUniforms,
+  transparent: true,
+  depthWrite: false,
+  blending: THREE.AdditiveBlending,
+  side: THREE.DoubleSide,
+});
+plumeGroup.add(new THREE.Mesh(outerGeo, plumeMat));
+
+const coreGeo = new THREE.CylinderGeometry(nozzleR * 0.52, nozzleR * 0.95, plumeLen * 0.72, 24, 20, true);
+coreGeo.translate(0, -plumeLen * 0.36, 0);
+const coreUniforms = {
+  uTime: { value: 1.6 },
+  uThrottle: { value: 1.0 },
+  uAmbientPressureRatio: { value: 0.92 },
+  uCoreColor: { value: new THREE.Color(0xfffdf6) },
+  uOuterColor: { value: new THREE.Color(0xffb44c) },
+  uLayerScale: { value: 0.72 },
+};
+const coreMat = new THREE.ShaderMaterial({
+  vertexShader: SHADERS.plumeVertex,
+  fragmentShader: SHADERS.plumeFragment,
+  uniforms: coreUniforms,
+  transparent: true,
+  depthWrite: false,
+  blending: THREE.AdditiveBlending,
+  side: THREE.DoubleSide,
+});
+plumeGroup.add(new THREE.Mesh(coreGeo, coreMat));
+
+const smokeCount = 72;
+const smokePos = new Float32Array(smokeCount * 3);
+const smokeSeed = new Float32Array(smokeCount * 4);
+for (let i = 0; i < smokeCount; i++) {
+  smokePos[i * 3 + 1] = -nozzleR * 1.4;
+  smokeSeed[i * 4] = i / smokeCount;
+  smokeSeed[i * 4 + 1] = detHash(i, 1.3) * Math.PI * 2;
+  smokeSeed[i * 4 + 2] = 0.28 + 0.72 * detHash(i, 2.7);
+  smokeSeed[i * 4 + 3] = 0.72 + 0.68 * detHash(i, 4.1);
+}
+const smokeGeo = new THREE.BufferGeometry();
+smokeGeo.setAttribute("position", new THREE.BufferAttribute(smokePos, 3));
+smokeGeo.setAttribute("aSeed", new THREE.BufferAttribute(smokeSeed, 4));
+const smokeUniforms = {
+  uTime: { value: 1.6 },
+  uThrottle: { value: 1.0 },
+  uAmbientPressureRatio: { value: 0.92 },
+  uSmokeColor: { value: new THREE.Color(0xdbe2ec) },
+  uPointScale: { value: 235.0 },
+};
+const smokeMat = new THREE.ShaderMaterial({
+  vertexShader: SHADERS.smokeVertex,
+  fragmentShader: SHADERS.smokeFragment,
+  uniforms: smokeUniforms,
+  transparent: true,
+  depthWrite: false,
+  blending: THREE.NormalBlending,
+});
+plumeGroup.add(new THREE.Points(smokeGeo, smokeMat));
+
+const plumeLight = new THREE.PointLight(0xffaa44, 24.0, 16.0, 1.6);
+plumeLight.position.set(0, -1.5, 0);
+plumeGroup.add(plumeLight);
+
+plumeGroup.position.set(-5.75, 2.35, 0.25);
+scene.add(plumeGroup);
+
+// ---------------------------------------------------------------------------
+// 3. Water-Rocket Two-Phase Jet Shader (Center-Right over Ocean)
+// ---------------------------------------------------------------------------
+const waterRocketGroup = new THREE.Group();
+// Clean PET-bottle water rocket body (pure procedural geometry)
+const bottleMat = new THREE.MeshPhysicalMaterial({
+  color: 0xd8f3ff,
+  roughness: 0.16,
+  metalness: 0.05,
+  transmission: 0.55,
+  transparent: true,
+  opacity: 0.86,
+});
+const finMat = new THREE.MeshStandardMaterial({ color: 0x1e88e5, roughness: 0.4, metalness: 0.15 });
+const bottleBody = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 1.15, 24), bottleMat);
+bottleBody.position.y = 0.72;
+const bottleCone = new THREE.Mesh(new THREE.ConeGeometry(0.24, 0.52, 24), finMat);
+bottleCone.position.y = 1.55;
+const bottleNozzle = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.1, 0.22, 20), finMat);
+bottleNozzle.position.y = 0.08;
+waterRocketGroup.add(bottleBody, bottleCone, bottleNozzle);
+for (let f = 0; f < 3; f++) {
+  const fin = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.38, 0.28), finMat);
+  const a = (f / 3) * Math.PI * 2;
+  fin.position.set(Math.cos(a) * 0.28, 0.26, Math.sin(a) * 0.28);
+  fin.rotation.y = -a + Math.PI / 2;
+  waterRocketGroup.add(fin);
+}
+
+const jetLen = 2.65;
+const jetNozzleR = 0.12;
+const jetCoreGeo = new THREE.CylinderGeometry(jetNozzleR * 0.78, jetNozzleR * 1.55, jetLen, 24, 18, true);
+jetCoreGeo.translate(0, -jetLen * 0.5, 0);
+const jetCoreUniforms = {
+  uTime: { value: 1.6 },
+  uMassFlow: { value: 0.94 },
+  uPhaseBlend: { value: 1.0 },
+  uWaterCoreColor: { value: new THREE.Color(0xb2efff) },
+  uMistColor: { value: new THREE.Color(0xf6fcff) },
+};
+const jetCoreMat = new THREE.ShaderMaterial({
+  vertexShader: SHADERS.waterJetVertex,
+  fragmentShader: SHADERS.waterJetFragment,
+  uniforms: jetCoreUniforms,
+  transparent: true,
+  depthWrite: false,
+  blending: THREE.NormalBlending,
+  side: THREE.DoubleSide,
+});
+waterRocketGroup.add(new THREE.Mesh(jetCoreGeo, jetCoreMat));
+
+const jetSprayConeGeo = new THREE.CylinderGeometry(jetNozzleR * 1.15, jetNozzleR * 3.8, jetLen * 1.08, 24, 14, true);
+jetSprayConeGeo.translate(0, -jetLen * 0.54, 0);
+const jetSprayUniforms = {
+  uTime: { value: 1.6 },
+  uMassFlow: { value: 0.74 },
+  uPhaseBlend: { value: 0.45 },
+  uWaterCoreColor: { value: new THREE.Color(0xdaf6ff) },
+  uMistColor: { value: new THREE.Color(0xffffff) },
+};
+const jetSprayMat = new THREE.ShaderMaterial({
+  vertexShader: SHADERS.waterJetVertex,
+  fragmentShader: SHADERS.waterJetFragment,
+  uniforms: jetSprayUniforms,
+  transparent: true,
+  depthWrite: false,
+  blending: THREE.NormalBlending,
+  side: THREE.DoubleSide,
+});
+waterRocketGroup.add(new THREE.Mesh(jetSprayConeGeo, jetSprayMat));
+
+const dropCount = 130;
+const dropPos = new Float32Array(dropCount * 3);
+const dropSeeds = new Float32Array(dropCount * 4);
+for (let i = 0; i < dropCount; i++) {
+  dropPos[i * 3 + 1] = -0.06;
+  dropSeeds[i * 4] = i / dropCount;
+  dropSeeds[i * 4 + 1] = detHash(i, 2.1) * Math.PI * 2;
+  dropSeeds[i * 4 + 2] = detHash(i, 3.7);
+  dropSeeds[i * 4 + 3] = 0.62 + 0.88 * detHash(i, 5.9);
+}
+const dropGeo = new THREE.BufferGeometry();
+dropGeo.setAttribute("position", new THREE.BufferAttribute(dropPos, 3));
+dropGeo.setAttribute("aDropSeed", new THREE.BufferAttribute(dropSeeds, 4));
+const dropUniforms = {
+  uTime: { value: 1.6 },
+  uMassFlow: { value: 0.94 },
+  uPhaseBlend: { value: 1.0 },
+  uMistColor: { value: new THREE.Color(0xf4fbff) },
+  uPointScale: { value: 100.0 },
+};
+const dropMat = new THREE.ShaderMaterial({
+  vertexShader: SHADERS.waterSprayVertex,
+  fragmentShader: SHADERS.waterSprayFragment,
+  uniforms: dropUniforms,
+  transparent: true,
+  depthWrite: false,
+  blending: THREE.NormalBlending,
+});
+waterRocketGroup.add(new THREE.Points(dropGeo, dropMat));
+waterRocketGroup.position.set(1.75, 2.55, -0.85);
+scene.add(waterRocketGroup);
+
+// ---------------------------------------------------------------------------
+// 4. Impact Sparks & Core Flash Shader (Right Pad alongside Khronos ToyCar)
+// ---------------------------------------------------------------------------
+const impactGroup = new THREE.Group();
+const sparkCount = 112;
+const sparkPos = new Float32Array(sparkCount * 3);
+const sparkVel = new Float32Array(sparkCount * 3);
+const sparkMeta = new Float32Array(sparkCount * 3);
+for (let i = 0; i < sparkCount; i++) {
+  const theta = detHash(i, 1.1) * Math.PI * 2;
+  const elev = 0.05 + 1.1 * detHash(i, 2.3);
+  const speed = 2.2 + 3.6 * detHash(i, 3.5);
+  sparkVel[i * 3] = Math.cos(theta) * Math.cos(elev) * speed;
+  sparkVel[i * 3 + 1] = Math.sin(elev) * speed;
+  sparkVel[i * 3 + 2] = Math.sin(theta) * Math.cos(elev) * speed;
+  sparkMeta[i * 3] = detHash(i, 4.7) * 0.12;
+  sparkMeta[i * 3 + 1] = 0.72 + 0.85 * detHash(i, 5.9);
+  sparkMeta[i * 3 + 2] = detHash(i, 7.1);
+}
+const sparkGeo = new THREE.BufferGeometry();
+sparkGeo.setAttribute("position", new THREE.BufferAttribute(sparkPos, 3));
+sparkGeo.setAttribute("aVelocity", new THREE.BufferAttribute(sparkVel, 3));
+sparkGeo.setAttribute("aSparkMeta", new THREE.BufferAttribute(sparkMeta, 3));
+const sparkUniforms = {
+  uAge: { value: 0.16 },
+  uLifetime: { value: 0.85 },
+  uDecelY: { value: 5.5 },
+  uIntensity: { value: 1.55 },
+  uPointScale: { value: 165.0 },
+  uHotColor: { value: new THREE.Color(0xfff5cb) },
+  uEmberColor: { value: new THREE.Color(0xff5b16) },
+};
+const sparkMat = new THREE.ShaderMaterial({
+  vertexShader: SHADERS.impactSparksVertex,
+  fragmentShader: SHADERS.impactSparksFragment,
+  uniforms: sparkUniforms,
+  transparent: true,
+  depthWrite: false,
+  blending: THREE.AdditiveBlending,
+});
+impactGroup.add(new THREE.Points(sparkGeo, sparkMat));
+
+const flashUniforms = {
+  uProgress: { value: 0.24 },
+  uIntensity: { value: 1.45 },
+  uHotColor: { value: new THREE.Color(0xfff9de) },
+  uEmberColor: { value: new THREE.Color(0xff7d22) },
+};
+const flashMat = new THREE.ShaderMaterial({
+  vertexShader: SHADERS.impactFlashVertex,
+  fragmentShader: SHADERS.impactFlashFragment,
+  uniforms: flashUniforms,
+  transparent: true,
+  depthWrite: false,
+  blending: THREE.AdditiveBlending,
+  side: THREE.FrontSide,
+});
+impactGroup.add(new THREE.Mesh(new THREE.SphereGeometry(0.62, 24, 16), flashMat));
+
+const impactLight = new THREE.PointLight(0xffa438, 12.0, 9.0, 1.8);
+impactGroup.add(impactLight);
+impactGroup.position.set(5.55, 0.52, 0.95);
+scene.add(impactGroup);
+
+// ---------------------------------------------------------------------------
+// Poly Haven Ground Pads (Left Launch Pad + Right Impact Test Pad) & Real GLBs
+// ---------------------------------------------------------------------------
+async function buildGroundPads() {
+  const padSpecs = [
+    { x: -5.85, z: 0.3, w: 4.35, d: 7.4, diff: "scene/moon/moon_01_diff_1k.jpg", nor: "scene/moon/moon_01_nor_gl_1k.jpg", rough: "scene/moon/moon_01_rough_1k.jpg" },
+    { x: 5.85,  z: 0.3, w: 4.35, d: 7.4, diff: "scene/earth/grass_ground_diff_1k.jpg", nor: "scene/earth/grass_ground_nor_gl_1k.jpg", rough: "scene/earth/grass_ground_rough_1k.jpg" },
+  ];
+  for (const g of padSpecs) {
+    const [map, normalMap, roughnessMap] = await Promise.all([
+      loadTex(ASSET_BASE + "/" + g.diff, true),
+      loadTex(ASSET_BASE + "/" + g.nor, false),
+      loadTex(ASSET_BASE + "/" + g.rough, false),
+    ]);
+    for (const t of [map, normalMap, roughnessMap]) t.repeat.set(2.2, 3.2);
+    const mat = new THREE.MeshStandardMaterial({ map, normalMap, roughnessMap, roughness: 0.9, metalness: 0.04 });
+    const mesh = new THREE.Mesh(new THREE.BoxGeometry(g.w, 0.32, g.d), mat);
+    mesh.position.set(g.x, -0.14, g.z);
+    mesh.receiveShadow = true;
+    scene.add(mesh);
+  }
+}
+
+const dracoLoader = new DRACOLoader();
+dracoLoader.setDecoderPath(DRACO_BASE);
+const gltfLoader = new GLTFLoader();
+gltfLoader.setDRACOLoader(dracoLoader);
+
+function loadModelNormalized(url, targetSpan, pos, rotY, hideNames = []) {
+  return new Promise((resolve, reject) => {
+    gltfLoader.load(url, (gltf) => {
+      const root = gltf.scene;
+      root.traverse((obj) => {
+        if (hideNames.includes(obj.name)) obj.visible = false;
+        if (obj.isMesh) {
+          obj.castShadow = true;
+          obj.receiveShadow = true;
+        }
+      });
+      root.updateMatrixWorld(true);
+      const box = new THREE.Box3();
+      root.traverse((obj) => {
+        if (obj.isMesh && obj.visible) box.expandByObject(obj);
+      });
+      const size = new THREE.Vector3();
+      const center = new THREE.Vector3();
+      box.getSize(size);
+      box.getCenter(center);
+      const maxDim = Math.max(size.x, size.y, size.z, 1e-6);
+      const s = targetSpan / maxDim;
+
+      const pivot = new THREE.Group();
+      root.scale.setScalar(s);
+      root.position.set(-center.x * s, -box.min.y * s, -center.z * s);
+      pivot.add(root);
+      pivot.position.set(pos[0], pos[1], pos[2]);
+      pivot.rotation.y = rotY;
+      scene.add(pivot);
+      resolve({ url, maxDim, scale: s, pivot });
+    }, undefined, reject);
+  });
+}
+
+// Interactive controls
+const ctlThrottle = document.getElementById("ctl-throttle");
+const ctlPressure = document.getElementById("ctl-pressure");
+const ctlJetPhase = document.getElementById("ctl-jet-phase");
+
+let simClock = 1.6;
+function stepFx(t) {
+  const throttle = Number(ctlThrottle.value);
+  const pressure = Number(ctlPressure.value);
+  const phase = ctlJetPhase.value;
+
+  // Water waves + cruising boat wake
+  waterUniforms.uTime.value = t;
+  const boatX = -0.45 + Math.sin(t * 0.45) * 0.85;
+  const boatZ = 1.35 + Math.cos(t * 0.45) * 0.35;
+  const vx = Math.cos(t * 0.45) * 2.6;
+  const vz = -Math.sin(t * 0.45) * 0.75;
+  waterUniforms.uVesselPos.value.set(boatX, boatZ);
+  waterUniforms.uVesselVel.value.set(vx, vz);
+  boatGroup.position.set(boatX, 0.1 + Math.sin(t * 2.5) * 0.04, boatZ);
+  boatGroup.rotation.y = -Math.atan2(vz, vx);
+
+  // Rocket plume + Mach diamonds + smoke + dynamic light
+  plumeUniforms.uTime.value = t;
+  plumeUniforms.uThrottle.value = throttle;
+  plumeUniforms.uAmbientPressureRatio.value = pressure;
+  coreUniforms.uTime.value = t;
+  coreUniforms.uThrottle.value = throttle;
+  coreUniforms.uAmbientPressureRatio.value = pressure;
+  smokeUniforms.uTime.value = t;
+  smokeUniforms.uThrottle.value = throttle;
+  smokeUniforms.uAmbientPressureRatio.value = pressure;
+  const flicker = 0.88 + 0.08 * Math.sin(t * 29.0) + 0.04 * Math.cos(t * 47.3 + 1.1);
+  plumeLight.intensity = 24.0 * throttle * flicker;
+
+  // Two-phase water rocket jet
+  const blend = phase === "water" ? 1.0 : 0.0;
+  const flow = phase === "off" ? 0.0 : 0.94;
+  jetCoreUniforms.uTime.value = t;
+  jetCoreUniforms.uMassFlow.value = flow;
+  jetCoreUniforms.uPhaseBlend.value = blend;
+  jetSprayUniforms.uTime.value = t;
+  jetSprayUniforms.uMassFlow.value = flow * (phase === "air" ? 0.92 : 0.74);
+  jetSprayUniforms.uPhaseBlend.value = blend * 0.45;
+  dropUniforms.uTime.value = t;
+  dropUniforms.uMassFlow.value = flow;
+  dropUniforms.uPhaseBlend.value = blend;
+
+  // Periodic deterministic impact spark & flash burst (every 0.95s, captured at peak ~0.16s)
+  const burstAge = (t - 1.44) % 0.95;
+  const normAge = burstAge < 0 ? burstAge + 0.95 : burstAge;
+  sparkUniforms.uAge.value = normAge;
+  const flashProg = Math.min(1.0, normAge / 0.45);
+  flashUniforms.uProgress.value = flashProg;
+  impactLight.intensity = 14.0 * Math.pow(1.0 - flashProg, 1.5);
+}
+
+let loadedReady = false;
+async function init() {
+  try {
+    await buildGroundPads();
+    const models = await Promise.all([
+      loadModelNormalized(ASSET_BASE + "/models/space/saturn_v.glb", 3.7, [-5.75, 2.25, 0.25], 0.35),
+      loadModelNormalized(ASSET_BASE + "/models/vehicles/toy_car.glb", 2.4, [5.95, 0.04, 0.35], -0.55, ["Fabric"]),
+    ]);
+    stepFx(simClock);
+    // Force full WebGL shader compilation across every mesh/points program in the scene
+    renderer.compile(scene, camera);
+    renderer.render(scene, camera);
+    loadedReady = true;
+
+    const ok = shaderErrors.length === 0 && consoleErrors.length === 0;
+    statusEl.textContent = ok
+      ? "WebGL 컴파일 완료 · 4종 GLSL 셰이더 + 2 GLB · 오류 0건"
+      : "셰이더 오류 감지: " + shaderErrors.length + "건";
+    window.__FX_SHOWCASE_READY = {
+      ok,
+      shaderErrors: shaderErrors.length,
+      shaderErrorMessages: shaderErrors,
+      consoleErrors: consoleErrors.length,
+      modelsLoaded: models.length,
+      shadersActive: 4,
+      affectsPhysics: false,
+      waterHonestyNotice: SHADERS.waterHonestyNotice,
+      impactL0Label: SHADERS.impactL0Label,
+    };
+  } catch (err) {
+    console.error(err);
+    statusEl.textContent = "로드 오류: " + String(err);
+    window.__FX_SHOWCASE_READY = {
+      ok: false,
+      shaderErrors: shaderErrors.length + 1,
+      error: String(err),
+    };
+  }
+}
+
+let lastPerf = performance.now();
+function animate(now) {
+  requestAnimationFrame(animate);
+  const dt = Math.min(0.05, Math.max(0, (now - lastPerf) / 1000));
+  lastPerf = now;
+  if (loadedReady && !window.__FX_FREEZE_CLOCK) {
+    simClock += dt;
+    stepFx(simClock);
+  }
+  controls.update();
+  renderer.render(scene, camera);
+}
+
+window.addEventListener("resize", () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+});
+
+init();
+requestAnimationFrame(animate);
+</script>
+</body>
+</html>
