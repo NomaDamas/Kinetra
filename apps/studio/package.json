@@ -9,7 +9,8 @@
     "lint": "tsc --noEmit",
     "build": "tsc --noEmit && vite build && node scripts/build-preview.mjs",
     "preview": "vite preview",
-    "test": "vitest run"
+    "test": "vitest run",
+    "preview:space": "node scripts/build-space-preview.mjs"
   },
   "dependencies": {
     "@kinetra/schemas": "workspace:*",
