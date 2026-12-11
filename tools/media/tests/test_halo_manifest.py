@@ -1,25 +1,31 @@
-"""H-07: Validation tests for `design/exports/halo/manifest.json` and rendered Halo MP4 assets.
+"""H-07 + SP-06: Validation tests for `design/exports/halo/manifest.json`, space cameras, and Halo MP4 assets.
 
     uv run pytest tools/media/tests/test_halo_manifest.py -q
 
 Verifies:
 1. Manifest schema completeness: version, storage rationale, constraints, H1 8-component
-   `platform_tag`, V5 credits source links, and all 5 required Halo episodes
-   (`v01`, `v02`, `fl05c`, `cb09a`, `cb09b`).
+   `platform_tag`, V5 credits source links, all 5 original H-07 Halo episodes
+   (`v01`, `v02`, `fl05c`, `cb09a`, `cb09b`) preserved intact, AND all 3 SP-06 space
+   episodes (`sp06_water_rocket`, `sp06_model_rocket`, `sp06_two_stage_leo`).
 2. Video delivery constraints: <=1280x720, <=30.0 s, <=8 MiB each, H.264 codec, positive
    frame counts matching `fps * duration_s`, valid `sha256:` digests, non-empty URL or
    committed path.
-3. V1 / V4 / V5 honesty & combat safety line invariants:
-   - All 5 episodes pass their `kinetra_judge` verification (`verification.passed == True`).
+3. V1 / V4 / V5 honesty & safety line invariants:
+   - All 8 episodes pass verification (`verification.passed == True`).
    - Fixed 4-segment order (`question`, `attempt`, `verdict_reveal`, `end_card`).
    - Mandatory L3 `"실물 검증 없음"` disclosure in every episode.
    - Combat episodes (`cb09a`, `cb09b`) carry locked `"게임 물리입니다. 실제 무기의 성능이 아닙니다"`
      in every segment and `"단순화 모델"` disclosure.
-   - Zero forbidden overclaiming phrases or real-weapon/trademark strings across all captions.
-   - Every episode carries non-empty V4 `trajectory_hashes`, `frames_digests`, and
-     `halo_manifest_hash`, plus V5 credits entries.
-4. On-disk SHA-256 verification: for any committed MP4 file (or when `KINETRA_HALO_MP4_DIR`
-   points to rendered MP4s), verifies exact file existence, size_bytes, and SHA-256 digest.
+   - SP-06 space episodes carry L1 `"1회 실행. 판정이 아닙니다"` (non-verdict preview honesty),
+     V4 camera presets (`tracking` + `orbit_overview`), committed share-page trajectory JSONs
+     with valid H1 `platform_tag`, and zero weapon/missile/combat strings.
+   - Zero forbidden overclaiming phrases across all captions.
+4. SP-06 space camera presets (`tools/media/space_cameras.py`):
+   - V4 trajectory-hash invariance across tracking & orbit-overview camera evaluation.
+   - CB-03 non-weapon safety guard rejects weapon-named presets.
+5. On-disk SHA-256 verification: for any committed MP4 file (or when `KINETRA_HALO_MP4_DIR`
+   or `KINETRA_SPACE_HALO_MP4_DIR` points to rendered MP4s), verifies exact file existence,
+   size_bytes, and SHA-256 digest.
 """
 
 from __future__ import annotations
@@ -28,11 +34,13 @@ import hashlib
 import json
 import os
 import re
+import sys
 from pathlib import Path
 from typing import Any
 
 import pytest
 
+from kinetra_engine.space.dynamics import WeaponNameRejectedError
 from kinetra_judge.halo_cb09a import (
     CB09A_FORBIDDEN_MILITARY_AND_SAFETY_TERMS,
     CB09A_SAFETY_DISCLAIMER,
@@ -45,10 +53,19 @@ from kinetra_judge.halo_v01 import (
 )
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
-MANIFEST_PATH = REPO_ROOT / "design" / "exports" / "halo" / "manifest.json"
-RENDERER_SCRIPT = REPO_ROOT / "tools" / "media" / "render_halo_demos.py"
+MEDIA_DIR = REPO_ROOT / "tools" / "media"
+if str(MEDIA_DIR) not in sys.path:
+    sys.path.insert(0, str(MEDIA_DIR))
 
-EXPECTED_KEYS = ("v01", "v02", "fl05c", "cb09a", "cb09b")
+import space_cameras as sc  # noqa: E402
+
+MANIFEST_PATH = REPO_ROOT / "design" / "exports" / "halo" / "manifest.json"
+RENDERER_SCRIPT = MEDIA_DIR / "render_halo_demos.py"
+SPACE_CAMERAS_SCRIPT = MEDIA_DIR / "space_cameras.py"
+
+H07_KEYS = ("v01", "v02", "fl05c", "cb09a", "cb09b")
+SP06_KEYS = ("sp06_water_rocket", "sp06_model_rocket", "sp06_two_stage_leo")
+EXPECTED_KEYS = (*H07_KEYS, *SP06_KEYS)
 EXPECTED_SEGMENTS = ("question", "attempt", "verdict_reveal", "end_card")
 SHA256_RE = re.compile(r"^sha256:[0-9a-f]{64}$")
 MAX_WIDTH = 1280
@@ -73,11 +90,16 @@ def manifest() -> dict[str, Any]:
     return data
 
 
-def test_renderer_script_exists_and_is_not_in_product_packages():
+def test_renderer_and_space_camera_scripts_exist_outside_product_packages():
     assert RENDERER_SCRIPT.is_file()
-    rel = RENDERER_SCRIPT.relative_to(REPO_ROOT).as_posix()
-    assert rel == "tools/media/render_halo_demos.py"
-    assert not rel.startswith("packages/")
+    assert SPACE_CAMERAS_SCRIPT.is_file()
+    for p, expected in (
+        (RENDERER_SCRIPT, "tools/media/render_halo_demos.py"),
+        (SPACE_CAMERAS_SCRIPT, "tools/media/space_cameras.py"),
+    ):
+        rel = p.relative_to(REPO_ROOT).as_posix()
+        assert rel == expected
+        assert not rel.startswith("packages/")
 
 
 def test_manifest_top_level_schema_and_storage_choice(manifest: dict[str, Any]):
@@ -92,6 +114,13 @@ def test_manifest_top_level_schema_and_storage_choice(manifest: dict[str, Any]):
     if storage["mode"] == "github_release":
         assert storage["release_tag"] == "halo-demos-v1"
         assert storage["release_url"].startswith("https://github.com/NomaDamas/Kinetra/releases/tag/")
+
+    space_storage = manifest["space_storage"]
+    assert space_storage["issue"] == "SP-06"
+    assert space_storage["mode"] == "github_release"
+    assert space_storage["release_tag"] == "halo-demos-space-v1"
+    assert space_storage["release_url"] == "https://github.com/NomaDamas/Kinetra/releases/tag/halo-demos-space-v1"
+    assert (REPO_ROOT / space_storage["trajectories_dir"]).is_dir()
 
     constraints = manifest["constraints"]
     assert constraints["max_width"] == MAX_WIDTH
@@ -110,7 +139,7 @@ def test_manifest_top_level_schema_and_storage_choice(manifest: dict[str, Any]):
         assert comp in pt, f"Missing H1 PlatformTag component: {comp}"
 
 
-def test_manifest_contains_all_five_episodes_within_delivery_limits(manifest: dict[str, Any]):
+def test_manifest_contains_all_h07_and_sp06_episodes_within_delivery_limits(manifest: dict[str, Any]):
     episodes = manifest["episodes"]
     assert isinstance(episodes, list)
     keys = tuple(ep["key"] for ep in episodes)
@@ -124,11 +153,11 @@ def test_manifest_contains_all_five_episodes_within_delivery_limits(manifest: di
         assert fname not in seen_filenames
         seen_filenames.add(fname)
 
-        assert SHA256_RE.match(ep["sha256"]), f"{ep["key"]}: invalid sha256 {ep["sha256"]!r}"
-        assert ep["sha256"] not in seen_hashes, f"{ep["key"]}: duplicate mp4 sha256"
+        assert SHA256_RE.match(ep["sha256"]), f"{ep['key']}: invalid sha256 {ep['sha256']!r}"
+        assert ep["sha256"] not in seen_hashes, f"{ep['key']}: duplicate mp4 sha256"
         seen_hashes.add(ep["sha256"])
 
-        assert 0 < ep["size_bytes"] <= MAX_BYTES, f"{ep["key"]}: size_bytes={ep["size_bytes"]} out of bounds"
+        assert 0 < ep["size_bytes"] <= MAX_BYTES, f"{ep['key']}: size_bytes={ep['size_bytes']} out of bounds"
         assert 0 < ep["width"] <= MAX_WIDTH
         assert 0 < ep["height"] <= MAX_HEIGHT
         assert 0 < ep["fps"] <= 60
@@ -139,8 +168,10 @@ def test_manifest_contains_all_five_episodes_within_delivery_limits(manifest: di
         assert abs(ep["frame_count"] - expected_frames) <= max(2, ep["fps"] * 0.15)
 
         if ep["storage_mode"] == "github_release":
+            expected_tag = "halo-demos-space-v1" if ep["key"] in SP06_KEYS else "halo-demos-v1"
+            assert ep["release_tag"] == expected_tag
             assert ep["asset_url"] == (
-                f"https://github.com/NomaDamas/Kinetra/releases/download/{ep["release_tag"]}/{fname}"
+                f"https://github.com/NomaDamas/Kinetra/releases/download/{ep['release_tag']}/{fname}"
             )
             assert ep["committed_path"] is None
         else:
@@ -148,20 +179,20 @@ def test_manifest_contains_all_five_episodes_within_delivery_limits(manifest: di
 
         # H1 platform_tag completeness & run hashes
         for comp in PLATFORM_TAG_H1_COMPONENTS:
-            assert comp in ep["platform_tag"], f"{ep["key"]}: missing H1 component {comp}"
+            assert comp in ep["platform_tag"], f"{ep['key']}: missing H1 component {comp}"
         rh = ep["run_hashes"]
         assert len(rh["trajectory_hashes"]) >= 1
         assert len(rh["frames_digests"]) >= 1
         for hval in (*rh["trajectory_hashes"].values(), *rh["frames_digests"].values(), rh["halo_manifest_hash"]):
-            assert SHA256_RE.match(hval), f"{ep["key"]}: invalid run hash {hval!r}"
+            assert SHA256_RE.match(hval), f"{ep['key']}: invalid run hash {hval!r}"
 
-        assert ep["verification"]["passed"] is True, f"{ep["key"]}: verification did not pass"
+        assert ep["verification"]["passed"] is True, f"{ep['key']}: verification did not pass"
 
 
 def test_manifest_captions_honesty_v1_v5_and_combat_safety(manifest: dict[str, Any]):
     for ep in manifest["episodes"]:
         seg_ids = tuple(s["id"] for s in ep["segments"])
-        assert seg_ids == EXPECTED_SEGMENTS, f"{ep["key"]}: unexpected segments {seg_ids}"
+        assert seg_ids == EXPECTED_SEGMENTS, f"{ep['key']}: unexpected segments {seg_ids}"
 
         all_texts = [ep["title_ko"]]
         for seg in ep["segments"]:
@@ -170,7 +201,7 @@ def test_manifest_captions_honesty_v1_v5_and_combat_safety(manifest: dict[str, A
             all_texts.extend(c["text"] for c in seg["captions"])
 
         # L3 honesty notice must appear in captions
-        assert any(L3_EMPTY_LABEL in t for t in all_texts), f"{ep["key"]}: missing L3 notice"
+        assert any(L3_EMPTY_LABEL in t for t in all_texts), f"{ep['key']}: missing L3 notice"
 
         # Credits present (V5)
         assert isinstance(ep["credits"], list) and len(ep["credits"]) >= 2
@@ -184,7 +215,7 @@ def test_manifest_captions_honesty_v1_v5_and_combat_safety(manifest: dict[str, A
         for txt in all_texts:
             folded = txt.casefold()
             for bad in forbidden:
-                assert bad.casefold() not in folded, f"{ep["key"]}: forbidden phrase {bad!r} in {txt!r}"
+                assert bad.casefold() not in folded, f"{ep['key']}: forbidden phrase {bad!r} in {txt!r}"
 
         if ep["is_combat"]:
             assert ep["key"] in ("cb09a", "cb09b")
@@ -192,20 +223,118 @@ def test_manifest_captions_honesty_v1_v5_and_combat_safety(manifest: dict[str, A
             for seg in ep["segments"]:
                 seg_texts = [c["text"] for c in seg["captions"]]
                 assert any(CB09A_SAFETY_DISCLAIMER in t for t in seg_texts), (
-                    f"{ep["key"]} seg={seg["id"]}: missing mandatory combat safety disclaimer"
+                    f"{ep['key']} seg={seg['id']}: missing mandatory combat safety disclaimer"
                 )
             assert any(CB09A_SIMPLIFIED_MODEL_LABEL in t for t in all_texts), (
-                f"{ep["key"]}: missing simplified model label"
+                f"{ep['key']}: missing simplified model label"
             )
         else:
-            assert ep["key"] in ("v01", "v02", "fl05c")
+            assert ep["key"] in ("v01", "v02", "fl05c", *SP06_KEYS)
             assert ep["safety_disclaimer"] is None
+
+        if ep["key"] in SP06_KEYS:
+            # V1 preview honesty: single space run must be marked not a verdict
+            assert any("1회 실행. 판정이 아닙니다" in t for t in all_texts), f"{ep['key']}: missing L1 preview notice"
+            # V4 camera presets present (tracking + orbit_overview)
+            cam_kinds = {c["kind"] for c in ep["camera_presets"]}
+            assert cam_kinds == {"tracking", "orbit_overview"}, f"{ep['key']}: missing space camera presets"
+            # Non-weapon safety check on space captions
+            for txt in all_texts:
+                for weapon_term in ("미사일", "탄두", "신관", "로켓런처", "missile", "warhead", "icbm"):
+                    assert weapon_term not in txt.casefold(), f"{ep['key']}: weapon term {weapon_term!r} in {txt!r}"
+
+
+def test_sp06_committed_trajectory_jsons_verify_v4_and_h1(manifest: dict[str, Any]):
+    space_eps = [ep for ep in manifest["episodes"] if ep["key"] in SP06_KEYS]
+    assert len(space_eps) == 3
+
+    for ep in space_eps:
+        traj_rel = ep["trajectory_json"]
+        traj_path = REPO_ROOT / traj_rel
+        assert traj_path.is_file(), f"{ep['key']}: missing committed trajectory JSON {traj_rel}"
+        data = json.loads(traj_path.read_text(encoding="utf-8"))
+        assert data["schema_version"] == "kinetra-space-replay/1"
+        assert data["replay_mode"] == "recorded_replay"
+        assert data["is_verdict"] is False
+        assert "1회 실행. 판정이 아닙니다" in data["evidence_label"]
+        assert L3_EMPTY_LABEL in data["l3_notice"]
+        assert SHA256_RE.match(data["trajectory_hash"])
+        assert SHA256_RE.match(data["frames_digest"])
+        for comp in PLATFORM_TAG_H1_COMPONENTS:
+            assert comp in data["platform_tag"], f"{ep['key']}: trajectory JSON missing H1 {comp}"
+
+        samples = [
+            sc.SpaceTrajectorySample(
+                t_s=float(row["t_s"]),
+                position_m=tuple(float(v) for v in row["position_m"]),
+                velocity_m_s=tuple(float(v) for v in row["velocity_m_s"]),
+                altitude_m=float(row["altitude_m"]),
+                speed_m_s=float(row["speed_m_s"]),
+                mass_kg=float(row["mass_kg"]),
+                thrust_n=float(row["thrust_n"]),
+                phase=str(row["phase"]),
+            )
+            for row in data["samples"]
+        ]
+        assert len(samples) >= 20
+        # Verify camera presets do not mutate trajectory hash (V4)
+        presets = (
+            (sc.TRACKING_ORBITAL_PRESET, sc.ORBIT_OVERVIEW_PCI_PRESET)
+            if data["coordinate_frame"] == "pci_3d"
+            else (sc.TRACKING_LOCAL_PRESET, sc.ORBIT_OVERVIEW_LOCAL_PRESET)
+        )
+        unchanged, h_before, h_after = sc.verify_space_trajectory_unchanged(
+            samples,
+            presets,
+            planet_radius_m=float(data["planet_radius_m"]),
+        )
+        assert unchanged and h_before == h_after
+
+        if ep["key"] == "sp06_two_stage_leo":
+            orb = data["orbital_elements"]
+            assert orb is not None
+            assert orb["orbit_achieved"] is True
+            assert orb["periapsis_altitude_m"]["value"] >= 150_000.0
+            assert 0.0 <= orb["eccentricity"]["value"] < 0.2
+
+
+def test_space_camera_presets_v4_invariance_and_cb03_weapon_guard():
+    samples = (
+        sc.SpaceTrajectorySample(0.0, (6_378_137.0, 0.0, 0.0), (0.0, 7800.0, 0.0), 0.0, 7800.0, 1000.0, 0.0, "orbit"),
+        sc.SpaceTrajectorySample(600.0, (5_500_000.0, 3_600_000.0, 800_000.0), (-4000.0, 6200.0, 1400.0), 220_000.0, 7500.0, 1000.0, 0.0, "orbit"),
+    )
+    unchanged, h1, h2 = sc.verify_space_trajectory_unchanged(
+        samples,
+        (sc.TRACKING_ORBITAL_PRESET, sc.ORBIT_OVERVIEW_PCI_PRESET),
+        planet_radius_m=6_378_137.0,
+    )
+    assert unchanged and h1 == h2
+
+    # CB-03 weapon name rejection on camera presets
+    with pytest.raises(WeaponNameRejectedError):
+        sc.SpaceCameraPreset(
+            preset_id="icbm-tracking-cam",
+            kind="tracking",
+            label_ko="추적",
+            coordinate_frame="pci_3d",
+            distance_scale=1.0,
+            min_distance_m=100.0,
+            azimuth_deg=0.0,
+            elevation_deg=10.0,
+            orbit_sweep_deg=0.0,
+            fov_deg=45.0,
+            lead_fraction=0.0,
+            badge="declared",
+            source_ref="test",
+        )
 
 
 def test_committed_or_local_mp4_files_match_recorded_sha256(manifest: dict[str, Any]):
-    """Validate sha256 & byte length of any committed MP4s (and optionally KINETRA_HALO_MP4_DIR)."""
+    """Validate sha256 & byte length of any committed MP4s (and optionally KINETRA_HALO_MP4_DIR / KINETRA_SPACE_HALO_MP4_DIR)."""
     local_dir_env = os.environ.get("KINETRA_HALO_MP4_DIR")
     local_dir = Path(local_dir_env) if local_dir_env else None
+    space_dir_env = os.environ.get("KINETRA_SPACE_HALO_MP4_DIR")
+    space_dir = Path(space_dir_env) if space_dir_env else None
 
     for ep in manifest["episodes"]:
         candidates: list[Path] = []
@@ -213,15 +342,19 @@ def test_committed_or_local_mp4_files_match_recorded_sha256(manifest: dict[str, 
             p = REPO_ROOT / ep["committed_path"]
             assert p.is_file(), f"Committed MP4 missing: {p}"
             candidates.append(p)
-        if local_dir is not None:
+        if local_dir is not None and ep["key"] in H07_KEYS:
             p = local_dir / ep["filename"]
             assert p.is_file(), f"Rendered MP4 missing in KINETRA_HALO_MP4_DIR: {p}"
+            candidates.append(p)
+        if space_dir is not None and ep["key"] in SP06_KEYS:
+            p = space_dir / ep["filename"]
+            assert p.is_file(), f"Rendered SP-06 MP4 missing in KINETRA_SPACE_HALO_MP4_DIR: {p}"
             candidates.append(p)
 
         for mp4_path in candidates:
             assert mp4_path.stat().st_size == ep["size_bytes"], (
-                f"{ep["filename"]}: size mismatch {mp4_path.stat().st_size} != {ep["size_bytes"]}"
+                f"{ep['filename']}: size mismatch {mp4_path.stat().st_size} != {ep['size_bytes']}"
             )
             assert _sha256_file(mp4_path) == ep["sha256"], (
-                f"{ep["filename"]}: sha256 mismatch"
+                f"{ep['filename']}: sha256 mismatch"
             )

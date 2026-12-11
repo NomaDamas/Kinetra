@@ -247,3 +247,36 @@ M-09(`earth_validation.py`) 하네스 방식을 따라 시뮬레이션 예측(`P
 - **보정 제안 (`CalibrationSuggestion`)**:
   - 오차 패턴에 따라 항력계수(`drag_coefficient`), 건조질량(`dry_mass_kg`), 선언 추력 배율/노즐 유량계수(`thrust_scale_declared`), 센서 시각 동기화(`sensor_timing_offset_s`) 점검 항목을 생성한다.
   - 모든 제안은 `label="[제안]"`과 `auto_applied=False`가 강제되며, 시뮬레이션 입력·예측 객체에 **절대 자동 적용되지 않는다**. 추진제 배합·화학 항목은 제안 대상에서 완전히 배제된다.
+
+## SP-06: Halo 연동 — 발사·궤도 리플레이 영상과 공유 링크 (이슈 #808)
+
+- 상태: 구현됨 (`tools/media/space_cameras.py`, `tools/media/space_halo_builders.py`, `tools/media/render_halo_demos.py` 확장, `design/exports/halo/manifest.json` SP-06 3편 추가, `design/exports/halo/space-trajectories/*.json`, `apps/studio/src/halo/space-orbit-replay.ts`, 테스트 `tools/media/tests/test_halo_manifest.py` · `apps/studio/test/space-orbit-replay.test.ts`).
+- 근거: 이슈 #808(SP-06), 핵심 가치 **V4 보여줄 수 있는 결과** · **V1 정직한 판정** · **V5 깨끗한 출처**.
+- 안전선 (CB-03): 교육·민간 우주 발사체·물로켓 리플레이 전용. 카메라 프리셋·에피소드 라벨은 `kinetra_engine.space.dynamics.reject_weapon_name`으로 무기 명칭을 거부하며 `kinetra_engine.pvp`와 코드를 공유하지 않는다.
+
+### 1. 우주 카메라 프리셋과 V4 궤적 불변 (`tools/media/space_cameras.py`)
+
+기존 Halo 파이프라인에 우주 발사·궤도 전용 읽기 전용 카메라 프리셋 2종을 추가했다.
+
+| 프리셋 종류 | 프리셋 ID | 좌표계 | 역할 |
+|---|---|---|---|
+| `tracking` (`추적 카메라`) | `space-tracking-local`, `space-tracking-orbital` | `local_xz`, `pci_3d` | 발사체·우주선과 속도/추력 접선 방향을 추적 |
+| `orbit_overview` (`궤도 전경 카메라`) | `space-overview-local`, `space-orbit-overview` | `local_xz`, `pci_3d` | 행성 구체(위·경선, 대기 테두리)와 전체 궤도 타원·비행 호를 조망 |
+
+- **V4 해시 불변 검증 (`verify_space_trajectory_unchanged`)**: 모든 데모는 시뮬레이션 직후와 추적·전경 카메라 평가 전후에 `compute_space_trajectory_hash` SHA-256 다이제스트를 비교해 카메라 연출이 물리 궤적을 1비트도 바꾸지 않음을 강제한다.
+- 모든 프리셋은 V5 출처 배지(`default` 또는 `declared`)와 `source_ref`를 가진다.
+
+### 2. 실측 데모 3편과 Release 에셋 (`halo-demos-space-v1`)
+
+`tools/media/render_halo_demos.py --space-only`는 기존 H-07 5편(`halo-demos-v1`)을 그대로 유지한 채 SP-01/SP-02/SP-03 실제 엔진 실행에서 1280×720, 24 fps, ≤30 s, ≤8 MB H.264 MP4 3편을 생성해 GitHub Release `halo-demos-space-v1`에 올리고 `design/exports/halo/manifest.json`에 SHA-256·URL·H1 플랫폼 태그·V4 궤적 해시를 기록한다.
+
+| 키 | 파일명 | 물리 엔진 경로 | 정직성·배지 고지 (V1/V5) |
+|---|---|---|---|
+| `sp06_water_rocket` | `sp06-water-rocket-earth.mp4` | SP-03 `simulate_water_rocket` (지구, 담수) | L1 `1회 실행. 판정이 아닙니다`, `data/bodies/earth.json`·`data/liquids/freshwater.json` 인용, L3 실물 검증 없음 |
+| `sp06_model_rocket` | `sp06-model-rocket-3planets.mp4` | SP-02 `Vehicle` (`synthetic_c_class.json`) + SP-01 `dynamics` (지구·화성·달) | L1 `1회 실행. 판정이 아닙니다`, 합성 추력곡선 `declared`, 3행성 상수 `cite`, L3 실물 검증 없음 |
+| `sp06_two_stage_leo` | `sp06-two-stage-leo-earth.mp4` | SP-02 2단·페어링 분리 + SP-01 `dynamics` (2체+J2+항력 직접 적분) | SP-04 미션 판정 전 L1 직접 적분 미리보기 명시, 근지점·원지점·이심률 `sim`, L3 실물 검증 없음 |
+
+### 3. 공유 플레이 페이지 궤도 리플레이 (`apps/studio/src/halo/space-orbit-replay.ts`)
+
+- 각 데모의 다운샘플링 궤적 JSON(`design/exports/halo/space-trajectories/*.json`, 스키마 `kinetra-space-replay/1`)을 저장소에 커밋한다.
+- `SpaceOrbitReplayPanel`은 커밋된 궤적 JSON을 재시뮬레이션 없이 읽기 전용으로 검증(`validateSpaceReplayDocument`)·재생하며, `추적 카메라`와 `궤도 전경 카메라` 전환 및 타임라인 탐색 시 `computeSpaceReplayDigest` 해시 불변(V4)과 L1/L3 정직성 고지를 유지한다.
