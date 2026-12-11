@@ -1,0 +1,24 @@
+{
+  "id": "synthetic_b_class",
+  "name": "Synthetic Class-B Model Rocket Curve (Declared Example)",
+  "impulse_class": "B",
+  "badge": "declared",
+  "source": {
+    "ref": "Kinetra SP-02 synthetic educational example for Class-B impulse range (2.51–5.00 N*s); not a manufacturer datasheet or ThrustCurve.org measurement",
+    "declared_by": "Kinetra SP-02 synthetic preset",
+    "declared_at": "2026-12-11T00:00:00Z"
+  },
+  "propellant_mass_kg": 0.0062,
+  "dry_mass_kg": 0.014,
+  "diameter_m": 0.018,
+  "length_m": 0.07,
+  "points": [
+    {"t": 0.0, "thrust_n": 0.0},
+    {"t": 0.08, "thrust_n": 8.0},
+    {"t": 0.16, "thrust_n": 9.5},
+    {"t": 0.26, "thrust_n": 4.8},
+    {"t": 0.68, "thrust_n": 3.8},
+    {"t": 0.80, "thrust_n": 2.4},
+    {"t": 0.88, "thrust_n": 0.0}
+  ]
+}

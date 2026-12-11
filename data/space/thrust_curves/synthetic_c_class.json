@@ -1,0 +1,24 @@
+{
+  "id": "synthetic_c_class",
+  "name": "Synthetic Class-C Model Rocket Curve (Declared Example)",
+  "impulse_class": "C",
+  "badge": "declared",
+  "source": {
+    "ref": "Kinetra SP-02 synthetic educational example for Class-C impulse range (5.01–10.00 N*s); not a manufacturer datasheet or ThrustCurve.org measurement",
+    "declared_by": "Kinetra SP-02 synthetic preset",
+    "declared_at": "2026-12-11T00:00:00Z"
+  },
+  "propellant_mass_kg": 0.0124,
+  "dry_mass_kg": 0.015,
+  "diameter_m": 0.018,
+  "length_m": 0.07,
+  "points": [
+    {"t": 0.0, "thrust_n": 0.0},
+    {"t": 0.10, "thrust_n": 10.0},
+    {"t": 0.18, "thrust_n": 12.0},
+    {"t": 0.30, "thrust_n": 5.2},
+    {"t": 1.35, "thrust_n": 4.4},
+    {"t": 1.60, "thrust_n": 3.0},
+    {"t": 1.75, "thrust_n": 0.0}
+  ]
+}
