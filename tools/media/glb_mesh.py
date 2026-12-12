@@ -95,6 +95,24 @@ MODEL_PATHS: Mapping[str, Path] = {
     "debris_plate": REPO_ROOT / "assets" / "models" / "props" / "debris_plate.glb",
     "debris_tire": REPO_ROOT / "assets" / "models" / "props" / "debris_tire.glb",
     "gate_finish": REPO_ROOT / "assets" / "models" / "props" / "gate_finish.glb",
+    # FR-03 NASA additional hero spacecraft & crawler
+    "ingenuity_helicopter": REPO_ROOT / "assets" / "models" / "space" / "ingenuity_helicopter.glb",
+    "crawler_transporter": REPO_ROOT / "assets" / "models" / "space" / "crawler_transporter.glb",
+    "mro_orbiter": REPO_ROOT / "assets" / "models" / "space" / "mro_orbiter.glb",
+    "eo1_satellite": REPO_ROOT / "assets" / "models" / "space" / "eo1_satellite.glb",
+    # FR-03 Quaternius CC0-1.0 stylized tracked game crawlers (export_policy=game_only) & bridge
+    "arena_crawler_a": REPO_ROOT / "assets" / "models" / "arena" / "arena_crawler_a.glb",
+    "arena_crawler_b": REPO_ROOT / "assets" / "models" / "arena" / "arena_crawler_b.glb",
+    "street_bridge": REPO_ROOT / "assets" / "models" / "props" / "street_bridge.glb",
+    # FR-03 Kenney CC0-1.0 industrial vehicles & destructible props
+    "tractor_shovel": REPO_ROOT / "assets" / "models" / "vehicles" / "tractor_shovel.glb",
+    "cargo_truck": REPO_ROOT / "assets" / "models" / "vehicles" / "cargo_truck.glb",
+    "shipping_container": REPO_ROOT / "assets" / "models" / "props" / "shipping_container.glb",
+    "road_bridge": REPO_ROOT / "assets" / "models" / "props" / "road_bridge.glb",
+    "industrial_tank": REPO_ROOT / "assets" / "models" / "props" / "industrial_tank.glb",
+    "fence_fortified": REPO_ROOT / "assets" / "models" / "props" / "fence_fortified.glb",
+    "brick_stack": REPO_ROOT / "assets" / "models" / "props" / "brick_stack.glb",
+    "barrier_damaged": REPO_ROOT / "assets" / "models" / "props" / "barrier_damaged.glb",
 }
 
 _COMPONENT_DTYPES: dict[int, np.dtype[Any]] = {
