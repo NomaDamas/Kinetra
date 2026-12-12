@@ -186,6 +186,45 @@
 - 원본 해시: `sha256:8f3adfc5b3d21e1d25a8d5031a6d6e1303e601a92095a75978f83c7012a33baa`
 - 확인자: omp
 
+### asset-kenney-barrier_damaged-glb
+
+- 표기: Retro Urban Kit (detail-barrier-strong-damaged), Kenney (www.kenney.nl). CC0 1.0.
+- 저작자: Kenney (www.kenney.nl)
+- 라이선스: CC0-1.0
+- 원본: https://raw.githubusercontent.com/shorepine/kenney/main/3d/retro-urban/detail-barrier-strong-damaged.glb https://kenney.nl/assets/retro-urban-kit https://creativecommons.org/publicdomain/zero/1.0/
+- 경로: `assets/models/props/barrier_damaged.glb`
+- 용도: 시각(파괴·구조 소품 3D 모델): 파손 콘크리트 바리케이드 GLB 메시. FR-03 소품 쇼케이스 및 Studio 3D 카탈로그에서 사용
+- 변경 내역: 없음(Kenney Retro Urban Kit CC0 원본 glb 를 수정 없이 사용)
+- 받은 날짜: 2026-12-12
+- 원본 해시: `sha256:bc14280b2ac6c4df26e0bdc8ab2f25b789170bf2b030d34fc9953c1e41413487`
+- 확인자: omp
+
+### asset-kenney-brick_stack-glb
+
+- 표기: Retro Urban Kit (detail-bricks-type-a), Kenney (www.kenney.nl). CC0 1.0.
+- 저작자: Kenney (www.kenney.nl)
+- 라이선스: CC0-1.0
+- 원본: https://raw.githubusercontent.com/shorepine/kenney/main/3d/retro-urban/detail-bricks-type-a.glb https://kenney.nl/assets/retro-urban-kit https://creativecommons.org/publicdomain/zero/1.0/
+- 경로: `assets/models/props/brick_stack.glb`
+- 용도: 시각(파괴·구조 소품 3D 모델): 적재 벽돌 더미 GLB 메시. FR-03 소품 쇼케이스 및 Studio 3D 카탈로그에서 사용
+- 변경 내역: 없음(Kenney Retro Urban Kit CC0 원본 glb 를 수정 없이 사용)
+- 받은 날짜: 2026-12-12
+- 원본 해시: `sha256:17ac348d9ef0049dc2fe3508fe7e6156ce7fb47f42e662d825731639fb221b56`
+- 확인자: omp
+
+### asset-kenney-cargo_truck-glb
+
+- 표기: Car Kit (truck), Kenney (www.kenney.nl). CC0 1.0.
+- 저작자: Kenney (www.kenney.nl)
+- 라이선스: CC0-1.0
+- 원본: https://raw.githubusercontent.com/shorepine/kenney/main/3d/car/truck.glb https://kenney.nl/assets/car-kit https://creativecommons.org/publicdomain/zero/1.0/
+- 경로: `assets/models/vehicles/cargo_truck.glb`
+- 용도: 시각(산업 차량 3D 모델): 화물 트럭 GLB 메시. FR-03 소품 쇼케이스 및 Studio 3D 카탈로그에서 사용
+- 변경 내역: 없음(Kenney Car Kit CC0 원본 glb 를 수정 없이 사용)
+- 받은 날짜: 2026-12-12
+- 원본 해시: `sha256:5e1bc66c343501dd7d5734b57e672dd949bf95d7abdce680c6508cef99d374f8`
+- 확인자: omp
+
 ### asset-kenney-debris_plate-glb
 
 - 표기: Car Kit (debris-plate-a), Kenney (www.kenney.nl). CC0 1.0.
@@ -212,6 +251,19 @@
 - 원본 해시: `sha256:7c3f5968244e2c617c698820e943493b8480c7bef8535fbab04d4a501b3489e9`
 - 확인자: omp
 
+### asset-kenney-fence_fortified-glb
+
+- 표기: Survival Kit (fence-fortified), Kenney (www.kenney.nl). CC0 1.0.
+- 저작자: Kenney (www.kenney.nl)
+- 라이선스: CC0-1.0
+- 원본: https://raw.githubusercontent.com/shorepine/kenney/main/3d/survival/fence-fortified.glb https://kenney.nl/assets/survival-kit https://creativecommons.org/publicdomain/zero/1.0/
+- 경로: `assets/models/props/fence_fortified.glb`
+- 용도: 시각(파괴·구조 소품 3D 모델): 목재 보강 울타리 바리케이드 GLB 메시. FR-03 소품 쇼케이스 및 Studio 3D 카탈로그에서 사용
+- 변경 내역: 없음(Kenney Survival Kit CC0 원본 glb 를 수정 없이 사용)
+- 받은 날짜: 2026-12-12
+- 원본 해시: `sha256:c50f420e9ebf0f1383a9f95766d47f377b19852651760b8223219cc2be850ece`
+- 확인자: omp
+
 ### asset-kenney-gate_finish-glb
 
 - 표기: Toy Car Kit (gate-finish), Kenney (www.kenney.nl). CC0 1.0.
@@ -225,6 +277,19 @@
 - 원본 해시: `sha256:735544560f5e9b4b49fc6d1e59ae62a5e0a2d351a50a7a145f587a0dbb96df9e`
 - 확인자: omp
 
+### asset-kenney-industrial_tank-glb
+
+- 표기: City Kit Industrial (detail-tank), Kenney (www.kenney.nl). CC0 1.0.
+- 저작자: Kenney (www.kenney.nl)
+- 라이선스: CC0-1.0
+- 원본: https://raw.githubusercontent.com/shorepine/kenney/main/3d/city-industrial/detail-tank.glb https://kenney.nl/assets/city-kit-industrial https://creativecommons.org/publicdomain/zero/1.0/
+- 경로: `assets/models/props/industrial_tank.glb`
+- 용도: 시각(파괴·산업 소품 3D 모델): 산업용 원통 저장 탱크 GLB 메시. FR-03 소품 쇼케이스 및 Studio 3D 카탈로그에서 사용
+- 변경 내역: 없음(Kenney City Kit Industrial CC0 원본 glb 를 수정 없이 사용)
+- 받은 날짜: 2026-12-12
+- 원본 해시: `sha256:b1edc2953c590c16f1d8280dfeb9073af6c710ac3d587f3dba144f69363d799b`
+- 확인자: omp
+
 ### asset-kenney-race_future-glb
 
 - 표기: Car Kit (race-future), Kenney (www.kenney.nl). CC0 1.0.
@@ -236,6 +301,19 @@
 - 변경 내역: 없음(Kenney Car Kit CC0 원본 glb 를 수정 없이 사용)
 - 받은 날짜: 2026-12-11
 - 원본 해시: `sha256:869e2a58d2c12de474e824aff137334491b8f234b97127cf23f1ea04e42deec6`
+- 확인자: omp
+
+### asset-kenney-road_bridge-glb
+
+- 표기: City Kit Roads (road-bridge), Kenney (www.kenney.nl). CC0 1.0.
+- 저작자: Kenney (www.kenney.nl)
+- 라이선스: CC0-1.0
+- 원본: https://raw.githubusercontent.com/shorepine/kenney/main/3d/city-roads/road-bridge.glb https://kenney.nl/assets/city-kit-roads https://creativecommons.org/publicdomain/zero/1.0/
+- 경로: `assets/models/props/road_bridge.glb`
+- 용도: 시각(파괴·구조 소품 3D 모델): 도시 도로 교량 모듈 GLB 메시. FR-03 소품 쇼케이스 및 Studio 3D 카탈로그에서 사용
+- 변경 내역: 없음(Kenney City Kit Roads CC0 원본 glb 를 수정 없이 사용)
+- 받은 날짜: 2026-12-12
+- 원본 해시: `sha256:def3492f02f1fbae2149d94aabb46ac4df792e03a625ebac02010a16169cff72`
 - 확인자: omp
 
 ### asset-kenney-rock_large_a-glb
@@ -316,6 +394,32 @@
 - 원본 해시: `sha256:db3bbb076894cee821ec9b24951e5537ebbdc5ab5413d6c17ffb7d4e649c14fb`
 - 확인자: omp
 
+### asset-kenney-shipping_container-glb
+
+- 표기: Train Kit (train-carriage-container-blue), Kenney (www.kenney.nl). CC0 1.0.
+- 저작자: Kenney (www.kenney.nl)
+- 라이선스: CC0-1.0
+- 원본: https://raw.githubusercontent.com/shorepine/kenney/main/3d/train/train-carriage-container-blue.glb https://kenney.nl/assets/train-kit https://creativecommons.org/publicdomain/zero/1.0/
+- 경로: `assets/models/props/shipping_container.glb`
+- 용도: 시각(파괴·구조 소품 3D 모델): 청색 화물 선적 컨테이너 GLB 메시. FR-03 소품 쇼케이스 및 Studio 3D 카탈로그에서 사용
+- 변경 내역: 없음(Kenney Train Kit CC0 원본 glb 를 수정 없이 사용)
+- 받은 날짜: 2026-12-12
+- 원본 해시: `sha256:3e76c5367080f8b82efc4ab8ecf50af15c01e5b41e96576515ede0a76a6257e2`
+- 확인자: omp
+
+### asset-kenney-tractor_shovel-glb
+
+- 표기: Car Kit (tractor-shovel), Kenney (www.kenney.nl). CC0 1.0.
+- 저작자: Kenney (www.kenney.nl)
+- 라이선스: CC0-1.0
+- 원본: https://raw.githubusercontent.com/shorepine/kenney/main/3d/car/tractor-shovel.glb https://kenney.nl/assets/car-kit https://creativecommons.org/publicdomain/zero/1.0/
+- 경로: `assets/models/vehicles/tractor_shovel.glb`
+- 용도: 시각(산업 차량 3D 모델): 휠 로더 트랙터 셔블 GLB 메시. FR-03 소품 쇼케이스 및 Studio 3D 카탈로그에서 사용
+- 변경 내역: 없음(Kenney Car Kit CC0 원본 glb 를 수정 없이 사용)
+- 받은 날짜: 2026-12-12
+- 원본 해시: `sha256:1bc67bcc36dc563baf7b5060e2a790f67a5a0b42fbdf17c18ab933fcc8a4aa53`
+- 확인자: omp
+
 ### asset-kenney-water_bottle_prop-glb
 
 - 표기: Pirate Kit (bottle-large), Kenney (www.kenney.nl). CC0 1.0.
@@ -368,6 +472,32 @@
 - 원본 해시: `sha256:644af15678447df90c2d9e85674809c7fc70f439e0865418aa6618a8483b7958`
 - 확인자: omp
 
+### asset-nasa-crawler_transporter-glb
+
+- 표기: Crawler-Transporter 3D Model, NASA 3D Resources. Public Domain (NASA Media Usage Guidelines).
+- 저작자: NASA (National Aeronautics and Space Administration)
+- 라이선스: LicenseRef-NASA-PublicDomain
+- 원본: https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Crawler/Crawler.glb https://github.com/nasa/NASA-3D-Resources https://www.nasa.gov/nasa-brand-center/images-and-media/
+- 경로: `assets/models/space/crawler_transporter.glb`
+- 용도: 시각(발사체 수송차량 3D 모델): NASA 아폴로·SLS 크롤러 트랜스포터 GLB 메시. FR-03 히어로 쇼케이스 및 Studio 3D 카탈로그에서 사용
+- 변경 내역: 없음(NASA 3D Resources 원본 glb 를 수정 없이 사용). LicenseRef 사유: 미국 연방정부 저작물(17 U.S.C. § 105) 퍼블릭 도메인, NASA Media Usage Guidelines 준수
+- 받은 날짜: 2026-12-12
+- 원본 해시: `sha256:655f9adff798c18d8f6bdd467f30e055094e1fc817b2abea52310b2dc6df4ff2`
+- 확인자: omp
+
+### asset-nasa-eo1_satellite-glb
+
+- 표기: Earth Observing-1 (EO-1) 3D Model, NASA 3D Resources. Public Domain (NASA Media Usage Guidelines).
+- 저작자: NASA (National Aeronautics and Space Administration)
+- 라이선스: LicenseRef-NASA-PublicDomain
+- 원본: https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Earth%20Observing-1%20(EO-1)/Earth%20Observing-1%20(EO-1).glb https://github.com/nasa/NASA-3D-Resources https://www.nasa.gov/nasa-brand-center/images-and-media/
+- 경로: `assets/models/space/eo1_satellite.glb`
+- 용도: 시각(지구 관측 위성 3D 모델): Earth Observing-1 (EO-1) 위성 GLB 메시. FR-03 히어로 쇼케이스 및 Studio 3D 카탈로그에서 사용
+- 변경 내역: 없음(NASA 3D Resources 원본 glb 를 수정 없이 사용). LicenseRef 사유: 미국 연방정부 저작물(17 U.S.C. § 105) 퍼블릭 도메인, NASA Media Usage Guidelines 준수
+- 받은 날짜: 2026-12-12
+- 원본 해시: `sha256:2d26422a45147e86c93c535979b1d9ae16d34fc0171f661dec051bca61c14a74`
+- 확인자: omp
+
 ### asset-nasa-explorer_rocket-glb
 
 - 표기: Explorer Jupiter-C Rocket 3D Model, NASA 3D Resources. Public Domain (NASA Media Usage Guidelines).
@@ -379,6 +509,19 @@
 - 변경 내역: 없음(NASA 3D Resources 원본 glb 를 수정 없이 사용). LicenseRef 사유: 미국 연방정부 저작물(17 U.S.C. § 105) 퍼블릭 도메인, NASA Media Usage Guidelines 준수
 - 받은 날짜: 2026-12-11
 - 원본 해시: `sha256:6584639c0cdb982de8bfb24682c3f541789b73a396d11e95e564a78862393460`
+- 확인자: omp
+
+### asset-nasa-ingenuity_helicopter-glb
+
+- 표기: Ingenuity Mars Helicopter 3D Model, NASA/JPL-Caltech, NASA 3D Resources. Public Domain (NASA Media Usage Guidelines).
+- 저작자: NASA/JPL-Caltech
+- 라이선스: LicenseRef-NASA-PublicDomain
+- 원본: https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Ingenuity%20Mars%20Helicopter/Ingenuity%20Mars%20Helicopter.glb https://github.com/nasa/NASA-3D-Resources https://www.nasa.gov/nasa-brand-center/images-and-media/
+- 경로: `assets/models/space/ingenuity_helicopter.glb`
+- 용도: 시각(화성 회전익 탐사기 3D 모델): NASA Ingenuity 화성 헬리콥터 GLB 메시. FR-03 히어로 쇼케이스 및 Studio 3D 카탈로그에서 사용
+- 변경 내역: 없음(NASA 3D Resources 원본 glb 를 수정 없이 사용). LicenseRef 사유: 미국 연방정부 저작물(17 U.S.C. § 105) 퍼블릭 도메인, NASA Media Usage Guidelines 준수
+- 받은 날짜: 2026-12-12
+- 원본 해시: `sha256:9e5a5398ab335eae7d46335085301ce46fb7de052300b645debe8bac6d39f2b5`
 - 확인자: omp
 
 ### asset-nasa-iss-glb
@@ -407,6 +550,19 @@
 - 원본 해시: `sha256:b1678b4a1b9c286726b5efda03e0d1803e96edda4b723d94865dbe4946d6fcc6`
 - 확인자: omp
 
+### asset-nasa-mro_orbiter-glb
+
+- 표기: Mars Reconnaissance Orbiter (MRO) 3D Model, NASA/JPL-Caltech, NASA 3D Resources. Public Domain (NASA Media Usage Guidelines).
+- 저작자: NASA/JPL-Caltech
+- 라이선스: LicenseRef-NASA-PublicDomain
+- 원본: https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Mars%20Reconnaissance%20Orbiter%20(MRO)%20(C)/Mars%20Reconnaissance%20Orbiter%20(MRO)%20(C).glb https://github.com/nasa/NASA-3D-Resources https://www.nasa.gov/nasa-brand-center/images-and-media/
+- 경로: `assets/models/space/mro_orbiter.glb`
+- 용도: 시각(화성 궤도선 3D 모델): Mars Reconnaissance Orbiter (MRO) 탐사선 GLB 메시. FR-03 히어로 쇼케이스 및 Studio 3D 카탈로그에서 사용
+- 변경 내역: 없음(NASA 3D Resources 원본 glb 를 수정 없이 사용). LicenseRef 사유: 미국 연방정부 저작물(17 U.S.C. § 105) 퍼블릭 도메인, NASA Media Usage Guidelines 준수
+- 받은 날짜: 2026-12-12
+- 원본 해시: `sha256:0f92872363ebe1984738caa4a5739863b125a1bc890b3c77bff23d8daa406747`
+- 확인자: omp
+
 ### asset-nasa-perseverance_rover-glb
 
 - 표기: Mars 2020 Perseverance Rover 3D Model, NASA/JPL-Caltech, NASA 3D Resources. Public Domain (NASA Media Usage Guidelines).
@@ -431,6 +587,201 @@
 - 변경 내역: 없음(NASA 3D Resources 원본 glb 를 수정 없이 사용). LicenseRef 사유: 미국 연방정부 저작물(17 U.S.C. § 105) 퍼블릭 도메인, NASA Media Usage Guidelines 준수
 - 받은 날짜: 2026-12-11
 - 원본 해시: `sha256:6c44497bce54ee0b09d0edb8e33a6f484762a320dab1c54b383e434f5bba06b5`
+- 확인자: omp
+
+### asset-ph-barrel_01-arm-1k
+
+- 표기: Barrel_01 (oxide_green AO·거칠기·금속성(ARM)), Jorge Camacho, Poly Haven. CC0 1.0.
+- 저작자: Jorge Camacho
+- 라이선스: CC0-1.0
+- 원본: https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/Barrel_01/Barrel_01_oxide_green_arm_1k.jpg https://polyhaven.com/a/Barrel_01 https://api.polyhaven.com/files/Barrel_01 https://polyhaven.com/license
+- 경로: `assets/models/props/barrel_01/textures/Barrel_01_oxide_green_arm_1k.jpg`
+- 용도: 시각(파괴 가능 소품 텍스처): 풍화된 산업용 강철 드럼통 AO·거칠기·금속성(ARM) 1K 맵. FR-03 파괴 소품 쇼케이스 및 Studio 3D 카탈로그에서 사용
+- 변경 내역: 없음(Poly Haven 1k jpg 를 수정 없이 사용). Poly Haven 은 모든 에셋을 CC0 로 배포한다(https://polyhaven.com/license). 받은 파일의 md5 는 Poly Haven files API 가 알려 준 값과 일치
+- 받은 날짜: 2026-12-12
+- 원본 해시: `sha256:1f30f35e2592f8bc97d4ba4aeeea73bcc3ad86fc850f2aa4ea8ae15a389293a5`
+- 확인자: omp
+
+### asset-ph-barrel_01-bin
+
+- 표기: Barrel_01 (geometry bin), Jorge Camacho, Poly Haven. CC0 1.0.
+- 저작자: Jorge Camacho
+- 라이선스: CC0-1.0
+- 원본: https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/Barrel_01/Barrel_01.bin https://polyhaven.com/a/Barrel_01 https://api.polyhaven.com/files/Barrel_01 https://polyhaven.com/license
+- 경로: `assets/models/props/barrel_01/Barrel_01.bin`
+- 용도: 시각(파괴 가능 소품 3D 모델): 풍화된 산업용 강철 드럼통 glTF 지오메트리 버퍼. FR-03 파괴 소품 쇼케이스 및 Studio 3D 카탈로그에서 사용
+- 변경 내역: 없음(Poly Haven glTF 지오메트리 바이너리 원본을 수정 없이 사용). Poly Haven 은 모든 에셋을 CC0 로 배포한다(https://polyhaven.com/license). 받은 파일의 md5 는 Poly Haven files API 가 알려 준 값과 일치
+- 받은 날짜: 2026-12-12
+- 원본 해시: `sha256:fe8369c1ac796059b62a091c0db7367dc420aa2cee212672e48f991f4208da98`
+- 확인자: omp
+
+### asset-ph-barrel_01-diff-1k
+
+- 표기: Barrel_01 (oxide_green albedo(색)), Jorge Camacho, Poly Haven. CC0 1.0.
+- 저작자: Jorge Camacho
+- 라이선스: CC0-1.0
+- 원본: https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/Barrel_01/Barrel_01_oxide_green_diff_1k.jpg https://polyhaven.com/a/Barrel_01 https://api.polyhaven.com/files/Barrel_01 https://polyhaven.com/license
+- 경로: `assets/models/props/barrel_01/textures/Barrel_01_oxide_green_diff_1k.jpg`
+- 용도: 시각(파괴 가능 소품 텍스처): 풍화된 산업용 강철 드럼통 albedo(색) 1K 맵. FR-03 파괴 소품 쇼케이스 및 Studio 3D 카탈로그에서 사용
+- 변경 내역: 없음(Poly Haven 1k jpg 를 수정 없이 사용). Poly Haven 은 모든 에셋을 CC0 로 배포한다(https://polyhaven.com/license). 받은 파일의 md5 는 Poly Haven files API 가 알려 준 값과 일치
+- 받은 날짜: 2026-12-12
+- 원본 해시: `sha256:dd34c646f43eb7db0c9fccbf464a553cdba544cdfa1e5fee8d953942274bdd71`
+- 확인자: omp
+
+### asset-ph-barrel_01-gltf-1k
+
+- 표기: Barrel_01 (glTF 1k, oxide_green variant), Jorge Camacho, Poly Haven. CC0 1.0.
+- 저작자: Jorge Camacho
+- 라이선스: CC0-1.0
+- 원본: https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/Barrel_01/Barrel_01_1k.gltf https://polyhaven.com/a/Barrel_01 https://api.polyhaven.com/files/Barrel_01 https://polyhaven.com/license
+- 경로: `assets/models/props/barrel_01/Barrel_01_1k.gltf`
+- 용도: 시각(파괴 가능 소품 3D 모델): 풍화된 산업용 강철 드럼통 glTF 2.0 메시 정의. FR-03 파괴 소품 쇼케이스 및 Studio 3D 카탈로그에서 사용
+- 변경 내역: 이미지 URI 만 같은 Poly Haven Barrel_01 공식 1K 텍스처 변형(oxide_green)으로 교체(CB-03 안전선 용어 정책 준수). 지오메트리·재질 구조 변경 없음. 원본 해시는 내려받은 Barrel_01_1k.gltf 원본의 sha256(md5 일치), 저장소 파일 sha256: sha256:94e67803e047436bf96282ca8e02c31aecba8138c17e0bc0d13e10e95d11c290
+- 받은 날짜: 2026-12-12
+- 원본 해시: `sha256:e084945dedd6a3379c6f3e97842cac89df7169797707e123a5e5b42c135d6888`
+- 확인자: omp
+
+### asset-ph-barrel_01-nor_gl-1k
+
+- 표기: Barrel_01 (oxide_green 법선(OpenGL, Y+)), Jorge Camacho, Poly Haven. CC0 1.0.
+- 저작자: Jorge Camacho
+- 라이선스: CC0-1.0
+- 원본: https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/Barrel_01/Barrel_01_oxide_green_nor_gl_1k.jpg https://polyhaven.com/a/Barrel_01 https://api.polyhaven.com/files/Barrel_01 https://polyhaven.com/license
+- 경로: `assets/models/props/barrel_01/textures/Barrel_01_oxide_green_nor_gl_1k.jpg`
+- 용도: 시각(파괴 가능 소품 텍스처): 풍화된 산업용 강철 드럼통 법선(OpenGL, Y+) 1K 맵. FR-03 파괴 소품 쇼케이스 및 Studio 3D 카탈로그에서 사용
+- 변경 내역: 없음(Poly Haven 1k jpg 를 수정 없이 사용). Poly Haven 은 모든 에셋을 CC0 로 배포한다(https://polyhaven.com/license). 받은 파일의 md5 는 Poly Haven files API 가 알려 준 값과 일치
+- 받은 날짜: 2026-12-12
+- 원본 해시: `sha256:f5501da183987ba2b7c1611fc6efab72fc778916951425d1c221afd16c7c1c04`
+- 확인자: omp
+
+### asset-ph-barrel_02-arm-1k
+
+- 표기: Barrel_02 (AO·거칠기·금속성(ARM)), Jorge Camacho, Poly Haven. CC0 1.0.
+- 저작자: Jorge Camacho
+- 라이선스: CC0-1.0
+- 원본: https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/Barrel_02/Barrel_02_arm_1k.jpg https://polyhaven.com/a/Barrel_02 https://api.polyhaven.com/files/Barrel_02 https://polyhaven.com/license
+- 경로: `assets/models/props/barrel_02/textures/Barrel_02_arm_1k.jpg`
+- 용도: 시각(파괴 가능 소품 텍스처): 청색 HDPE 산업 드럼통 AO·거칠기·금속성(ARM) 1K 맵. FR-03 파괴 소품 쇼케이스 및 Studio 3D 카탈로그에서 사용
+- 변경 내역: 없음(Poly Haven 1k jpg 를 수정 없이 사용). Poly Haven 은 모든 에셋을 CC0 로 배포한다(https://polyhaven.com/license). 받은 파일의 md5 는 Poly Haven files API 가 알려 준 값과 일치
+- 받은 날짜: 2026-12-12
+- 원본 해시: `sha256:bd69aa2c5c069482cb48a14aed1f3a1d079bd868d865247206427df5a53202e3`
+- 확인자: omp
+
+### asset-ph-barrel_02-bin
+
+- 표기: Barrel_02 (geometry bin), Jorge Camacho, Poly Haven. CC0 1.0.
+- 저작자: Jorge Camacho
+- 라이선스: CC0-1.0
+- 원본: https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/Barrel_02/Barrel_02.bin https://polyhaven.com/a/Barrel_02 https://api.polyhaven.com/files/Barrel_02 https://polyhaven.com/license
+- 경로: `assets/models/props/barrel_02/Barrel_02.bin`
+- 용도: 시각(파괴 가능 소품 3D 모델): 청색 HDPE 산업 드럼통 glTF 지오메트리 버퍼. FR-03 파괴 소품 쇼케이스 및 Studio 3D 카탈로그에서 사용
+- 변경 내역: 없음(Poly Haven glTF 지오메트리 바이너리 원본을 수정 없이 사용). Poly Haven 은 모든 에셋을 CC0 로 배포한다(https://polyhaven.com/license). 받은 파일의 md5 는 Poly Haven files API 가 알려 준 값과 일치
+- 받은 날짜: 2026-12-12
+- 원본 해시: `sha256:a9a848743a7616710e2b3aee0b61c6fb69abc3910a150856ad21776a6089f29a`
+- 확인자: omp
+
+### asset-ph-barrel_02-diff-1k
+
+- 표기: Barrel_02 (albedo(색)), Jorge Camacho, Poly Haven. CC0 1.0.
+- 저작자: Jorge Camacho
+- 라이선스: CC0-1.0
+- 원본: https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/Barrel_02/Barrel_02_diff_1k.jpg https://polyhaven.com/a/Barrel_02 https://api.polyhaven.com/files/Barrel_02 https://polyhaven.com/license
+- 경로: `assets/models/props/barrel_02/textures/Barrel_02_diff_1k.jpg`
+- 용도: 시각(파괴 가능 소품 텍스처): 청색 HDPE 산업 드럼통 albedo(색) 1K 맵. FR-03 파괴 소품 쇼케이스 및 Studio 3D 카탈로그에서 사용
+- 변경 내역: 없음(Poly Haven 1k jpg 를 수정 없이 사용). Poly Haven 은 모든 에셋을 CC0 로 배포한다(https://polyhaven.com/license). 받은 파일의 md5 는 Poly Haven files API 가 알려 준 값과 일치
+- 받은 날짜: 2026-12-12
+- 원본 해시: `sha256:2dd828ce25b5b6b0ffc9b7901d1778767f1897be1c8004f4ec047fc91742cf12`
+- 확인자: omp
+
+### asset-ph-barrel_02-gltf-1k
+
+- 표기: Barrel_02 (glTF 1k), Jorge Camacho, Poly Haven. CC0 1.0.
+- 저작자: Jorge Camacho
+- 라이선스: CC0-1.0
+- 원본: https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/Barrel_02/Barrel_02_1k.gltf https://polyhaven.com/a/Barrel_02 https://api.polyhaven.com/files/Barrel_02 https://polyhaven.com/license
+- 경로: `assets/models/props/barrel_02/Barrel_02_1k.gltf`
+- 용도: 시각(파괴 가능 소품 3D 모델): 청색 HDPE 산업 드럼통 glTF 2.0 메시 정의. FR-03 파괴 소품 쇼케이스 및 Studio 3D 카탈로그에서 사용
+- 변경 내역: 없음(Poly Haven 1k glTF 원본을 수정 없이 사용). Poly Haven 은 모든 에셋을 CC0 로 배포한다(https://polyhaven.com/license). 받은 파일의 md5 는 Poly Haven files API 가 알려 준 값과 일치
+- 받은 날짜: 2026-12-12
+- 원본 해시: `sha256:82204368af4d7211c440e7ebcd30979f48ba349d4439f3bf0212f86d4ba5d9d8`
+- 확인자: omp
+
+### asset-ph-barrel_02-nor_gl-1k
+
+- 표기: Barrel_02 (법선(OpenGL, Y+)), Jorge Camacho, Poly Haven. CC0 1.0.
+- 저작자: Jorge Camacho
+- 라이선스: CC0-1.0
+- 원본: https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/Barrel_02/Barrel_02_nor_gl_1k.jpg https://polyhaven.com/a/Barrel_02 https://api.polyhaven.com/files/Barrel_02 https://polyhaven.com/license
+- 경로: `assets/models/props/barrel_02/textures/Barrel_02_nor_gl_1k.jpg`
+- 용도: 시각(파괴 가능 소품 텍스처): 청색 HDPE 산업 드럼통 법선(OpenGL, Y+) 1K 맵. FR-03 파괴 소품 쇼케이스 및 Studio 3D 카탈로그에서 사용
+- 변경 내역: 없음(Poly Haven 1k jpg 를 수정 없이 사용). Poly Haven 은 모든 에셋을 CC0 로 배포한다(https://polyhaven.com/license). 받은 파일의 md5 는 Poly Haven files API 가 알려 준 값과 일치
+- 받은 날짜: 2026-12-12
+- 원본 해시: `sha256:f7029669d04979d20bbe1a80d34e689aff4b1ebe1bcc37a3ee62c8e384229a77`
+- 확인자: omp
+
+### asset-ph-barrel_03-arm-1k
+
+- 표기: barrel_03 (AO·거칠기·금속성(ARM)), Serhii Khromov, Poly Haven. CC0 1.0.
+- 저작자: Serhii Khromov
+- 라이선스: CC0-1.0
+- 원본: https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/barrel_03/barrel_03_arm_1k.jpg https://polyhaven.com/a/barrel_03 https://api.polyhaven.com/files/barrel_03 https://polyhaven.com/license
+- 경로: `assets/models/props/barrel_03/textures/barrel_03_arm_1k.jpg`
+- 용도: 시각(파괴 가능 소품 텍스처): 풍화된 청색 강철 드럼통 AO·거칠기·금속성(ARM) 1K 맵. FR-03 파괴 소품 쇼케이스 및 Studio 3D 카탈로그에서 사용
+- 변경 내역: 없음(Poly Haven 1k jpg 를 수정 없이 사용). Poly Haven 은 모든 에셋을 CC0 로 배포한다(https://polyhaven.com/license). 받은 파일의 md5 는 Poly Haven files API 가 알려 준 값과 일치
+- 받은 날짜: 2026-12-12
+- 원본 해시: `sha256:2cec2338b36d7322bef55e6a1d0884b223c5ed383cf986a58bfa461478c64c7e`
+- 확인자: omp
+
+### asset-ph-barrel_03-bin
+
+- 표기: barrel_03 (geometry bin), Serhii Khromov, Poly Haven. CC0 1.0.
+- 저작자: Serhii Khromov
+- 라이선스: CC0-1.0
+- 원본: https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/barrel_03/barrel_03.bin https://polyhaven.com/a/barrel_03 https://api.polyhaven.com/files/barrel_03 https://polyhaven.com/license
+- 경로: `assets/models/props/barrel_03/barrel_03.bin`
+- 용도: 시각(파괴 가능 소품 3D 모델): 풍화된 청색 강철 드럼통 glTF 지오메트리 버퍼. FR-03 파괴 소품 쇼케이스 및 Studio 3D 카탈로그에서 사용
+- 변경 내역: 없음(Poly Haven glTF 지오메트리 바이너리 원본을 수정 없이 사용). Poly Haven 은 모든 에셋을 CC0 로 배포한다(https://polyhaven.com/license). 받은 파일의 md5 는 Poly Haven files API 가 알려 준 값과 일치
+- 받은 날짜: 2026-12-12
+- 원본 해시: `sha256:10f3202e9ac9acf8dd896f1562c64db58311ffef89efb402d8433e03ad486427`
+- 확인자: omp
+
+### asset-ph-barrel_03-diff-1k
+
+- 표기: barrel_03 (albedo(색)), Serhii Khromov, Poly Haven. CC0 1.0.
+- 저작자: Serhii Khromov
+- 라이선스: CC0-1.0
+- 원본: https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/barrel_03/barrel_03_diff_1k.jpg https://polyhaven.com/a/barrel_03 https://api.polyhaven.com/files/barrel_03 https://polyhaven.com/license
+- 경로: `assets/models/props/barrel_03/textures/barrel_03_diff_1k.jpg`
+- 용도: 시각(파괴 가능 소품 텍스처): 풍화된 청색 강철 드럼통 albedo(색) 1K 맵. FR-03 파괴 소품 쇼케이스 및 Studio 3D 카탈로그에서 사용
+- 변경 내역: 없음(Poly Haven 1k jpg 를 수정 없이 사용). Poly Haven 은 모든 에셋을 CC0 로 배포한다(https://polyhaven.com/license). 받은 파일의 md5 는 Poly Haven files API 가 알려 준 값과 일치
+- 받은 날짜: 2026-12-12
+- 원본 해시: `sha256:62feb27dfa9a0daf3f323fdc1ddc2d8e4a5996cf2c72fe50197b55c2b9cba7f3`
+- 확인자: omp
+
+### asset-ph-barrel_03-gltf-1k
+
+- 표기: barrel_03 (glTF 1k), Serhii Khromov, Poly Haven. CC0 1.0.
+- 저작자: Serhii Khromov
+- 라이선스: CC0-1.0
+- 원본: https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/barrel_03/barrel_03_1k.gltf https://polyhaven.com/a/barrel_03 https://api.polyhaven.com/files/barrel_03 https://polyhaven.com/license
+- 경로: `assets/models/props/barrel_03/barrel_03_1k.gltf`
+- 용도: 시각(파괴 가능 소품 3D 모델): 풍화된 청색 강철 드럼통 glTF 2.0 메시 정의. FR-03 파괴 소품 쇼케이스 및 Studio 3D 카탈로그에서 사용
+- 변경 내역: 없음(Poly Haven 1k glTF 원본을 수정 없이 사용). Poly Haven 은 모든 에셋을 CC0 로 배포한다(https://polyhaven.com/license). 받은 파일의 md5 는 Poly Haven files API 가 알려 준 값과 일치
+- 받은 날짜: 2026-12-12
+- 원본 해시: `sha256:80e2faf48b7423bb522b573e459d99c5656a16763285ec8268e957fc7d41f9b8`
+- 확인자: omp
+
+### asset-ph-barrel_03-nor_gl-1k
+
+- 표기: barrel_03 (법선(OpenGL, Y+)), Serhii Khromov, Poly Haven. CC0 1.0.
+- 저작자: Serhii Khromov
+- 라이선스: CC0-1.0
+- 원본: https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/barrel_03/barrel_03_nor_gl_1k.jpg https://polyhaven.com/a/barrel_03 https://api.polyhaven.com/files/barrel_03 https://polyhaven.com/license
+- 경로: `assets/models/props/barrel_03/textures/barrel_03_nor_gl_1k.jpg`
+- 용도: 시각(파괴 가능 소품 텍스처): 풍화된 청색 강철 드럼통 법선(OpenGL, Y+) 1K 맵. FR-03 파괴 소품 쇼케이스 및 Studio 3D 카탈로그에서 사용
+- 변경 내역: 없음(Poly Haven 1k jpg 를 수정 없이 사용). Poly Haven 은 모든 에셋을 CC0 로 배포한다(https://polyhaven.com/license). 받은 파일의 md5 는 Poly Haven files API 가 알려 준 값과 일치
+- 받은 날짜: 2026-12-12
+- 원본 해시: `sha256:ade97c52985047858a4f38226a9b8a888e3a766ba0434700b4618fb25424c4b6`
 - 확인자: omp
 
 ### asset-ph-beige_wall_001-arm-1k
@@ -509,6 +860,71 @@
 - 변경 내역: 없음(Poly Haven 1k jpg 를 수정 없이 사용). Poly Haven 은 모든 에셋을 CC0 로 배포한다(https://polyhaven.com/license). 받은 파일의 md5 는 Poly Haven files API 가 알려 준 값과 일치
 - 받은 날짜: 2026-12-11
 - 원본 해시: `sha256:970f0273c9e2e3b4fc8338bfd58a28c413b70ac4d1734d9dc8a136724bde56e6`
+- 확인자: omp
+
+### asset-ph-concrete_road_barrier_02-arm-1k
+
+- 표기: concrete_road_barrier_02 (AO·거칠기·금속성(ARM)), Amal Kumar, Poly Haven. CC0 1.0.
+- 저작자: Amal Kumar
+- 라이선스: CC0-1.0
+- 원본: https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/concrete_road_barrier_02/concrete_road_barrier_02_arm_1k.jpg https://polyhaven.com/a/concrete_road_barrier_02 https://api.polyhaven.com/files/concrete_road_barrier_02 https://polyhaven.com/license
+- 경로: `assets/models/props/concrete_road_barrier_02/textures/concrete_road_barrier_02_arm_1k.jpg`
+- 용도: 시각(파괴 가능 소품 텍스처): 콘크리트 도로 방호벽 AO·거칠기·금속성(ARM) 1K 맵. FR-03 파괴 소품 쇼케이스 및 Studio 3D 카탈로그에서 사용
+- 변경 내역: 없음(Poly Haven 1k jpg 를 수정 없이 사용). Poly Haven 은 모든 에셋을 CC0 로 배포한다(https://polyhaven.com/license). 받은 파일의 md5 는 Poly Haven files API 가 알려 준 값과 일치
+- 받은 날짜: 2026-12-12
+- 원본 해시: `sha256:6fb282f242ce86a3e44663678c2e0366c37de8244b08acc003d99771cb780e53`
+- 확인자: omp
+
+### asset-ph-concrete_road_barrier_02-bin
+
+- 표기: concrete_road_barrier_02 (geometry bin), Amal Kumar, Poly Haven. CC0 1.0.
+- 저작자: Amal Kumar
+- 라이선스: CC0-1.0
+- 원본: https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/concrete_road_barrier_02/concrete_road_barrier_02.bin https://polyhaven.com/a/concrete_road_barrier_02 https://api.polyhaven.com/files/concrete_road_barrier_02 https://polyhaven.com/license
+- 경로: `assets/models/props/concrete_road_barrier_02/concrete_road_barrier_02.bin`
+- 용도: 시각(파괴 가능 소품 3D 모델): 콘크리트 도로 방호벽 glTF 지오메트리 버퍼. FR-03 파괴 소품 쇼케이스 및 Studio 3D 카탈로그에서 사용
+- 변경 내역: 없음(Poly Haven glTF 지오메트리 바이너리 원본을 수정 없이 사용). Poly Haven 은 모든 에셋을 CC0 로 배포한다(https://polyhaven.com/license). 받은 파일의 md5 는 Poly Haven files API 가 알려 준 값과 일치
+- 받은 날짜: 2026-12-12
+- 원본 해시: `sha256:254ee05467733e224e127dc76e019e5b5211c0da4248fa3fc75117ec005d7c90`
+- 확인자: omp
+
+### asset-ph-concrete_road_barrier_02-diff-1k
+
+- 표기: concrete_road_barrier_02 (albedo(색)), Amal Kumar, Poly Haven. CC0 1.0.
+- 저작자: Amal Kumar
+- 라이선스: CC0-1.0
+- 원본: https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/concrete_road_barrier_02/concrete_road_barrier_02_diff_1k.jpg https://polyhaven.com/a/concrete_road_barrier_02 https://api.polyhaven.com/files/concrete_road_barrier_02 https://polyhaven.com/license
+- 경로: `assets/models/props/concrete_road_barrier_02/textures/concrete_road_barrier_02_diff_1k.jpg`
+- 용도: 시각(파괴 가능 소품 텍스처): 콘크리트 도로 방호벽 albedo(색) 1K 맵. FR-03 파괴 소품 쇼케이스 및 Studio 3D 카탈로그에서 사용
+- 변경 내역: 없음(Poly Haven 1k jpg 를 수정 없이 사용). Poly Haven 은 모든 에셋을 CC0 로 배포한다(https://polyhaven.com/license). 받은 파일의 md5 는 Poly Haven files API 가 알려 준 값과 일치
+- 받은 날짜: 2026-12-12
+- 원본 해시: `sha256:9329260ebfc8632a5d47d9b344ab6f916e26604e73ebd2c495fee544df4bdefa`
+- 확인자: omp
+
+### asset-ph-concrete_road_barrier_02-gltf-1k
+
+- 표기: concrete_road_barrier_02 (glTF 1k), Amal Kumar, Poly Haven. CC0 1.0.
+- 저작자: Amal Kumar
+- 라이선스: CC0-1.0
+- 원본: https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/concrete_road_barrier_02/concrete_road_barrier_02_1k.gltf https://polyhaven.com/a/concrete_road_barrier_02 https://api.polyhaven.com/files/concrete_road_barrier_02 https://polyhaven.com/license
+- 경로: `assets/models/props/concrete_road_barrier_02/concrete_road_barrier_02_1k.gltf`
+- 용도: 시각(파괴 가능 소품 3D 모델): 콘크리트 도로 방호벽 glTF 2.0 메시 정의. FR-03 파괴 소품 쇼케이스 및 Studio 3D 카탈로그에서 사용
+- 변경 내역: 없음(Poly Haven 1k glTF 원본을 수정 없이 사용). Poly Haven 은 모든 에셋을 CC0 로 배포한다(https://polyhaven.com/license). 받은 파일의 md5 는 Poly Haven files API 가 알려 준 값과 일치
+- 받은 날짜: 2026-12-12
+- 원본 해시: `sha256:52d13b5105ce861db5dd1413a1a924ad5594dee5a8eb37dbe1a9df441fcd7caf`
+- 확인자: omp
+
+### asset-ph-concrete_road_barrier_02-nor_gl-1k
+
+- 표기: concrete_road_barrier_02 (법선(OpenGL, Y+)), Amal Kumar, Poly Haven. CC0 1.0.
+- 저작자: Amal Kumar
+- 라이선스: CC0-1.0
+- 원본: https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/concrete_road_barrier_02/concrete_road_barrier_02_nor_gl_1k.jpg https://polyhaven.com/a/concrete_road_barrier_02 https://api.polyhaven.com/files/concrete_road_barrier_02 https://polyhaven.com/license
+- 경로: `assets/models/props/concrete_road_barrier_02/textures/concrete_road_barrier_02_nor_gl_1k.jpg`
+- 용도: 시각(파괴 가능 소품 텍스처): 콘크리트 도로 방호벽 법선(OpenGL, Y+) 1K 맵. FR-03 파괴 소품 쇼케이스 및 Studio 3D 카탈로그에서 사용
+- 변경 내역: 없음(Poly Haven 1k jpg 를 수정 없이 사용). Poly Haven 은 모든 에셋을 CC0 로 배포한다(https://polyhaven.com/license). 받은 파일의 md5 는 Poly Haven files API 가 알려 준 값과 일치
+- 받은 날짜: 2026-12-12
+- 원본 해시: `sha256:42ec702843df209f0aef1d247c76dfb91385f0bf3b226b752d22a4c0e3780a31`
 - 확인자: omp
 
 ### asset-ph-corrugated_iron_02-arm-1k
@@ -771,6 +1187,97 @@
 - 원본 해시: `sha256:d28d3cb3cb1cff885eff978ebab96e2e887aad9c82294978554bc09ae00b2832`
 - 확인자: omp
 
+### asset-ph-wooden_crate_02-arm-1k
+
+- 표기: wooden_crate_02 (AO·거칠기·금속성(ARM)), James Ray Cock; Jurita Burger, Poly Haven. CC0 1.0.
+- 저작자: James Ray Cock; Jurita Burger
+- 라이선스: CC0-1.0
+- 원본: https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wooden_crate_02/wooden_crate_02_arm_1k.jpg https://polyhaven.com/a/wooden_crate_02 https://api.polyhaven.com/files/wooden_crate_02 https://polyhaven.com/license
+- 경로: `assets/models/props/wooden_crate_02/textures/wooden_crate_02_arm_1k.jpg`
+- 용도: 시각(파괴 가능 소품 텍스처): 나무 화물 크레이트 AO·거칠기·금속성(ARM) 1K 맵. FR-03 파괴 소품 쇼케이스 및 Studio 3D 카탈로그에서 사용
+- 변경 내역: 없음(Poly Haven 1k jpg 를 수정 없이 사용). Poly Haven 은 모든 에셋을 CC0 로 배포한다(https://polyhaven.com/license). 받은 파일의 md5 는 Poly Haven files API 가 알려 준 값과 일치
+- 받은 날짜: 2026-12-12
+- 원본 해시: `sha256:a76af97005a66fe8c7cdcabf20174f06813e6a6d5cd9502157c93a57f3c89d5a`
+- 확인자: omp
+
+### asset-ph-wooden_crate_02-bin
+
+- 표기: wooden_crate_02 (geometry bin), James Ray Cock; Jurita Burger, Poly Haven. CC0 1.0.
+- 저작자: James Ray Cock; Jurita Burger
+- 라이선스: CC0-1.0
+- 원본: https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/wooden_crate_02/wooden_crate_02.bin https://polyhaven.com/a/wooden_crate_02 https://api.polyhaven.com/files/wooden_crate_02 https://polyhaven.com/license
+- 경로: `assets/models/props/wooden_crate_02/wooden_crate_02.bin`
+- 용도: 시각(파괴 가능 소품 3D 모델): 나무 화물 크레이트 glTF 지오메트리 버퍼. FR-03 파괴 소품 쇼케이스 및 Studio 3D 카탈로그에서 사용
+- 변경 내역: 없음(Poly Haven glTF 지오메트리 바이너리 원본을 수정 없이 사용). Poly Haven 은 모든 에셋을 CC0 로 배포한다(https://polyhaven.com/license). 받은 파일의 md5 는 Poly Haven files API 가 알려 준 값과 일치
+- 받은 날짜: 2026-12-12
+- 원본 해시: `sha256:e68e272641f704e5241e4108894f0b97363d511944db8b991a48787d0160ea5e`
+- 확인자: omp
+
+### asset-ph-wooden_crate_02-diff-1k
+
+- 표기: wooden_crate_02 (albedo(색)), James Ray Cock; Jurita Burger, Poly Haven. CC0 1.0.
+- 저작자: James Ray Cock; Jurita Burger
+- 라이선스: CC0-1.0
+- 원본: https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wooden_crate_02/wooden_crate_02_diff_1k.jpg https://polyhaven.com/a/wooden_crate_02 https://api.polyhaven.com/files/wooden_crate_02 https://polyhaven.com/license
+- 경로: `assets/models/props/wooden_crate_02/textures/wooden_crate_02_diff_1k.jpg`
+- 용도: 시각(파괴 가능 소품 텍스처): 나무 화물 크레이트 albedo(색) 1K 맵. FR-03 파괴 소품 쇼케이스 및 Studio 3D 카탈로그에서 사용
+- 변경 내역: 없음(Poly Haven 1k jpg 를 수정 없이 사용). Poly Haven 은 모든 에셋을 CC0 로 배포한다(https://polyhaven.com/license). 받은 파일의 md5 는 Poly Haven files API 가 알려 준 값과 일치
+- 받은 날짜: 2026-12-12
+- 원본 해시: `sha256:a6e57123110d2899af9493c22b1918174f1c96c707e7126ac67738d98ee10c07`
+- 확인자: omp
+
+### asset-ph-wooden_crate_02-gltf-1k
+
+- 표기: wooden_crate_02 (glTF 1k), James Ray Cock; Jurita Burger, Poly Haven. CC0 1.0.
+- 저작자: James Ray Cock; Jurita Burger
+- 라이선스: CC0-1.0
+- 원본: https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/wooden_crate_02/wooden_crate_02_1k.gltf https://polyhaven.com/a/wooden_crate_02 https://api.polyhaven.com/files/wooden_crate_02 https://polyhaven.com/license
+- 경로: `assets/models/props/wooden_crate_02/wooden_crate_02_1k.gltf`
+- 용도: 시각(파괴 가능 소품 3D 모델): 나무 화물 크레이트 glTF 2.0 메시 정의. FR-03 파괴 소품 쇼케이스 및 Studio 3D 카탈로그에서 사용
+- 변경 내역: 없음(Poly Haven 1k glTF 원본을 수정 없이 사용). Poly Haven 은 모든 에셋을 CC0 로 배포한다(https://polyhaven.com/license). 받은 파일의 md5 는 Poly Haven files API 가 알려 준 값과 일치
+- 받은 날짜: 2026-12-12
+- 원본 해시: `sha256:e90985d317664668988cb95ce707784c94ab0ccc6d13c980ca789fa69a5cf7b6`
+- 확인자: omp
+
+### asset-ph-wooden_crate_02-nor_gl-1k
+
+- 표기: wooden_crate_02 (법선(OpenGL, Y+)), James Ray Cock; Jurita Burger, Poly Haven. CC0 1.0.
+- 저작자: James Ray Cock; Jurita Burger
+- 라이선스: CC0-1.0
+- 원본: https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wooden_crate_02/wooden_crate_02_nor_gl_1k.jpg https://polyhaven.com/a/wooden_crate_02 https://api.polyhaven.com/files/wooden_crate_02 https://polyhaven.com/license
+- 경로: `assets/models/props/wooden_crate_02/textures/wooden_crate_02_nor_gl_1k.jpg`
+- 용도: 시각(파괴 가능 소품 텍스처): 나무 화물 크레이트 법선(OpenGL, Y+) 1K 맵. FR-03 파괴 소품 쇼케이스 및 Studio 3D 카탈로그에서 사용
+- 변경 내역: 없음(Poly Haven 1k jpg 를 수정 없이 사용). Poly Haven 은 모든 에셋을 CC0 로 배포한다(https://polyhaven.com/license). 받은 파일의 md5 는 Poly Haven files API 가 알려 준 값과 일치
+- 받은 날짜: 2026-12-12
+- 원본 해시: `sha256:59342f730c9f336950f796ef5e4c3b8c794ce5adbd54d98a2ecb679a7e4ae5e8`
+- 확인자: omp
+
+### asset-quaternius-arena_crawler_a-glb
+
+- 표기: Stylized Tracked Game Crawler A (Tank.glb), Quaternius (Tomás Laulhé). CC0 1.0.
+- 저작자: Quaternius (Tomás Laulhé)
+- 라이선스: CC0-1.0
+- 원본: https://raw.githubusercontent.com/trebeljahr/quaternius-showcase/main/public/glb/tank_pack/Tank.glb https://quaternius.com/ https://creativecommons.org/publicdomain/zero/1.0/
+- 경로: `assets/models/arena/arena_crawler_a.glb`
+- 용도: 시각(대결 아레나 게임 전용 3D 모델, export_policy=game_only): 비실존 스타일라이즈드 궤도 게임 크롤러 A 시각 메시. 게임 물리입니다. 실제 무기의 성능이 아닙니다
+- 변경 내역: 없음(Quaternius CC0 원본 glb 를 수정 없이 사용)
+- 받은 날짜: 2026-12-12
+- 원본 해시: `sha256:1e46eaeef496c569f7b8e85aae8c49e113568d12c0f303e641b7a3d2e0b4b700`
+- 확인자: omp
+
+### asset-quaternius-arena_crawler_b-glb
+
+- 표기: Stylized Tracked Game Crawler B (Tank2.glb), Quaternius (Tomás Laulhé). CC0 1.0.
+- 저작자: Quaternius (Tomás Laulhé)
+- 라이선스: CC0-1.0
+- 원본: https://raw.githubusercontent.com/trebeljahr/quaternius-showcase/main/public/glb/tank_pack/Tank2.glb https://quaternius.com/ https://creativecommons.org/publicdomain/zero/1.0/
+- 경로: `assets/models/arena/arena_crawler_b.glb`
+- 용도: 시각(대결 아레나 게임 전용 3D 모델, export_policy=game_only): 비실존 스타일라이즈드 궤도 게임 크롤러 B 시각 메시. 게임 물리입니다. 실제 무기의 성능이 아닙니다
+- 변경 내역: 없음(Quaternius CC0 원본 glb 를 수정 없이 사용)
+- 받은 날짜: 2026-12-12
+- 원본 해시: `sha256:d46acaeb563f401bfb389bd7708342f97d0cd62f9b2c6dc88f8537be8c85ed80`
+- 확인자: omp
+
 ### asset-quaternius-boat_wsail-glb
 
 - 표기: BoatWSail 3D Model, Quaternius (Tomás Laulhé). CC0 1.0.
@@ -795,6 +1302,19 @@
 - 변경 내역: 없음(Quaternius CC0 Ships 팩 원본 glb 를 수정 없이 사용)
 - 받은 날짜: 2026-12-11
 - 원본 해시: `sha256:797c86a5d558e543a623b7e963982f2c447941d79eeff19ee5ac77a4f02dc8ea`
+- 확인자: omp
+
+### asset-quaternius-street_bridge-glb
+
+- 표기: Street Pack (Street_Bridge.glb), Quaternius (Tomás Laulhé). CC0 1.0.
+- 저작자: Quaternius (Tomás Laulhé)
+- 라이선스: CC0-1.0
+- 원본: https://raw.githubusercontent.com/trebeljahr/quaternius-showcase/main/public/glb/street_pack/Street_Bridge.glb https://quaternius.com/ https://creativecommons.org/publicdomain/zero/1.0/
+- 경로: `assets/models/props/street_bridge.glb`
+- 용도: 시각(파괴·구조 소품 3D 모델): 스타일라이즈드 도로 교량 GLB 메시. FR-03 소품 쇼케이스 및 Studio 3D 카탈로그에서 사용
+- 변경 내역: 없음(Quaternius CC0 Street Pack 원본 glb 를 수정 없이 사용)
+- 받은 날짜: 2026-12-12
+- 원본 해시: `sha256:072acf8c0cb3d1375887e24fc82655a87e1bb6adf47644e140471e7c5d041d20`
 - 확인자: omp
 
 ### asset-sss-earth-2k

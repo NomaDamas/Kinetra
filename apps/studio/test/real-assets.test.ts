@@ -24,18 +24,19 @@ function sha256File(absPath: string): `sha256:${string}` {
   return `sha256:${digest}`;
 }
 
-describe("A1-01 / A1-03 / A1-04 Real 3D Assets & Material PBR Registry (V5)", () => {
-  it("contains all 34 registered 3D models / 2K planet textures and 5 Poly Haven PBR material sets", () => {
-    expect(REAL_3D_ASSET_LIST).toHaveLength(34);
-    expect(listRealAssetsByKind("glb-model")).toHaveLength(31);
+describe("A1-01 / A1-03 / A1-04 / FR-03 Real 3D Assets & Material PBR Registry (V5)", () => {
+  it("contains all 54 registered 3D models / 2K planet textures and 5 Poly Haven PBR material sets", () => {
+    expect(REAL_3D_ASSET_LIST).toHaveLength(54);
+    expect(listRealAssetsByKind("glb-model")).toHaveLength(46);
+    expect(listRealAssetsByKind("gltf-model")).toHaveLength(5);
     expect(listRealAssetsByKind("planet-texture")).toHaveLength(3);
-    expect(listRealAssetsByCategory("space")).toHaveLength(11);
-    expect(listRealAssetsByCategory("vehicle")).toHaveLength(2);
+    expect(listRealAssetsByCategory("space")).toHaveLength(15);
+    expect(listRealAssetsByCategory("vehicle")).toHaveLength(4);
     expect(listRealAssetsByCategory("maritime")).toHaveLength(3);
-    expect(listRealAssetsByCategory("prop")).toHaveLength(5);
-    expect(listRealAssetsByCategory("arena")).toHaveLength(10);
-    expect(listRealAssetsByExportPolicy("game_only")).toHaveLength(10);
-    expect(listRealAssetsByExportPolicy("visual_only")).toHaveLength(24);
+    expect(listRealAssetsByCategory("prop")).toHaveLength(17);
+    expect(listRealAssetsByCategory("arena")).toHaveLength(12);
+    expect(listRealAssetsByExportPolicy("game_only")).toHaveLength(12);
+    expect(listRealAssetsByExportPolicy("visual_only")).toHaveLength(42);
     expect(REAL_MATERIAL_PBR_SET_LIST).toHaveLength(5);
 
     const ids = REAL_3D_ASSET_LIST.map((a) => a.id);
@@ -46,6 +47,10 @@ describe("A1-01 / A1-03 / A1-04 Real 3D Assets & Material PBR Registry (V5)", ()
       "perseverance_rover",
       "apollo_lunar_module",
       "iss",
+      "ingenuity_helicopter",
+      "crawler_transporter",
+      "mro_orbiter",
+      "eo1_satellite",
       "water_bottle_prop",
       "rocket_modular_base",
       "rocket_modular_fins",
@@ -53,6 +58,8 @@ describe("A1-01 / A1-03 / A1-04 Real 3D Assets & Material PBR Registry (V5)", ()
       "rocket_modular_top",
       "toy_car",
       "race_future",
+      "tractor_shovel",
+      "cargo_truck",
       "boat_wsail",
       "sail_ship",
       "ship_cargo_a",
@@ -61,6 +68,18 @@ describe("A1-01 / A1-03 / A1-04 Real 3D Assets & Material PBR Registry (V5)", ()
       "debris_plate",
       "debris_tire",
       "gate_finish",
+      "concrete_road_barrier_02",
+      "wooden_crate_02",
+      "barrel_01",
+      "barrel_02",
+      "barrel_03",
+      "street_bridge",
+      "shipping_container",
+      "road_bridge",
+      "industrial_tank",
+      "fence_fortified",
+      "brick_stack",
+      "barrier_damaged",
       "arena_turret_single",
       "arena_turret_double",
       "arena_cannon_classic",
@@ -71,6 +90,8 @@ describe("A1-01 / A1-03 / A1-04 Real 3D Assets & Material PBR Registry (V5)", ()
       "arena_kinetic_pod",
       "arena_armored_rover",
       "arena_craft_speeder",
+      "arena_crawler_a",
+      "arena_crawler_b",
       "earth_2k",
       "mars_2k",
       "moon_2k",
@@ -93,7 +114,7 @@ describe("A1-01 / A1-03 / A1-04 Real 3D Assets & Material PBR Registry (V5)", ()
     const arenaAssets = REAL_3D_ASSET_LIST.filter(
       (a) => a.category === "arena" || a.repoPath.startsWith("assets/models/arena/"),
     );
-    expect(arenaAssets).toHaveLength(10);
+    expect(arenaAssets).toHaveLength(12);
 
     for (const asset of arenaAssets) {
       expect(asset.repoPath.startsWith("assets/models/arena/")).toBe(true);
@@ -150,6 +171,65 @@ describe("A1-01 / A1-03 / A1-04 Real 3D Assets & Material PBR Registry (V5)", ()
         expect(ledgerText).toContain(mapRef.sha256);
         expect(creditsText).toContain(mapRef.ledgerId);
       }
+    }
+  });
+
+  it("FR-03: verifies all 5 Poly Haven multi-file glTF bundles, relative URIs, sidecar SHA-256 and LEDGER/CREDITS rows", () => {
+    const ledgerText = readFileSync(resolve(REPO_ROOT, "assets", "LEDGER.csv"), "utf8");
+    const creditsText = readFileSync(resolve(REPO_ROOT, "CREDITS.md"), "utf8");
+    const gltfAssets = listRealAssetsByKind("gltf-model");
+    expect(gltfAssets.map((a) => a.id)).toEqual([
+      "concrete_road_barrier_02",
+      "wooden_crate_02",
+      "barrel_01",
+      "barrel_02",
+      "barrel_03",
+    ]);
+
+    for (const asset of gltfAssets) {
+      expect(asset.license).toBe("CC0-1.0");
+      expect(asset.exportPolicy).toBe("visual_only");
+      expect(asset.sidecarFiles).toHaveLength(4);
+      const gltfAbs = resolve(REPO_ROOT, asset.repoPath);
+      const doc = JSON.parse(readFileSync(gltfAbs, "utf8")) as {
+        buffers: { uri: string }[];
+        images: { uri: string }[];
+      };
+      const uris = [...doc.buffers.map((b) => b.uri), ...doc.images.map((i) => i.uri)];
+      expect(uris).toHaveLength(4);
+      const sidecarPaths = new Set((asset.sidecarFiles ?? []).map((s) => s.repoPath));
+      for (const uri of uris) {
+        const resolved = resolve(dirname(gltfAbs), uri);
+        expect(existsSync(resolved), `glTF URI target missing: ${uri}`).toBe(true);
+        const rel = resolved.slice(REPO_ROOT.length + 1);
+        expect(sidecarPaths.has(rel), `glTF URI ${uri} is not a registered sidecar`).toBe(true);
+      }
+      for (const side of asset.sidecarFiles ?? []) {
+        const abs = resolve(REPO_ROOT, side.repoPath);
+        expect(existsSync(abs), `Missing sidecar: ${side.repoPath}`).toBe(true);
+        expect(sha256File(abs), `SHA-256 mismatch for ${side.repoPath}`).toBe(side.sha256);
+        expect(ledgerText).toContain(side.ledgerId);
+        expect(ledgerText).toContain(side.repoPath);
+        expect(creditsText).toContain(side.ledgerId);
+      }
+    }
+  });
+
+  it("FR-03: NASA hero GLBs carry LicenseRef reason and Quaternius crawlers are game_only with the mandatory notice", () => {
+    const ledgerText = readFileSync(resolve(REPO_ROOT, "assets", "LEDGER.csv"), "utf8");
+    for (const id of ["ingenuity_helicopter", "crawler_transporter", "mro_orbiter", "eo1_satellite"]) {
+      const asset = getRealAssetById(id);
+      expect(asset?.license).toBe("LicenseRef-NASA-PublicDomain");
+      expect(ledgerText).toContain(
+        "LicenseRef 사유: 미국 연방정부 저작물(17 U.S.C. § 105) 퍼블릭 도메인, NASA Media Usage Guidelines 준수",
+      );
+    }
+    for (const id of ["arena_crawler_a", "arena_crawler_b"]) {
+      const asset = getRealAssetById(id);
+      expect(asset?.category).toBe("arena");
+      expect(asset?.exportPolicy).toBe("game_only");
+      expect(asset?.gameOnlyNotice).toBe(ARENA_GAME_PHYSICS_NOTICE);
+      expect(asset?.license).toBe("CC0-1.0");
     }
   });
 

@@ -1,7 +1,7 @@
 """Unit tests for `tools/media/fx_renderer.py` and A1-03 real GLB/FX integration.
 
 Verifies:
-1. All 31 registered GLB models in `glb_mesh.MODEL_PATHS` exist on disk and load
+1. All 46 registered GLB models in `glb_mesh.MODEL_PATHS` exist on disk and load
    cleanly with positive triangle counts and valid bounding boxes.
 2. `render_ocean_surface` paints distinct multi-wave Gerstner/Fresnel ocean pixels
    with vessel Kelvin wakes and bow splash foam deterministically.
@@ -39,7 +39,7 @@ def _cam_basis(cam_pos: np.ndarray, target: np.ndarray) -> tuple[np.ndarray, np.
     return right, up, fwd
 
 
-def test_all_31_registered_glb_models_exist_and_load():
+def test_all_46_registered_glb_models_exist_and_load():
     expected_keys = {
         "saturn_v",
         "explorer_rocket",
@@ -72,6 +72,21 @@ def test_all_31_registered_glb_models_exist_and_load():
         "debris_plate",
         "debris_tire",
         "gate_finish",
+        "ingenuity_helicopter",
+        "crawler_transporter",
+        "mro_orbiter",
+        "eo1_satellite",
+        "arena_crawler_a",
+        "arena_crawler_b",
+        "street_bridge",
+        "tractor_shovel",
+        "cargo_truck",
+        "shipping_container",
+        "road_bridge",
+        "industrial_tank",
+        "fence_fortified",
+        "brick_stack",
+        "barrier_damaged",
     }
     assert expected_keys.issubset(set(glb_mesh.MODEL_PATHS.keys()))
     for key in sorted(expected_keys):

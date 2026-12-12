@@ -1,5 +1,5 @@
 /**
- * Verified real 3D asset catalog registered in `assets/LEDGER.csv` (A1-01 / A1-03 / A1-04 / V5).
+ * Verified real 3D asset catalog registered in `assets/LEDGER.csv` (A1-01 / A1-03 / A1-04 / FR-03 / V5).
  *
  * Every entry carries its exact ledger ID, SPDX license identifier, attribution
  * string, repository-relative path, SHA-256 digest, export policy, and visual
@@ -12,7 +12,7 @@
  * - Arena visual skins MUST NEVER be exported to CAD/STEP/STL/BOM.
  */
 
-export type RealAssetKind = "glb-model" | "planet-texture" | "material-pbr";
+export type RealAssetKind = "glb-model" | "gltf-model" | "planet-texture" | "material-pbr";
 
 export type RealAssetCategory =
   | "space"
@@ -44,6 +44,13 @@ export interface RealAssetScaleMetadata {
   readonly dracoCompressed: boolean;
 }
 
+export interface RealAssetSidecarFile {
+  readonly ledgerId: string;
+  readonly repoPath: string;
+  readonly sha256: `sha256:${string}`;
+  readonly sourceUrl: string;
+}
+
 export interface RealAssetEntry {
   readonly id: string;
   readonly ledgerId: string;
@@ -59,6 +66,8 @@ export interface RealAssetEntry {
   readonly author: string;
   readonly attribution: string;
   readonly sourceUrl: string;
+  /** Companion binary/texture files for multi-file glTF 2.0 bundles (all registered in LEDGER.csv). */
+  readonly sidecarFiles?: readonly RealAssetSidecarFile[];
   readonly scale: RealAssetScaleMetadata;
 }
 
@@ -224,6 +233,98 @@ export const REAL_3D_ASSETS = {
       dracoCompressed: true,
     },
   },
+  ingenuityHelicopter: {
+    id: "ingenuity_helicopter",
+    ledgerId: "asset-nasa-ingenuity_helicopter-glb",
+    name: "NASA Ingenuity Mars Helicopter",
+    nameKo: "NASA 인제뉴이티 화성 헬리콥터",
+    kind: "glb-model",
+    category: "space",
+    exportPolicy: "visual_only",
+    repoPath: "assets/models/space/ingenuity_helicopter.glb",
+    sha256: "sha256:9e5a5398ab335eae7d46335085301ce46fb7de052300b645debe8bac6d39f2b5",
+    license: "LicenseRef-NASA-PublicDomain",
+    author: "NASA/JPL-Caltech",
+    attribution:
+      "Ingenuity Mars Helicopter 3D Model, NASA/JPL-Caltech, NASA 3D Resources. Public Domain (NASA Media Usage Guidelines).",
+    sourceUrl:
+      "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Ingenuity%20Mars%20Helicopter/Ingenuity%20Mars%20Helicopter.glb",
+    scale: {
+      defaultScale: 1.0,
+      targetSpanM: 1.2,
+      sourceUpAxis: "+Y",
+      dracoCompressed: true,
+    },
+  },
+  crawlerTransporter: {
+    id: "crawler_transporter",
+    ledgerId: "asset-nasa-crawler_transporter-glb",
+    name: "NASA Apollo Crawler-Transporter",
+    nameKo: "NASA 아폴로 크롤러 트랜스포터",
+    kind: "glb-model",
+    category: "space",
+    exportPolicy: "visual_only",
+    repoPath: "assets/models/space/crawler_transporter.glb",
+    sha256: "sha256:655f9adff798c18d8f6bdd467f30e055094e1fc817b2abea52310b2dc6df4ff2",
+    license: "LicenseRef-NASA-PublicDomain",
+    author: "NASA (National Aeronautics and Space Administration)",
+    attribution:
+      "Crawler-Transporter 3D Model, NASA 3D Resources. Public Domain (NASA Media Usage Guidelines).",
+    sourceUrl:
+      "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Crawler/Crawler.glb",
+    scale: {
+      defaultScale: 0.25,
+      targetSpanM: 2.8,
+      sourceUpAxis: "+Y",
+      dracoCompressed: true,
+    },
+  },
+  mroOrbiter: {
+    id: "mro_orbiter",
+    ledgerId: "asset-nasa-mro_orbiter-glb",
+    name: "Mars Reconnaissance Orbiter (MRO)",
+    nameKo: "화성 정찰 궤도선 (MRO)",
+    kind: "glb-model",
+    category: "space",
+    exportPolicy: "visual_only",
+    repoPath: "assets/models/space/mro_orbiter.glb",
+    sha256: "sha256:0f92872363ebe1984738caa4a5739863b125a1bc890b3c77bff23d8daa406747",
+    license: "LicenseRef-NASA-PublicDomain",
+    author: "NASA/JPL-Caltech",
+    attribution:
+      "Mars Reconnaissance Orbiter (MRO) 3D Model, NASA/JPL-Caltech, NASA 3D Resources. Public Domain (NASA Media Usage Guidelines).",
+    sourceUrl:
+      "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Mars%20Reconnaissance%20Orbiter%20(MRO)%20(C)/Mars%20Reconnaissance%20Orbiter%20(MRO)%20(C).glb",
+    scale: {
+      defaultScale: 0.45,
+      targetSpanM: 2.4,
+      sourceUpAxis: "+Y",
+      dracoCompressed: true,
+    },
+  },
+  eo1Satellite: {
+    id: "eo1_satellite",
+    ledgerId: "asset-nasa-eo1_satellite-glb",
+    name: "NASA Earth Observing-1 (EO-1) Satellite",
+    nameKo: "NASA 지구 관측 위성 (EO-1)",
+    kind: "glb-model",
+    category: "space",
+    exportPolicy: "visual_only",
+    repoPath: "assets/models/space/eo1_satellite.glb",
+    sha256: "sha256:2d26422a45147e86c93c535979b1d9ae16d34fc0171f661dec051bca61c14a74",
+    license: "LicenseRef-NASA-PublicDomain",
+    author: "NASA (National Aeronautics and Space Administration)",
+    attribution:
+      "Earth Observing-1 (EO-1) 3D Model, NASA 3D Resources. Public Domain (NASA Media Usage Guidelines).",
+    sourceUrl:
+      "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Earth%20Observing-1%20(EO-1)/Earth%20Observing-1%20(EO-1).glb",
+    scale: {
+      defaultScale: 0.5,
+      targetSpanM: 2.2,
+      sourceUpAxis: "+Y",
+      dracoCompressed: true,
+    },
+  },
   waterBottleProp: {
     id: "water_bottle_prop",
     ledgerId: "asset-kenney-water_bottle_prop-glb",
@@ -375,6 +476,50 @@ export const REAL_3D_ASSETS = {
     scale: {
       defaultScale: 0.72,
       targetSpanM: 1.9,
+      sourceUpAxis: "+Y",
+      dracoCompressed: false,
+    },
+  },
+  tractorShovel: {
+    id: "tractor_shovel",
+    ledgerId: "asset-kenney-tractor_shovel-glb",
+    name: "Kenney Tractor Shovel Loader",
+    nameKo: "휠 로더 트랙터 셔블 (Kenney Car)",
+    kind: "glb-model",
+    category: "vehicle",
+    exportPolicy: "visual_only",
+    repoPath: "assets/models/vehicles/tractor_shovel.glb",
+    sha256: "sha256:1bc67bcc36dc563baf7b5060e2a790f67a5a0b42fbdf17c18ab933fcc8a4aa53",
+    license: "CC0-1.0",
+    author: "Kenney (www.kenney.nl)",
+    attribution: "Car Kit (tractor-shovel), Kenney (www.kenney.nl). CC0 1.0.",
+    sourceUrl:
+      "https://raw.githubusercontent.com/shorepine/kenney/main/3d/car/tractor-shovel.glb",
+    scale: {
+      defaultScale: 0.8,
+      targetSpanM: 1.8,
+      sourceUpAxis: "+Y",
+      dracoCompressed: false,
+    },
+  },
+  cargoTruck: {
+    id: "cargo_truck",
+    ledgerId: "asset-kenney-cargo_truck-glb",
+    name: "Kenney Cargo Truck",
+    nameKo: "화물 트럭 (Kenney Car)",
+    kind: "glb-model",
+    category: "vehicle",
+    exportPolicy: "visual_only",
+    repoPath: "assets/models/vehicles/cargo_truck.glb",
+    sha256: "sha256:5e1bc66c343501dd7d5734b57e672dd949bf95d7abdce680c6508cef99d374f8",
+    license: "CC0-1.0",
+    author: "Kenney (www.kenney.nl)",
+    attribution: "Car Kit (truck), Kenney (www.kenney.nl). CC0 1.0.",
+    sourceUrl:
+      "https://raw.githubusercontent.com/shorepine/kenney/main/3d/car/truck.glb",
+    scale: {
+      defaultScale: 0.8,
+      targetSpanM: 2.0,
       sourceUpAxis: "+Y",
       dracoCompressed: false,
     },
@@ -552,6 +697,427 @@ export const REAL_3D_ASSETS = {
     scale: {
       defaultScale: 1.15,
       targetSpanM: 1.8,
+      sourceUpAxis: "+Y",
+      dracoCompressed: false,
+    },
+  },
+  // --- FR-03 Poly Haven 1K Photoreal Destructible Props (CC0-1.0 multi-file glTF 2.0) ---
+  concreteRoadBarrier02: {
+    id: "concrete_road_barrier_02",
+    ledgerId: "asset-ph-concrete_road_barrier_02-gltf-1k",
+    name: "Concrete Road Barrier 02 (Poly Haven 1K)",
+    nameKo: "콘크리트 도로 방호벽 (Poly Haven 1K)",
+    kind: "gltf-model",
+    category: "prop",
+    exportPolicy: "visual_only",
+    repoPath: "assets/models/props/concrete_road_barrier_02/concrete_road_barrier_02_1k.gltf",
+    sha256: "sha256:52d13b5105ce861db5dd1413a1a924ad5594dee5a8eb37dbe1a9df441fcd7caf",
+    license: "CC0-1.0",
+    author: "Amal Kumar",
+    attribution: "concrete_road_barrier_02 (glTF 1k), Amal Kumar, Poly Haven. CC0 1.0.",
+    sourceUrl:
+      "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/concrete_road_barrier_02/concrete_road_barrier_02_1k.gltf",
+    sidecarFiles: [
+      {
+        ledgerId: "asset-ph-concrete_road_barrier_02-bin",
+        repoPath: "assets/models/props/concrete_road_barrier_02/concrete_road_barrier_02.bin",
+        sha256: "sha256:254ee05467733e224e127dc76e019e5b5211c0da4248fa3fc75117ec005d7c90",
+        sourceUrl:
+          "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/concrete_road_barrier_02/concrete_road_barrier_02.bin",
+      },
+      {
+        ledgerId: "asset-ph-concrete_road_barrier_02-diff-1k",
+        repoPath:
+          "assets/models/props/concrete_road_barrier_02/textures/concrete_road_barrier_02_diff_1k.jpg",
+        sha256: "sha256:9329260ebfc8632a5d47d9b344ab6f916e26604e73ebd2c495fee544df4bdefa",
+        sourceUrl:
+          "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/concrete_road_barrier_02/concrete_road_barrier_02_diff_1k.jpg",
+      },
+      {
+        ledgerId: "asset-ph-concrete_road_barrier_02-nor_gl-1k",
+        repoPath:
+          "assets/models/props/concrete_road_barrier_02/textures/concrete_road_barrier_02_nor_gl_1k.jpg",
+        sha256: "sha256:42ec702843df209f0aef1d247c76dfb91385f0bf3b226b752d22a4c0e3780a31",
+        sourceUrl:
+          "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/concrete_road_barrier_02/concrete_road_barrier_02_nor_gl_1k.jpg",
+      },
+      {
+        ledgerId: "asset-ph-concrete_road_barrier_02-arm-1k",
+        repoPath:
+          "assets/models/props/concrete_road_barrier_02/textures/concrete_road_barrier_02_arm_1k.jpg",
+        sha256: "sha256:6fb282f242ce86a3e44663678c2e0366c37de8244b08acc003d99771cb780e53",
+        sourceUrl:
+          "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/concrete_road_barrier_02/concrete_road_barrier_02_arm_1k.jpg",
+      },
+    ],
+    scale: {
+      defaultScale: 1.0,
+      targetSpanM: 2.0,
+      sourceUpAxis: "+Y",
+      dracoCompressed: false,
+    },
+  },
+  woodenCrate02: {
+    id: "wooden_crate_02",
+    ledgerId: "asset-ph-wooden_crate_02-gltf-1k",
+    name: "Wooden Crate 02 (Poly Haven 1K)",
+    nameKo: "나무 화물 크레이트 (Poly Haven 1K)",
+    kind: "gltf-model",
+    category: "prop",
+    exportPolicy: "visual_only",
+    repoPath: "assets/models/props/wooden_crate_02/wooden_crate_02_1k.gltf",
+    sha256: "sha256:e90985d317664668988cb95ce707784c94ab0ccc6d13c980ca789fa69a5cf7b6",
+    license: "CC0-1.0",
+    author: "James Ray Cock; Jurita Burger",
+    attribution: "wooden_crate_02 (glTF 1k), James Ray Cock; Jurita Burger, Poly Haven. CC0 1.0.",
+    sourceUrl:
+      "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/wooden_crate_02/wooden_crate_02_1k.gltf",
+    sidecarFiles: [
+      {
+        ledgerId: "asset-ph-wooden_crate_02-bin",
+        repoPath: "assets/models/props/wooden_crate_02/wooden_crate_02.bin",
+        sha256: "sha256:e68e272641f704e5241e4108894f0b97363d511944db8b991a48787d0160ea5e",
+        sourceUrl:
+          "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/wooden_crate_02/wooden_crate_02.bin",
+      },
+      {
+        ledgerId: "asset-ph-wooden_crate_02-diff-1k",
+        repoPath: "assets/models/props/wooden_crate_02/textures/wooden_crate_02_diff_1k.jpg",
+        sha256: "sha256:a6e57123110d2899af9493c22b1918174f1c96c707e7126ac67738d98ee10c07",
+        sourceUrl:
+          "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wooden_crate_02/wooden_crate_02_diff_1k.jpg",
+      },
+      {
+        ledgerId: "asset-ph-wooden_crate_02-nor_gl-1k",
+        repoPath: "assets/models/props/wooden_crate_02/textures/wooden_crate_02_nor_gl_1k.jpg",
+        sha256: "sha256:59342f730c9f336950f796ef5e4c3b8c794ce5adbd54d98a2ecb679a7e4ae5e8",
+        sourceUrl:
+          "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wooden_crate_02/wooden_crate_02_nor_gl_1k.jpg",
+      },
+      {
+        ledgerId: "asset-ph-wooden_crate_02-arm-1k",
+        repoPath: "assets/models/props/wooden_crate_02/textures/wooden_crate_02_arm_1k.jpg",
+        sha256: "sha256:a76af97005a66fe8c7cdcabf20174f06813e6a6d5cd9502157c93a57f3c89d5a",
+        sourceUrl:
+          "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wooden_crate_02/wooden_crate_02_arm_1k.jpg",
+      },
+    ],
+    scale: {
+      defaultScale: 1.0,
+      targetSpanM: 1.1,
+      sourceUpAxis: "+Y",
+      dracoCompressed: false,
+    },
+  },
+  barrel01: {
+    id: "barrel_01",
+    ledgerId: "asset-ph-barrel_01-gltf-1k",
+    name: "Weathered Steel Drum 01 (Poly Haven 1K)",
+    nameKo: "풍화된 산업용 강철 드럼통 01 (Poly Haven 1K)",
+    kind: "gltf-model",
+    category: "prop",
+    exportPolicy: "visual_only",
+    repoPath: "assets/models/props/barrel_01/Barrel_01_1k.gltf",
+    sha256: "sha256:94e67803e047436bf96282ca8e02c31aecba8138c17e0bc0d13e10e95d11c290",
+    license: "CC0-1.0",
+    author: "Jorge Camacho",
+    attribution:
+      "Barrel_01 (glTF 1k, oxide_green variant), Jorge Camacho, Poly Haven. CC0 1.0.",
+    sourceUrl:
+      "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/Barrel_01/Barrel_01_1k.gltf",
+    sidecarFiles: [
+      {
+        ledgerId: "asset-ph-barrel_01-bin",
+        repoPath: "assets/models/props/barrel_01/Barrel_01.bin",
+        sha256: "sha256:fe8369c1ac796059b62a091c0db7367dc420aa2cee212672e48f991f4208da98",
+        sourceUrl:
+          "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/Barrel_01/Barrel_01.bin",
+      },
+      {
+        ledgerId: "asset-ph-barrel_01-diff-1k",
+        repoPath: "assets/models/props/barrel_01/textures/Barrel_01_oxide_green_diff_1k.jpg",
+        sha256: "sha256:dd34c646f43eb7db0c9fccbf464a553cdba544cdfa1e5fee8d953942274bdd71",
+        sourceUrl:
+          "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/Barrel_01/Barrel_01_oxide_green_diff_1k.jpg",
+      },
+      {
+        ledgerId: "asset-ph-barrel_01-nor_gl-1k",
+        repoPath: "assets/models/props/barrel_01/textures/Barrel_01_oxide_green_nor_gl_1k.jpg",
+        sha256: "sha256:f5501da183987ba2b7c1611fc6efab72fc778916951425d1c221afd16c7c1c04",
+        sourceUrl:
+          "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/Barrel_01/Barrel_01_oxide_green_nor_gl_1k.jpg",
+      },
+      {
+        ledgerId: "asset-ph-barrel_01-arm-1k",
+        repoPath: "assets/models/props/barrel_01/textures/Barrel_01_oxide_green_arm_1k.jpg",
+        sha256: "sha256:1f30f35e2592f8bc97d4ba4aeeea73bcc3ad86fc850f2aa4ea8ae15a389293a5",
+        sourceUrl:
+          "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/Barrel_01/Barrel_01_oxide_green_arm_1k.jpg",
+      },
+    ],
+    scale: {
+      defaultScale: 1.0,
+      targetSpanM: 0.9,
+      sourceUpAxis: "+Y",
+      dracoCompressed: false,
+    },
+  },
+  barrel02: {
+    id: "barrel_02",
+    ledgerId: "asset-ph-barrel_02-gltf-1k",
+    name: "Blue HDPE Drum 02 (Poly Haven 1K)",
+    nameKo: "청색 HDPE 드럼통 02 (Poly Haven 1K)",
+    kind: "gltf-model",
+    category: "prop",
+    exportPolicy: "visual_only",
+    repoPath: "assets/models/props/barrel_02/Barrel_02_1k.gltf",
+    sha256: "sha256:82204368af4d7211c440e7ebcd30979f48ba349d4439f3bf0212f86d4ba5d9d8",
+    license: "CC0-1.0",
+    author: "Jorge Camacho",
+    attribution: "Barrel_02 (glTF 1k), Jorge Camacho, Poly Haven. CC0 1.0.",
+    sourceUrl:
+      "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/Barrel_02/Barrel_02_1k.gltf",
+    sidecarFiles: [
+      {
+        ledgerId: "asset-ph-barrel_02-bin",
+        repoPath: "assets/models/props/barrel_02/Barrel_02.bin",
+        sha256: "sha256:a9a848743a7616710e2b3aee0b61c6fb69abc3910a150856ad21776a6089f29a",
+        sourceUrl:
+          "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/Barrel_02/Barrel_02.bin",
+      },
+      {
+        ledgerId: "asset-ph-barrel_02-diff-1k",
+        repoPath: "assets/models/props/barrel_02/textures/Barrel_02_diff_1k.jpg",
+        sha256: "sha256:2dd828ce25b5b6b0ffc9b7901d1778767f1897be1c8004f4ec047fc91742cf12",
+        sourceUrl:
+          "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/Barrel_02/Barrel_02_diff_1k.jpg",
+      },
+      {
+        ledgerId: "asset-ph-barrel_02-nor_gl-1k",
+        repoPath: "assets/models/props/barrel_02/textures/Barrel_02_nor_gl_1k.jpg",
+        sha256: "sha256:f7029669d04979d20bbe1a80d34e689aff4b1ebe1bcc37a3ee62c8e384229a77",
+        sourceUrl:
+          "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/Barrel_02/Barrel_02_nor_gl_1k.jpg",
+      },
+      {
+        ledgerId: "asset-ph-barrel_02-arm-1k",
+        repoPath: "assets/models/props/barrel_02/textures/Barrel_02_arm_1k.jpg",
+        sha256: "sha256:bd69aa2c5c069482cb48a14aed1f3a1d079bd868d865247206427df5a53202e3",
+        sourceUrl:
+          "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/Barrel_02/Barrel_02_arm_1k.jpg",
+      },
+    ],
+    scale: {
+      defaultScale: 1.0,
+      targetSpanM: 0.92,
+      sourceUpAxis: "+Y",
+      dracoCompressed: false,
+    },
+  },
+  barrel03: {
+    id: "barrel_03",
+    ledgerId: "asset-ph-barrel_03-gltf-1k",
+    name: "Weathered Blue Steel Drum 03 (Poly Haven 1K)",
+    nameKo: "풍화된 청색 강철 드럼통 03 (Poly Haven 1K)",
+    kind: "gltf-model",
+    category: "prop",
+    exportPolicy: "visual_only",
+    repoPath: "assets/models/props/barrel_03/barrel_03_1k.gltf",
+    sha256: "sha256:80e2faf48b7423bb522b573e459d99c5656a16763285ec8268e957fc7d41f9b8",
+    license: "CC0-1.0",
+    author: "Serhii Khromov",
+    attribution: "barrel_03 (glTF 1k), Serhii Khromov, Poly Haven. CC0 1.0.",
+    sourceUrl:
+      "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/barrel_03/barrel_03_1k.gltf",
+    sidecarFiles: [
+      {
+        ledgerId: "asset-ph-barrel_03-bin",
+        repoPath: "assets/models/props/barrel_03/barrel_03.bin",
+        sha256: "sha256:10f3202e9ac9acf8dd896f1562c64db58311ffef89efb402d8433e03ad486427",
+        sourceUrl:
+          "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/barrel_03/barrel_03.bin",
+      },
+      {
+        ledgerId: "asset-ph-barrel_03-diff-1k",
+        repoPath: "assets/models/props/barrel_03/textures/barrel_03_diff_1k.jpg",
+        sha256: "sha256:62feb27dfa9a0daf3f323fdc1ddc2d8e4a5996cf2c72fe50197b55c2b9cba7f3",
+        sourceUrl:
+          "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/barrel_03/barrel_03_diff_1k.jpg",
+      },
+      {
+        ledgerId: "asset-ph-barrel_03-nor_gl-1k",
+        repoPath: "assets/models/props/barrel_03/textures/barrel_03_nor_gl_1k.jpg",
+        sha256: "sha256:ade97c52985047858a4f38226a9b8a888e3a766ba0434700b4618fb25424c4b6",
+        sourceUrl:
+          "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/barrel_03/barrel_03_nor_gl_1k.jpg",
+      },
+      {
+        ledgerId: "asset-ph-barrel_03-arm-1k",
+        repoPath: "assets/models/props/barrel_03/textures/barrel_03_arm_1k.jpg",
+        sha256: "sha256:2cec2338b36d7322bef55e6a1d0884b223c5ed383cf986a58bfa461478c64c7e",
+        sourceUrl:
+          "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/barrel_03/barrel_03_arm_1k.jpg",
+      },
+    ],
+    scale: {
+      defaultScale: 1.0,
+      targetSpanM: 0.9,
+      sourceUpAxis: "+Y",
+      dracoCompressed: false,
+    },
+  },
+  // --- FR-03 Quaternius & Kenney Industrial / Destructible Structure Props (CC0-1.0 GLB) ---
+  streetBridge: {
+    id: "street_bridge",
+    ledgerId: "asset-quaternius-street_bridge-glb",
+    name: "Quaternius Stylized Street Bridge",
+    nameKo: "도로 교량 (Quaternius Street)",
+    kind: "glb-model",
+    category: "prop",
+    exportPolicy: "visual_only",
+    repoPath: "assets/models/props/street_bridge.glb",
+    sha256: "sha256:072acf8c0cb3d1375887e24fc82655a87e1bb6adf47644e140471e7c5d041d20",
+    license: "CC0-1.0",
+    author: "Quaternius (Tomás Laulhé)",
+    attribution: "Street Pack (Street_Bridge.glb), Quaternius (Tomás Laulhé). CC0 1.0.",
+    sourceUrl:
+      "https://raw.githubusercontent.com/trebeljahr/quaternius-showcase/main/public/glb/street_pack/Street_Bridge.glb",
+    scale: {
+      defaultScale: 0.65,
+      targetSpanM: 2.2,
+      sourceUpAxis: "+Y",
+      dracoCompressed: false,
+    },
+  },
+  shippingContainer: {
+    id: "shipping_container",
+    ledgerId: "asset-kenney-shipping_container-glb",
+    name: "Kenney Blue Shipping Container",
+    nameKo: "청색 선적 컨테이너 (Kenney Train)",
+    kind: "glb-model",
+    category: "prop",
+    exportPolicy: "visual_only",
+    repoPath: "assets/models/props/shipping_container.glb",
+    sha256: "sha256:3e76c5367080f8b82efc4ab8ecf50af15c01e5b41e96576515ede0a76a6257e2",
+    license: "CC0-1.0",
+    author: "Kenney (www.kenney.nl)",
+    attribution: "Train Kit (train-carriage-container-blue), Kenney (www.kenney.nl). CC0 1.0.",
+    sourceUrl:
+      "https://raw.githubusercontent.com/shorepine/kenney/main/3d/train/train-carriage-container-blue.glb",
+    scale: {
+      defaultScale: 0.85,
+      targetSpanM: 2.1,
+      sourceUpAxis: "+Y",
+      dracoCompressed: false,
+    },
+  },
+  roadBridge: {
+    id: "road_bridge",
+    ledgerId: "asset-kenney-road_bridge-glb",
+    name: "Kenney City Road Bridge",
+    nameKo: "도시 도로 교량 (Kenney City Roads)",
+    kind: "glb-model",
+    category: "prop",
+    exportPolicy: "visual_only",
+    repoPath: "assets/models/props/road_bridge.glb",
+    sha256: "sha256:def3492f02f1fbae2149d94aabb46ac4df792e03a625ebac02010a16169cff72",
+    license: "CC0-1.0",
+    author: "Kenney (www.kenney.nl)",
+    attribution: "City Kit Roads (road-bridge), Kenney (www.kenney.nl). CC0 1.0.",
+    sourceUrl:
+      "https://raw.githubusercontent.com/shorepine/kenney/main/3d/city-roads/road-bridge.glb",
+    scale: {
+      defaultScale: 1.0,
+      targetSpanM: 1.8,
+      sourceUpAxis: "+Y",
+      dracoCompressed: false,
+    },
+  },
+  industrialTank: {
+    id: "industrial_tank",
+    ledgerId: "asset-kenney-industrial_tank-glb",
+    name: "Kenney Industrial Storage Tank",
+    nameKo: "산업용 저장 탱크 (Kenney City Industrial)",
+    kind: "glb-model",
+    category: "prop",
+    exportPolicy: "visual_only",
+    repoPath: "assets/models/props/industrial_tank.glb",
+    sha256: "sha256:b1edc2953c590c16f1d8280dfeb9073af6c710ac3d587f3dba144f69363d799b",
+    license: "CC0-1.0",
+    author: "Kenney (www.kenney.nl)",
+    attribution: "City Kit Industrial (detail-tank), Kenney (www.kenney.nl). CC0 1.0.",
+    sourceUrl:
+      "https://raw.githubusercontent.com/shorepine/kenney/main/3d/city-industrial/detail-tank.glb",
+    scale: {
+      defaultScale: 1.2,
+      targetSpanM: 1.3,
+      sourceUpAxis: "+Y",
+      dracoCompressed: false,
+    },
+  },
+  fenceFortified: {
+    id: "fence_fortified",
+    ledgerId: "asset-kenney-fence_fortified-glb",
+    name: "Kenney Fortified Wood Fence",
+    nameKo: "보강 목재 바리케이드 (Kenney Survival)",
+    kind: "glb-model",
+    category: "prop",
+    exportPolicy: "visual_only",
+    repoPath: "assets/models/props/fence_fortified.glb",
+    sha256: "sha256:c50f420e9ebf0f1383a9f95766d47f377b19852651760b8223219cc2be850ece",
+    license: "CC0-1.0",
+    author: "Kenney (www.kenney.nl)",
+    attribution: "Survival Kit (fence-fortified), Kenney (www.kenney.nl). CC0 1.0.",
+    sourceUrl:
+      "https://raw.githubusercontent.com/shorepine/kenney/main/3d/survival/fence-fortified.glb",
+    scale: {
+      defaultScale: 1.2,
+      targetSpanM: 1.2,
+      sourceUpAxis: "+Y",
+      dracoCompressed: false,
+    },
+  },
+  brickStack: {
+    id: "brick_stack",
+    ledgerId: "asset-kenney-brick_stack-glb",
+    name: "Kenney Brick Stack Prop",
+    nameKo: "적재 벽돌 더미 (Kenney Retro Urban)",
+    kind: "glb-model",
+    category: "prop",
+    exportPolicy: "visual_only",
+    repoPath: "assets/models/props/brick_stack.glb",
+    sha256: "sha256:17ac348d9ef0049dc2fe3508fe7e6156ce7fb47f42e662d825731639fb221b56",
+    license: "CC0-1.0",
+    author: "Kenney (www.kenney.nl)",
+    attribution: "Retro Urban Kit (detail-bricks-type-a), Kenney (www.kenney.nl). CC0 1.0.",
+    sourceUrl:
+      "https://raw.githubusercontent.com/shorepine/kenney/main/3d/retro-urban/detail-bricks-type-a.glb",
+    scale: {
+      defaultScale: 1.4,
+      targetSpanM: 0.9,
+      sourceUpAxis: "+Y",
+      dracoCompressed: false,
+    },
+  },
+  barrierDamaged: {
+    id: "barrier_damaged",
+    ledgerId: "asset-kenney-barrier_damaged-glb",
+    name: "Kenney Damaged Concrete Barrier",
+    nameKo: "파손 콘크리트 바리케이드 (Kenney Retro Urban)",
+    kind: "glb-model",
+    category: "prop",
+    exportPolicy: "visual_only",
+    repoPath: "assets/models/props/barrier_damaged.glb",
+    sha256: "sha256:bc14280b2ac6c4df26e0bdc8ab2f25b789170bf2b030d34fc9953c1e41413487",
+    license: "CC0-1.0",
+    author: "Kenney (www.kenney.nl)",
+    attribution:
+      "Retro Urban Kit (detail-barrier-strong-damaged), Kenney (www.kenney.nl). CC0 1.0.",
+    sourceUrl:
+      "https://raw.githubusercontent.com/shorepine/kenney/main/3d/retro-urban/detail-barrier-strong-damaged.glb",
+    scale: {
+      defaultScale: 1.3,
+      targetSpanM: 1.2,
       sourceUpAxis: "+Y",
       dracoCompressed: false,
     },
@@ -783,6 +1349,54 @@ export const REAL_3D_ASSETS = {
     scale: {
       defaultScale: 0.65,
       targetSpanM: 1.35,
+      sourceUpAxis: "+Y",
+      dracoCompressed: false,
+    },
+  },
+  arenaCrawlerA: {
+    id: "arena_crawler_a",
+    ledgerId: "asset-quaternius-arena_crawler_a-glb",
+    name: "Stylized Tracked Game Crawler A",
+    nameKo: "스타일라이즈드 궤도 게임 크롤러 A (Quaternius)",
+    kind: "glb-model",
+    category: "arena",
+    exportPolicy: "game_only",
+    gameOnlyNotice: ARENA_GAME_PHYSICS_NOTICE,
+    repoPath: "assets/models/arena/arena_crawler_a.glb",
+    sha256: "sha256:1e46eaeef496c569f7b8e85aae8c49e113568d12c0f303e641b7a3d2e0b4b700",
+    license: "CC0-1.0",
+    author: "Quaternius (Tomás Laulhé)",
+    attribution:
+      "Stylized Tracked Game Crawler A (Tank.glb), Quaternius (Tomás Laulhé). CC0 1.0.",
+    sourceUrl:
+      "https://raw.githubusercontent.com/trebeljahr/quaternius-showcase/main/public/glb/tank_pack/Tank.glb",
+    scale: {
+      defaultScale: 0.72,
+      targetSpanM: 1.75,
+      sourceUpAxis: "+Y",
+      dracoCompressed: false,
+    },
+  },
+  arenaCrawlerB: {
+    id: "arena_crawler_b",
+    ledgerId: "asset-quaternius-arena_crawler_b-glb",
+    name: "Stylized Tracked Game Crawler B",
+    nameKo: "스타일라이즈드 궤도 게임 크롤러 B (Quaternius)",
+    kind: "glb-model",
+    category: "arena",
+    exportPolicy: "game_only",
+    gameOnlyNotice: ARENA_GAME_PHYSICS_NOTICE,
+    repoPath: "assets/models/arena/arena_crawler_b.glb",
+    sha256: "sha256:d46acaeb563f401bfb389bd7708342f97d0cd62f9b2c6dc88f8537be8c85ed80",
+    license: "CC0-1.0",
+    author: "Quaternius (Tomás Laulhé)",
+    attribution:
+      "Stylized Tracked Game Crawler B (Tank2.glb), Quaternius (Tomás Laulhé). CC0 1.0.",
+    sourceUrl:
+      "https://raw.githubusercontent.com/trebeljahr/quaternius-showcase/main/public/glb/tank_pack/Tank2.glb",
+    scale: {
+      defaultScale: 0.72,
+      targetSpanM: 1.75,
       sourceUpAxis: "+Y",
       dracoCompressed: false,
     },
