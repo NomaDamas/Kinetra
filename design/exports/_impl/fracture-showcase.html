@@ -1,0 +1,831 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kinetra FR-02 · Plastic Mesh Denting & InstancedMesh Debris Pool (Three.js WebGL)</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27><rect width=%2716%27 height=%2716%27 fill=%27%230b1422%27/></svg>">
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden;
+    background: #0d1a2d; color: #eef3fa;
+    font-family: "Noto Sans CJK KR", "Noto Sans KR", system-ui, -apple-system, sans-serif;
+  }
+  #canvas-wrap { position: fixed; inset: 0; }
+  canvas { display: block; width: 100%; height: 100%; }
+  .hud-top {
+    position: fixed; top: 14px; left: 16px; right: 16px;
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
+    pointer-events: none; z-index: 10;
+  }
+  .title-card {
+    background: rgba(10, 17, 29, 0.88); border: 1px solid rgba(102, 168, 236, 0.44);
+    border-radius: 10px; padding: 10px 14px; max-width: 650px;
+    backdrop-filter: blur(8px);
+  }
+  .title-card h1 { margin: 0 0 4px; font-size: 16px; font-weight: 700; letter-spacing: -0.01em; }
+  .title-card p { margin: 0; font-size: 11.5px; color: #c0d1e6; line-height: 1.42; }
+  .badge-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 7px; }
+  .badge {
+    font-size: 10.5px; font-weight: 600; padding: 2px 8px; border-radius: 999px;
+    background: rgba(44, 100, 170, 0.30); border: 1px solid rgba(102, 200, 255, 0.48);
+    color: #93dcff;
+  }
+  .badge.honest { background: rgba(34, 118, 76, 0.36); border-color: rgba(102, 224, 154, 0.55); color: #95f2bc; }
+  .badge.l0 { background: rgba(176, 102, 24, 0.42); border-color: rgba(255, 190, 96, 0.65); color: #ffd99c; }
+  .status-pill {
+    background: rgba(10, 17, 29, 0.90); border: 1px solid rgba(102, 168, 236, 0.44);
+    border-radius: 8px; padding: 8px 12px; font-size: 11.5px; color: #95f2bc;
+    text-align: right; min-width: 280px; line-height: 1.45;
+  }
+  .status-pill .meta { display: block; font-size: 10.5px; color: #9db7d6; }
+  .controls-bar {
+    position: fixed; top: 96px; right: 16px; z-index: 12;
+    display: flex; flex-direction: column; gap: 6px;
+    background: rgba(10, 17, 29, 0.86); border: 1px solid rgba(86, 120, 162, 0.45);
+    border-radius: 8px; padding: 8px 10px; font-size: 11px; color: #cad8ec;
+    min-width: 210px;
+  }
+  .controls-bar button {
+    background: #1b3658; color: #eef5ff; border: 1px solid #4c82bf;
+    border-radius: 5px; padding: 5px 8px; font-size: 11px; font-weight: 600;
+    cursor: pointer;
+  }
+  .controls-bar button:hover { background: #264a78; }
+  .controls-bar label { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .controls-bar input[type="range"] { width: 96px; accent-color: #ff9d42; }
+  .labels-bar {
+    position: fixed; bottom: 48px; left: 16px; right: 16px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+    pointer-events: none; z-index: 9;
+  }
+  .stage-chip {
+    background: rgba(12, 19, 31, 0.86); border: 1px solid rgba(86, 118, 158, 0.46);
+    border-radius: 8px; padding: 7px 12px;
+  }
+  .stage-chip strong { display: block; font-size: 12.5px; color: #f2f7ff; margin-bottom: 2px; }
+  .stage-chip span { font-size: 10.8px; color: #9ec0e4; }
+  .hud-bottom {
+    position: fixed; bottom: 10px; left: 16px; right: 16px;
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    background: rgba(10, 15, 24, 0.88); border: 1px solid rgba(74, 96, 128, 0.42);
+    border-radius: 8px; padding: 6px 14px; font-size: 11px; color: #aebed6;
+    z-index: 10; pointer-events: none;
+  }
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "../../../tools/gltf-check/node_modules/three/build/three.module.js",
+    "three/addons/": "../../../tools/gltf-check/node_modules/three/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+<div id="canvas-wrap"></div>
+
+<div class="hud-top">
+  <div class="title-card">
+    <h1>Kinetra FR-02 · 충돌 메시 영구 찌그러짐 + InstancedMesh 파편 풀링</h1>
+    <p>좌측: Khronos <code>toy_car.glb</code> 전면 충돌 영구 정점 덴트(법선 재계산 + 변형 열지도) · 우측: 24조각 사전 분할 Voronoi 콘크리트/강철 블록 단일 <code>InstancedMesh</code> 파편 풀 + GLSL 스파크.</p>
+    <div class="badge-row">
+      <span class="badge l0" id="dent-label-badge"></span>
+      <span class="badge honest">V4 시각 전용 · affectsPhysics: false</span>
+      <span class="badge">단일 InstancedMesh · 0 alloc/frame · VAO 누수 차단</span>
+    </div>
+  </div>
+  <div class="status-pill" id="status">
+    초기화 중...
+    <span class="meta" id="metrics-line"></span>
+  </div>
+</div>
+
+<div class="controls-bar">
+  <button id="btn-dent-hit" type="button">전면 충돌 덴트 추가 (+1 Hit)</button>
+  <button id="btn-dent-reset" type="button">차량 원형 복구 (Before)</button>
+  <button id="btn-shatter" type="button">Voronoi 24조각 파쇄 재실행</button>
+  <label>덴트 강도 <input id="ctl-depth" type="range" min="0.5" max="1.6" step="0.1" value="1.15"></label>
+</div>
+
+<div class="labels-bar">
+  <div class="stage-chip">
+    <strong>LEFT · ToyCar 전면 충돌 영구 찌그러짐 (Before vs After)</strong>
+    <span id="left-metrics">정점 덴트 계산 중...</span>
+  </div>
+  <div class="stage-chip">
+    <strong>RIGHT · 24-Piece Voronoi Concrete/Steel Shatter (Single InstancedMesh Pool)</strong>
+    <span id="right-metrics">파편 풀 초기화 중...</span>
+  </div>
+</div>
+
+<div class="hud-bottom">
+  <span id="bottom-left"></span>
+  <span id="bottom-right"></span>
+</div>
+
+<script type="module">
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { DRACOLoader } from "three/addons/loaders/DRACOLoader.js";
+
+const CFG = {
+  "impactSparksVertex": "\nprecision highp float;\n\nattribute vec3 aVelocity; // initial deterministic ballistic burst velocity (m/s)\nattribute vec3 aSparkMeta; // (delayFrac [0..0.12], sizeJitter [0.6..1.5], tempOffset [0..1])\n\nuniform float uAge;\nuniform float uLifetime;\nuniform float uDecelY;\nuniform float uIntensity;\nuniform float uPointScale;\n\nvarying float vLifeNorm;\nvarying float vTemp;\nvarying vec2 vScreenDir;\n\nvoid main() {\n  float delay = aSparkMeta.x * uLifetime;\n  float localAge = uAge - delay;\n  float lifeNorm = clamp(localAge / max(uLifetime, 0.05), 0.0, 1.0);\n  vLifeNorm = lifeNorm;\n  vTemp = aSparkMeta.z;\n\n  // Deterministic kinematic ballistic trajectory with mild air-drag damping (no hardcoded gravity)\n  float t = max(0.0, localAge);\n  float drag = 1.0 - exp(-2.2 * t);\n  vec3 vel = aVelocity * uIntensity;\n  vec3 pos = position + vel * (drag / 2.2);\n  pos.y -= 0.5 * uDecelY * t * t;\n\n  // Keep sparks bouncing/skimming visually above local burst ground plane (-0.02 m)\n  if (pos.y < -0.02) {\n    pos.y = -0.02 + abs(pos.y + 0.02) * 0.32;\n  }\n\n  // Instantaneous velocity vector projected into view space for elongated spark streaks\n  vec3 instVel = vel * exp(-2.2 * t) - vec3(0.0, uDecelY * t, 0.0);\n  vec3 viewVel = (viewMatrix * vec4(instVel, 0.0)).xyz;\n  float vLen = length(viewVel.xy);\n  vScreenDir = vLen > 0.001 ? (viewVel.xy / vLen) : vec2(0.0, 1.0);\n\n  vec4 mvPosition = modelViewMatrix * vec4(pos, 1.0);\n  float dist = max(0.6, -mvPosition.z);\n  float isAlive = step(0.0, localAge) * (1.0 - step(1.0, lifeNorm));\n  float shrink = mix(1.25, 0.25, pow(lifeNorm, 0.8));\n  gl_PointSize = clamp((uPointScale * aSparkMeta.y * shrink * isAlive) / dist, 0.0, 64.0);\n  gl_Position = projectionMatrix * mvPosition;\n}\n",
+  "impactSparksFragment": "\nprecision highp float;\n\nuniform vec3 uHotColor;\nuniform vec3 uEmberColor;\nuniform float uIntensity;\n\nvarying float vLifeNorm;\nvarying float vTemp;\nvarying vec2 vScreenDir;\n\nvoid main() {\n  if (vLifeNorm <= 0.0 || vLifeNorm >= 1.0) {\n    discard;\n  }\n\n  // Orient elliptical spark streak along instantaneous velocity in screen space\n  vec2 p = gl_PointCoord * 2.0 - 1.0;\n  p.y = -p.y;\n  vec2 dir = normalize(vScreenDir);\n  vec2 perp = vec2(-dir.y, dir.x);\n  float along = dot(p, dir);\n  float across = dot(p, perp);\n\n  // Tapered incandescent streak shape (bright head, trailing ember tail)\n  float radialDist = length(vec2(along * 0.55, across * 2.4));\n  if (radialDist > 1.0) {\n    discard;\n  }\n\n  float core = exp(-radialDist * radialDist * 5.2);\n  float halo = smoothstep(1.0, 0.0, radialDist) * 0.65;\n  float cooling = pow(1.0 - vLifeNorm, 1.35);\n\n  vec3 col = mix(uEmberColor, uHotColor, clamp(cooling * 0.85 + core * 0.45 + vTemp * 0.15, 0.0, 1.0));\n  float brightness = (core * 2.2 + halo) * cooling * clamp(uIntensity, 0.5, 2.5);\n  float alpha = clamp((core + halo * 0.8) * cooling, 0.0, 1.0);\n\n  gl_FragColor = vec4(col * brightness, alpha);\n}\n",
+  "impactFlashVertex": "\nprecision highp float;\n\nuniform float uProgress;\n\nvarying vec3 vNormal;\nvarying vec3 vViewDir;\n\nvoid main() {\n  // Smooth expanding L0 break flash envelope\n  float scale = mix(0.28, 1.0, sqrt(clamp(uProgress, 0.0, 1.0)));\n  vec3 pos = position * scale;\n  vec4 worldPos = modelMatrix * vec4(pos, 1.0);\n  vNormal = normalize(mat3(modelMatrix) * normal);\n  vViewDir = normalize(cameraPosition - worldPos.xyz);\n  gl_Position = projectionMatrix * viewMatrix * worldPos;\n}\n",
+  "impactFlashFragment": "\nprecision highp float;\n\nuniform float uProgress;\nuniform float uIntensity;\nuniform vec3 uHotColor;\nuniform vec3 uEmberColor;\n\nvarying vec3 vNormal;\nvarying vec3 vViewDir;\n\nvoid main() {\n  float p = clamp(uProgress, 0.0, 1.0);\n  if (p >= 1.0) {\n    discard;\n  }\n\n  float facing = clamp(abs(dot(normalize(vNormal), normalize(vViewDir))), 0.0, 1.0);\n  float coreGlow = pow(facing, 2.1);\n  float rimRing = pow(1.0 - facing, 2.2) * (0.45 + 0.55 * p);\n  float decay = pow(1.0 - p, 1.5);\n\n  vec3 col = mix(uEmberColor, uHotColor, clamp(coreGlow * 0.85 + (1.0 - p) * 0.4, 0.0, 1.0));\n  float alpha = clamp((coreGlow * 0.95 + rimRing * 0.7) * decay * clamp(uIntensity, 0.4, 2.2), 0.0, 1.0);\n  if (alpha <= 0.004) {\n    discard;\n  }\n\n  gl_FragColor = vec4(col * (1.4 + 0.8 * (1.0 - p)), alpha);\n}\n",
+  "impactL0Label": "L0 시각·청각 표식(단순화 파단 모델): 결합 해제 시점·위치·하중만 표시하며 폭발·균열·FEM 모델이 아니고 물리 궤적을 바꾸지 않습니다",
+  "dentVisualLabel": "L0 시각 변형 · 단순화 모델(FEM 아님)",
+  "maxRigidShards": 24,
+  "maxVisualChips": 64,
+  "earthGravityMps2": 9.80665,
+  "gameOnlyNotice": "게임 물리입니다. 실제 무기의 성능이 아닙니다"
+};
+const ASSET_BASE = "../../../assets";
+const DRACO_BASE = "../../../tools/gltf-check/node_modules/three/examples/jsm/libs/draco/gltf/";
+
+// Load the exact compiled TypeScript FR-02 runtime (mesh-dent.ts + debris-pool.ts)
+const fractureBlob = new Blob(["// apps/studio/src/fracture/mesh-dent.ts\n/**\n* FR-02 (#831) — Pure, deterministic Three.js plastic mesh denting.\n*\n* Applies smooth radial plastic indentation (cosine bell falloff + lateral\n* volume-conservation bulge) directly to any Three.js-compatible BufferGeometry\n* without external dependencies. Recomputes vertex normals and writes a subtle\n* plastic-strain darkening/stress tint to the `color` attribute.\n*\n* Hard V4 / V1 honesty invariants:\n*   - `DENT_VISUAL_LABEL = \"L0 시각 변형 · 단순화 모델(FEM 아님)\"`\n*   - `affectsPhysics = false` (NEVER feeds back into MuJoCo solver state)\n*   - `trajectoryHashInvariant = true`\n*/\nvar DENT_VISUAL_LABEL = \"L0 시각 변형 · 단순화 모델(FEM 아님)\";\nvar DENT_VISUAL_SHORT_LABEL = \"L0 시각 변형\";\nvar DENT_AFFECTS_PHYSICS = false;\nvar DENT_TRAJECTORY_HASH_INVARIANT = true;\nvar affectsPhysics = false;\nvar trajectoryHashInvariant = true;\nvar DEFAULT_LATERAL_BULGE = .16;\nvar DEFAULT_MAX_DEPTH_RATIO = .65;\nvar DEFAULT_STRAIN_TINT_RGB = [\n\t.22,\n\t.18,\n\t.16\n];\nvar DEFAULT_STRAIN_TINT_STRENGTH = .72;\nvar cumulativeHitCounts = /* @__PURE__ */ new WeakMap();\nvar cumulativeStrainMaps = /* @__PURE__ */ new WeakMap();\nfunction clamp(v, lo, hi) {\n\tif (!Number.isFinite(v)) return lo;\n\treturn v < lo ? lo : v > hi ? hi : v;\n}\nfunction makeAttribute(array, itemSize, factory) {\n\tif (factory) return factory(array, itemSize);\n\treturn {\n\t\tarray,\n\t\titemSize,\n\t\tcount: Math.floor(array.length / itemSize),\n\t\tneedsUpdate: true\n\t};\n}\nfunction setGeometryAttribute(geometry, name, attr) {\n\tif (typeof geometry.setAttribute === \"function\") geometry.setAttribute(name, attr);\n\telse geometry.attributes[name] = attr;\n}\n/**\n* Pure TypeScript fallback vertex normal recomputation for structural geometries\n* (e.g. Node/Vitest mocks without Three.js `computeVertexNormals`).\n*/\nfunction recomputeVertexNormalsFallback(geometry, createAttribute) {\n\tconst posAttr = geometry.attributes.position;\n\tif (!posAttr) return;\n\tconst pos = posAttr.array;\n\tconst vertexCount = Math.floor(pos.length / 3);\n\tif (vertexCount === 0) return;\n\tlet normAttr = geometry.attributes.normal;\n\tif (!normAttr || normAttr.array.length !== vertexCount * 3) {\n\t\tnormAttr = makeAttribute(new Float32Array(vertexCount * 3), 3, createAttribute);\n\t\tsetGeometryAttribute(geometry, \"normal\", normAttr);\n\t}\n\tconst norm = normAttr.array;\n\tnorm.fill(0);\n\tconst indexAttr = geometry.index;\n\tconst triIndexCount = indexAttr ? indexAttr.array.length : vertexCount;\n\tconst indices = indexAttr ? indexAttr.array : null;\n\tfor (let i = 0; i + 2 < triIndexCount; i += 3) {\n\t\tconst i0 = indices ? indices[i] ?? 0 : i;\n\t\tconst i1 = indices ? indices[i + 1] ?? 0 : i + 1;\n\t\tconst i2 = indices ? indices[i + 2] ?? 0 : i + 2;\n\t\tconst o0 = i0 * 3;\n\t\tconst o1 = i1 * 3;\n\t\tconst o2 = i2 * 3;\n\t\tconst ax = pos[o0] ?? 0;\n\t\tconst ay = pos[o0 + 1] ?? 0;\n\t\tconst az = pos[o0 + 2] ?? 0;\n\t\tconst bx = pos[o1] ?? 0;\n\t\tconst by = pos[o1 + 1] ?? 0;\n\t\tconst bz = pos[o1 + 2] ?? 0;\n\t\tconst cx = pos[o2] ?? 0;\n\t\tconst cy = pos[o2 + 1] ?? 0;\n\t\tconst cz = pos[o2 + 2] ?? 0;\n\t\tconst e1x = bx - ax;\n\t\tconst e1y = by - ay;\n\t\tconst e1z = bz - az;\n\t\tconst e2x = cx - ax;\n\t\tconst e2y = cy - ay;\n\t\tconst e2z = cz - az;\n\t\tconst nx = e1y * e2z - e1z * e2y;\n\t\tconst ny = e1z * e2x - e1x * e2z;\n\t\tconst nz = e1x * e2y - e1y * e2x;\n\t\tnorm[o0] = (norm[o0] ?? 0) + nx;\n\t\tnorm[o0 + 1] = (norm[o0 + 1] ?? 0) + ny;\n\t\tnorm[o0 + 2] = (norm[o0 + 2] ?? 0) + nz;\n\t\tnorm[o1] = (norm[o1] ?? 0) + nx;\n\t\tnorm[o1 + 1] = (norm[o1 + 1] ?? 0) + ny;\n\t\tnorm[o1 + 2] = (norm[o1 + 2] ?? 0) + nz;\n\t\tnorm[o2] = (norm[o2] ?? 0) + nx;\n\t\tnorm[o2 + 1] = (norm[o2 + 1] ?? 0) + ny;\n\t\tnorm[o2 + 2] = (norm[o2 + 2] ?? 0) + nz;\n\t}\n\tfor (let v = 0; v < vertexCount; v++) {\n\t\tconst o = v * 3;\n\t\tconst nx = norm[o] ?? 0;\n\t\tconst ny = norm[o + 1] ?? 0;\n\t\tconst nz = norm[o + 2] ?? 0;\n\t\tconst len = Math.hypot(nx, ny, nz);\n\t\tif (len > 1e-12) {\n\t\t\tconst inv = 1 / len;\n\t\t\tnorm[o] = nx * inv;\n\t\t\tnorm[o + 1] = ny * inv;\n\t\t\tnorm[o + 2] = nz * inv;\n\t\t} else {\n\t\t\tnorm[o] = 0;\n\t\t\tnorm[o + 1] = 1;\n\t\t\tnorm[o + 2] = 0;\n\t\t}\n\t}\n\tnormAttr.needsUpdate = true;\n}\n/**\n* Captures an exact snapshot of vertex positions, normals, and colors so\n* `restoreRestState` can undo cumulative plastic dents deterministically.\n*/\nfunction captureRestState(geometry) {\n\tconst posAttr = geometry.attributes.position;\n\tif (!posAttr || posAttr.itemSize < 3) throw new Error(\"captureRestState requires a geometry with a 3-component position attribute\");\n\tconst vertexCount = Math.floor(posAttr.array.length / 3);\n\tconst positions = new Float32Array(posAttr.array);\n\tconst normals = geometry.attributes.normal ? new Float32Array(geometry.attributes.normal.array) : null;\n\tconst colorAttr = geometry.attributes.color;\n\treturn {\n\t\tvertexCount,\n\t\tpositions,\n\t\tnormals,\n\t\tcolors: colorAttr ? new Float32Array(colorAttr.array) : null,\n\t\thadColorAttribute: colorAttr !== void 0\n\t};\n}\n/**\n* Restores a geometry to an exact previously captured `MeshRestState`, resetting\n* cumulative hit count and strain history.\n*/\nfunction restoreRestState(geometry, rest, createAttribute) {\n\tconst posAttr = geometry.attributes.position;\n\tif (!posAttr) throw new Error(\"restoreRestState requires a geometry with a position attribute\");\n\tif (posAttr.array.length !== rest.positions.length) throw new Error(`restoreRestState vertex count mismatch: geometry has ${posAttr.array.length}, rest has ${rest.positions.length}`);\n\tposAttr.array.set(rest.positions);\n\tposAttr.needsUpdate = true;\n\tif (rest.normals !== null) {\n\t\tlet normAttr = geometry.attributes.normal;\n\t\tif (!normAttr || normAttr.array.length !== rest.normals.length) {\n\t\t\tnormAttr = makeAttribute(new Float32Array(rest.normals.length), 3, createAttribute);\n\t\t\tsetGeometryAttribute(geometry, \"normal\", normAttr);\n\t\t}\n\t\tnormAttr.array.set(rest.normals);\n\t\tnormAttr.needsUpdate = true;\n\t} else if (typeof geometry.computeVertexNormals === \"function\") geometry.computeVertexNormals();\n\telse recomputeVertexNormalsFallback(geometry, createAttribute);\n\tif (rest.colors !== null) {\n\t\tlet colAttr = geometry.attributes.color;\n\t\tif (!colAttr || colAttr.array.length !== rest.colors.length) {\n\t\t\tcolAttr = makeAttribute(new Float32Array(rest.colors.length), 3, createAttribute);\n\t\t\tsetGeometryAttribute(geometry, \"color\", colAttr);\n\t\t}\n\t\tcolAttr.array.set(rest.colors);\n\t\tcolAttr.needsUpdate = true;\n\t} else if (geometry.attributes.color) {\n\t\tgeometry.attributes.color.array.fill(1);\n\t\tgeometry.attributes.color.needsUpdate = true;\n\t}\n\tcumulativeHitCounts.set(geometry, 0);\n\tcumulativeStrainMaps.delete(geometry);\n\tif (typeof geometry.computeBoundingBox === \"function\") geometry.computeBoundingBox();\n\tif (typeof geometry.computeBoundingSphere === \"function\") geometry.computeBoundingSphere();\n}\n/**\n* Pure, deterministic radial plastic dent deformation on any Three.js-compatible BufferGeometry.\n*\n* Falloff:\n*   `w(d) = 0.5 * (1 + cos(pi * d / radius))` for `d < radius`, else `0`.\n*\n* Displacement for each vertex inside `radius`:\n*   - Inward along `-normal`: `appliedDepth * w(d)`\n*   - Lateral volume-conservation bulge along radial tangent `t_hat`:\n*     `appliedDepth * lateralBulge * sin(pi * d / radius) * w_rim(d)`\n*   - Max inward depth clamped to `radius * maxDepthRatio` to prevent self-inversion.\n*/\nfunction applyPlasticDent(geometry, impact) {\n\tconst posAttr = geometry.attributes.position;\n\tif (!posAttr || posAttr.itemSize < 3) throw new Error(\"applyPlasticDent requires a geometry with a 3-component position attribute\");\n\tconst radius = Number.isFinite(impact.radius) ? impact.radius : 0;\n\tconst impulseScale = impact.impulseScale === void 0 ? 1 : Math.max(0, impact.impulseScale);\n\tconst rawDepth = Number.isFinite(impact.depth) ? Math.max(0, impact.depth) * impulseScale : 0;\n\tconst prevHits = cumulativeHitCounts.get(geometry) ?? 0;\n\tif (radius <= 1e-8 || rawDepth <= 1e-12) return {\n\t\taffectedVertices: 0,\n\t\tappliedMaxDepth: 0,\n\t\tmaxStrain: 0,\n\t\tcumulativeHits: prevHits,\n\t\tvisualLabel: DENT_VISUAL_LABEL,\n\t\taffectsPhysics: false,\n\t\ttrajectoryHashInvariant: true\n\t};\n\tconst nLen = Math.hypot(impact.normal[0], impact.normal[1], impact.normal[2]);\n\tconst nx = nLen > 1e-12 ? impact.normal[0] / nLen : 0;\n\tconst ny = nLen > 1e-12 ? impact.normal[1] / nLen : 1;\n\tconst nz = nLen > 1e-12 ? impact.normal[2] / nLen : 0;\n\tconst maxDepthRatio = clamp(impact.maxDepthRatio ?? DEFAULT_MAX_DEPTH_RATIO, .05, .85);\n\tconst lateralBulge = clamp(impact.lateralBulge ?? DEFAULT_LATERAL_BULGE, 0, .45);\n\tconst maxSafeDepth = radius * maxDepthRatio;\n\tconst appliedDepth = Math.min(rawDepth, maxSafeDepth);\n\tconst tintRgb = impact.strainTintRgb ?? DEFAULT_STRAIN_TINT_RGB;\n\tconst tintStrength = clamp(impact.strainTintStrength ?? DEFAULT_STRAIN_TINT_STRENGTH, 0, 1);\n\tconst pos = posAttr.array;\n\tconst vertexCount = Math.floor(pos.length / 3);\n\tlet colorAttr = geometry.attributes.color;\n\tif (!colorAttr || colorAttr.array.length !== vertexCount * 3) {\n\t\tconst colArr = new Float32Array(vertexCount * 3);\n\t\tcolArr.fill(1);\n\t\tcolorAttr = makeAttribute(colArr, 3, impact.createAttribute);\n\t\tsetGeometryAttribute(geometry, \"color\", colorAttr);\n\t}\n\tconst colors = colorAttr.array;\n\tlet strainMap = cumulativeStrainMaps.get(geometry);\n\tif (!strainMap || strainMap.length !== vertexCount) {\n\t\tstrainMap = new Float32Array(vertexCount);\n\t\tcumulativeStrainMaps.set(geometry, strainMap);\n\t}\n\tconst px = impact.point[0];\n\tconst py = impact.point[1];\n\tconst pz = impact.point[2];\n\tconst rSq = radius * radius;\n\tconst invRadius = 1 / radius;\n\tconst depthRatio = appliedDepth / maxSafeDepth;\n\tlet affectedVertices = 0;\n\tlet peakStrain = 0;\n\tfor (let v = 0; v < vertexCount; v++) {\n\t\tconst o = v * 3;\n\t\tconst vx = pos[o] ?? 0;\n\t\tconst vy = pos[o + 1] ?? 0;\n\t\tconst vz = pos[o + 2] ?? 0;\n\t\tconst dx = vx - px;\n\t\tconst dy = vy - py;\n\t\tconst dz = vz - pz;\n\t\tconst dSq = dx * dx + dy * dy + dz * dz;\n\t\tif (dSq >= rSq) continue;\n\t\tconst u = Math.sqrt(dSq) * invRadius;\n\t\tconst falloff = .5 * (1 + Math.cos(Math.PI * u));\n\t\tconst indent = appliedDepth * falloff;\n\t\tconst projN = dx * nx + dy * ny + dz * nz;\n\t\tconst tx = dx - projN * nx;\n\t\tconst ty = dy - projN * ny;\n\t\tconst tz = dz - projN * nz;\n\t\tconst tLen = Math.hypot(tx, ty, tz);\n\t\tlet bulgeX = 0;\n\t\tlet bulgeY = 0;\n\t\tlet bulgeZ = 0;\n\t\tif (lateralBulge > 0 && tLen > 1e-8) {\n\t\t\tconst bulgeProfile = Math.sin(Math.PI * u) * Math.sin(Math.PI * u);\n\t\t\tconst bulgeMag = appliedDepth * lateralBulge * bulgeProfile;\n\t\t\tconst invT = 1 / tLen;\n\t\t\tbulgeX = tx * invT * bulgeMag;\n\t\t\tbulgeY = ty * invT * bulgeMag;\n\t\t\tbulgeZ = tz * invT * bulgeMag;\n\t\t}\n\t\tpos[o] = vx - nx * indent + bulgeX;\n\t\tpos[o + 1] = vy - ny * indent + bulgeY;\n\t\tpos[o + 2] = vz - nz * indent + bulgeZ;\n\t\tconst deltaStrain = falloff * (.35 + .65 * depthRatio);\n\t\tconst nextStrain = Math.min(1, (strainMap[v] ?? 0) + deltaStrain);\n\t\tstrainMap[v] = nextStrain;\n\t\tif (nextStrain > peakStrain) peakStrain = nextStrain;\n\t\tconst mixT = nextStrain * tintStrength;\n\t\tconst curR = colors[o] ?? 1;\n\t\tconst curG = colors[o + 1] ?? 1;\n\t\tconst curB = colors[o + 2] ?? 1;\n\t\tconst targetR = 1 + (tintRgb[0] - 1) * mixT;\n\t\tconst targetG = 1 + (tintRgb[1] - 1) * mixT;\n\t\tconst targetB = 1 + (tintRgb[2] - 1) * mixT;\n\t\tcolors[o] = Math.min(curR, targetR);\n\t\tcolors[o + 1] = Math.min(curG, targetG);\n\t\tcolors[o + 2] = Math.min(curB, targetB);\n\t\taffectedVertices++;\n\t}\n\tposAttr.needsUpdate = true;\n\tcolorAttr.needsUpdate = true;\n\tif (typeof geometry.computeVertexNormals === \"function\") geometry.computeVertexNormals();\n\telse recomputeVertexNormalsFallback(geometry, impact.createAttribute);\n\tif (typeof geometry.computeBoundingBox === \"function\") geometry.computeBoundingBox();\n\tif (typeof geometry.computeBoundingSphere === \"function\") geometry.computeBoundingSphere();\n\tconst nextHits = prevHits + 1;\n\tcumulativeHitCounts.set(geometry, nextHits);\n\treturn {\n\t\taffectedVertices,\n\t\tappliedMaxDepth: appliedDepth,\n\t\tmaxStrain: peakStrain,\n\t\tcumulativeHits: nextHits,\n\t\tvisualLabel: DENT_VISUAL_LABEL,\n\t\taffectsPhysics: false,\n\t\ttrajectoryHashInvariant: true\n\t};\n}\n// apps/studio/src/fracture/debris-pool.ts\n/**\n* FR-02 (#831) — Fixed-capacity Three.js InstancedMesh debris pool.\n*\n* Prevents the Three.js `scene.remove()` VAO memory leak (+594 MB/cycle) and\n* mobile/iOS GPU Jetsam crashes by pre-allocating a single fixed-capacity\n* `InstancedMesh` (MAX_RIGID_SHARDS = 24, MAX_VISUAL_CHIPS = 64; total = 88).\n*\n* Performance & memory invariants:\n*   - ZERO per-frame heap allocations (`syncFromSimulation`, `step`, `clear`\n*     exclusively reuse pre-allocated scratch Matrix4, Vector3, Quaternion, Color).\n*   - `frustumCulled = false` so dynamically scattered shards never pop out when\n*     their base geometry bounding sphere stays at the origin.\n*   - Deterministic pose synchronization from simulation frames (MuJoCo Z-up or Y-up).\n*   - Sleep / lifetime scale fade-out for settled shards & visual chips.\n*   - Explicit `dispose()` releasing geometry, material, instance attributes,\n*     and marking the pool permanently released.\n*/\nvar MAX_RIGID_SHARDS = 24;\nvar MAX_VISUAL_CHIPS = 64;\nvar MAX_TOTAL_DEBRIS_INSTANCES = 88;\nvar DEBRIS_POOL_VISUAL_LABEL = \"L0 시각 변형 · 단순화 모델(FEM 아님)\";\nvar DEBRIS_POOL_AFFECTS_PHYSICS = false;\nvar DEBRIS_POOL_TRAJECTORY_HASH_INVARIANT = true;\nfunction clampCapacity(requested, hardMax) {\n\tif (requested === void 0 || !Number.isFinite(requested)) return hardMax;\n\tconst floored = Math.floor(requested);\n\tif (floored < 0) return 0;\n\treturn floored > hardMax ? hardMax : floored;\n}\nfunction computeFadeFactor(ageS, maxLifetimeS, sleeping, sleepTimeS, fadeWindowS, sleepGraceS) {\n\tlet factor = 1;\n\tif (ageS !== void 0 && maxLifetimeS !== void 0 && maxLifetimeS > 0) {\n\t\tconst remaining = maxLifetimeS - ageS;\n\t\tif (remaining <= 0) return 0;\n\t\tif (remaining < fadeWindowS && fadeWindowS > 0) factor = Math.min(factor, remaining / fadeWindowS);\n\t}\n\tif (sleeping && sleepTimeS !== void 0 && sleepTimeS > sleepGraceS && fadeWindowS > 0) {\n\t\tconst sleepFade = 1 - (sleepTimeS - sleepGraceS) / fadeWindowS;\n\t\tif (sleepFade <= 0) return 0;\n\t\tfactor = Math.min(factor, sleepFade);\n\t}\n\treturn factor < 0 ? 0 : factor > 1 ? 1 : factor;\n}\n/**\n* Creates a single fixed-capacity `InstancedMesh` debris pool.\n*\n* All scratch math objects (`Vector3`, `Quaternion`, `Matrix4`, `Color`) and the\n* stats object are allocated ONCE at pool construction time. Subsequent calls to\n* `syncFromSimulation()` perform zero heap allocations.\n*/\nfunction createDebrisPool(THREE, geometry, material, options = {}) {\n\tconst maxRigidShards = clampCapacity(options.rigidCapacity, 24);\n\tconst maxVisualChips = clampCapacity(options.chipCapacity, 64);\n\tconst maxTotalInstances = maxRigidShards + maxVisualChips;\n\tconst fadeWindowS = options.fadeWindowS !== void 0 && options.fadeWindowS >= 0 ? options.fadeWindowS : 2;\n\tconst sleepGraceS = options.sleepGraceS !== void 0 && options.sleepGraceS >= 0 ? options.sleepGraceS : 4;\n\tconst defaultR = options.defaultColorRgb ? options.defaultColorRgb[0] : .78;\n\tconst defaultG = options.defaultColorRgb ? options.defaultColorRgb[1] : .77;\n\tconst defaultB = options.defaultColorRgb ? options.defaultColorRgb[2] : .74;\n\tconst mesh = new THREE.InstancedMesh(geometry, material, Math.max(1, maxTotalInstances));\n\tmesh.name = options.name ?? \"kinetra-debris-pool\";\n\tmesh.frustumCulled = false;\n\tmesh.castShadow = true;\n\tmesh.receiveShadow = true;\n\tmesh.count = 0;\n\tconst scratchPos = new THREE.Vector3(0, 0, 0);\n\tconst scratchQuat = new THREE.Quaternion(0, 0, 0, 1);\n\tconst scratchScale = new THREE.Vector3(1, 1, 1);\n\tconst scratchMat = new THREE.Matrix4();\n\tconst scratchColor = new THREE.Color();\n\tconst hiddenMat = new THREE.Matrix4();\n\tscratchPos.set(0, -1e5, 0);\n\tscratchQuat.set(0, 0, 0, 1);\n\tscratchScale.set(0, 0, 0);\n\thiddenMat.compose(scratchPos, scratchQuat, scratchScale);\n\tscratchColor.setRGB(defaultR, defaultG, defaultB);\n\tfor (let i = 0; i < maxTotalInstances; i++) {\n\t\tmesh.setMatrixAt(i, hiddenMat);\n\t\tif (typeof mesh.setColorAt === \"function\") mesh.setColorAt(i, scratchColor);\n\t}\n\tmesh.instanceMatrix.needsUpdate = true;\n\tif (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;\n\tlet disposed = false;\n\tlet prevTotalWritten = 0;\n\tconst stats = {\n\t\tactiveRigidShards: 0,\n\t\tactiveVisualChips: 0,\n\t\ttotalActiveInstances: 0,\n\t\trejectedRigidShards: 0,\n\t\trejectedVisualChips: 0\n\t};\n\tconst syncFromSimulation = (rigidShards, visualChips) => {\n\t\tif (disposed) {\n\t\t\tstats.activeRigidShards = 0;\n\t\t\tstats.activeVisualChips = 0;\n\t\t\tstats.totalActiveInstances = 0;\n\t\t\tstats.rejectedRigidShards = rigidShards.length;\n\t\t\tstats.rejectedVisualChips = visualChips ? visualChips.length : 0;\n\t\t\treturn stats;\n\t\t}\n\t\tconst rigidCountIn = rigidShards.length;\n\t\tconst rigidBudget = rigidCountIn > maxRigidShards ? maxRigidShards : rigidCountIn;\n\t\tconst rejectedRigid = rigidCountIn > maxRigidShards ? rigidCountIn - maxRigidShards : 0;\n\t\tconst chipCountIn = visualChips ? visualChips.length : 0;\n\t\tconst chipBudget = chipCountIn > maxVisualChips ? maxVisualChips : chipCountIn;\n\t\tconst rejectedChips = chipCountIn > maxVisualChips ? chipCountIn - maxVisualChips : 0;\n\t\tlet writeIdx = 0;\n\t\tlet activeRigid = 0;\n\t\tlet activeChips = 0;\n\t\tconst hasSetColor = typeof mesh.setColorAt === \"function\";\n\t\tfor (let i = 0; i < rigidBudget; i++) {\n\t\t\tconst s = rigidShards[i];\n\t\t\tif (!s) continue;\n\t\t\tconst fade = computeFadeFactor(s.ageS, s.maxLifetimeS, s.sleeping, s.sleepTimeS, fadeWindowS, sleepGraceS);\n\t\t\tif (fade <= 1e-4) continue;\n\t\t\tconst sx = (s.scale ? s.scale[0] : 1) * fade;\n\t\t\tconst sy = (s.scale ? s.scale[1] : 1) * fade;\n\t\t\tconst sz = (s.scale ? s.scale[2] : 1) * fade;\n\t\t\tscratchPos.set(s.position[0], s.position[1], s.position[2]);\n\t\t\tscratchQuat.set(s.quaternion[0], s.quaternion[1], s.quaternion[2], s.quaternion[3]);\n\t\t\tscratchScale.set(sx, sy, sz);\n\t\t\tscratchMat.compose(scratchPos, scratchQuat, scratchScale);\n\t\t\tmesh.setMatrixAt(writeIdx, scratchMat);\n\t\t\tif (hasSetColor) {\n\t\t\t\tif (s.colorRgb) scratchColor.setRGB(s.colorRgb[0], s.colorRgb[1], s.colorRgb[2]);\n\t\t\t\telse scratchColor.setRGB(defaultR, defaultG, defaultB);\n\t\t\t\tmesh.setColorAt(writeIdx, scratchColor);\n\t\t\t}\n\t\t\twriteIdx++;\n\t\t\tactiveRigid++;\n\t\t}\n\t\tif (visualChips) for (let i = 0; i < chipBudget; i++) {\n\t\t\tconst c = visualChips[i];\n\t\t\tif (!c) continue;\n\t\t\tconst fade = computeFadeFactor(c.ageS, c.maxLifetimeS, false, void 0, fadeWindowS, sleepGraceS);\n\t\t\tif (fade <= 1e-4) continue;\n\t\t\tconst sx = (c.scale ? c.scale[0] : 1) * fade;\n\t\t\tconst sy = (c.scale ? c.scale[1] : 1) * fade;\n\t\t\tconst sz = (c.scale ? c.scale[2] : 1) * fade;\n\t\t\tscratchPos.set(c.position[0], c.position[1], c.position[2]);\n\t\t\tscratchQuat.set(c.quaternion[0], c.quaternion[1], c.quaternion[2], c.quaternion[3]);\n\t\t\tscratchScale.set(sx, sy, sz);\n\t\t\tscratchMat.compose(scratchPos, scratchQuat, scratchScale);\n\t\t\tmesh.setMatrixAt(writeIdx, scratchMat);\n\t\t\tif (hasSetColor) {\n\t\t\t\tif (c.colorRgb) scratchColor.setRGB(c.colorRgb[0], c.colorRgb[1], c.colorRgb[2]);\n\t\t\t\telse scratchColor.setRGB(defaultR, defaultG, defaultB);\n\t\t\t\tmesh.setColorAt(writeIdx, scratchColor);\n\t\t\t}\n\t\t\twriteIdx++;\n\t\t\tactiveChips++;\n\t\t}\n\t\tfor (let i = writeIdx; i < prevTotalWritten; i++) mesh.setMatrixAt(i, hiddenMat);\n\t\tprevTotalWritten = writeIdx;\n\t\tmesh.count = writeIdx;\n\t\tmesh.visible = writeIdx > 0;\n\t\tmesh.instanceMatrix.needsUpdate = true;\n\t\tif (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;\n\t\tstats.activeRigidShards = activeRigid;\n\t\tstats.activeVisualChips = activeChips;\n\t\tstats.totalActiveInstances = writeIdx;\n\t\tstats.rejectedRigidShards = rejectedRigid;\n\t\tstats.rejectedVisualChips = rejectedChips;\n\t\treturn stats;\n\t};\n\tconst clear = () => {\n\t\tif (disposed) return;\n\t\tfor (let i = 0; i < prevTotalWritten; i++) mesh.setMatrixAt(i, hiddenMat);\n\t\tprevTotalWritten = 0;\n\t\tmesh.count = 0;\n\t\tmesh.visible = false;\n\t\tmesh.instanceMatrix.needsUpdate = true;\n\t\tstats.activeRigidShards = 0;\n\t\tstats.activeVisualChips = 0;\n\t\tstats.totalActiveInstances = 0;\n\t\tstats.rejectedRigidShards = 0;\n\t\tstats.rejectedVisualChips = 0;\n\t};\n\tconst dispose = () => {\n\t\tif (disposed) return;\n\t\tdisposed = true;\n\t\tmesh.count = 0;\n\t\tmesh.visible = false;\n\t\tif (typeof mesh.dispose === \"function\") mesh.dispose();\n\t\tgeometry.dispose();\n\t\tmaterial.dispose();\n\t\tstats.activeRigidShards = 0;\n\t\tstats.activeVisualChips = 0;\n\t\tstats.totalActiveInstances = 0;\n\t\tstats.rejectedRigidShards = 0;\n\t\tstats.rejectedVisualChips = 0;\n\t};\n\treturn {\n\t\tmesh,\n\t\tmaxRigidShards,\n\t\tmaxVisualChips,\n\t\tmaxTotalInstances,\n\t\tvisualLabel: DEBRIS_POOL_VISUAL_LABEL,\n\t\taffectsPhysics: false,\n\t\ttrajectoryHashInvariant: true,\n\t\tsyncFromSimulation,\n\t\tclear,\n\t\tgetActiveCounts: () => stats,\n\t\tisDisposed: () => disposed,\n\t\tdispose\n\t};\n}\nexport { DEBRIS_POOL_AFFECTS_PHYSICS, DEBRIS_POOL_TRAJECTORY_HASH_INVARIANT, DEBRIS_POOL_VISUAL_LABEL, DENT_AFFECTS_PHYSICS, DENT_TRAJECTORY_HASH_INVARIANT, DENT_VISUAL_LABEL, DENT_VISUAL_SHORT_LABEL, MAX_RIGID_SHARDS, MAX_TOTAL_DEBRIS_INSTANCES, MAX_VISUAL_CHIPS, affectsPhysics, applyPlasticDent, captureRestState, createDebrisPool, recomputeVertexNormalsFallback, restoreRestState, trajectoryHashInvariant };\n"], { type: "text/javascript" });
+const fractureUrl = URL.createObjectURL(fractureBlob);
+const FRACTURE = await import(fractureUrl);
+URL.revokeObjectURL(fractureUrl);
+
+document.getElementById("dent-label-badge").textContent = CFG.dentVisualLabel;
+document.getElementById("bottom-left").textContent =
+  CFG.dentVisualLabel + " · 상한: 강체 " + CFG.maxRigidShards + "개 + 시각 칩 " + CFG.maxVisualChips + "개";
+document.getElementById("bottom-right").textContent = CFG.gameOnlyNotice;
+
+const statusEl = document.getElementById("status");
+const metricsLineEl = document.getElementById("metrics-line");
+const leftMetricsEl = document.getElementById("left-metrics");
+const rightMetricsEl = document.getElementById("right-metrics");
+const wrap = document.getElementById("canvas-wrap");
+
+const errors = [];
+const origConsoleError = console.error.bind(console);
+console.error = (...args) => {
+  errors.push(args.map((a) => (typeof a === "string" ? a : String(a))).join(" "));
+  origConsoleError(...args);
+};
+window.addEventListener("error", (ev) => errors.push(String(ev.message || ev.error)));
+window.addEventListener("unhandledrejection", (ev) => errors.push(String(ev.reason)));
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.24;
+wrap.appendChild(renderer.domElement);
+
+// Capture GLSL compile/link issues deterministically
+const gl = renderer.getContext();
+const origCompileShader = gl.compileShader.bind(gl);
+gl.compileShader = (shader) => {
+  origCompileShader(shader);
+  if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+    errors.push("GLSL compile error: " + (gl.getShaderInfoLog(shader) || "unknown"));
+  }
+};
+const origLinkProgram = gl.linkProgram.bind(gl);
+gl.linkProgram = (program) => {
+  origLinkProgram(program);
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+    errors.push("GLSL link error: " + (gl.getProgramInfoLog(program) || "unknown"));
+  }
+};
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x13253d);
+scene.fog = new THREE.FogExp2(0x162a44, 0.015);
+
+const camera = new THREE.PerspectiveCamera(39, window.innerWidth / window.innerHeight, 0.1, 140);
+camera.position.set(-0.15, 3.85, 11.4);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.target.set(-0.05, 0.95, 0.0);
+controls.enableDamping = true;
+controls.update();
+
+// Studio-grade 3-point lighting so both the dented ToyCar nose & Voronoi shards read crisply
+const hemi = new THREE.HemisphereLight(0xdaf0ff, 0x453b32, 1.35);
+scene.add(hemi);
+
+const sun = new THREE.DirectionalLight(0xfff4df, 2.75);
+sun.position.set(8, 13, 10);
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+sun.shadow.camera.left = -10;
+sun.shadow.camera.right = 10;
+sun.shadow.camera.top = 9;
+sun.shadow.camera.bottom = -9;
+scene.add(sun);
+
+const frontFill = new THREE.DirectionalLight(0x9bd2ff, 1.25);
+frontFill.position.set(-7, 5, 9);
+scene.add(frontFill);
+
+function detHash(i, salt) {
+  const x = Math.sin((i + 1) * 12.9898 + salt * 78.233) * 43758.5453123;
+  return x - Math.floor(x);
+}
+
+const texLoader = new THREE.TextureLoader();
+const loadTex = (url, isColor = true) =>
+  new Promise((resolve, reject) => {
+    texLoader.load(
+      url,
+      (t) => {
+        if (isColor) t.colorSpace = THREE.SRGBColorSpace;
+        t.wrapS = THREE.RepeatWrapping;
+        t.wrapT = THREE.RepeatWrapping;
+        resolve(t);
+      },
+      undefined,
+      reject,
+    );
+  });
+
+// ---------------------------------------------------------------------------
+// Poly Haven Textured Ground + Concrete Test Pad + Rigid Impact Barrier (Left)
+// ---------------------------------------------------------------------------
+async function buildEnvironment() {
+  const [gDiff, gNor, gRough, cDiff, cNor, mDiff, mNor] = await Promise.all([
+    loadTex(ASSET_BASE + "/scene/earth/grass_ground_diff_1k.jpg", true),
+    loadTex(ASSET_BASE + "/scene/earth/grass_ground_nor_gl_1k.jpg", false),
+    loadTex(ASSET_BASE + "/scene/earth/grass_ground_rough_1k.jpg", false),
+    loadTex(ASSET_BASE + "/textures/materials/beige_wall_001/beige_wall_001_diff_1k.jpg", true),
+    loadTex(ASSET_BASE + "/textures/materials/beige_wall_001/beige_wall_001_nor_gl_1k.jpg", false),
+    loadTex(ASSET_BASE + "/textures/materials/metal_plate_02/metal_plate_02_diff_1k.jpg", true),
+    loadTex(ASSET_BASE + "/textures/materials/metal_plate_02/metal_plate_02_nor_gl_1k.jpg", false),
+  ]);
+
+  for (const t of [gDiff, gNor, gRough]) t.repeat.set(8, 6);
+  const groundMat = new THREE.MeshStandardMaterial({
+    map: gDiff,
+    normalMap: gNor,
+    roughnessMap: gRough,
+    roughness: 0.9,
+    metalness: 0.04,
+  });
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(46, 36), groundMat);
+  ground.rotation.x = -Math.PI / 2;
+  ground.position.y = -0.02;
+  ground.receiveShadow = true;
+  scene.add(ground);
+
+  // Concrete test slab spanning both stages (1 draw call)
+  for (const t of [cDiff, cNor]) t.repeat.set(5, 2.5);
+  const slabMat = new THREE.MeshStandardMaterial({
+    map: cDiff,
+    normalMap: cNor,
+    color: 0xc8d0d8,
+    roughness: 0.84,
+    metalness: 0.06,
+  });
+  const slab = new THREE.Mesh(new THREE.BoxGeometry(11.4, 0.16, 5.2), slabMat);
+  slab.position.set(0, -0.08, 0.0);
+  slab.receiveShadow = true;
+  scene.add(slab);
+
+  // Steel safety bollard slightly offset after car rebound so crumpled nose is clearly visible
+  for (const t of [mDiff, mNor]) t.repeat.set(1.5, 1.5);
+  const bollardMat = new THREE.MeshStandardMaterial({
+    map: mDiff,
+    normalMap: mNor,
+    color: 0xe6a62e,
+    roughness: 0.38,
+    metalness: 0.45,
+  });
+  const bollard = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.25, 1.35, 24), bollardMat);
+  bollard.position.set(-1.12, 0.67, -0.35);
+  bollard.castShadow = true;
+  bollard.receiveShadow = true;
+  scene.add(bollard);
+
+  return { concreteDiff: cDiff, concreteNor: cNor, metalDiff: mDiff, metalNor: mNor };
+}
+
+// ---------------------------------------------------------------------------
+// LEFT STAGE: Khronos toy_car.glb with real FR-02 applyPlasticDent()
+// ---------------------------------------------------------------------------
+const dracoLoader = new DRACOLoader();
+dracoLoader.setDecoderPath(DRACO_BASE);
+const gltfLoader = new GLTFLoader();
+gltfLoader.setDRACOLoader(dracoLoader);
+
+let carPrimaryMesh = null;
+let carRestState = null;
+let carHitBounds = null;
+let totalDentedVertices = 0;
+let carHitCount = 0;
+
+function applyCarFrontImpact(scaleFactor = 1.15) {
+  if (!carPrimaryMesh || !carHitBounds) return null;
+  const geo = carPrimaryMesh.geometry;
+  const { frontPoint, frontNormal, radius, baseDepth } = carHitBounds;
+
+  const res = FRACTURE.applyPlasticDent(geo, {
+    point: frontPoint,
+    normal: frontNormal,
+    radius,
+    depth: baseDepth * scaleFactor,
+    lateralBulge: 0.24,
+    maxDepthRatio: 0.62,
+    strainTintRgb: [0.68, 0.28, 0.10],
+    strainTintStrength: 0.88,
+    createAttribute: (arr, itemSize) => new THREE.BufferAttribute(arr, itemSize),
+  });
+
+  // Secondary front-hood crease for realistic crumpled hood profile
+  const res2 = FRACTURE.applyPlasticDent(geo, {
+    point: [frontPoint[0] + radius * 0.24, frontPoint[1] - radius * 0.14, frontPoint[2] - radius * 0.12],
+    normal: frontNormal,
+    radius: radius * 0.72,
+    depth: baseDepth * 0.72 * scaleFactor,
+    lateralBulge: 0.2,
+    maxDepthRatio: 0.6,
+    strainTintRgb: [0.58, 0.22, 0.08],
+    strainTintStrength: 0.82,
+    createAttribute: (arr, itemSize) => new THREE.BufferAttribute(arr, itemSize),
+  });
+
+  totalDentedVertices = Math.max(res.affectedVertices, res2.affectedVertices);
+  carHitCount = res2.cumulativeHits;
+  leftMetricsEl.textContent =
+    "변형 정점 " + totalDentedVertices.toLocaleString() +
+    "개 · 누적 타격 " + carHitCount +
+    "회 · 최대 압입 " + (res.appliedMaxDepth * 0.01).toFixed(3) +
+    " m · " + CFG.dentVisualLabel;
+  return res2;
+}
+
+function resetCarToRest() {
+  if (!carPrimaryMesh || !carRestState) return;
+  FRACTURE.restoreRestState(
+    carPrimaryMesh.geometry,
+    carRestState,
+    (arr, itemSize) => new THREE.BufferAttribute(arr, itemSize),
+  );
+  totalDentedVertices = 0;
+  carHitCount = 0;
+  leftMetricsEl.textContent = "원형 복구 완료 (Before) · 변형 정점 0개 · " + CFG.dentVisualLabel;
+}
+
+async function loadToyCarStage() {
+  const gltf = await new Promise((resolve, reject) => {
+    gltfLoader.load(ASSET_BASE + "/models/vehicles/toy_car.glb", resolve, undefined, reject);
+  });
+
+  const root = gltf.scene;
+  root.traverse((obj) => {
+    if (obj.name === "Fabric") {
+      obj.visible = false;
+      return;
+    }
+    if (obj.isMesh) {
+      obj.castShadow = obj.name === "ToyCar";
+      obj.receiveShadow = true;
+      if (obj.name === "ToyCar") {
+        obj.geometry = obj.geometry.clone();
+        const posCount = obj.geometry.attributes.position.count;
+        const initColors = new Float32Array(posCount * 3);
+        initColors.fill(1.0);
+        obj.geometry.setAttribute("color", new THREE.BufferAttribute(initColors, 3));
+        const mat = obj.material.clone();
+        mat.vertexColors = true;
+        mat.needsUpdate = true;
+        obj.material = mat;
+        carPrimaryMesh = obj;
+      }
+    }
+  });
+
+  root.updateMatrixWorld(true);
+  const box = new THREE.Box3();
+  root.traverse((obj) => {
+    if (obj.isMesh && obj.visible) box.expandByObject(obj);
+  });
+  const size = new THREE.Vector3();
+  const center = new THREE.Vector3();
+  box.getSize(size);
+  box.getCenter(center);
+  const maxDim = Math.max(size.x, size.y, size.z, 1e-6);
+  const scale = 3.25 / maxDim;
+
+  const pivot = new THREE.Group();
+  root.scale.setScalar(scale);
+  root.position.set(-center.x * scale, -box.min.y * scale, -center.z * scale);
+  pivot.add(root);
+  // 3/4 hero angle toward camera so the dented front hood, bumper & strain tint are unobstructed
+  pivot.position.set(-2.85, 0.0, 0.45);
+  pivot.rotation.y = Math.PI * 0.34;
+  scene.add(pivot);
+
+  if (carPrimaryMesh) {
+    carPrimaryMesh.geometry.computeBoundingBox();
+    const gBox = carPrimaryMesh.geometry.boundingBox;
+    const gSize = new THREE.Vector3();
+    const gCenter = new THREE.Vector3();
+    gBox.getSize(gSize);
+    gBox.getCenter(gCenter);
+
+    carRestState = FRACTURE.captureRestState(carPrimaryMesh.geometry);
+    carHitBounds = {
+      frontPoint: [gCenter.x + gSize.x * 0.08, gBox.max.y - gSize.y * 0.03, gCenter.z - gSize.z * 0.08],
+      frontNormal: [0.15, 0.98, -0.12],
+      radius: gSize.y * 0.29,
+      baseDepth: gSize.y * 0.14,
+    };
+    applyCarFrontImpact(Number(document.getElementById("ctl-depth").value));
+  }
+}
+
+// ---------------------------------------------------------------------------
+// RIGHT STAGE: Pre-fractured 24-piece Voronoi Concrete/Steel Block + DebrisPool
+//              + A1-02 GLSL Impact Sparks & Flash
+// ---------------------------------------------------------------------------
+function buildVoronoiShardGeometry() {
+  const geo = new THREE.DodecahedronGeometry(0.28, 0);
+  const pos = geo.attributes.position;
+  for (let i = 0; i < pos.count; i++) {
+    const x = pos.getX(i);
+    const y = pos.getY(i);
+    const z = pos.getZ(i);
+    const j = 0.78 + 0.42 * detHash(i * 3 + Math.round((x + y + z) * 10), 4.2);
+    pos.setXYZ(i, x * j * 1.15, y * j * 0.85, z * j * 1.05);
+  }
+  geo.computeVertexNormals();
+  return geo;
+}
+
+const RIGID_COUNT = CFG.maxRigidShards; // 24
+const CHIP_COUNT = 48; // <= MAX_VISUAL_CHIPS (64)
+const BLOCK_ORIGIN = [2.65, 1.05, 0.15];
+
+const rigidSeeds = [];
+for (let i = 0; i < RIGID_COUNT; i++) {
+  const gx = (i % 3) - 1;
+  const gy = Math.floor(i / 3) % 2;
+  const gz = Math.floor(i / 6) - 1.5;
+
+  const lx = gx * 0.44 + (detHash(i, 1.1) - 0.5) * 0.14;
+  const ly = gy * 0.48 + (detHash(i, 2.2) - 0.5) * 0.12;
+  const lz = gz * 0.34 + (detHash(i, 3.3) - 0.5) * 0.10;
+
+  const vx = 1.65 + detHash(i, 4.4) * 3.1 + gx * 0.65;
+  const vy = 1.9 + detHash(i, 5.5) * 3.0 + gy * 0.85;
+  const vz = lz * 2.1 + (detHash(i, 6.6) - 0.5) * 2.5;
+
+  const isSteelCore = i % 4 === 0;
+  rigidSeeds.push({
+    x0: BLOCK_ORIGIN[0] + lx,
+    y0: BLOCK_ORIGIN[1] + ly,
+    z0: BLOCK_ORIGIN[2] + lz,
+    vx,
+    vy,
+    vz,
+    ax: (detHash(i, 7.7) - 0.5) * 9.0,
+    ay: (detHash(i, 8.8) - 0.5) * 9.0,
+    az: (detHash(i, 9.9) - 0.5) * 9.0,
+    scale: [
+      0.85 + detHash(i, 10.1) * 0.55,
+      0.72 + detHash(i, 11.2) * 0.50,
+      0.80 + detHash(i, 12.3) * 0.55,
+    ],
+    colorRgb: isSteelCore
+      ? [0.62, 0.70, 0.80]
+      : [0.90 - detHash(i, 13.4) * 0.14, 0.87 - detHash(i, 13.4) * 0.14, 0.82 - detHash(i, 13.4) * 0.14],
+    radiusY: 0.18 + detHash(i, 14.5) * 0.08,
+  });
+}
+
+const chipSeeds = [];
+for (let i = 0; i < CHIP_COUNT; i++) {
+  const theta = detHash(i, 21.1) * Math.PI * 2;
+  const speed = 2.4 + detHash(i, 22.2) * 4.4;
+  chipSeeds.push({
+    x0: BLOCK_ORIGIN[0] - 0.45 + (detHash(i, 23.3) - 0.5) * 0.5,
+    y0: BLOCK_ORIGIN[1] + 0.1 + (detHash(i, 24.4) - 0.5) * 0.5,
+    z0: BLOCK_ORIGIN[2] + (detHash(i, 25.5) - 0.5) * 0.5,
+    vx: 1.2 + Math.cos(theta) * speed * 0.7,
+    vy: 2.2 + detHash(i, 26.6) * 3.8,
+    vz: Math.sin(theta) * speed * 0.8,
+    ax: (detHash(i, 27.7) - 0.5) * 14.0,
+    ay: (detHash(i, 28.8) - 0.5) * 14.0,
+    az: (detHash(i, 29.9) - 0.5) * 14.0,
+    scale: [0.22 + detHash(i, 30.1) * 0.18, 0.18 + detHash(i, 31.2) * 0.16, 0.2 + detHash(i, 32.3) * 0.18],
+    colorRgb: [0.95, 0.72, 0.52],
+    maxLifetimeS: 2.2 + detHash(i, 33.4) * 1.4,
+  });
+}
+
+const rigidPoses = rigidSeeds.map((s) => ({
+  position: [s.x0, s.y0, s.z0],
+  quaternion: [0, 0, 0, 1],
+  scale: s.scale,
+  colorRgb: s.colorRgb,
+  ageS: 0,
+  maxLifetimeS: 14.0,
+  sleeping: false,
+  sleepTimeS: 0,
+}));
+
+const chipPoses = chipSeeds.map((c) => ({
+  position: [c.x0, c.y0, c.z0],
+  quaternion: [0, 0, 0, 1],
+  scale: c.scale,
+  colorRgb: c.colorRgb,
+  ageS: 0,
+  maxLifetimeS: c.maxLifetimeS,
+}));
+
+const _tmpEuler = new THREE.Euler(0, 0, 0, "XYZ");
+const _tmpQuat = new THREE.Quaternion();
+
+function evalBallisticBounce(seed, t, g) {
+  const floorY = seed.radiusY ?? 0.08;
+  let x = seed.x0 + seed.vx * t;
+  let z = seed.z0 + seed.vz * t;
+  let y = seed.y0 + seed.vy * t - 0.5 * g * t * t;
+  let sleeping = false;
+  let sleepTimeS = 0;
+
+  if (y < floorY) {
+    const disc = seed.vy * seed.vy + 2 * g * Math.max(0, seed.y0 - floorY);
+    const tHit = (seed.vy + Math.sqrt(disc)) / g;
+    const dt1 = Math.max(0, t - tHit);
+    const vyBounce = Math.abs(seed.vy - g * tHit) * 0.36;
+    const drag = Math.exp(-dt1 * 1.45);
+    const xHit = seed.x0 + seed.vx * tHit;
+    const zHit = seed.z0 + seed.vz * tHit;
+    x = xHit + seed.vx * 0.52 * (1 - drag) / 1.45;
+    z = zHit + seed.vz * 0.52 * (1 - drag) / 1.45;
+    y = floorY + vyBounce * dt1 - 0.5 * g * dt1 * dt1;
+    if (y <= floorY) {
+      y = floorY;
+      const tSettle = tHit + (2 * vyBounce) / g;
+      if (t > tSettle) {
+        sleeping = true;
+        sleepTimeS = t - tSettle;
+      }
+    }
+  }
+  return { x, y, z, sleeping, sleepTimeS };
+}
+
+// Impact sparks & core flash shader group (exact A1-02 GLSL shaders)
+const impactGroup = new THREE.Group();
+const sparkCount = 128;
+const sparkPos = new Float32Array(sparkCount * 3);
+const sparkVel = new Float32Array(sparkCount * 3);
+const sparkMeta = new Float32Array(sparkCount * 3);
+for (let i = 0; i < sparkCount; i++) {
+  const theta = detHash(i, 1.1) * Math.PI * 2;
+  const elev = 0.08 + 1.05 * detHash(i, 2.3);
+  const speed = 2.6 + 4.0 * detHash(i, 3.5);
+  sparkVel[i * 3] = Math.cos(theta) * Math.cos(elev) * speed;
+  sparkVel[i * 3 + 1] = Math.sin(elev) * speed;
+  sparkVel[i * 3 + 2] = Math.sin(theta) * Math.cos(elev) * speed;
+  sparkMeta[i * 3] = detHash(i, 4.7) * 0.08;
+  sparkMeta[i * 3 + 1] = 0.78 + 0.9 * detHash(i, 5.9);
+  sparkMeta[i * 3 + 2] = detHash(i, 7.1);
+}
+const sparkGeo = new THREE.BufferGeometry();
+sparkGeo.setAttribute("position", new THREE.BufferAttribute(sparkPos, 3));
+sparkGeo.setAttribute("aVelocity", new THREE.BufferAttribute(sparkVel, 3));
+sparkGeo.setAttribute("aSparkMeta", new THREE.BufferAttribute(sparkMeta, 3));
+const sparkUniforms = {
+  uAge: { value: 0.22 },
+  uLifetime: { value: 0.95 },
+  uDecelY: { value: CFG.earthGravityMps2 * 0.65 },
+  uIntensity: { value: 1.75 },
+  uPointScale: { value: 185.0 },
+  uHotColor: { value: new THREE.Color(0xfff6cf) },
+  uEmberColor: { value: new THREE.Color(0xff5e18) },
+};
+const sparkMat = new THREE.ShaderMaterial({
+  vertexShader: CFG.impactSparksVertex,
+  fragmentShader: CFG.impactSparksFragment,
+  uniforms: sparkUniforms,
+  transparent: true,
+  depthWrite: false,
+  blending: THREE.AdditiveBlending,
+});
+impactGroup.add(new THREE.Points(sparkGeo, sparkMat));
+
+const flashUniforms = {
+  uProgress: { value: 0.34 },
+  uIntensity: { value: 1.45 },
+  uHotColor: { value: new THREE.Color(0xfff9de) },
+  uEmberColor: { value: new THREE.Color(0xff7d22) },
+};
+const flashMat = new THREE.ShaderMaterial({
+  vertexShader: CFG.impactFlashVertex,
+  fragmentShader: CFG.impactFlashFragment,
+  uniforms: flashUniforms,
+  transparent: true,
+  depthWrite: false,
+  blending: THREE.AdditiveBlending,
+  side: THREE.FrontSide,
+});
+impactGroup.add(new THREE.Mesh(new THREE.SphereGeometry(0.46, 20, 14), flashMat));
+
+const impactLight = new THREE.PointLight(0xffa438, 16.0, 10.0, 1.8);
+impactGroup.add(impactLight);
+impactGroup.position.set(BLOCK_ORIGIN[0] - 0.55, BLOCK_ORIGIN[1] + 0.15, BLOCK_ORIGIN[2]);
+scene.add(impactGroup);
+
+// Kinetic impactor sphere hitting the Voronoi block from the left
+const impactorMesh = new THREE.Mesh(
+  new THREE.SphereGeometry(0.30, 24, 18),
+  new THREE.MeshStandardMaterial({ color: 0x4b9ae8, roughness: 0.24, metalness: 0.78 }),
+);
+impactorMesh.castShadow = false;
+impactorMesh.position.set(BLOCK_ORIGIN[0] - 0.72, BLOCK_ORIGIN[1] + 0.12, BLOCK_ORIGIN[2]);
+scene.add(impactorMesh);
+
+let debrisPool = null;
+let shatterTimeS = 0.34;
+let lastSyncStats = null;
+
+function stepShatter(t) {
+  if (!debrisPool) return;
+  const g = CFG.earthGravityMps2;
+
+  for (let i = 0; i < RIGID_COUNT; i++) {
+    const seed = rigidSeeds[i];
+    const pose = rigidPoses[i];
+    const p = evalBallisticBounce(seed, t, g);
+    pose.position[0] = p.x;
+    pose.position[1] = p.y;
+    pose.position[2] = p.z;
+    const rotT = p.sleeping ? Math.max(0, t - p.sleepTimeS) : t;
+    _tmpEuler.set(seed.ax * rotT, seed.ay * rotT, seed.az * rotT);
+    _tmpQuat.setFromEuler(_tmpEuler);
+    pose.quaternion[0] = _tmpQuat.x;
+    pose.quaternion[1] = _tmpQuat.y;
+    pose.quaternion[2] = _tmpQuat.z;
+    pose.quaternion[3] = _tmpQuat.w;
+    pose.ageS = t;
+    pose.sleeping = p.sleeping;
+    pose.sleepTimeS = p.sleepTimeS;
+  }
+
+  for (let i = 0; i < CHIP_COUNT; i++) {
+    const seed = chipSeeds[i];
+    const pose = chipPoses[i];
+    const p = evalBallisticBounce(seed, t, g);
+    pose.position[0] = p.x;
+    pose.position[1] = p.y;
+    pose.position[2] = p.z;
+    _tmpEuler.set(seed.ax * t, seed.ay * t, seed.az * t);
+    _tmpQuat.setFromEuler(_tmpEuler);
+    pose.quaternion[0] = _tmpQuat.x;
+    pose.quaternion[1] = _tmpQuat.y;
+    pose.quaternion[2] = _tmpQuat.z;
+    pose.quaternion[3] = _tmpQuat.w;
+    pose.ageS = t;
+  }
+
+  lastSyncStats = debrisPool.syncFromSimulation(rigidPoses, chipPoses);
+
+  impactorMesh.position.set(
+    BLOCK_ORIGIN[0] - 0.72 + Math.min(0.65, t * 1.6),
+    Math.max(0.30, BLOCK_ORIGIN[1] + 0.12 - 0.35 * g * t * t * 0.25),
+    BLOCK_ORIGIN[2],
+  );
+
+  const sparkAge = Math.min(t, 0.96);
+  sparkUniforms.uAge.value = sparkAge;
+  const flashProg = Math.min(1.0, t / 0.55);
+  flashUniforms.uProgress.value = flashProg;
+  impactLight.intensity = 16.0 * Math.pow(Math.max(0, 1.0 - flashProg), 1.4);
+
+  rightMetricsEl.textContent =
+    "강체 파편 " + lastSyncStats.activeRigidShards + "/" + CFG.maxRigidShards +
+    " · 시각 칩 " + lastSyncStats.activeVisualChips + "/" + CFG.maxVisualChips +
+    " · 단일 InstancedMesh (1 draw call)";
+}
+
+document.getElementById("btn-dent-hit").addEventListener("click", () => {
+  applyCarFrontImpact(Number(document.getElementById("ctl-depth").value));
+});
+document.getElementById("btn-dent-reset").addEventListener("click", () => {
+  resetCarToRest();
+});
+document.getElementById("btn-shatter").addEventListener("click", () => {
+  shatterTimeS = 0.02;
+  stepShatter(shatterTimeS);
+});
+
+let ready = false;
+async function init() {
+  try {
+    const tex = await buildEnvironment();
+    await loadToyCarStage();
+
+    const shardGeo = buildVoronoiShardGeometry();
+    const shardMat = new THREE.MeshStandardMaterial({
+      map: tex.concreteDiff,
+      normalMap: tex.concreteNor,
+      roughness: 0.72,
+      metalness: 0.16,
+    });
+    debrisPool = FRACTURE.createDebrisPool(THREE, shardGeo, shardMat, {
+      rigidCapacity: CFG.maxRigidShards,
+      chipCapacity: CFG.maxVisualChips,
+      fadeWindowS: 1.5,
+      sleepGraceS: 3.5,
+      name: "voronoi-concrete-steel-debris-pool",
+    });
+    scene.add(debrisPool.mesh);
+
+    stepShatter(shatterTimeS);
+    renderer.compile(scene, camera);
+    renderer.info.reset();
+    renderer.render(scene, camera);
+
+    const drawCalls = renderer.info.render.calls;
+    const activeShards = lastSyncStats ? lastSyncStats.activeRigidShards : 0;
+    const activeChips = lastSyncStats ? lastSyncStats.activeVisualChips : 0;
+    const ok =
+      errors.length === 0 &&
+      totalDentedVertices > 0 &&
+      activeShards === CFG.maxRigidShards &&
+      drawCalls <= 20;
+
+    statusEl.firstChild.textContent = ok
+      ? "WebGL 검증 통과 · 오류 0건"
+      : "검증 주의 · 오류 " + errors.length + "건";
+    metricsLineEl.textContent =
+      "drawCalls=" + drawCalls +
+      " · dentedVerts=" + totalDentedVertices +
+      " · activeShards=" + activeShards +
+      " (+" + activeChips + " chips)";
+
+    ready = true;
+    window.__FRACTURE_SHOWCASE_READY = {
+      ok,
+      errors: errors.length,
+      errorMessages: errors,
+      dentedVertices: totalDentedVertices,
+      activeShards,
+      activeVisualChips: activeChips,
+      drawCalls,
+      affectsPhysics: false,
+      dentVisualLabel: CFG.dentVisualLabel,
+      gameOnlyNotice: CFG.gameOnlyNotice,
+    };
+  } catch (err) {
+    console.error(err);
+    statusEl.firstChild.textContent = "초기화 오류: " + String(err);
+    window.__FRACTURE_SHOWCASE_READY = {
+      ok: false,
+      errors: Math.max(1, errors.length),
+      errorMessages: errors,
+      dentedVertices: totalDentedVertices,
+      activeShards: 0,
+      drawCalls: renderer.info.render.calls,
+    };
+  }
+}
+
+let lastPerf = performance.now();
+function animate(now) {
+  requestAnimationFrame(animate);
+  const dt = Math.min(0.05, Math.max(0, (now - lastPerf) / 1000));
+  lastPerf = now;
+  if (ready && !window.__FRACTURE_FREEZE_CLOCK) {
+    shatterTimeS += dt;
+    if (shatterTimeS > 4.6) {
+      shatterTimeS = 0.02;
+    }
+    stepShatter(shatterTimeS);
+  }
+  controls.update();
+  renderer.render(scene, camera);
+}
+
+window.addEventListener("resize", () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+});
+
+window.addEventListener("beforeunload", () => {
+  if (debrisPool) debrisPool.dispose();
+  sparkGeo.dispose();
+  sparkMat.dispose();
+  flashMat.dispose();
+  renderer.dispose();
+});
+
+init();
+requestAnimationFrame(animate);
+</script>
+</body>
+</html>
