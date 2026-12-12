@@ -1,21 +1,25 @@
-"""H-07 + SP-06: Validation tests for `design/exports/halo/manifest.json`, space cameras, and Halo MP4 assets.
+"""H-07 + SP-06 + FR-04: Validation tests for `design/exports/halo/manifest.json`, cameras, and Halo MP4 assets.
 
     uv run pytest tools/media/tests/test_halo_manifest.py -q
 
 Verifies:
 1. Manifest schema completeness: version, storage rationale, constraints, H1 8-component
    `platform_tag`, V5 credits source links, all 5 original H-07 Halo episodes
-   (`v01`, `v02`, `fl05c`, `cb09a`, `cb09b`) preserved intact, AND all 3 SP-06 space
-   episodes (`sp06_water_rocket`, `sp06_model_rocket`, `sp06_two_stage_leo`).
-2. Video delivery constraints: <=1280x720, <=30.0 s, <=8 MiB each, H.264 codec, positive
-   frame counts matching `fps * duration_s`, valid `sha256:` digests, non-empty URL or
-   committed path.
+   (`v01`, `v02`, `fl05c`, `cb09a`, `cb09b`) preserved intact, all 3 SP-06 space
+   episodes (`sp06_water_rocket`, `sp06_model_rocket`, `sp06_two_stage_leo`), AND
+   both FR-04 fracture & denting episodes (`fr04_voronoi_3planets`, `fr04_arena_crawler`).
+2. Video delivery constraints: <=1280x720, <=30.0 s (FR-04: <=28s / <=26s and <=6 MiB),
+   <=8 MiB each, H.264 codec, positive frame counts matching `fps * duration_s`, valid
+   `sha256:` digests, non-empty URL or committed path.
 3. V1 / V4 / V5 honesty & safety line invariants:
-   - All 8 episodes pass verification (`verification.passed == True`).
+   - All 10 episodes pass verification (`verification.passed == True`).
    - Fixed 4-segment order (`question`, `attempt`, `verdict_reveal`, `end_card`).
    - Mandatory L3 `"실물 검증 없음"` disclosure in every episode.
-   - Combat episodes (`cb09a`, `cb09b`) carry locked `"게임 물리입니다. 실제 무기의 성능이 아닙니다"`
-     in every segment and `"단순화 모델"` disclosure.
+   - Combat episodes (`cb09a`, `cb09b`, `fr04_arena_crawler`) carry locked
+     `"게임 물리입니다. 실제 무기의 성능이 아닙니다"` in every segment and `"단순화 모델"` disclosure.
+   - FR-04 fracture episodes carry V1 `"단순화 모델(FEM 아님)"`, L1 `"1회 실행. 판정이 아닙니다"`,
+     `export_policy == "game_only"` on `fr04_arena_crawler`, live V4 trajectory-hash
+     invariance against `run_shatter_simulation`, and zero forbidden CB-03 non-kinetic terms.
    - SP-06 space episodes carry L1 `"1회 실행. 판정이 아닙니다"` (non-verdict preview honesty),
      V4 camera presets (`tracking` + `orbit_overview`), committed share-page trajectory JSONs
      with valid H1 `platform_tag`, and zero weapon/missile/combat strings.
@@ -23,9 +27,9 @@ Verifies:
 4. SP-06 space camera presets (`tools/media/space_cameras.py`):
    - V4 trajectory-hash invariance across tracking & orbit-overview camera evaluation.
    - CB-03 non-weapon safety guard rejects weapon-named presets.
-5. On-disk SHA-256 verification: for any committed MP4 file (or when `KINETRA_HALO_MP4_DIR`
-   or `KINETRA_SPACE_HALO_MP4_DIR` points to rendered MP4s), verifies exact file existence,
-   size_bytes, and SHA-256 digest.
+5. On-disk SHA-256 verification: for any committed MP4 file (or when `KINETRA_HALO_MP4_DIR`,
+   `KINETRA_SPACE_HALO_MP4_DIR`, or `KINETRA_FRACTURE_HALO_MP4_DIR` points to rendered MP4s),
+   verifies exact file existence, size_bytes, and SHA-256 digest.
 """
 
 from __future__ import annotations
@@ -40,6 +44,8 @@ from typing import Any
 
 import pytest
 
+from kinetra_engine.fracture.deformation import FRACTURE_MODEL_LABEL, guard_fracture_safety
+from kinetra_engine.fracture.mujoco_shatter import run_shatter_simulation
 from kinetra_engine.space.dynamics import WeaponNameRejectedError
 from kinetra_judge.halo_cb09a import (
     CB09A_FORBIDDEN_MILITARY_AND_SAFETY_TERMS,
@@ -57,21 +63,29 @@ MEDIA_DIR = REPO_ROOT / "tools" / "media"
 if str(MEDIA_DIR) not in sys.path:
     sys.path.insert(0, str(MEDIA_DIR))
 
+import fracture_halo_builders as fhb  # noqa: E402
 import space_cameras as sc  # noqa: E402
 
 MANIFEST_PATH = REPO_ROOT / "design" / "exports" / "halo" / "manifest.json"
 RENDERER_SCRIPT = MEDIA_DIR / "render_halo_demos.py"
 SPACE_CAMERAS_SCRIPT = MEDIA_DIR / "space_cameras.py"
+FRACTURE_BUILDERS_SCRIPT = MEDIA_DIR / "fracture_halo_builders.py"
 
 H07_KEYS = ("v01", "v02", "fl05c", "cb09a", "cb09b")
 SP06_KEYS = ("sp06_water_rocket", "sp06_model_rocket", "sp06_two_stage_leo")
-EXPECTED_KEYS = (*H07_KEYS, *SP06_KEYS)
+FR04_KEYS = ("fr04_voronoi_3planets", "fr04_arena_crawler")
+EXPECTED_KEYS = (*H07_KEYS, *SP06_KEYS, *FR04_KEYS)
 EXPECTED_SEGMENTS = ("question", "attempt", "verdict_reveal", "end_card")
 SHA256_RE = re.compile(r"^sha256:[0-9a-f]{64}$")
 MAX_WIDTH = 1280
 MAX_HEIGHT = 720
 MAX_DURATION_S = 30.0
 MAX_BYTES = 8 * 1024 * 1024
+FR04_MAX_BYTES = 6 * 1024 * 1024
+FR04_MAX_DURATIONS = {
+    "fr04_voronoi_3planets": 28.0,
+    "fr04_arena_crawler": 26.0,
+}
 
 
 def _sha256_file(path: Path) -> str:
@@ -93,9 +107,11 @@ def manifest() -> dict[str, Any]:
 def test_renderer_and_space_camera_scripts_exist_outside_product_packages():
     assert RENDERER_SCRIPT.is_file()
     assert SPACE_CAMERAS_SCRIPT.is_file()
+    assert FRACTURE_BUILDERS_SCRIPT.is_file()
     for p, expected in (
         (RENDERER_SCRIPT, "tools/media/render_halo_demos.py"),
         (SPACE_CAMERAS_SCRIPT, "tools/media/space_cameras.py"),
+        (FRACTURE_BUILDERS_SCRIPT, "tools/media/fracture_halo_builders.py"),
     ):
         rel = p.relative_to(REPO_ROOT).as_posix()
         assert rel == expected
@@ -121,6 +137,13 @@ def test_manifest_top_level_schema_and_storage_choice(manifest: dict[str, Any]):
     assert space_storage["release_tag"] == "halo-demos-space-v1"
     assert space_storage["release_url"] == "https://github.com/NomaDamas/Kinetra/releases/tag/halo-demos-space-v1"
     assert (REPO_ROOT / space_storage["trajectories_dir"]).is_dir()
+
+    fracture_storage = manifest["fracture_storage"]
+    assert fracture_storage["issue"] == "FR-04"
+    assert fracture_storage["mode"] == "github_release"
+    assert fracture_storage["release_tag"] == "halo-demos-fracture-v1"
+    assert fracture_storage["release_url"] == "https://github.com/NomaDamas/Kinetra/releases/tag/halo-demos-fracture-v1"
+    assert isinstance(fracture_storage["rationale"], str) and len(fracture_storage["rationale"].strip()) > 20
 
     constraints = manifest["constraints"]
     assert constraints["max_width"] == MAX_WIDTH
@@ -157,18 +180,25 @@ def test_manifest_contains_all_h07_and_sp06_episodes_within_delivery_limits(mani
         assert ep["sha256"] not in seen_hashes, f"{ep['key']}: duplicate mp4 sha256"
         seen_hashes.add(ep["sha256"])
 
-        assert 0 < ep["size_bytes"] <= MAX_BYTES, f"{ep['key']}: size_bytes={ep['size_bytes']} out of bounds"
+        max_b = FR04_MAX_BYTES if ep["key"] in FR04_KEYS else MAX_BYTES
+        max_d = FR04_MAX_DURATIONS.get(ep["key"], MAX_DURATION_S)
+        assert 0 < ep["size_bytes"] <= max_b, f"{ep['key']}: size_bytes={ep['size_bytes']} out of bounds (limit {max_b})"
         assert 0 < ep["width"] <= MAX_WIDTH
         assert 0 < ep["height"] <= MAX_HEIGHT
         assert 0 < ep["fps"] <= 60
         assert ep["codec"] == "h264"
-        assert 0.0 < ep["duration_s"] <= MAX_DURATION_S + 0.05
+        assert 0.0 < ep["duration_s"] <= max_d + 0.05
         assert ep["frame_count"] > 0
         expected_frames = ep["fps"] * ep["duration_s"]
         assert abs(ep["frame_count"] - expected_frames) <= max(2, ep["fps"] * 0.15)
 
         if ep["storage_mode"] == "github_release":
-            expected_tag = "halo-demos-space-v1" if ep["key"] in SP06_KEYS else "halo-demos-v1"
+            if ep["key"] in SP06_KEYS:
+                expected_tag = "halo-demos-space-v1"
+            elif ep["key"] in FR04_KEYS:
+                expected_tag = "halo-demos-fracture-v1"
+            else:
+                expected_tag = "halo-demos-v1"
             assert ep["release_tag"] == expected_tag
             assert ep["asset_url"] == (
                 f"https://github.com/NomaDamas/Kinetra/releases/download/{ep['release_tag']}/{fname}"
@@ -218,7 +248,7 @@ def test_manifest_captions_honesty_v1_v5_and_combat_safety(manifest: dict[str, A
                 assert bad.casefold() not in folded, f"{ep['key']}: forbidden phrase {bad!r} in {txt!r}"
 
         if ep["is_combat"]:
-            assert ep["key"] in ("cb09a", "cb09b")
+            assert ep["key"] in ("cb09a", "cb09b", "fr04_arena_crawler")
             assert ep["safety_disclaimer"] == CB09A_SAFETY_DISCLAIMER
             for seg in ep["segments"]:
                 seg_texts = [c["text"] for c in seg["captions"]]
@@ -229,7 +259,7 @@ def test_manifest_captions_honesty_v1_v5_and_combat_safety(manifest: dict[str, A
                 f"{ep['key']}: missing simplified model label"
             )
         else:
-            assert ep["key"] in ("v01", "v02", "fl05c", *SP06_KEYS)
+            assert ep["key"] in ("v01", "v02", "fl05c", *SP06_KEYS, "fr04_voronoi_3planets")
             assert ep["safety_disclaimer"] is None
 
         if ep["key"] in SP06_KEYS:
@@ -242,6 +272,38 @@ def test_manifest_captions_honesty_v1_v5_and_combat_safety(manifest: dict[str, A
             for txt in all_texts:
                 for weapon_term in ("미사일", "탄두", "신관", "로켓런처", "missile", "warhead", "icbm"):
                     assert weapon_term not in txt.casefold(), f"{ep['key']}: weapon term {weapon_term!r} in {txt!r}"
+
+        if ep["key"] in FR04_KEYS:
+            # V1 honesty: mandatory simplified model label + single-run preview notice
+            assert any(FRACTURE_MODEL_LABEL in t for t in all_texts), f"{ep['key']}: missing {FRACTURE_MODEL_LABEL}"
+            assert any("1회 실행. 판정이 아닙니다" in t for t in all_texts), f"{ep['key']}: missing L1 preview notice"
+            # CB-03 safety guard on every FR-04 caption & credit line
+            for txt in (*all_texts, *ep["credits"]):
+                guard_fracture_safety(txt, location=f"manifest:{ep['key']}")
+            if ep["key"] == "fr04_arena_crawler":
+                assert ep.get("export_policy") == "game_only"
+                assert ep["verdict_summary"]["export_policy"] == "game_only"
+                assert any(f"안전선 고지: {CB09A_SAFETY_DISCLAIMER} · {CB09A_SIMPLIFIED_MODEL_LABEL}" in t for t in all_texts)
+
+
+def test_fr04_fracture_trajectory_hashes_match_live_recomputation(manifest: dict[str, Any]):
+    """V4 invariance: live MuJoCo FR-01 re-runs produce identical trajectory hashes to manifest.json."""
+    by_key = {ep["key"]: ep for ep in manifest["episodes"]}
+
+    ep1 = by_key["fr04_voronoi_3planets"]
+    cfg1 = fhb.make_ep1_three_planet_config()
+    for planet in ("earth", "mars", "moon"):
+        tr = run_shatter_simulation(planet, cfg1)
+        assert tr.shattered is True
+        assert tr.mass_conservation_error_kg == 0.0
+        assert ep1["run_hashes"]["trajectory_hashes"][planet] == "sha256:" + tr.trajectory_sha256
+
+    ep2 = by_key["fr04_arena_crawler"]
+    cfg2 = fhb.make_ep2_arena_crawler_config()
+    tr2 = run_shatter_simulation("earth", cfg2)
+    assert tr2.shattered is True
+    assert tr2.mass_conservation_error_kg == 0.0
+    assert ep2["run_hashes"]["trajectory_hashes"]["earth_barrier"] == "sha256:" + tr2.trajectory_sha256
 
 
 def test_sp06_committed_trajectory_jsons_verify_v4_and_h1(manifest: dict[str, Any]):
@@ -330,11 +392,13 @@ def test_space_camera_presets_v4_invariance_and_cb03_weapon_guard():
 
 
 def test_committed_or_local_mp4_files_match_recorded_sha256(manifest: dict[str, Any]):
-    """Validate sha256 & byte length of any committed MP4s (and optionally KINETRA_HALO_MP4_DIR / KINETRA_SPACE_HALO_MP4_DIR)."""
+    """Validate sha256 & byte length of committed or local MP4s (H07 / SP06 / FR04 env dirs)."""
     local_dir_env = os.environ.get("KINETRA_HALO_MP4_DIR")
     local_dir = Path(local_dir_env) if local_dir_env else None
     space_dir_env = os.environ.get("KINETRA_SPACE_HALO_MP4_DIR")
     space_dir = Path(space_dir_env) if space_dir_env else None
+    fracture_dir_env = os.environ.get("KINETRA_FRACTURE_HALO_MP4_DIR")
+    fracture_dir = Path(fracture_dir_env) if fracture_dir_env else None
 
     for ep in manifest["episodes"]:
         candidates: list[Path] = []
@@ -349,6 +413,10 @@ def test_committed_or_local_mp4_files_match_recorded_sha256(manifest: dict[str, 
         if space_dir is not None and ep["key"] in SP06_KEYS:
             p = space_dir / ep["filename"]
             assert p.is_file(), f"Rendered SP-06 MP4 missing in KINETRA_SPACE_HALO_MP4_DIR: {p}"
+            candidates.append(p)
+        if fracture_dir is not None and ep["key"] in FR04_KEYS:
+            p = fracture_dir / ep["filename"]
+            assert p.is_file(), f"Rendered FR-04 MP4 missing in KINETRA_FRACTURE_HALO_MP4_DIR: {p}"
             candidates.append(p)
 
         for mp4_path in candidates:

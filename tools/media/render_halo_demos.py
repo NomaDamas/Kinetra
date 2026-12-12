@@ -153,8 +153,11 @@ MAX_BYTES_PER_VIDEO = 8 * 1024 * 1024  # 8 MiB
 
 EPISODE_ORDER: tuple[str, ...] = ("v01", "v02", "fl05c", "cb09a", "cb09b")
 SPACE_EPISODE_ORDER: tuple[str, ...] = ("sp06_water_rocket", "sp06_model_rocket", "sp06_two_stage_leo")
-ALL_EPISODE_ORDER: tuple[str, ...] = (*EPISODE_ORDER, *SPACE_EPISODE_ORDER)
+FRACTURE_EPISODE_ORDER: tuple[str, ...] = ("fr04_voronoi_3planets", "fr04_arena_crawler")
+ALL_EPISODE_ORDER: tuple[str, ...] = (*EPISODE_ORDER, *SPACE_EPISODE_ORDER, *FRACTURE_EPISODE_ORDER)
 SPACE_RELEASE_TAG = "halo-demos-space-v1"
+FRACTURE_RELEASE_TAG = "halo-demos-fracture-v1"
+FRACTURE_MAX_BYTES_PER_VIDEO = 6 * 1024 * 1024  # 6 MiB (FR-04 budget)"
 
 # Visual theme palette (Kinetra Studio dark engineering surface)
 BG_DARK = (15, 19, 26)
@@ -2512,6 +2515,264 @@ def render_space_demos(
     return manifest
 
 
+
+
+def _encode_fracture_episode_mp4(
+    plan: Any,
+    out_path: Path,
+    *,
+    width: int = DEFAULT_WIDTH,
+    height: int = DEFAULT_HEIGHT,
+    fps: int = DEFAULT_FPS,
+    crf: int = 24,
+) -> dict[str, Any]:
+    """Encode one FR-04 fracture Halo demo into H.264 MP4 via PyAV and inspect back."""
+    import sys
+    import av  # Lazy local import; tools/media is outside packages/*/src (I-01c guard)
+
+    media_dir = str(Path(__file__).resolve().parent)
+    if media_dir not in sys.path:
+        sys.path.insert(0, media_dir)
+    from fracture_halo_builders import compose_fracture_episode_frame
+
+    fonts = FontCache()
+    total_duration_s = float(plan.segments[-1].end_s)
+    if total_duration_s > MAX_DURATION_S + 1e-6:
+        raise ValueError(f"{plan.key}: total_duration_s={total_duration_s} exceeds {MAX_DURATION_S} s")
+
+    total_frames = int(round(total_duration_s * fps))
+    preview_frame_idx = int(round(float(plan.preview_time_s) * fps))
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    t0 = time.perf_counter()
+
+    with av.open(str(out_path), mode="w", format="mp4") as container:
+        stream = container.add_stream("libx264", rate=fps)
+        stream.width = width
+        stream.height = height
+        stream.pix_fmt = "yuv420p"
+        stream.options = {
+            "crf": str(crf),
+            "preset": "medium",
+            "movflags": "+faststart",
+            "profile": "high",
+        }
+        static_cache: dict[str, np.ndarray] = {}
+        for i in range(total_frames):
+            video_t = i / float(fps)
+            active_seg_id = plan.segments[-1].segment_id
+            for s_spec in plan.segments:
+                if s_spec.start_s <= video_t < s_spec.end_s:
+                    active_seg_id = s_spec.segment_id
+                    break
+            if active_seg_id in ("verdict_reveal", "end_card") and active_seg_id in static_cache:
+                arr = static_cache[active_seg_id]
+            else:
+                img = compose_fracture_episode_frame(
+                    plan,
+                    video_t=video_t,
+                    width=width,
+                    height=height,
+                    fonts=fonts,
+                    planet_themes=PLANET_THEMES,
+                    draw_wrapped_lines=_draw_wrapped_lines,
+                    role_color=_role_color,
+                )
+                arr = np.asarray(img, dtype=np.uint8)
+                if active_seg_id in ("verdict_reveal", "end_card"):
+                    static_cache[active_seg_id] = arr
+            if os.environ.get("KINETRA_SAVE_PREVIEWS_DIR") and i == preview_frame_idx:
+                pdir = Path(os.environ["KINETRA_SAVE_PREVIEWS_DIR"])
+                pdir.mkdir(parents=True, exist_ok=True)
+                Image.fromarray(arr, mode="RGB").save(pdir / plan.preview_filename)
+            vframe = av.VideoFrame.from_ndarray(arr, format="rgb24")
+            for pkt in stream.encode(vframe):
+                container.mux(pkt)
+        for pkt in stream.encode():
+            container.mux(pkt)
+
+    encode_wall_s = time.perf_counter() - t0
+    raw_bytes = out_path.read_bytes()
+    size_bytes = len(raw_bytes)
+    sha256 = "sha256:" + hashlib.sha256(raw_bytes).hexdigest()
+
+    with av.open(str(out_path), mode="r") as probe:
+        vs = probe.streams.video[0]
+        actual_w = int(vs.width)
+        actual_h = int(vs.height)
+        codec_name = str(vs.codec_context.name)
+        actual_frames = sum(1 for _ in probe.decode(video=0))
+        actual_duration_s = (
+            round(float(probe.duration) / 1_000_000.0, 4)
+            if probe.duration is not None
+            else round(actual_frames / float(fps), 4)
+        )
+
+    if size_bytes > FRACTURE_MAX_BYTES_PER_VIDEO:
+        raise RuntimeError(
+            f"{plan.key}: encoded MP4 {size_bytes} B exceeds FR-04 limit {FRACTURE_MAX_BYTES_PER_VIDEO} B"
+        )
+    if actual_w > MAX_WIDTH or actual_h > MAX_HEIGHT:
+        raise RuntimeError(f"{plan.key}: encoded dimensions {actual_w}x{actual_h} exceed {MAX_WIDTH}x{MAX_HEIGHT}")
+    if actual_duration_s > MAX_DURATION_S + 0.05:
+        raise RuntimeError(f"{plan.key}: encoded duration {actual_duration_s}s exceeds {MAX_DURATION_S}s")
+
+    return {
+        "filename": plan.filename,
+        "sha256": sha256,
+        "size_bytes": size_bytes,
+        "width": actual_w,
+        "height": actual_h,
+        "fps": fps,
+        "codec": codec_name,
+        "frame_count": actual_frames,
+        "duration_s": actual_duration_s,
+        "encode_wall_s": round(encode_wall_s, 3),
+    }
+
+
+def render_fracture_demos(
+    *,
+    out_dir: Path,
+    manifest_path: Path,
+    episodes: Sequence[str] = FRACTURE_EPISODE_ORDER,
+    storage_mode: str = "github_release",
+    release_tag: str = FRACTURE_RELEASE_TAG,
+    repo_slug: str = DEFAULT_REPO_SLUG,
+    width: int = DEFAULT_WIDTH,
+    height: int = DEFAULT_HEIGHT,
+    fps: int = DEFAULT_FPS,
+    crf: int = 24,
+    append_manifest: bool = True,
+) -> dict[str, Any]:
+    """Render FR-04 fracture & dent demos from live FR-01 MuJoCo runs and append to manifest."""
+    import sys
+
+    media_dir = str(Path(__file__).resolve().parent)
+    if media_dir not in sys.path:
+        sys.path.insert(0, media_dir)
+    from fracture_halo_builders import FRACTURE_BUILDERS
+
+    fracture_entries: list[dict[str, Any]] = []
+    for key in episodes:
+        if key not in FRACTURE_BUILDERS:
+            raise ValueError(f"Unknown fracture episode key {key!r}; expected one of {FRACTURE_EPISODE_ORDER}")
+        print(f"[FR-04] Running MuJoCo 4.0 FR-01 fracture pipeline: {key} ...", flush=True)
+        plan = FRACTURE_BUILDERS[key]()
+        _check_no_forbidden_captions(plan)
+
+        mp4_path = out_dir / plan.filename
+        print(
+            f"[FR-04] Encoding {plan.filename} ({width}x{height} @ {fps} fps, "
+            f"{plan.segments[-1].end_s:.1f}s) ...",
+            flush=True,
+        )
+        vid_meta = _encode_fracture_episode_mp4(plan, mp4_path, width=width, height=height, fps=fps, crf=crf)
+        print(
+            f"[FR-04] Done {plan.filename}: {vid_meta['size_bytes']:,} B, "
+            f"{vid_meta['frame_count']} frames, {vid_meta['duration_s']}s, {vid_meta['sha256'][:20]}...",
+            flush=True,
+        )
+
+        platform_dict = plan.platform.model_dump(mode="json")
+        if storage_mode == "github_release":
+            download_url = f"https://github.com/{repo_slug}/releases/download/{release_tag}/{plan.filename}"
+            committed_path = None
+        else:
+            download_url = None
+            committed_path = mp4_path.relative_to(REPO_ROOT).as_posix()
+
+        entry: dict[str, Any] = {
+            "key": plan.key,
+            "episode_id": plan.episode_id,
+            "title_ko": plan.title_ko,
+            "filename": plan.filename,
+            "storage_mode": storage_mode,
+            "release_tag": release_tag if storage_mode == "github_release" else None,
+            "asset_url": download_url,
+            "committed_path": committed_path,
+            "sha256": vid_meta["sha256"],
+            "size_bytes": vid_meta["size_bytes"],
+            "width": vid_meta["width"],
+            "height": vid_meta["height"],
+            "fps": vid_meta["fps"],
+            "codec": vid_meta["codec"],
+            "frame_count": vid_meta["frame_count"],
+            "duration_s": vid_meta["duration_s"],
+            "is_combat": plan.is_combat,
+            "safety_disclaimer": plan.safety_disclaimer,
+            "export_policy": plan.export_policy,
+            "seed": plan.seed,
+            "n_samples": plan.n_samples,
+            "sim_duration_s": plan.sim_duration_s,
+            "timestep_s": plan.timestep_s,
+            "platform_tag": platform_dict,
+            "platform_summary": plan.platform_summary,
+            "run_hashes": {
+                "trajectory_hashes": dict(plan.trajectory_hashes),
+                "frames_digests": dict(plan.frames_digests),
+                "halo_manifest_hash": plan.manifest_hash,
+            },
+            "verdict_summary": dict(plan.verdict_summary),
+            "segments": [
+                {
+                    "id": s.segment_id,
+                    "label_ko": s.label_ko,
+                    "start_s": s.start_s,
+                    "end_s": s.end_s,
+                    "duration_s": s.duration_s,
+                    "caption_count": len(s.captions),
+                    "captions": [{"role": r, "text": t} for r, t in s.captions],
+                }
+                for s in plan.segments
+            ],
+            "credits": list(plan.credits_lines),
+            "honesty_labels": list(plan.honesty_labels),
+            "verification": {
+                "passed": plan.verification_passed,
+                "notice": plan.verification_notice,
+            },
+            "share_urls": dict(plan.share_urls),
+            "timings_s": {
+                "bundle_build_wall_s": plan.bundle_build_wall_s,
+                "encode_wall_s": vid_meta["encode_wall_s"],
+            },
+        }
+        fracture_entries.append(entry)
+
+    if append_manifest and manifest_path.is_file():
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        kept = [ep for ep in manifest.get("episodes", []) if ep.get("key") not in set(FRACTURE_EPISODE_ORDER)]
+        manifest["episodes"] = [*kept, *fracture_entries]
+        manifest["fracture_storage"] = {
+            "mode": storage_mode,
+            "issue": "FR-04",
+            "release_tag": release_tag if storage_mode == "github_release" else None,
+            "release_url": (
+                f"https://github.com/{repo_slug}/releases/tag/{release_tag}"
+                if storage_mode == "github_release"
+                else None
+            ),
+            "rationale": (
+                f"FR-04 파괴·변형 데모 2편 실측 H.264 mp4 에셋을 별도 GitHub Release `{release_tag}`에 업로드하고, "
+                "기존 H-07 5편(`halo-demos-v1`) 및 SP-06 3편(`halo-demos-space-v1`) 에셋은 그대로 보존한다. "
+                "검증 가능한 sha256·H1 플랫폼 태그·V4 궤적 해시만 저장소 매니페스트에 기록한다."
+            ),
+        }
+    else:
+        manifest = {
+            "schema_version": MANIFEST_SCHEMA_VERSION,
+            "issue": "H-07",
+            "generated_at_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "generator": "tools/media/render_halo_demos.py",
+            "episodes": fracture_entries,
+        }
+
+    manifest_path.parent.mkdir(parents=True, exist_ok=True)
+    manifest_path.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(f"[FR-04] Updated manifest at {manifest_path} ({len(manifest['episodes'])} episodes total)", flush=True)
+    return manifest
+
+
 def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
     ap = argparse.ArgumentParser(description="Render H-07 and SP-06 Halo demo MP4 videos from live engine runs.")
     ap.add_argument(
@@ -2545,6 +2806,11 @@ def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
         action="store_true",
         help="Render only the 3 SP-06 space demos and append them to the existing manifest (preserving H-07 5).",
     )
+    ap.add_argument(
+        "--fracture-only",
+        action="store_true",
+        help="Render only the 2 FR-04 fracture demos and append them to the existing manifest (preserving H-07 5 + SP-06 3).",
+    )
     return ap.parse_args(argv)
 
 
@@ -2568,8 +2834,27 @@ def main(argv: Sequence[str] | None = None) -> int:
         )
         return 0
 
+    if args.fracture_only:
+        tag = FRACTURE_RELEASE_TAG if args.release_tag == DEFAULT_RELEASE_TAG else args.release_tag
+        out_dir = Path("/tmp/halo-demos-fracture-v1") if args.out_dir == Path("/tmp/halo-demos-v1") else args.out_dir
+        render_fracture_demos(
+            out_dir=out_dir,
+            manifest_path=args.manifest,
+            episodes=FRACTURE_EPISODE_ORDER,
+            storage_mode=args.storage_mode,
+            release_tag=tag,
+            repo_slug=args.repo_slug,
+            width=args.width,
+            height=args.height,
+            fps=args.fps,
+            crf=args.crf,
+            append_manifest=True,
+        )
+        return 0
+
     h07_eps = [e for e in args.episodes if e in EPISODE_ORDER]
     sp06_eps = [e for e in args.episodes if e in SPACE_EPISODE_ORDER]
+    fr04_eps = [e for e in args.episodes if e in FRACTURE_EPISODE_ORDER]
     if h07_eps:
         render_all_demos(
             out_dir=args.out_dir,
@@ -2589,6 +2874,21 @@ def main(argv: Sequence[str] | None = None) -> int:
             out_dir=args.out_dir,
             manifest_path=args.manifest,
             episodes=sp06_eps,
+            storage_mode=args.storage_mode,
+            release_tag=tag,
+            repo_slug=args.repo_slug,
+            width=args.width,
+            height=args.height,
+            fps=args.fps,
+            crf=args.crf,
+            append_manifest=True,
+        )
+    if fr04_eps:
+        tag = FRACTURE_RELEASE_TAG if args.release_tag == DEFAULT_RELEASE_TAG else args.release_tag
+        render_fracture_demos(
+            out_dir=args.out_dir,
+            manifest_path=args.manifest,
+            episodes=fr04_eps,
             storage_mode=args.storage_mode,
             release_tag=tag,
             repo_slug=args.repo_slug,

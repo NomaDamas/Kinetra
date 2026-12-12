@@ -2302,6 +2302,529 @@
         "bundle_build_wall_s": 0.451,
         "encode_wall_s": 51.123
       }
+    },
+    {
+      "key": "fr04_voronoi_3planets",
+      "episode_id": "fr04-voronoi-3planets",
+      "title_ko": "FR-04 3행성 24조각 Voronoi 파쇄 비교 (지구·화성·달)",
+      "filename": "fr04-voronoi-3planets.mp4",
+      "storage_mode": "github_release",
+      "release_tag": "halo-demos-fracture-v1",
+      "asset_url": "https://github.com/NomaDamas/Kinetra/releases/download/halo-demos-fracture-v1/fr04-voronoi-3planets.mp4",
+      "committed_path": null,
+      "sha256": "sha256:28e8288d30b722346a3923a61199566264c675f74b5519b80a3f1657f86559c9",
+      "size_bytes": 3475177,
+      "width": 1280,
+      "height": 720,
+      "fps": 24,
+      "codec": "h264",
+      "frame_count": 624,
+      "duration_s": 26.0,
+      "is_combat": false,
+      "safety_disclaimer": null,
+      "export_policy": null,
+      "seed": 202604,
+      "n_samples": 1,
+      "sim_duration_s": 1.6,
+      "timestep_s": 0.002,
+      "platform_tag": {
+        "os": {
+          "kind": "linux",
+          "kernel_release": "7.0.0-31-generic"
+        },
+        "cpu": {
+          "architecture": "x86_64",
+          "model": "Intel(R) Core(TM) i7-7700 CPU @ 3.60GHz"
+        },
+        "image_digest": null,
+        "engine": {
+          "name": "mujoco",
+          "version": "4.0.0",
+          "distribution": "wheel",
+          "artifact_hash": "sha256:1cea4f32972ade944fef7a9b586272a83352bf0c6404455d7ea56d7f9edaa136"
+        },
+        "runtime": {
+          "python": "3.12.3",
+          "numpy": "2.5.4"
+        },
+        "core_build": {
+          "commit": "4b395df2159fd6d254877e7f098d697c3d63ac6e"
+        },
+        "compute": {
+          "integrator": "implicitfast",
+          "timestep_s": 0.002,
+          "substeps_per_tick": 1,
+          "solver": {
+            "solver": "newton",
+            "cone": "pyramidal",
+            "jacobian": "auto",
+            "iterations": 80.0,
+            "tolerance": 1e-10,
+            "ls_iterations": 50.0,
+            "ls_tolerance": 0.01,
+            "noslip_iterations": 0.0,
+            "noslip_tolerance": 1e-06,
+            "ccd_iterations": 35.0,
+            "ccd_tolerance": 1e-06,
+            "impratio": 1.0,
+            "disableflags": 0.0,
+            "enableflags": 0.0
+          }
+        },
+        "threads": {
+          "physics": 1,
+          "solver": 1
+        }
+      },
+      "platform_summary": "linux/x86_64 · mujoco 4.0.0 · implicitfast dt=0.002 s · threads=1/1",
+      "run_hashes": {
+        "trajectory_hashes": {
+          "earth": "sha256:5ed3b671ea6c8c34d2df4ac20345ca74a815cb79a4c13c1ee07336b8c1671cf6",
+          "mars": "sha256:a776f78febb4caa4dd065f1f5169c762933e33b552e5e06e69eeda2b1b6a8290",
+          "moon": "sha256:0999e6a642a8941699954c248908b106ea13a6313effe06cbf7816ea76e974bc"
+        },
+        "frames_digests": {
+          "earth": "sha256:a5671e26322d7aa3b2bded8f8eacae217d3df0782b5af499e8f965ce93fa8a94",
+          "mars": "sha256:6423c1c53381c624083f09e6efb8b212fb00b0911259b282b4b2eb5f7b868524",
+          "moon": "sha256:4e45af30198458e64e6505ad00971aa63ba297822f3b62470883bbe8308884aa"
+        },
+        "halo_manifest_hash": "sha256:d5dc9edf67ba7a3e271ecbdfe3c75f3e3c8bfdcf2c6fc87146b1e3bf8ded5887"
+      },
+      "verdict_summary": {
+        "is_verdict": false,
+        "evidence_level": "L1",
+        "model_label": "단순화 모델(FEM 아님)",
+        "shard_count": 24,
+        "material_id": "cfrp-8552-as4-pw",
+        "planets": {
+          "earth": {
+            "gravity_m_s2": 9.80665,
+            "shattered": true,
+            "shatter_step": 17,
+            "shatter_time_s": 0.034,
+            "max_shard_horizontal_travel_m": 4.7089,
+            "max_shard_height_m": 0.6038,
+            "max_shard_speed_m_s": 6.6107,
+            "measured_rtf": 5.881,
+            "total_mass_pre_kg": 133.7389,
+            "mass_conservation_error_kg": 0.0
+          },
+          "mars": {
+            "gravity_m_s2": 3.73,
+            "shattered": true,
+            "shatter_step": 17,
+            "shatter_time_s": 0.034,
+            "max_shard_horizontal_travel_m": 8.3062,
+            "max_shard_height_m": 0.7174,
+            "max_shard_speed_m_s": 6.3198,
+            "measured_rtf": 7.099,
+            "total_mass_pre_kg": 133.7389,
+            "mass_conservation_error_kg": 0.0
+          },
+          "moon": {
+            "gravity_m_s2": 1.62,
+            "shattered": true,
+            "shatter_step": 17,
+            "shatter_time_s": 0.034,
+            "max_shard_horizontal_travel_m": 9.3532,
+            "max_shard_height_m": 0.9909,
+            "max_shard_speed_m_s": 6.2094,
+            "measured_rtf": 8.989,
+            "total_mass_pre_kg": 133.7389,
+            "mass_conservation_error_kg": 0.0
+          }
+        }
+      },
+      "segments": [
+        {
+          "id": "question",
+          "label_ko": "질문",
+          "start_s": 0.0,
+          "end_s": 4.5,
+          "duration_s": 4.5,
+          "caption_count": 2,
+          "captions": [
+            {
+              "role": "question",
+              "text": "같은 24조각 Voronoi 복합재 블록(CFRP, 133.7 kg)을 같은 운동 충돌체로 때리면 지구·화성·달에서 파편 확산 거리와 반발 높이는 얼마나 달라질까?"
+            },
+            {
+              "role": "model_label",
+              "text": "단순화 모델(FEM 아님) · 1회 실행. 판정이 아닙니다 · 행성 중력 data/bodies/{earth,mars,moon}.json 인용 · 24 Voronoi 볼록 조각"
+            }
+          ]
+        },
+        {
+          "id": "attempt",
+          "label_ko": "시도",
+          "start_s": 4.5,
+          "end_s": 17.5,
+          "duration_s": 13.0,
+          "caption_count": 4,
+          "captions": [
+            {
+              "role": "sample_label",
+              "text": "단순화 모델(FEM 아님) · 1회 실행. 판정이 아닙니다 · 동일 충돌 t=0.034 s 결합 해제"
+            },
+            {
+              "role": "planet_metric",
+              "text": "지구(g=9.80665 m/s²): 수평 확산 4.71 m · 최고 높이 0.60 m · RTF 5.9x · 질량 오차 0.0 kg"
+            },
+            {
+              "role": "planet_metric",
+              "text": "화성(g=3.73 m/s²): 수평 확산 8.31 m · 최고 높이 0.72 m · RTF 7.1x · 질량 오차 0.0 kg"
+            },
+            {
+              "role": "planet_metric",
+              "text": "달(g=1.62 m/s²): 수평 확산 9.35 m · 최고 높이 0.99 m · RTF 9.0x · 질량 오차 0.0 kg"
+            }
+          ]
+        },
+        {
+          "id": "verdict_reveal",
+          "label_ko": "결과 공개",
+          "start_s": 17.5,
+          "end_s": 22.5,
+          "duration_s": 5.0,
+          "caption_count": 6,
+          "captions": [
+            {
+              "role": "verdict_headline",
+              "text": "3행성 실측 비교(L1 1회 미리보기 · 판정 아님): 달 확산 9.35 m > 화성 8.31 m > 지구 4.71 m"
+            },
+            {
+              "role": "diff_metric",
+              "text": "최고 반발 높이: 달 0.99 m · 화성 0.72 m · 지구 0.60 m (동일 충돌 에너지, 저중력일수록 체공·확산 증가)"
+            },
+            {
+              "role": "model_label",
+              "text": "근사 고지: 단순화 모델(FEM 아님) · 사전 분할 24조각 Voronoi 강체 결합(<equality><weld>) 해제, FEM 연속체 응력·실시간 균열 전파 아님"
+            },
+            {
+              "role": "mass_check",
+              "text": "보존 검증: 파쇄 전후 총질량 133.74 kg (오차 0.0 kg, 3행성 동일)"
+            },
+            {
+              "role": "platform_tag",
+              "text": "플랫폼 태그(H1): linux/x86_64 · mujoco 4.0.0 · implicitfast dt=0.002 s · threads=1/1"
+            },
+            {
+              "role": "l3_notice",
+              "text": "L3 실물 검증 없음"
+            }
+          ]
+        },
+        {
+          "id": "end_card",
+          "label_ko": "엔드카드",
+          "start_s": 22.5,
+          "end_s": 26.0,
+          "duration_s": 3.5,
+          "caption_count": 4,
+          "captions": [
+            {
+              "role": "verdict_code",
+              "text": "FR-04 3행성 24조각 Voronoi 파쇄 비교 · 단순화 모델(FEM 아님) · 1회 실행. 판정이 아닙니다"
+            },
+            {
+              "role": "v4_notice",
+              "text": "V4 궤적 불변 검증: 카메라·조명·지형 텍스처는 MuJoCo 4.0 FR-01 파쇄 궤적 해시를 바꾸지 않음"
+            },
+            {
+              "role": "l3_notice",
+              "text": "L3 실물 검증 없음"
+            },
+            {
+              "role": "project_meta",
+              "text": "CFRP(cfrp-8552-as4-pw, 카탈로그 인용) · 24 볼록 Voronoi 조각 · 지구/화성/달 실측 비교"
+            }
+          ]
+        }
+      ],
+      "credits": [
+        "물리 엔진: MuJoCo 4.0.0 (Google DeepMind, Apache-2.0) + FR-01 Voronoi 사전 파쇄 코어",
+        "행성·재료 상수(V5): data/bodies/{earth,mars,moon}.json (CODATA/NASA 인용) · kinetra_core.material_catalog (인용)",
+        "지면 텍스처(V5): Poly Haven grass_ground / terrain_red_01 / moon_01 (CC0-1.0)"
+      ],
+      "honesty_labels": [
+        "단순화 모델(FEM 아님)",
+        "1회 실행. 판정이 아닙니다",
+        "실물 검증 없음",
+        "궤적 해시 같음 · 연출은 시뮬 궤적을 바꾸지 않았습니다",
+        "유한요소법(FEM) 연속체 응력·변형률 해석 아님",
+        "실시간 동적 균열 전파(CZM/XFEM) 아님 — 사전 분할 Voronoi 강체 조각 해제",
+        "열·변형률속도 경화(Johnson-Cook), 소성 파단 변형률 곡선, 피로 누적 미포함",
+        "이방성 복합재 층간 박리(delamination)·CLT/Tsai-Wu 파손 포락선 미포함",
+        "비운동 에너지 효과·화학 반응·실제 방호 성능 인증 범위 밖"
+      ],
+      "verification": {
+        "passed": true,
+        "notice": "FR-04 데모 1 검증 통과: 지구·화성·달 MuJoCo 4.0 FR-01 24조각 Voronoi 실측 궤적 재실행 해시 일치(V4), 질량 보존 오차 0.0 kg, 단순화 모델(FEM 아님) 및 L1/L3 고지 확인"
+      },
+      "share_urls": {},
+      "timings_s": {
+        "bundle_build_wall_s": 4.919,
+        "encode_wall_s": 36.556
+      }
+    },
+    {
+      "key": "fr04_arena_crawler",
+      "episode_id": "fr04-arena-crawler-dent-shatter",
+      "title_ko": "FR-04 아레나 크롤러 충돌 찌그러짐·24조각 방벽 파쇄",
+      "filename": "fr04-arena-crawler-dent-shatter.mp4",
+      "storage_mode": "github_release",
+      "release_tag": "halo-demos-fracture-v1",
+      "asset_url": "https://github.com/NomaDamas/Kinetra/releases/download/halo-demos-fracture-v1/fr04-arena-crawler-dent-shatter.mp4",
+      "committed_path": null,
+      "sha256": "sha256:d3ef1a221892b08591644b1ae46187b50f63a5448e429504c0962ba75ac5092a",
+      "size_bytes": 2196581,
+      "width": 1280,
+      "height": 720,
+      "fps": 24,
+      "codec": "h264",
+      "frame_count": 600,
+      "duration_s": 25.0,
+      "is_combat": true,
+      "safety_disclaimer": "게임 물리입니다. 실제 무기의 성능이 아닙니다",
+      "export_policy": "game_only",
+      "seed": 202605,
+      "n_samples": 1,
+      "sim_duration_s": 1.4,
+      "timestep_s": 0.002,
+      "platform_tag": {
+        "os": {
+          "kind": "linux",
+          "kernel_release": "7.0.0-31-generic"
+        },
+        "cpu": {
+          "architecture": "x86_64",
+          "model": "Intel(R) Core(TM) i7-7700 CPU @ 3.60GHz"
+        },
+        "image_digest": null,
+        "engine": {
+          "name": "mujoco",
+          "version": "4.0.0",
+          "distribution": "wheel",
+          "artifact_hash": "sha256:1cea4f32972ade944fef7a9b586272a83352bf0c6404455d7ea56d7f9edaa136"
+        },
+        "runtime": {
+          "python": "3.12.3",
+          "numpy": "2.5.4"
+        },
+        "core_build": {
+          "commit": "4b395df2159fd6d254877e7f098d697c3d63ac6e"
+        },
+        "compute": {
+          "integrator": "implicitfast",
+          "timestep_s": 0.002,
+          "substeps_per_tick": 1,
+          "solver": {
+            "solver": "newton",
+            "cone": "pyramidal",
+            "jacobian": "auto",
+            "iterations": 80.0,
+            "tolerance": 1e-10,
+            "ls_iterations": 50.0,
+            "ls_tolerance": 0.01,
+            "noslip_iterations": 0.0,
+            "noslip_tolerance": 1e-06,
+            "ccd_iterations": 35.0,
+            "ccd_tolerance": 1e-06,
+            "impratio": 1.0,
+            "disableflags": 0.0,
+            "enableflags": 0.0
+          }
+        },
+        "threads": {
+          "physics": 1,
+          "solver": 1
+        }
+      },
+      "platform_summary": "linux/x86_64 · mujoco 4.0.0 · implicitfast dt=0.002 s · threads=1/1",
+      "run_hashes": {
+        "trajectory_hashes": {
+          "earth_barrier": "sha256:b4490b7c1bb250ecb31bfb9653a7338c6436fa088a22d68c072e48d516518367"
+        },
+        "frames_digests": {
+          "earth_barrier": "sha256:d6841a1db32076384eac72782038cdad91470d7db928c8590cf294495c2de8c7"
+        },
+        "halo_manifest_hash": "sha256:854e807aae76bd77bd0ab9a980197bd55f5e250be530eb0e895d1d2f59cbbfe1"
+      },
+      "verdict_summary": {
+        "is_verdict": false,
+        "evidence_level": "L1",
+        "export_policy": "game_only",
+        "model_label": "단순화 모델(FEM 아님)",
+        "barrier_shatter": {
+          "planet": "earth",
+          "gravity_m_s2": 9.80665,
+          "material_id": "pom-delrin-150",
+          "shard_count": 24,
+          "shattered": true,
+          "shatter_step": 44,
+          "shatter_time_s": 0.088,
+          "max_shard_horizontal_travel_m": 7.8436,
+          "max_shard_height_m": 0.735,
+          "max_shard_speed_m_s": 8.2658,
+          "measured_rtf": 7.026,
+          "mass_conservation_error_kg": 0.0
+        },
+        "plastic_dents": {
+          "blue_crawler_steel_a36": {
+            "material_id": "steel-a36",
+            "response": "plastic_dent",
+            "depth_m": 0.028159,
+            "radius_m": 0.041732,
+            "energy_absorbed_j": 10483.58
+          },
+          "red_crawler_al6061_t6": {
+            "material_id": "al6061-t6",
+            "response": "plastic_dent",
+            "depth_m": 0.031572,
+            "radius_m": 0.044129,
+            "energy_absorbed_j": 13070.73
+          }
+        }
+      },
+      "segments": [
+        {
+          "id": "question",
+          "label_ko": "질문",
+          "start_s": 0.0,
+          "end_s": 4.5,
+          "duration_s": 4.5,
+          "caption_count": 3,
+          "captions": [
+            {
+              "role": "question",
+              "text": "아레나 궤도 크롤러(파랑·Steel A36)가 24조각 방벽을 돌파해 상대 크롤러(빨강·Al 6061-T6)와 충돌하면 방벽 파쇄와 차체 소성 찌그러짐은 어떻게 나타날까?"
+            },
+            {
+              "role": "safety_disclaimer",
+              "text": "안전선 고지: 게임 물리입니다. 실제 무기의 성능이 아닙니다 · 단순화 모델 · export_policy: game_only"
+            },
+            {
+              "role": "model_label",
+              "text": "단순화 모델(FEM 아님) · 1회 실행. 판정이 아닙니다 · 스타일라이즈드 게임 크롤러 2대 + 24조각 Voronoi 방벽"
+            }
+          ]
+        },
+        {
+          "id": "attempt",
+          "label_ko": "시도",
+          "start_s": 4.5,
+          "end_s": 17.0,
+          "duration_s": 12.5,
+          "caption_count": 4,
+          "captions": [
+            {
+              "role": "safety_disclaimer",
+              "text": "안전선 고지: 게임 물리입니다. 실제 무기의 성능이 아닙니다 · 단순화 모델 · 단순화 모델(FEM 아님)"
+            },
+            {
+              "role": "sample_label",
+              "text": "1회 실행. 판정이 아닙니다 · t=0.088 s 방벽 24조각 파쇄 & 차체 찌그러짐 적용"
+            },
+            {
+              "role": "dent_metric",
+              "text": "파랑 크롤러(steel-a36, Sy=248.2 MPa 인용): 영구 찌그러짐 깊이 28.2 mm · 반경 41.7 mm · 흡수 에너지 10.48 kJ"
+            },
+            {
+              "role": "dent_metric",
+              "text": "빨강 크롤러(al6061-t6, Sy=276.0 MPa 인용): 영구 찌그러짐 깊이 31.6 mm · 반경 44.1 mm · 흡수 에너지 13.07 kJ"
+            }
+          ]
+        },
+        {
+          "id": "verdict_reveal",
+          "label_ko": "결과 공개",
+          "start_s": 17.0,
+          "end_s": 21.5,
+          "duration_s": 4.5,
+          "caption_count": 6,
+          "captions": [
+            {
+              "role": "safety_disclaimer",
+              "text": "안전선 고지: 게임 물리입니다. 실제 무기의 성능이 아닙니다 · 단순화 모델 · export_policy: game_only (CAD/BOM 내보내기 영구 차단)"
+            },
+            {
+              "role": "verdict_headline",
+              "text": "충돌 실측(L1 1회 미리보기 · 판정 아님): 방벽 24조각 파쇄(확산 7.84 m, 최고속도 8.27 m/s, Δm=0.0 kg)"
+            },
+            {
+              "role": "diff_metric",
+              "text": "소성 찌그러짐(FR-01 evaluate_impact_response): Steel A36 28.2 mm / Al 6061-T6 31.6 mm — 연성 금속은 항복응력 초과·파단 미만 구간에서 국부 찌그러짐"
+            },
+            {
+              "role": "model_label",
+              "text": "근사 고지: 단순화 모델(FEM 아님) · 메시 정점 방사형 변형은 FR-01 찌그러짐 깊이를 시각화한 근사이며 FEM 응력 해석 아님"
+            },
+            {
+              "role": "platform_tag",
+              "text": "플랫폼 태그(H1): linux/x86_64 · mujoco 4.0.0 · implicitfast dt=0.002 s · threads=1/1"
+            },
+            {
+              "role": "l3_notice",
+              "text": "L3 실물 검증 없음"
+            }
+          ]
+        },
+        {
+          "id": "end_card",
+          "label_ko": "엔드카드",
+          "start_s": 21.5,
+          "end_s": 25.0,
+          "duration_s": 3.5,
+          "caption_count": 4,
+          "captions": [
+            {
+              "role": "safety_disclaimer",
+              "text": "안전선 고지: 게임 물리입니다. 실제 무기의 성능이 아닙니다 · 단순화 모델 · export_policy: game_only"
+            },
+            {
+              "role": "verdict_code",
+              "text": "FR-04 아레나 크롤러 찌그러짐·24조각 방벽 파쇄 · 단순화 모델(FEM 아님) · 1회 실행. 판정이 아닙니다"
+            },
+            {
+              "role": "v4_notice",
+              "text": "V4 궤적 불변 검증: GLB 차체 변형·스파크·카메라 연출은 MuJoCo 4.0 FR-01 파쇄 궤적 해시를 바꾸지 않음"
+            },
+            {
+              "role": "l3_notice",
+              "text": "L3 실물 검증 없음"
+            }
+          ]
+        }
+      ],
+      "credits": [
+        "물리 엔진: MuJoCo 4.0.0 (Google DeepMind, Apache-2.0) + FR-01 Voronoi 파쇄·변형 모델",
+        "3D 아레나 에셋(V5, export_policy=game_only): Quaternius Stylized Tracked Game Crawler A/B (CC0-1.0)",
+        "지면·소품 에셋(V5): Poly Haven grass_ground (CC0-1.0) · Kenney barrier_damaged (CC0-1.0) · NASA RQ36 암석 (Public Domain)",
+        "재료·행성 상수(V5): data/bodies/earth.json (CODATA 인용) · kinetra_core.material_catalog (steel-a36, al6061-t6, pom-delrin-150 인용)"
+      ],
+      "honesty_labels": [
+        "게임 물리입니다. 실제 무기의 성능이 아닙니다",
+        "단순화 모델(FEM 아님)",
+        "단순화 모델",
+        "export_policy: game_only",
+        "1회 실행. 판정이 아닙니다",
+        "실물 검증 없음",
+        "궤적 해시 같음 · 연출은 시뮬 궤적을 바꾸지 않았습니다",
+        "유한요소법(FEM) 연속체 응력·변형률 해석 아님",
+        "실시간 동적 균열 전파(CZM/XFEM) 아님 — 사전 분할 Voronoi 강체 조각 해제",
+        "열·변형률속도 경화(Johnson-Cook), 소성 파단 변형률 곡선, 피로 누적 미포함",
+        "이방성 복합재 층간 박리(delamination)·CLT/Tsai-Wu 파손 포락선 미포함",
+        "비운동 에너지 효과·화학 반응·실제 방호 성능 인증 범위 밖"
+      ],
+      "verification": {
+        "passed": true,
+        "notice": "FR-04 데모 2 검증 통과: 지구 MuJoCo 4.0 FR-01 24조각 방벽 파쇄 실측 재실행 해시 일치(V4), FR-01 Steel A36 / Al 6061-T6 소성 찌그러짐 메시 변형, CB-03 game_only 안전선 배너 확인"
+      },
+      "share_urls": {},
+      "timings_s": {
+        "bundle_build_wall_s": 1.513,
+        "encode_wall_s": 35.053
+      }
     }
   ],
   "space_storage": {
@@ -2311,5 +2834,12 @@
     "release_url": "https://github.com/NomaDamas/Kinetra/releases/tag/halo-demos-space-v1",
     "trajectories_dir": "design/exports/halo/space-trajectories",
     "rationale": "SP-06 우주·물로켓 데모 3편 실측 H.264 mp4 에셋을 별도 GitHub Release `halo-demos-space-v1`에 업로드하고, 기존 H-07 5편 에셋(`halo-demos-v1`)은 그대로 보존한다. 공유 플레이 페이지 리플레이용 궤적 JSON과 검증 가능한 sha256·H1 플랫폼 태그·V4 궤적 해시는 저장소에 커밋한다."
+  },
+  "fracture_storage": {
+    "mode": "github_release",
+    "issue": "FR-04",
+    "release_tag": "halo-demos-fracture-v1",
+    "release_url": "https://github.com/NomaDamas/Kinetra/releases/tag/halo-demos-fracture-v1",
+    "rationale": "FR-04 파괴·변형 데모 2편 실측 H.264 mp4 에셋을 별도 GitHub Release `halo-demos-fracture-v1`에 업로드하고, 기존 H-07 5편(`halo-demos-v1`) 및 SP-06 3편(`halo-demos-space-v1`) 에셋은 그대로 보존한다. 검증 가능한 sha256·H1 플랫폼 태그·V4 궤적 해시만 저장소 매니페스트에 기록한다."
   }
 }
