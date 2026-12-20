@@ -80,6 +80,7 @@ from kinetra_judge.halo_v01 import L3_EMPTY_LABEL, format_platform_tag_summary
 
 import fx_renderer as _fx_renderer
 import glb_mesh as _glb_mesh
+import physika_halo_builder as _physika_halo
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 FRACTURE_RELEASE_TAG = "halo-demos-fracture-v1"
@@ -87,6 +88,7 @@ FRACTURE_EPISODE_ORDER: tuple[str, ...] = (
     "fr04_voronoi_3planets",
     "fr04_arena_crawler",
 )
+PHYSIKA_EPISODE_ORDER: tuple[str, ...] = _physika_halo.PHYSIKA_EPISODE_ORDER
 
 FRACTURE_L1_PREVIEW_LABEL = f"{FRACTURE_MODEL_LABEL} · 1회 실행. 판정이 아닙니다"
 FRACTURE_CB03_BANNER = f"안전선 고지: {CB09A_SAFETY_DISCLAIMER} · {CB09A_SIMPLIFIED_MODEL_LABEL}"
@@ -1653,8 +1655,12 @@ def compose_fracture_episode_frame(
 
     content_h = footer_y - top_y - 8
 
-    def _render_vp(rect: tuple[int, int, int, int], vp: FractureViewportScene, sim_t: float, orbit: float) -> None:
-        if vp.mode == "arena_crawler":
+    def _render_vp(rect: tuple[int, int, int, int], vp: Any, sim_t: float, orbit: float) -> None:
+        if isinstance(vp, _physika_halo.PhysikaViewportData):
+            _physika_halo.render_physika_tower_viewport(
+                img, rect, vp, sim_time_s=sim_t, cam_orbit_deg=orbit, fonts=fonts, planet_themes=planet_themes
+            )
+        elif vp.mode == "arena_crawler":
             _render_arena_crawler_viewport(
                 img, rect, vp, sim_time_s=sim_t, cam_orbit_deg=orbit, fonts=fonts, planet_themes=planet_themes
             )
@@ -1662,6 +1668,12 @@ def compose_fracture_episode_frame(
             _render_three_planet_viewport(
                 img, rect, vp, sim_time_s=sim_t, cam_orbit_deg=orbit, fonts=fonts, planet_themes=planet_themes
             )
+
+    def _vp_timing(vp: Any) -> tuple[float, float]:
+        if isinstance(vp, _physika_halo.PhysikaViewportData):
+            last_t = float(max(1, vp.take.frames - 1)) / float(vp.take.fps)
+            return last_t, float(vp.impact_time_s)
+        return float(vp.trajectory.frames[-1].time_s), float(vp.trajectory.shatter_time_s or 0.04)
 
     if seg.segment_id in ("question", "attempt"):
         vp_h = int(content_h * 0.64)
@@ -1673,14 +1685,13 @@ def compose_fracture_episode_frame(
         for idx, vp in enumerate(plan.viewports):
             vx0 = 16 + idx * (vp_w + gap)
             vx1 = vx0 + vp_w
-            last_t = vp.trajectory.frames[-1].time_s
-            shatter_t = float(vp.trajectory.shatter_time_s or 0.04)
+            last_t, shatter_t = _vp_timing(vp)
             if seg.segment_id == "question":
                 sim_t = 0.0
                 orbit = -10.0 + 20.0 * seg_frac
             else:
-                # Slow-motion focus around the shatter instant (first 38% of attempt covers 0..shatter+0.28s)
-                slow_end = min(last_t * 0.45, shatter_t + 0.30)
+                # Slow-motion focus around the impact/shatter instant
+                slow_end = min(last_t * 0.45, shatter_t + 0.55 if isinstance(vp, _physika_halo.PhysikaViewportData) else shatter_t + 0.30)
                 if seg_frac <= 0.38:
                     sim_t = slow_end * (seg_frac / 0.38)
                 else:
@@ -1714,8 +1725,9 @@ def compose_fracture_episode_frame(
         for idx, vp in enumerate(plan.viewports):
             vy0 = top_y + idx * (each_h + v_gap)
             vy1 = vy0 + each_h
-            shatter_t = float(vp.trajectory.shatter_time_s or 0.05)
-            snap_t = min(vp.trajectory.frames[-1].time_s, shatter_t + 0.34)
+            last_t, shatter_t = _vp_timing(vp)
+            offset = 0.85 if isinstance(vp, _physika_halo.PhysikaViewportData) else 0.34
+            snap_t = min(last_t, shatter_t + offset)
             _render_vp((16, vy0, 16 + left_w, vy1), vp, snap_t, 3.0)
 
         draw.rounded_rectangle([right_x, top_y, width - 16, footer_y - 6], radius=8, fill=PANEL_BG, outline=PANEL_BORDER)
@@ -1772,9 +1784,13 @@ def compose_fracture_episode_frame(
     return img
 
 
+build_plan_ph02_physika_tower_3planets = _physika_halo.build_plan_ph02_physika_tower_3planets
+make_ph02_tower_spec = _physika_halo.make_ph02_tower_spec
+
 FRACTURE_BUILDERS = {
     "fr04_voronoi_3planets": build_plan_fr04_voronoi_3planets,
     "fr04_arena_crawler": build_plan_fr04_arena_crawler,
+    "ph02_physika_tower_3planets": build_plan_ph02_physika_tower_3planets,
 }
 
 __all__ = [
@@ -1783,6 +1799,7 @@ __all__ = [
     "FRACTURE_EPISODE_ORDER",
     "FRACTURE_L1_PREVIEW_LABEL",
     "FRACTURE_RELEASE_TAG",
+    "PHYSIKA_EPISODE_ORDER",
     "FractureEpisodePlan",
     "FractureSegmentSpec",
     "FractureViewportScene",
@@ -1790,8 +1807,10 @@ __all__ = [
     "apply_radial_dent_to_mesh",
     "build_plan_fr04_arena_crawler",
     "build_plan_fr04_voronoi_3planets",
+    "build_plan_ph02_physika_tower_3planets",
     "compose_fracture_episode_frame",
     "make_ep1_three_planet_config",
     "make_ep2_arena_crawler_config",
+    "make_ph02_tower_spec",
     "prepare_voronoi_shard_geometries",
 ]

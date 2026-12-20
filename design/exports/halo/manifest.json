@@ -2825,6 +2825,264 @@
         "bundle_build_wall_s": 1.513,
         "encode_wall_s": 35.053
       }
+    },
+    {
+      "key": "ph02_physika_tower_3planets",
+      "episode_id": "ph02-physika-tower-3planets",
+      "title_ko": "PH-02 Physika 216조각 3행성 타워 붕괴 (지구·화성·달)",
+      "filename": "ph02-physika-tower-3planets.mp4",
+      "storage_mode": "github_release",
+      "release_tag": "halo-demos-fracture-v1",
+      "asset_url": "https://github.com/NomaDamas/Kinetra/releases/download/halo-demos-fracture-v1/ph02-physika-tower-3planets.mp4",
+      "committed_path": null,
+      "sha256": "sha256:c2c2929a1ef8f0e0716a8a818a4ac1601d6c4dbc96f614676a797e14fe3b165d",
+      "size_bytes": 3599383,
+      "width": 1280,
+      "height": 720,
+      "fps": 24,
+      "codec": "h264",
+      "frame_count": 624,
+      "duration_s": 26.0,
+      "is_combat": false,
+      "safety_disclaimer": null,
+      "export_policy": null,
+      "seed": 202602,
+      "n_samples": 1,
+      "sim_duration_s": 3.0,
+      "timestep_s": 0.010416666666666666,
+      "platform_tag": {
+        "os": {
+          "kind": "linux",
+          "kernel_release": "7.0.0-31-generic"
+        },
+        "cpu": {
+          "architecture": "x86_64",
+          "model": "Intel(R) Core(TM) i7-7700 CPU @ 3.60GHz"
+        },
+        "image_digest": null,
+        "engine": {
+          "name": "physika_jolt",
+          "version": "5.7.0",
+          "distribution": "custom_build",
+          "compiler": "cmake-release-mit-apache-only",
+          "build_flags": "mode=mit_standalone_engine;binary=sha256:77af4c9633bb23a5e63173a396f0e7774bf1f068d298979e59cf97cb620097ca"
+        },
+        "runtime": {
+          "python": "3.12.3",
+          "numpy": "2.5.4"
+        },
+        "core_build": {
+          "commit": "0d10f85901c505c1e8217860939dafc4cbc32a98"
+        },
+        "compute": {
+          "integrator": "jolt_symplectic_euler",
+          "timestep_s": 0.010416666666666666,
+          "substeps_per_tick": 4,
+          "solver": {
+            "solver": "jolt_pgs",
+            "iterations": 10.0,
+            "fps": 24.0
+          }
+        },
+        "threads": {
+          "physics": 2,
+          "solver": 2
+        }
+      },
+      "platform_summary": "linux/x86_64 · physika_jolt 5.7.0 · jolt_symplectic_euler dt=0.0104167 s · threads=2/2",
+      "run_hashes": {
+        "trajectory_hashes": {
+          "earth": "sha256:4769607cf8696f02df3dc5b493056d785bc43644170f84ba4a7630cd1f2fa4e5",
+          "mars": "sha256:1fb8507cdd7ee46db1620b4361f4f462de6039b238f93c46a746f7d6e2af8185",
+          "moon": "sha256:e5ebe58fbee66b3078fc3f622d499b7493399e4963028811036bfd5c8e3104c8"
+        },
+        "frames_digests": {
+          "earth": "sha256:ec3eaad921c27abc92fdbed0a9361b43db8273659f6cc05e8967df94733ae37c",
+          "mars": "sha256:f6642f83dfb21790285cd42d71876f5e63268f851cbec1a7a1b38d5fada52b1f",
+          "moon": "sha256:b4ce7ebe179d02069399ecebdbfea775bbbf73c0cf50f184ab970d2f0f0ec3b0"
+        },
+        "halo_manifest_hash": "sha256:9d17b4bcc37a8bcdb7b791c8249d58a6b76ce7017e464b3c6e98bfb7d47a0af3"
+      },
+      "verdict_summary": {
+        "is_verdict": false,
+        "evidence_level": "L1",
+        "backend_id": "physika_jolt_5.7.0",
+        "license_mode": "mit_standalone_engine:clean_mit_apache",
+        "model_label": "단순화 모델(FEM 아님)",
+        "shard_count": 216,
+        "planets": {
+          "earth": {
+            "gravity_m_s2": 9.80665,
+            "shard_count": 216,
+            "broken_count": 511,
+            "debris_count": 50914,
+            "max_dust_tiles": 150,
+            "max_dust_voxels": 19538,
+            "p90_final_horiz_m": 7.028,
+            "max_height_m": 3.301,
+            "wall_time_s": 0.7533,
+            "measured_rtf": 3.982
+          },
+          "mars": {
+            "gravity_m_s2": 3.73,
+            "shard_count": 216,
+            "broken_count": 469,
+            "debris_count": 69892,
+            "max_dust_tiles": 140,
+            "max_dust_voxels": 18743,
+            "p90_final_horiz_m": 13.266,
+            "max_height_m": 3.781,
+            "wall_time_s": 0.6927,
+            "measured_rtf": 4.331
+          },
+          "moon": {
+            "gravity_m_s2": 1.62,
+            "shard_count": 216,
+            "broken_count": 382,
+            "debris_count": 69751,
+            "max_dust_tiles": 141,
+            "max_dust_voxels": 16586,
+            "p90_final_horiz_m": 17.142,
+            "max_height_m": 6.811,
+            "wall_time_s": 0.4815,
+            "measured_rtf": 6.23
+          }
+        }
+      },
+      "segments": [
+        {
+          "id": "question",
+          "label_ko": "질문",
+          "start_s": 0.0,
+          "end_s": 4.5,
+          "duration_s": 4.5,
+          "caption_count": 2,
+          "captions": [
+            {
+              "role": "question",
+              "text": "같은 216조각 4층 구조 타워(12모듈×18 Voronoi 조각, Al 6061-T6/CFRP)를 650 kg 강철 레킹볼로 때리면 지구·화성·달에서 붕괴 확산과 먼지 구름은 얼마나 달라질까?"
+            },
+            {
+              "role": "model_label",
+              "text": "단순화 모델(FEM 아님) · 1회 실행. 판정이 아닙니다 · backend=\"physika_jolt_5.7.0\" (MIT/Apache-2.0 단독 빌드, GPL 0건) · 행성 중력 data/bodies/{earth,mars,moon}.json 인용"
+            }
+          ]
+        },
+        {
+          "id": "attempt",
+          "label_ko": "시도",
+          "start_s": 4.5,
+          "end_s": 17.5,
+          "duration_s": 13.0,
+          "caption_count": 4,
+          "captions": [
+            {
+              "role": "sample_label",
+              "text": "단순화 모델(FEM 아님) · 1회 실행. 판정이 아닙니다 · 216조각 + 파편 칩 + 8×8×8 희소 먼지 타일 실측 리플레이"
+            },
+            {
+              "role": "planet_metric",
+              "text": "지구(g=9.80665 m/s²): 216조각 · 파단 511 · 칩 50,914 · 먼지 150타일(19,538복셀) · P90 7.03m · RTF 3.98x"
+            },
+            {
+              "role": "planet_metric",
+              "text": "화성(g=3.73 m/s²): 216조각 · 파단 469 · 칩 69,892 · 먼지 140타일(18,743복셀) · P90 13.27m · RTF 4.33x"
+            },
+            {
+              "role": "planet_metric",
+              "text": "달(g=1.62 m/s²): 216조각 · 파단 382 · 칩 69,751 · 먼지 141타일(16,586복셀) · P90 17.14m · RTF 6.23x"
+            }
+          ]
+        },
+        {
+          "id": "verdict_reveal",
+          "label_ko": "결과 공개",
+          "start_s": 17.5,
+          "end_s": 22.5,
+          "duration_s": 5.0,
+          "caption_count": 6,
+          "captions": [
+            {
+              "role": "verdict_headline",
+              "text": "216조각 3행성 실측 비교(L1 1회 미리보기 · 판정 아님): 달 P90 확산 17.14m > 화성 13.27m > 지구 7.03m"
+            },
+            {
+              "role": "diff_metric",
+              "text": "최고 비산 고도: 달 6.81m · 화성 3.78m · 지구 3.30m · 희소 먼지 최대 150/140/141 타일"
+            },
+            {
+              "role": "model_label",
+              "text": "근사 고지: 단순화 모델(FEM 아님) · backend=\"physika_jolt_5.7.0\" (Jolt 5.7.0 강체 파쇄·칩·희소 먼지 베이크, 권위 판정은 MuJoCo 4.0 단독 수행 · A0-05)"
+            },
+            {
+              "role": "license_check",
+              "text": "라이선스 격리: voyager-so/physika v0.2.1 blender/ 삭제 후 MIT/Apache-2.0 단독 빌드 (CLEAN_MIT_APACHE · GPL 0건)"
+            },
+            {
+              "role": "platform_tag",
+              "text": "플랫폼 태그(H1): linux/x86_64 · physika_jolt 5.7.0 · jolt_symplectic_euler dt=0.0104167 s · threads=2/2"
+            },
+            {
+              "role": "l3_notice",
+              "text": "L3 실물 검증 없음"
+            }
+          ]
+        },
+        {
+          "id": "end_card",
+          "label_ko": "엔드카드",
+          "start_s": 22.5,
+          "end_s": 26.0,
+          "duration_s": 3.5,
+          "caption_count": 4,
+          "captions": [
+            {
+              "role": "verdict_code",
+              "text": "PH-02 3행성 216조각 대규모 타워 붕괴 · 단순화 모델(FEM 아님) · 1회 실행. 판정이 아닙니다"
+            },
+            {
+              "role": "v4_notice",
+              "text": "V4 궤적 불변 검증: 카메라·조명·지면 텍스처·먼지 볼륨 렌더는 Physika 216조각 궤적 해시를 바꾸지 않음 (3/3 비트 일치)"
+            },
+            {
+              "role": "l3_notice",
+              "text": "L3 실물 검증 없음"
+            },
+            {
+              "role": "project_meta",
+              "text": "backend=\"physika_jolt_5.7.0\" · 216 Voronoi 조각 · 파편 칩 & 8×8×8 희소 먼지 타일 · 지구/화성/달 실측"
+            }
+          ]
+        }
+      ],
+      "credits": [
+        "대규모 파쇄 엔진(V5): voyager-so/physika v0.2.1 MIT/Apache-2.0 단독 엔진 빌드 (blender/ 제외, GPL 0건)",
+        "내부 솔버(V5): Jolt Physics 5.7.0 (MIT) · Manifold 3.5.5 (Apache-2.0) · yyjson (MIT)",
+        "행성·재료 상수(V5): data/bodies/{earth,mars,moon}.json (CODATA/NASA 인용) · kinetra_core.material_catalog (인용)",
+        "지면 텍스처(V5): Poly Haven grass_ground / terrain_red_01 / moon_01 (CC0-1.0)"
+      ],
+      "honesty_labels": [
+        "단순화 모델(FEM 아님)",
+        "1회 실행. 판정이 아닙니다",
+        "backend=\"physika_jolt_5.7.0\"",
+        "CLEAN_MIT_APACHE (GPL 0건)",
+        "실물 검증 없음",
+        "궤적 해시 같음 · 연출은 시뮬 궤적을 바꾸지 않았습니다",
+        "유한요소법(FEM) 연속체 응력·변형률 해석 아님",
+        "실시간 동적 균열 전파(CZM/XFEM) 아님 — 사전 분할 Voronoi 강체 조각 해제",
+        "열·변형률속도 경화(Johnson-Cook), 소성 파단 변형률 곡선, 피로 누적 미포함",
+        "이방성 복합재 층간 박리(delamination)·CLT/Tsai-Wu 파손 포락선 미포함",
+        "비운동 에너지 효과·화학 반응·실제 방호 성능 인증 범위 밖"
+      ],
+      "verification": {
+        "passed": true,
+        "notice": "PH-02 데모 검증 통과: voyager-so/physika v0.2.1 MIT/Apache-2.0 단독 빌드(CLEAN_MIT_APACHE, GPL 0건)로 지구·화성·달 216조각 타워 붕괴 실측 재실행 해시 일치(V4), 희소 먼지 타일·파편 칩, 단순화 모델(FEM 아님) 및 L1/L3 고지 확인"
+      },
+      "share_urls": {},
+      "timings_s": {
+        "bundle_build_wall_s": 34.218,
+        "encode_wall_s": 78.649
+      }
     }
   ],
   "space_storage": {
