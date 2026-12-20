@@ -154,7 +154,8 @@ MAX_BYTES_PER_VIDEO = 8 * 1024 * 1024  # 8 MiB
 EPISODE_ORDER: tuple[str, ...] = ("v01", "v02", "fl05c", "cb09a", "cb09b")
 SPACE_EPISODE_ORDER: tuple[str, ...] = ("sp06_water_rocket", "sp06_model_rocket", "sp06_two_stage_leo")
 FRACTURE_EPISODE_ORDER: tuple[str, ...] = ("fr04_voronoi_3planets", "fr04_arena_crawler")
-ALL_EPISODE_ORDER: tuple[str, ...] = (*EPISODE_ORDER, *SPACE_EPISODE_ORDER, *FRACTURE_EPISODE_ORDER)
+PHYSIKA_EPISODE_ORDER: tuple[str, ...] = ("ph02_physika_tower_3planets",)
+ALL_EPISODE_ORDER: tuple[str, ...] = (*EPISODE_ORDER, *SPACE_EPISODE_ORDER, *FRACTURE_EPISODE_ORDER, *PHYSIKA_EPISODE_ORDER)
 SPACE_RELEASE_TAG = "halo-demos-space-v1"
 FRACTURE_RELEASE_TAG = "halo-demos-fracture-v1"
 FRACTURE_MAX_BYTES_PER_VIDEO = 6 * 1024 * 1024  # 6 MiB (FR-04 budget)"
@@ -2607,9 +2608,10 @@ def _encode_fracture_episode_mp4(
             else round(actual_frames / float(fps), 4)
         )
 
-    if size_bytes > FRACTURE_MAX_BYTES_PER_VIDEO:
+    max_bytes_limit = MAX_BYTES_PER_VIDEO if plan.key in PHYSIKA_EPISODE_ORDER else FRACTURE_MAX_BYTES_PER_VIDEO
+    if size_bytes > max_bytes_limit:
         raise RuntimeError(
-            f"{plan.key}: encoded MP4 {size_bytes} B exceeds FR-04 limit {FRACTURE_MAX_BYTES_PER_VIDEO} B"
+            f"{plan.key}: encoded MP4 {size_bytes} B exceeds limit {max_bytes_limit} B"
         )
     if actual_w > MAX_WIDTH or actual_h > MAX_HEIGHT:
         raise RuntimeError(f"{plan.key}: encoded dimensions {actual_w}x{actual_h} exceed {MAX_WIDTH}x{MAX_HEIGHT}")
@@ -2655,8 +2657,11 @@ def render_fracture_demos(
     fracture_entries: list[dict[str, Any]] = []
     for key in episodes:
         if key not in FRACTURE_BUILDERS:
-            raise ValueError(f"Unknown fracture episode key {key!r}; expected one of {FRACTURE_EPISODE_ORDER}")
-        print(f"[FR-04] Running MuJoCo 4.0 FR-01 fracture pipeline: {key} ...", flush=True)
+            raise ValueError(
+                f"Unknown fracture episode key {key!r}; expected one of {(*FRACTURE_EPISODE_ORDER, *PHYSIKA_EPISODE_ORDER)}"
+            )
+        tag_lbl = "PH-02" if key in PHYSIKA_EPISODE_ORDER else "FR-04"
+        print(f"[{tag_lbl}] Running fracture pipeline: {key} ...", flush=True)
         plan = FRACTURE_BUILDERS[key]()
         _check_no_forbidden_captions(plan)
 
@@ -2741,23 +2746,25 @@ def render_fracture_demos(
 
     if append_manifest and manifest_path.is_file():
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-        kept = [ep for ep in manifest.get("episodes", []) if ep.get("key") not in set(FRACTURE_EPISODE_ORDER)]
+        replaced_keys = set(episodes)
+        kept = [ep for ep in manifest.get("episodes", []) if ep.get("key") not in replaced_keys]
         manifest["episodes"] = [*kept, *fracture_entries]
-        manifest["fracture_storage"] = {
-            "mode": storage_mode,
-            "issue": "FR-04",
-            "release_tag": release_tag if storage_mode == "github_release" else None,
-            "release_url": (
-                f"https://github.com/{repo_slug}/releases/tag/{release_tag}"
-                if storage_mode == "github_release"
-                else None
-            ),
-            "rationale": (
-                f"FR-04 파괴·변형 데모 2편 실측 H.264 mp4 에셋을 별도 GitHub Release `{release_tag}`에 업로드하고, "
-                "기존 H-07 5편(`halo-demos-v1`) 및 SP-06 3편(`halo-demos-space-v1`) 에셋은 그대로 보존한다. "
-                "검증 가능한 sha256·H1 플랫폼 태그·V4 궤적 해시만 저장소 매니페스트에 기록한다."
-            ),
-        }
+        if any(k in FRACTURE_EPISODE_ORDER for k in episodes) or "fracture_storage" not in manifest:
+            manifest["fracture_storage"] = {
+                "mode": storage_mode,
+                "issue": "FR-04",
+                "release_tag": release_tag if storage_mode == "github_release" else None,
+                "release_url": (
+                    f"https://github.com/{repo_slug}/releases/tag/{release_tag}"
+                    if storage_mode == "github_release"
+                    else None
+                ),
+                "rationale": (
+                    f"FR-04 파괴·변형 데모 2편 실측 H.264 mp4 에셋을 별도 GitHub Release `{release_tag}`에 업로드하고, "
+                    "기존 H-07 5편(`halo-demos-v1`) 및 SP-06 3편(`halo-demos-space-v1`) 에셋은 그대로 보존한다. "
+                    "검증 가능한 sha256·H1 플랫폼 태그·V4 궤적 해시만 저장소 매니페스트에 기록한다."
+                ),
+            }
     else:
         manifest = {
             "schema_version": MANIFEST_SCHEMA_VERSION,
@@ -2811,6 +2818,11 @@ def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
         action="store_true",
         help="Render only the 2 FR-04 fracture demos and append them to the existing manifest (preserving H-07 5 + SP-06 3).",
     )
+    ap.add_argument(
+        "--physika-only",
+        action="store_true",
+        help="Render only the PH-02 Physika 216-piece 3-planet tower demo and append it (preserving existing 10 episodes).",
+    )
     return ap.parse_args(argv)
 
 
@@ -2852,9 +2864,27 @@ def main(argv: Sequence[str] | None = None) -> int:
         )
         return 0
 
+    if args.physika_only:
+        tag = FRACTURE_RELEASE_TAG if args.release_tag == DEFAULT_RELEASE_TAG else args.release_tag
+        out_dir = Path("/tmp/halo-demos-fracture-v1") if args.out_dir == Path("/tmp/halo-demos-v1") else args.out_dir
+        render_fracture_demos(
+            out_dir=out_dir,
+            manifest_path=args.manifest,
+            episodes=PHYSIKA_EPISODE_ORDER,
+            storage_mode=args.storage_mode,
+            release_tag=tag,
+            repo_slug=args.repo_slug,
+            width=args.width,
+            height=args.height,
+            fps=args.fps,
+            crf=args.crf,
+            append_manifest=True,
+        )
+        return 0
+
     h07_eps = [e for e in args.episodes if e in EPISODE_ORDER]
     sp06_eps = [e for e in args.episodes if e in SPACE_EPISODE_ORDER]
-    fr04_eps = [e for e in args.episodes if e in FRACTURE_EPISODE_ORDER]
+    fr04_eps = [e for e in args.episodes if e in (*FRACTURE_EPISODE_ORDER, *PHYSIKA_EPISODE_ORDER)]
     if h07_eps:
         render_all_demos(
             out_dir=args.out_dir,
